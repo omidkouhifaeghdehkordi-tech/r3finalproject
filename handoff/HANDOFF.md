@@ -9,8 +9,9 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 
 - Students: Costin and Omid (group of two). Supervisor who gave feedback: Oriol.
 - **Oral presentation: 12 January 2027, 15:00** (from the course intro slides). By then the GitLab project named exactly **Final Work** must exist.
-- The review is finished. **No project file has been changed** as of this note; only this `handoff/` folder was added.
-- **Open question to the user:** start with the core fixes (recommended) or with the new `empty_glass` action? They have not answered. Agree the list with them before editing code.
+- The review is finished. **Step 1 (core fixes) is done on branch `core-fixes`** and tested in the course environment; see the last entry of `docs/VALIDATION_LOG.md`. `main` does not contain it: the user and Costin have not reviewed it yet.
+- Findings 1 (hidden BT logic) and 2 (no can approach) below describe `main` and are fixed on that branch. New layout: decisions in `BTs/sorting_subtrees.xml`, conditions and plan cursor in `scripts/bt_stage_server.py`, geometry plus plan/execute steps in `scripts/sorting_motions.py`, structure test in `tests/test_bt_structure.py`.
+- Next proposed step: the new `empty_glass` action. Agree it with the user first.
 - **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.
 - `main` starts with an unmodified import of the 19 December project. Make changes on a separate branch.
 - The repository was public on 28 December. The user was told that and chose to include this file.

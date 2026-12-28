@@ -337,3 +337,23 @@ A fresh local clone of the baseline received the staged cleanup and built the BT
 | `./scripts/run_bt_problem1.sh --tree TestInvalidAssignment` | Expected BT FAILURE before pickup. The classification node rejected `cokecan_1 -> glass_storage`. |
 
 The headless scene closed after each live test. The external runtime dependencies were reused from the documented workspace. No benchmarking campaign or visual shutdown investigation was rerun.
+
+## Behavior Tree restructure — 2026-12-28
+
+Decisions, preconditions and planner recovery moved from Python into `BTs/sorting_subtrees.xml`. Both pickups now follow a planned approach from arm home; the can pickup previously placed the arm at the grasp. See [BT architecture](BT_ARCHITECTURE.md). Tests ran headless in the course environment (`upcrobotics/jazzy-dev:roboticsIII`). Times include server preflight and teardown, and most runs shared a four-core machine with up to three others.
+
+| Test | Result | Time |
+| --- | --- | --- |
+| Problem 1, fast | BT SUCCESS, VerifyGoal PASS, 4/4 actions | 28 s |
+| Problem 1, smooth | BT SUCCESS, VerifyGoal PASS | 27 s |
+| Problem 2, fast | BT SUCCESS, VerifyGoal PASS, 9/9 actions. The loaded glass retreat failed at 0.10/30 s and 0.05/60 s, then solved at 0.10/90 s. | 181 s |
+| Problem 2, smooth | BT SUCCESS, VerifyGoal PASS, 9/9 actions. Glass placement needed the same three attempts. | 204 s |
+| `TestPick`, `TestMove`, `TestPlace` | BT SUCCESS | 18, 21, 27 s |
+| `--inject-place-plan-failure-once` | First placement plan fails as injected, the Fallback's second setting plans it, BT SUCCESS | 29 s |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup | 8 s |
+| Condition replies from a stub server | "TRUE" and "FALSE" give SUCCESS and FAILURE; an error or empty reply stops the tree with exit code 2 | — |
+| Unit tests and static validator | 15/15 passed, 0 issues | — |
+
+Final poses match earlier runs: can `(1.470000267, -0.579999924, 0.909999669)` m and glass `(0.750000060, 1.199999571, 0.903999448)` m, upright and detached. Traces and stage logs are in `evidence/behavior_trees/core_fixes/`. RViz playback was not tested with the new code.
+
+**The loaded glass retreat runs close to its 30 s limit.** Repeated planning of this one query with RRTConnect, Range 0.10 and 30 s, alternating the previous and the new code on three servers at once, solved 17/21 with the previous code (median 13.1 s) and 14/22 with the new code (median 15.6 s). Including smaller earlier rounds the totals are 25/30 and 23/37. Both versions send the same query and planner settings, and the difference may be chance, but these samples do not rule out a small effect. This query and the glass placement are not covered by the existing benchmark. Range 0.05/60 s also failed both times it was reached here, so the order of the recovery settings should be benchmarked.

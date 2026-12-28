@@ -1,0 +1,12 @@
+[1798470335.057]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470335.058]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1798470337.066]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470337.066]: ClassifyForSorting        [36mIDLE[0m -> [33mRUNNING[0m
+stage ClassifyForSorting: FAIL	RuntimeError: invalid sorting assignment: cokecan_1 -> glass_storage
+[1798470337.117]: ClassifyForSorting        [33mRUNNING[0m -> [31mFAILURE[0m
+[1798470337.117]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470337.117]: ClassifyForSorting        [31mFAILURE[0m -> [36mIDLE[0m
+[1798470337.117]: Sequence                  [33mRUNNING[0m -> [31mFAILURE[0m
+[1798470337.117]: Sequence                  [31mFAILURE[0m -> [36mIDLE[0m
+BT RESULT: FAILURE

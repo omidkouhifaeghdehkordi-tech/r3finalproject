@@ -1,0 +1,13 @@
+# Loaded glass retreat, RRTConnect Range 0.10, 30 s limit: (code version, solved, seconds).
+# newnosimp = new code without re-sending _Simplify Solution. One line per Kautham server.
+probe21 [('new', False, 30.1), ('old', True, 23.8)]
+probe22 [('new', False, 30.2), ('old', True, 24.5)]
+probe23 [('new', False, 30.1), ('old', True, 25.0)]
+oldfirst [('old', True, 7.7), ('new', False, 30.1)]
+newfirst [('new', True, 20.2)]
+sA [('old', True, 11.1), ('new', True, 25.9), ('newnosimp', True, 19.4), ('old', False, 30.0), ('new', True, 16.5)]
+sB [('new', True, 23.6), ('newnosimp', False, 30.1), ('old', True, 24.2), ('new', True, 11.4), ('newnosimp', True, 13.6)]
+sC [('newnosimp', True, 11.1), ('old', True, 12.8), ('new', False, 30.2), ('newnosimp', True, 23.3), ('old', True, 28.6)]
+big1 [('old', True, 28.3), ('new', True, 14.3), ('old', True, 7.3), ('new', False, 30.1), ('old', False, 30.1), ('new', True, 8.0), ('old', True, 9.8), ('new', False, 30.1), ('old', False, 30.1), ('new', True, 8.2), ('old', True, 10.6), ('new', False, 30.1), ('old', False, 30.1), ('new', True, 12.7)]
+big2 [('new', True, 4.8), ('old', True, 13.5), ('new', True, 25.1), ('old', False, 30.1), ('new', True, 11.9), ('old', True, 10.5), ('new', True, 22.8), ('old', True, 26.6), ('new', True, 17.4), ('old', True, 13.1), ('new', False, 30.1), ('old', True, 25.5), ('new', True, 18.3), ('old', True, 11.1), ('new', False, 30.1)]
+big3 [('old', True, 9.5), ('new', True, 24.9), ('old', True, 19.9), ('new', True, 12.4), ('old', True, 12.4), ('new', False, 30.2), ('old', True, 25.4), ('new', True, 16.8), ('old', True, 16.2), ('new', False, 30.1), ('old', True, 25.5), ('new', True, 17.9), ('old', True, 10.9), ('new', False, 30.1)]
