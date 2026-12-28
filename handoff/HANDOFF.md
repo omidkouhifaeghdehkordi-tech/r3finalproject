@@ -1,0 +1,133 @@
+# Handoff: Robotics III final work (kitchen sorting with Tiago)
+
+Written 28 December 2026 after a full review of the zip `Robotics-3-final-work--main` (files dated 19 December).
+**For a new Claude session: read this file, then `AGENTS.md` and `README.md` in the project.** You should not need to repeat the review.
+
+This is a working note containing a frank critique. Delete the `handoff/` folder before the GitLab submission.
+
+## 1. Where things stand
+
+- Students: Costin and Omid (group of two). Supervisor who gave feedback: Oriol.
+- **Oral presentation: 12 January 2027, 15:00** (from the course intro slides). By then the GitLab project named exactly **Final Work** must exist.
+- The review is finished. **No project file has been changed** as of this note; only this `handoff/` folder was added.
+- **Open question to the user:** start with the core fixes (recommended) or with the new `empty_glass` action? They have not answered. Agree the list with them before editing code.
+- **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.
+- `main` starts with an unmodified import of the 19 December project. Make changes on a separate branch.
+- The repository was public on 28 December. The user was told that and chose to include this file.
+- User preference: explain simply, be honest about what was and was not tested.
+
+## 2. What the course requires
+
+Spec: https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html
+(The site was added to the allowed hosts of the user's Default cloud environment.)
+Related tutorials: `/muar/robotics-iii/tutorials/tamp/tamp_bt/tamp_bt.html`, `.../tamp/scenario_config/scenario_config.html`, `.../kautham-tutorials/intermediate/benchmarking/benchmarking.html`.
+
+| Section | Weight | Expected minimum |
+|---|---|---|
+| TAMP with BTs | 40% | PDDL files used in the TAMP BT; planner choice justified by benchmarks; SubTrees per action; final BT solving at least one PDDL problem; design discussion |
+| Motion planning + benchmarking | 30% | Kautham problem file; one challenging query; discussion of DOF and control modes; at least one benchmark; Kautham GUI screenshots of queries and paths |
+| PDDL | 15% | One domain with several actions, predicates and types; varied problem files; design discussion |
+| Ontology | 10% | Same information as the PDDL; **also objects not used in planning (the page's example is a fridge)**; at least one real inference; Protégé screenshots before and after reasoning |
+| Scenario | 5% | Coherent, complex, original |
+| Supplementary | up to +20% | Domain variants, extra benchmarks (control modes, scenes, robots), complex or reusable BTs, control switching, recoveries, several BTs |
+
+The spec says reused examples "must be expanded and improved" and "Not everything is a pick and place". The report (`readme.md` or PDF) must itself contain: scenario, tasks, PDDL with the solutions found, motion planning with benchmark results, TAMP with the BTs, ontology with reasoning tests.
+Folder layout: `models/{robots,obstacles}`, `scenarios/<name>/{pddl,rviz,controls,config,initial_robot_config,robot_joint_limits,BTs}`, `<name>_kautham_problem.xml`, `<name>_benchmarking.xml`, `benchmarking/`, `ontologies/`, report.
+
+**Oriol's feedback on the earlier proposal:** the scenario is valid, but Move-Pick-Place comes from the course examples and must be extended, either with variations per object or target location, or with entirely new actions plus their BT subtrees. Make the sorting aspect explicit.
+
+Useful slide content: BT design principles (explicit success conditions, Fallback decision trees, safety through sequences, implicit sequences, backchaining / PPA); Fast Downward configurations to compare (blind, hmax, lmcut, ff, add); action costs; ontology inference methods (property chains, inverse, transitive, SWRL, DL queries); RRT*, PRM and sampling bias; task constraints such as keeping an object upright.
+
+## 3. How the project works
+
+Can to the orange recycling tray, wine glass to the blue tray beside the sink, one Tiago, one Kautham scene.
+
+| Piece | File |
+|---|---|
+| PDDL | `scenarios/kitchen_sorting/pddl/domain.pddl`, 3 problems, `solutions/` |
+| BTs | `BTs/problem_01_can_transfer.xml`, `BTs/problem_02_multi_object_sorting.xml`, shared `BTs/sorting_subtrees.xml` |
+| BT executor (C++) | `scripts/bt_runtime/main.cpp`: one generic `StageAction` node type registered under 12 names; ports `robot, object_id, source, destination` |
+| Stage server (Python) | `scripts/bt_stage_server.py`: gets each tick over a Unix socket, checks it against the saved plan at a cursor (`action_index`), then calls Kautham |
+| Can motions | `scripts/can_transfer_runtime.py` |
+| Glass motions and return base | `scripts/run_glass_transfer.py` |
+| Path replay | `scripts/arm_path_runtime.py` |
+| ROS client | `scripts/test_can1_attachment.py` (class `Client`, despite the name) |
+| Ontology | `scripts/ontology_contract.py`, `build_ontology.py`, `validate_ontology.py`, `ontologies/*.owl` |
+| Launch | `scripts/run_kautham_ros_server.sh`, then `scripts/run_bt_problem1.sh` / `run_bt_problem2.sh` |
+
+Flow: BT XML -> C++ `StageAction` -> Unix socket -> `StageSession.execute` -> Kautham ROS services. The students built this bridge instead of using the course's `ktmpb` nodes, so both must be able to justify it orally.
+
+Key numbers (metres, yaw in degrees; arm vectors are normalised 0-1 in the scripts):
+
+| Item | Value |
+|---|---|
+| Can start / target | (1.1, 0, 0.905) / (1.47, -0.58, 0.91) |
+| Glass start / target | (1.3, 0.4, 0.9) / (0.75, 1.2, 0.904) |
+| Can pickup base / recycling base | (0.30, -0.03, 0) / (1.50, -1.38, 90) |
+| Glass pickup base / storage base | (0.50, 0.37, 0) / (0.40, 0.50, 90) |
+| Sink basins (project's estimate) | roughly x 0 to 0.5, y 1.0 to 1.4, just west of the blue tray |
+
+### Things that will trip you up
+- The BTs load `problem_01_can1_west_gripper_partial_close.xml`, **not** `kitchen_sorting_kautham_problem.xml`. Both contain the trays; the benchmark scenes do not.
+- Kautham's `CheckCollision` and `Solve` can leave the robot (and an attached object) at the queried or sampled pose. Always restore the last verified state afterwards, as the existing code does.
+- One Kautham server and one client at a time per `ROS_DOMAIN_ID`. Restart the server before each visual (RViz) run; it may exit with -11 after a successful visual run.
+- Wait until all Kautham services are listed before starting a client. Starting too early gives "Missing service".
+- **Changing the PDDL breaks hard-coded checks.** Update together: `validate_pddl_plan.py` (`invariants`), `ontology_contract.py` (`EXPECTED_SIGNATURES`, `SCENE_IDS`, `LOCATIONS`, `SORTING_ROUTES`), `build_ontology.py`, `validate_ontology.py` (`CLASSES`, `ROLE`, axiom checks), the tests, the plans in `solutions/`, the node list in `main.cpp`, and `bt_stage_server.py`.
+- `validate_pddl_plan.py` accepts only `:strips :typing :equality`. Action costs or other features need validator support first.
+- `validate_ontology.py --reason` insists on `owlready2==0.51`; the course image ships 0.46.
+- BT runs write logs and CSVs into `docs/evidence/`. Run tests on a copy.
+- `robot_joint_limits` differs from the web tutorial but **matches this project's URDF** (single-arm Tiago). Leave it.
+
+## 4. Test results, 28 December 2026
+
+Run in the official course image (Kautham 5.3.0, BehaviorTree.CPP 4.11.0) on copies of the project:
+
+| Test | Result |
+|---|---|
+| Problem 1 BT, fast playback | SUCCESS in all runs (21 to 24 s in total) |
+| `TestInvalidAssignment` | FAILURE as intended |
+| Problem 2 BT, fast playback | SUCCESS in all 7 runs that started (71 to 89 s where timed). One more did not start because the test harness launched it before the server was ready |
+| Fast Downward (`lmcut`) | Plans of 4, 9 and 6 steps, identical to the saved ones |
+| Static validator, 10 unit tests, 3 plan replays, ontology checks, HermiT + 2 contradiction tests | All pass |
+| Kautham GUI and Protégé on a virtual display | Both open the project's files. The 3D workspace view, planned paths and reasoner views were **not** captured yet |
+
+Not tested: smooth or RViz playback, rerunning the benchmarks, Problem 3 in Kautham (it has no BT).
+
+## 5. Findings
+
+1. **BT logic is hidden (40%).** The XML has only Sequences, SubTrees and one `RetryUntilSuccessful`; no Fallback, no Condition nodes. Planner name, Range, time limits and most retries live in Python.
+2. **The can pick has no approach.** `InitializeScenario` sets the robot straight to the grasp pose (`c.move(PICKUP, "initial pickup configuration")`), and `pick_and_retreat` starts there. The arm benchmark measures exactly that missing approach (home to grasp). The glass pick does plan its approach.
+3. **The hardest motion is not benchmarked.** Glass placement, from the project's own logs: Range 0.10 / 30 s solved 8 of 14, 0.05 / 60 s solved 2 of 6, 0.10 / 90 s solved 2 of 2. It caused the one failed Problem 2 run. In the 5 runs whose planner logs were checked it solved first time every time, so it varies by machine and luck. Existing benchmarks: RRT 0.10, RRTConnect 0.10 and 0.05, 10 runs each, on the can approach and the empty base, in scenes **without the trays**.
+4. **PDDL is nearly forced.** Only 7, 28 and 8 reachable states. Problem 2's links are one-way, so there is no choice of order. `pick_for_sorting` needing `connected` is an odd precondition.
+5. **Ontology reasoning is circular.** `valid_destination` is asserted, then the candidate class is inferred from it. The runtime uses the hard-coded `SORTING_ROUTES`. Fridge, oven, hob and sink are visible in the kitchen mesh but not modelled.
+6. **Oriol's feedback is only partly met.** `return_empty` is a move, `recycle_can` / `store_glass` are places, `classify_for_sorting` has no motion.
+7. **Missing deliverables:** Kautham query/path screenshots, Protégé screenshots, a complete report (README mostly links elsewhere), the GitLab project.
+8. **Leftovers:** `scenarios/kitchen_sorting/README.md` calls PDDL and BTs future work; the tray colour comment in `kitchen_sorting_kautham_problem.xml` is wrong (should be orange recycling, blue glass); `kitchen_sorting_benchmarking.xml` is an old configuration rather than the reported benchmark; `config/` is empty; display names in the RViz file are stale (`COKECAN_2`, `CUBE_1`).
+
+## 6. Proposed work, in order
+
+1. **Core fixes.** Start at arm home and plan the can approach. Expose planner, Range and time as BT ports. Add Condition nodes and Fallbacks so recoveries are visible in the XML.
+2. **New action `empty_glass`.** Tip leftover liquid into the sink before storing, with a wrist-only control file. The course has a basic "Pour" exercise, so extend it: only glasses that contain liquid need emptying, and `store_glass` requires an empty glass. Needs a collision-free pose over the sink, not yet searched for.
+3. **Benchmark glass placement** with more planners, in the real scene with trays and the glass attached. First find out whether `kautham-console -b` can represent the attached glass; otherwise time the ROS `Solve` service.
+4. **Harder PDDL:** two-way links, more objects, a real choice of order, and a Problem 3 BT. Compare heuristics.
+5. **Ontology:** infer the destination from the material (for example aluminium -> recyclable -> recycling station) by property chain or SWRL, and add the appliances.
+6. **Report, screenshots, clean-up, presentation practice.**
+
+After each step: rerun both BTs and all validators, record real results in `docs/VALIDATION_LOG.md`, and update `docs/REQUIREMENTS_MATRIX.md` (project rule in `AGENTS.md`).
+
+## 7. Rebuilding the test environment
+
+`course_env.sh` (delivered with this file) rebuilds the course image without Docker, as root:
+
+```bash
+./course_env.sh setup  /tmp/rob3env --restore-links
+./course_env.sh copy   /tmp/rob3env /path/to/Robotics-3-final-work--main proj
+./course_env.sh bt     /tmp/rob3env proj 2
+./course_env.sh umount /tmp/rob3env     # always do this before deleting the folder
+```
+
+**Link restoration: approved.** In the cloud container, `tar` saves the image's absolute links as plain files because the archive came from someone else, and the environment does not run without them. On 28 December 2026 the user approved restoring them for this course image, so `setup DIR --restore-links` is fine for it. Afterwards write only to `DIR/root/work`, or from inside with `run`.
+
+State of the script: download, checksums, unpacking and link restoration were tested from scratch (about 2 minutes), and `bt` was run for Problems 1 and 2 with SUCCESS and a clean shutdown. The `--restore-links` switch itself was added afterwards around the same tested code and has not been run through a fresh download.
+
+For screenshots, inside the environment: switch the apt sources to `https://`, install `xvfb imagemagick xdotool openbox`, start Xvfb, then run `kautham-gui` with ROS loaded (it needs `xacro`) and open the problem with Ctrl+O; for Protégé, run `/opt/protege/run.sh FILE.owl`.
