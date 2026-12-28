@@ -1,0 +1,143 @@
+[WARN] [1798470927.000733880] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798470927.000756597] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+BT stage server ready: /tmp/rob3_bt_MAsGkq/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+BT stage InitializeScenario: PASS; action=0/4; phase=ready
+BT condition IsAssigned tiago cokecan_1 recycling_area: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+BT stage ClassifyForSorting: PASS; action=1/4; phase=ready
+BT condition IsHolding tiago cokecan_1: False
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 129 actual path states
+PLAN PASS approach: 129 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion approach: PASS; action=1/4; phase=ready
+before approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+MOTION PLANNER cokecan_1 approach: 129 arm states; normalized joint step median=0.018982 max=0.039826 sum=2.587852
+MOTION REPLAY cokecan_1 approach: 129 states; normalized joint step median=0.018982 max=0.039826 sum=2.587852
+cokecan_1 approach: replay 1/129; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 101/129; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 129/129; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 approach: 129 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/cokecan_1_approach_20261228T151528Z_16111.csv
+MOTION TIMING cokecan_1 approach: elapsed=0.639s move interval median=0.0035s max=0.0298s
+after approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+cokecan_1 lift goal: collisionfree=True; Collision free
+cokecan_1 lift: solved; 3 actual path states
+MOTION PLANNER cokecan_1 lift: 3 arm states; normalized joint step median=0.017611 max=0.017611 sum=0.035222
+MOTION REPLAY cokecan_1 lift: 3 states; normalized joint step median=0.017611 max=0.017611 sum=0.035222
+cokecan_1 lift: replay 1/3; local error 0.000000 m / 0.000000 rad
+cokecan_1 lift: replay 3/3; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 lift: 3 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/cokecan_1_lift_20261228T151529Z_16111.csv
+MOTION TIMING cokecan_1 lift: elapsed=0.010s move interval median=0.0032s max=0.0036s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS GRASP cokecan_1
+BT stage GraspObject: PASS; action=1/4; phase=grasped
+cokecan_1 loaded retreat start: collisionfree=True; Collision free
+cokecan_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat: solved; 1041 actual path states
+PLAN PASS retreat: 1041 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion retreat: PASS; action=1/4; phase=grasped
+before loaded retreat: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+MOTION PLANNER cokecan_1 loaded retreat: 1041 arm states; normalized joint step median=0.002384 max=0.004499 sum=2.489033
+MOTION REPLAY cokecan_1 loaded retreat: 1041 states; normalized joint step median=0.002384 max=0.004499 sum=2.489033
+cokecan_1 loaded retreat: replay 1/1041; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 101/1041; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 201/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 301/1041; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 401/1041; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 501/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 601/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 701/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 801/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 901/1041; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 1001/1041; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 1041/1041; local error 0.000001 m / 0.000001 rad
+PASS cokecan_1 loaded retreat: 1041 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/cokecan_1_loaded_retreat_20261228T151535Z_16111.csv
+MOTION TIMING cokecan_1 loaded retreat: elapsed=6.737s move interval median=0.0059s max=0.0199s
+after loaded retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS RETREAT cokecan_1
+BT stage RetreatWithObject: PASS; action=2/4; phase=picked
+BT condition IsHolding tiago cokecan_1: True
+BT condition RobotAt tiago recycling_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+cokecan_1 loaded route start: collisionfree=True; Collision free
+cokecan_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded route: solved
+cokecan_1 loaded route: 78 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+PLAN PASS transport: 78 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=2/4; phase=picked
+loaded replay 1/78; cokecan_1 error 0.00000 m
+loaded replay 78/78; cokecan_1 error 0.00000 m
+PASS MOVE replay: 78 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/loaded_path_20261228T151542Z_16111.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+PASS TRANSPORT cokecan_1
+BT stage TransportObject: PASS; action=3/4; phase=moved
+BT condition IsSorted tiago cokecan_1 recycling_area: False
+BT condition IsHolding tiago cokecan_1: True
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+cokecan_1 loaded placement start: collisionfree=True; Collision free
+cokecan_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement: solved; 630 actual path states
+PLAN PASS place: 630 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion place: PASS; action=3/4; phase=moved
+MOTION PLANNER cokecan_1 loaded placement: 630 arm states; normalized joint step median=0.002655 max=0.003404 sum=1.618284
+MOTION REPLAY cokecan_1 loaded placement: 630 states; normalized joint step median=0.002655 max=0.003404 sum=1.618284
+cokecan_1 loaded placement: replay 1/630; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 101/630; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 201/630; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 301/630; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded placement: replay 401/630; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 501/630; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 601/630; local error 0.000000 m / 0.000001 rad
+cokecan_1 loaded placement: replay 630/630; local error 0.000000 m / 0.000001 rad
+PASS cokecan_1 loaded placement: 630 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/cokecan_1_loaded_placement_20261228T151543Z_16111.csv
+MOTION TIMING cokecan_1 loaded placement: elapsed=3.046s move interval median=0.0043s max=0.0137s
+before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS RELEASE cokecan_1
+BT stage RecycleCan: PASS; action=3/4; phase=released
+cokecan_1 postrelease retreat start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat: solved; 93 actual path states
+PLAN PASS clear: 93 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion clear: PASS; action=3/4; phase=released
+MOTION PLANNER cokecan_1 postrelease retreat: 93 arm states; normalized joint step median=0.020157 max=0.053924 sum=1.936013
+MOTION REPLAY cokecan_1 postrelease retreat: 93 states; normalized joint step median=0.020157 max=0.053924 sum=1.936013
+cokecan_1 postrelease retreat: replay 1/93; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 93/93; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 postrelease retreat: 93 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/core1/docs/evidence/kautham/milestone6b/cokecan_1_postrelease_retreat_20261228T151547Z_16111.csv
+MOTION TIMING cokecan_1 postrelease retreat: elapsed=0.355s move interval median=0.0034s max=0.0107s
+PASS CLEAR cokecan_1
+SORT COMPLETE: cokecan_1 -> recycling_area; pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); upright and detached
+BT stage ClearPlacement: PASS; action=4/4; phase=placed
+problem closed

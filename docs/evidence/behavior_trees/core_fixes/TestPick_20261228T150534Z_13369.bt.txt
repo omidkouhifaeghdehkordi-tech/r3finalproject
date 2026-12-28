@@ -1,0 +1,72 @@
+[1798470335.019]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470335.019]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1798470336.074]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470336.074]: ClassifyTask              [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.074]: Fallback                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.074]: IsAssigned                [36mIDLE[0m -> [31mFAILURE[0m
+[1798470336.074]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.074]: HandEmpty                 [36mIDLE[0m -> [32mSUCCESS[0m
+[1798470336.075]: RobotAt                   [36mIDLE[0m -> [32mSUCCESS[0m
+[1798470336.075]: ClassifyForSorting        [36mIDLE[0m -> [33mRUNNING[0m
+stage ClassifyForSorting: PASS	ready
+[1798470336.125]: ClassifyForSorting        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470336.125]: HandEmpty                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470336.125]: RobotAt                   [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470336.125]: ClassifyForSorting        [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470336.125]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470336.125]: IsAssigned                [31mFAILURE[0m -> [36mIDLE[0m
+[1798470336.125]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470336.125]: Fallback                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470336.125]: Fallback                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470336.125]: ClassifyTask              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470336.125]: PickForSortingTask        [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.125]: Fallback                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.126]: IsHolding                 [36mIDLE[0m -> [31mFAILURE[0m
+[1798470336.126]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.126]: IsAssigned                [36mIDLE[0m -> [32mSUCCESS[0m
+[1798470336.126]: HandEmpty                 [36mIDLE[0m -> [32mSUCCESS[0m
+[1798470336.127]: RobotAt                   [36mIDLE[0m -> [32mSUCCESS[0m
+[1798470336.127]: PlanArmMotion             [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.127]: arm_planner_recovery      [36mIDLE[0m -> [33mRUNNING[0m
+[1798470336.127]: benchmark_choice          [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanMotion: PASS	ready
+[1798470337.131]: benchmark_choice          [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470337.131]: benchmark_choice          [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470337.131]: arm_planner_recovery      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470337.131]: arm_planner_recovery      [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470337.131]: PlanArmMotion             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470337.131]: GraspObject               [36mIDLE[0m -> [33mRUNNING[0m
+stage GraspObject: PASS	grasped
+[1798470337.686]: GraspObject               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470337.686]: PlanArmMotion             [36mIDLE[0m -> [33mRUNNING[0m
+[1798470337.686]: arm_planner_recovery      [36mIDLE[0m -> [33mRUNNING[0m
+[1798470337.686]: benchmark_choice          [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanMotion: PASS	grasped
+[1798470342.062]: benchmark_choice          [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470342.062]: benchmark_choice          [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470342.062]: arm_planner_recovery      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470342.062]: arm_planner_recovery      [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470342.062]: PlanArmMotion             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470342.062]: RetreatWithObject         [36mIDLE[0m -> [33mRUNNING[0m
+stage RetreatWithObject: PASS	picked
+[1798470347.142]: RetreatWithObject         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470347.142]: IsAssigned                [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: HandEmpty                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: RobotAt                   [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: PlanArmMotion             [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: GraspObject               [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: PlanArmMotion             [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: RetreatWithObject         [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470347.142]: IsHolding                 [31mFAILURE[0m -> [36mIDLE[0m
+[1798470347.142]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: Fallback                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470347.142]: Fallback                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: PickForSortingTask        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470347.142]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: ClassifyTask              [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: PickForSortingTask        [32mSUCCESS[0m -> [36mIDLE[0m
+[1798470347.142]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1798470347.142]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS
