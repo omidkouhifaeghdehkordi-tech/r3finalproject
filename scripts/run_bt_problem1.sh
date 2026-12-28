@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+tree_id="KitchenSortingProblem1"
+problem="1"
+visualize=0
+inject_plan_failure=0
+delay="0"
+playback="smooth"
+while [[ "$#" -gt 0 ]]; do
+  case "$1" in
+    --tree) tree_id="${2:?missing tree ID}"; shift 2 ;;
+    --problem) problem="${2:?missing problem number}"; shift 2 ;;
+    --visualize) visualize=1; shift ;;
+    --inject-place-plan-failure-once) inject_plan_failure=1; shift ;;
+    --delay) delay="${2:?missing delay}"; shift 2 ;;
+    --playback) playback="${2:?missing playback mode}"; shift 2 ;;
+    *) echo "usage: $0 [--problem 1|2] [--tree TREE_ID] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
+  esac
+done
+[[ "$playback" == fast || "$playback" == smooth ]] || { echo "unknown playback mode: $playback" >&2; exit 2; }
+if [[ "$problem" == 1 ]]; then
+  case "$tree_id" in
+    TestPick|TestMove|TestPlace|TestInvalidAssignment|KitchenSortingProblem1) ;;
+    *) echo "unknown tree ID: $tree_id" >&2; exit 2 ;;
+  esac
+  problem_file="problem_01_single_can.pddl"
+  plan_file="problem_01_plan.txt"
+  tree_file="problem_01_can_transfer.xml"
+else
+  [[ "$problem" == 2 && "$tree_id" == KitchenSortingProblem2 ]] || { echo "unknown Problem 2 tree" >&2; exit 2; }
+  problem_file="problem_02_mixed_sorting.pddl"
+  plan_file="problem_02_plan.txt"
+  tree_file="problem_02_multi_object_sorting.xml"
+fi
+"$project_root/scripts/check_bt_runtime.sh"
+tamp_ws="${TAMP_WS:-$(cd "$project_root/.." && pwd)/ros_tamp_dependency_ws}"
+ros_setup="${ROS_SETUP:-/opt/ros/jazzy/setup.bash}"
+set +u
+source "$ros_setup"
+source "$tamp_ws/install/setup.bash"
+set -u
+python3 "$project_root/scripts/validate_pddl_plan.py" \
+  "$project_root/scenarios/kitchen_sorting/pddl/domain.pddl" \
+  "$project_root/scenarios/kitchen_sorting/pddl/$problem_file" \
+  "$project_root/scenarios/kitchen_sorting/pddl/solutions/$plan_file"
+run_id="$(date -u +%Y%m%dT%H%M%SZ)_${BASHPID}"
+if [[ "$problem" == 1 ]]; then
+  evidence="$project_root/docs/evidence/behavior_trees/milestone6b"
+else
+  evidence="$project_root/docs/evidence/behavior_trees/milestone8c"
+fi
+mkdir -p "$evidence"
+socket_dir="$(mktemp -d /tmp/rob3_bt_XXXXXX)"
+stage_socket="$socket_dir/stage.sock"
+server_log="$evidence/${tree_id}_${run_id}.server.txt"
+trace_log="$evidence/${tree_id}_${run_id}.bt.txt"
+server_args=(--socket "$stage_socket" --delay "$delay" --playback "$playback" --problem "$problem")
+if [[ "$visualize" == 1 ]]; then server_args+=(--visualize); fi
+if [[ "$inject_plan_failure" == 1 ]]; then server_args+=(--inject-place-plan-failure-once); fi
+python3 "$project_root/scripts/bt_stage_server.py" "${server_args[@]}" > "$server_log" 2>&1 &
+server_pid=$!
+cleanup() {
+  if [[ -S "$stage_socket" ]]; then
+    python3 - "$stage_socket" <<'PY' || true
+import socket, sys
+with socket.socket(socket.AF_UNIX) as s:
+    s.settimeout(5)
+    s.connect(sys.argv[1])
+    s.sendall(b'SHUTDOWN\n')
+    s.recv(100)
+PY
+  fi
+  wait "$server_pid" 2>/dev/null || true
+  rm -rf -- "$socket_dir"
+}
+trap cleanup EXIT
+for _ in {1..100}; do
+  [[ -S "$stage_socket" ]] && break
+  if ! kill -0 "$server_pid" 2>/dev/null; then
+    echo "BT stage server exited; see $server_log" >&2; exit 1
+  fi
+  sleep .1
+done
+[[ -S "$stage_socket" ]] || { echo "BT stage server did not start; see $server_log" >&2; exit 1; }
+set +e
+"$project_root/build/bt_runtime/rob3_bt_problem1" \
+  "$project_root/scenarios/kitchen_sorting/BTs/$tree_file" \
+  "$stage_socket" "$tree_id" 2>&1 | tee "$trace_log"
+result="${PIPESTATUS[0]}"
+set -e
+echo "BT trace: $trace_log"
+echo "Kautham stage log: $server_log"
+exit "$result"

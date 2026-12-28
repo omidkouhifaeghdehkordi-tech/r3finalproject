@@ -1,0 +1,9 @@
+BT XML static structure: PASS; runtime registration checked at execution
+-- Found behaviortree_cpp: 4.11.0 (/opt/ros/jazzy/share/behaviortree_cpp/cmake)
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/costin/rob3_ws/robotics-iii-final-work/build/bt_runtime
+[100%] Built target rob3_bt_problem1
+Package available: kautham_ros
+Package available: kautham_ros_interfaces
+Missing service: /kautham_node/OpenProblem

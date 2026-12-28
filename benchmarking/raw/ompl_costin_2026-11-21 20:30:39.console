@@ -1,0 +1,26 @@
+Info:    Beginning benchmark
+Info:    Preparing for run 0 of geometric_rrt_r010
+Info:    Executing pre-run event for run 0 of planner geometric_rrt_r010 ...
+Info:    Completed execution of pre-run event
+Info:    rrt_r010: Starting planning with 1 states already in datastructure
+Info:    rrt_r010: Created 110 states
+Info:    SimpleSetup: Path simplification took 13.203246 seconds and changed from 32 to 5 states
+Info:    Executing post-run event for run 0 of planner geometric_rrt_r010 ...
+Info:    Completed execution of post-run event
+Info:    Preparing for run 0 of geometric_connect_r010
+Info:    Executing pre-run event for run 0 of planner geometric_connect_r010 ...
+Info:    Completed execution of pre-run event
+Info:    connect_r010: Starting planning with 1 states already in datastructure
+Info:    connect_r010: Created 80 states (54 start + 26 goal)
+Info:    SimpleSetup: Path simplification took 12.291837 seconds and changed from 37 to 4 states
+Info:    Executing post-run event for run 0 of planner geometric_connect_r010 ...
+Info:    Completed execution of post-run event
+Info:    Preparing for run 0 of geometric_connect_r005
+Info:    Executing pre-run event for run 0 of planner geometric_connect_r005 ...
+Info:    Completed execution of pre-run event
+Info:    connect_r005: Starting planning with 1 states already in datastructure
+Info:    connect_r005: Created 102 states (42 start + 60 goal)
+Info:    SimpleSetup: Path simplification took 10.789147 seconds and changed from 63 to 4 states
+Info:    Executing post-run event for run 0 of planner geometric_connect_r005 ...
+Info:    Completed execution of post-run event
+Info:    Benchmark complete

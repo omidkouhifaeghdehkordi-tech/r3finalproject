@@ -1,0 +1,2 @@
+[kautham_ros_node-1] [0m[INFO] [1795799303.219514519] [kautham_ros_node]: ++++++++  closeProblem ++++++++++[0m
+[ERROR] [kautham_ros_node-1]: process has died [pid 43524, exit code -11, cmd '/home/costin/rob3_ws/ros_tamp_dependency_ws/install/kautham_ros/lib/kautham_ros/kautham_ros_node --ros-args'].

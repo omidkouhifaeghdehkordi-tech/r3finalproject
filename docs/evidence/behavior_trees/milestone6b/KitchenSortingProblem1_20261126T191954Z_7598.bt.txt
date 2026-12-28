@@ -1,0 +1,65 @@
+[1795720795.051]: Problem1PDDLPlan          [36mIDLE[0m -> [33mRUNNING[0m
+[1795720795.051]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795720797.561]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720797.561]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795720797.561]: VerifiedPick              [36mIDLE[0m -> [33mRUNNING[0m
+[1795720797.561]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795720797.611]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720797.611]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795720804.389]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720804.389]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720804.389]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720804.389]: VerifiedPick              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720804.389]: VerifiedPick              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720804.389]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720804.389]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795720804.389]: VerifiedMove              [36mIDLE[0m -> [33mRUNNING[0m
+[1795720804.390]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	picked
+[1795720804.440]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720804.440]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: PASS	moved
+[1795720807.456]: MoveToStation             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720807.456]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720807.456]: MoveToStation             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720807.456]: VerifiedMove              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720807.456]: VerifiedMove              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720807.456]: MoveToStationTask         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720807.456]: PlaceObjectTask           [36mIDLE[0m -> [33mRUNNING[0m
+[1795720807.456]: VerifiedPlace             [36mIDLE[0m -> [33mRUNNING[0m
+[1795720807.456]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1795720807.506]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720807.506]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1795720807.506]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: FAIL	Blocked: PLACE RRTConnect did not solve within 30 s; robot remains at arm home
+[1795720837.654]: PlanPlace                 [33mRUNNING[0m -> [31mFAILURE[0m
+[1795720837.654]: PlanPlace                 [31mFAILURE[0m -> [36mIDLE[0m
+[1795720837.654]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1795720851.752]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720851.752]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720851.752]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720851.752]: PlaceObject               [36mIDLE[0m -> [33mRUNNING[0m
+stage PlaceObject: PASS	placed
+[1795720868.767]: PlaceObject               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720868.768]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.768]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.768]: PlaceObject               [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.768]: VerifiedPlace             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720868.768]: VerifiedPlace             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.768]: PlaceObjectTask           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720868.768]: VerifyGoal                [36mIDLE[0m -> [33mRUNNING[0m
+stage VerifyGoal: PASS	done
+[1795720868.818]: VerifyGoal                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720868.818]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.818]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.818]: MoveToStationTask         [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.818]: PlaceObjectTask           [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.818]: VerifyGoal                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795720868.818]: Problem1PDDLPlan          [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795720868.818]: Problem1PDDLPlan          [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS

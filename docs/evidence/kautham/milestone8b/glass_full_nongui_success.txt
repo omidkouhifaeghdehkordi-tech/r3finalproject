@@ -1,0 +1,86 @@
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+initial glass: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass home: collisionfree=True; Collision free
+glass open grasp: collisionfree=True; Collision free
+glass partial closure: collisionfree=True; Collision free
+set glass home: endpoint set
+glass approach: solved; 177 actual path states
+glass approach planning succeeded on attempt 1/3
+glass approach: replay 1/177; local error 0.000000 m / 0.000000 rad
+glass approach: replay 101/177; local error 0.000000 m / 0.000000 rad
+glass approach: replay 177/177; local error 0.000000 m / 0.000000 rad
+PASS glass approach: 177 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_approach_20261126T201955Z_17048.csv
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial glass closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass loaded lift goal: collisionfree=True; Collision free
+restore glass grasp after collision query: endpoint set
+glass loaded lift: solved; 4 actual path states
+glass loaded lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+glass loaded lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS glass loaded lift: 4 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_lift_20261126T201956Z_17048.csv
+glass loaded retreat goal: collisionfree=True; Collision free
+restore glass lift after collision query: endpoint set
+glass loaded retreat: solved; 144 actual path states
+glass loaded retreat plan succeeded on attempt 1/3
+glass loaded retreat: replay 1/144; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 101/144; local error 0.000000 m / 0.000001 rad
+glass loaded retreat: replay 144/144; local error 0.000000 m / 0.000001 rad
+PASS glass loaded retreat: 144 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_retreat_20261126T202018Z_17048.csv
+PICK GLASS PASS: approach, attachment, lift and full rigid retreat
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=.1
+planner parameter: _Simplify Solution=0
+glass loaded base start: collisionfree=True; Collision free
+glass loaded base goal: collisionfree=True; Collision free
+restore glass pickup base: endpoint set
+glass loaded route: solved
+glass loaded route: 58 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass loaded path preflight PASS: 58 states, attempt 1/3
+loaded replay 1/58; glass_1 error 0.00000 m
+loaded replay 58/58; glass_1 error 0.00000 m
+PASS MOVE replay: 58 real planner states; max object/base error 0.000000 m / 0.000000 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/loaded_path_20261126T202019Z_17048.csv
+MOVE GLASS PASS: loaded path replayed to sink-side station
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass place arm home: collisionfree=True; Collision free
+glass attached place goal: collisionfree=True; Collision free
+restore glass place home: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass placement plan attempt 1/3 failed (Range=.1, time=30s): glass attached placement planner failed
+planner parameter: Range=.05
+planner parameter: _Max Planning Time=60
+glass placement plan attempt 2/3 failed (Range=.05, time=60s): glass attached placement planner failed
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=90
+glass attached placement: solved; 250 actual path states
+glass placement plan succeeded on attempt 3/3 (Range=.1, time=90s)
+glass attached placement: replay 1/250; local error 0.000000 m / 0.000000 rad
+glass attached placement: replay 101/250; local error 0.000001 m / 0.000000 rad
+glass attached placement: replay 201/250; local error 0.000001 m / 0.000000 rad
+glass attached placement: replay 250/250; local error 0.000000 m / 0.000000 rad
+PASS glass attached placement: 250 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_attached_placement_20261126T202210Z_17048.csv
+glass before detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass after detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass release open fingers: collisionfree=True; Collision free
+open fingers after glass detach: endpoint set
+glass postrelease retreat goal: collisionfree=True; Collision free
+restore glass release before retreat: endpoint set
+glass postrelease retreat: solved; 274 actual path states
+glass retreat plan succeeded on attempt 1/2
+glass postrelease retreat: replay 1/274; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 101/274; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 201/274; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 274/274; local error 0.000000 m / 0.000000 rad
+PASS glass postrelease retreat: 274 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_postrelease_retreat_20261126T202228Z_17048.csv
+glass final: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+GLASS TRANSFER PASS: detached upright in blue sink tray, arm retreated
+problem closed

@@ -1,0 +1,19 @@
+initial: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+grasp open: collisionfree=True; Collision free
+grasp open: endpoint set
+grasp partial: collisionfree=True; Collision free
+grasp partial: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+attached cokecan_1 to tiago/gripper_link
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+attached grasp: collisionfree=True; Collision free
+restore grasp after collision query: endpoint set
+5 mm lift goal: collisionfree=True; Collision free
+restore grasp after lift query: endpoint set
+attached lift: solved
+attached lift: endpoint set
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS: can followed 5 mm arm lift
+can detached
+after detach: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+problem closed

@@ -1,0 +1,45 @@
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+initial glass: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+RViz glass scene loaded through Kautham service
+TF_COMPARE initial scene: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) position_error=0.00000000m rotation_error=0.00000000rad
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass home: collisionfree=True; Collision free
+glass open grasp: collisionfree=True; Collision free
+glass partial closure: collisionfree=True; Collision free
+set glass home: endpoint set
+glass approach: solved; 110 actual path states
+glass approach planning succeeded on attempt 1/3
+glass approach: replay 1/110; local error 0.000000 m / 0.000000 rad
+glass approach: replay 101/110; local error 0.000000 m / 0.000000 rad
+glass approach: replay 110/110; local error 0.000000 m / 0.000000 rad
+PASS glass approach: 110 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_approach_20261126T213625Z_23920.csv
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial glass closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+TF_COMPARE after attachment: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) position_error=0.00000000m rotation_error=0.00000000rad
+glass loaded lift goal: collisionfree=True; Collision free
+restore glass grasp after collision query: endpoint set
+glass loaded lift: solved; 4 actual path states
+glass loaded lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+glass loaded lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS glass loaded lift: 4 planner states; max local error 0.000000 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_lift_20261126T213627Z_23920.csv
+glass loaded retreat goal: collisionfree=True; Collision free
+restore glass lift after collision query: endpoint set
+glass loaded retreat plan attempt 1/3 failed: glass loaded retreat planner failed
+glass loaded retreat plan attempt 2/3 failed: glass loaded retreat planner failed
+glass loaded retreat plan attempt 3/3 failed: glass loaded retreat planner failed
+glass_1 detached
+after detach: glass_1 position=(1.4876255989074707, -0.1538906693458557, 0.9985920786857605)
+problem closed
+Traceback (most recent call last):
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/run_glass_transfer.py", line 381, in <module>
+    main()
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/run_glass_transfer.py", line 371, in main
+    pick(c, args)
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/run_glass_transfer.py", line 172, in pick
+    raise RuntimeError("glass loaded retreat failed after three pre-motion plans")
+RuntimeError: glass loaded retreat failed after three pre-motion plans

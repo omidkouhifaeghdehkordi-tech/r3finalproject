@@ -1,0 +1,923 @@
+[INFO] [launch]: All log files can be found below /home/costin/.ros/log/2026-11-26-20-27-42-998418-costin-9396
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [kautham_ros_node-1]: process started with pid [9420]
+[kautham_ros_node-1] [0m[INFO] [1795721263.203416925] [rclcpp]: kautham_ros_node is running...[0m
+[kautham_ros_node-1] [0m[INFO] [1795721282.795951214] [kautham_ros_node]: Opening problem:: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/problem_01_can1_west_gripper_partial_close.xml[0m
+[kautham_ros_node-1] Kautham is opening a problem file:
+[kautham_ros_node-1] 	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/problem_01_can1_west_gripper_partial_close.xml
+[kautham_ros_node-1] Kautham will search the problem control folder in:
+[kautham_ros_node-1] 	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/
+[kautham_ros_node-1] Kautham will search robots and obstacles models in:
+[kautham_ros_node-1] 	/home/costin/rob3_ws/robotics-iii-final-work/models
+[kautham_ros_node-1]
+[kautham_ros_node-1] Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1]
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.04455 0.04455]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [0m[INFO] [1795721283.786784037] [kautham_ros_node]: The problem file has been opened successfully.[0m
+[kautham_ros_node-1] setRobControlsNoquery - Setting control file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_can1_west_source.cntr
+[kautham_ros_node-1] Kautham RVIZ is running...
+[kautham_ros_node-1] Robot filenames:
+[kautham_ros_node-1] Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] Robot 0 at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] Obstacle name: cokecan_1
+[kautham_ros_node-1] Obstacle name: glass_1
+[kautham_ros_node-1] Obstacle name: glass_storage_tray
+[kautham_ros_node-1] Obstacle name: kitchen
+[kautham_ros_node-1] Obstacle name: recycling_tray
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Attaching obstacle cokecan_1 (cokecan_1) to link gripper_link (gripper_link) of robot tiago (tiago).
+[kautham_ros_node-1] Object cokecan_1 attached at position (1.1,0,0.905)
+[kautham_ros_node-1] attachfunction returned TRUE
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.315 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 4 states (2 start + 2 goal)
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 0.033369 seconds
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] EXACT_SOLUTION found
+[kautham_ros_node-1] OMPLPLANNER || OMPLCONSTRPLANNER
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] [33m[WARN] [1795721285.171366920] [kdl_parser]: The root link kthm_glass_storage_tray_base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.171582851] [kthm.glass_storage_tray.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] [33m[WARN] [1795721285.177084580] [kdl_parser]: The root link kthm_kitchen_base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.177199907] [kthm.kitchen.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.315 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [33m[WARN] [1795721285.196034016] [kdl_parser]: The root link kthm_recycling_tray_base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.196187271] [kthm.recycling_tray.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] Warning: link 'kthm_robot0_base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] Warning: link 'kthm_robot0_base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] [0m[INFO] [1795721285.205544120] [kthm.robot0.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] [33m[WARN] [1795721285.599076458] [kdl_parser]: The root link kthm_glass_1_base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.599661540] [kthm.glass_1.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] [33m[WARN] [1795721285.601130321] [kdl_parser]: The root link kthm_cokecan_1_base has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.601288430] [kthm.cokecan_1.robot_state_publisher]: Robot initialized[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.885954911] [rviz2]: Stereo is NOT SUPPORTED[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.886082060] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)[0m
+[kautham_ros_node-1] [0m[INFO] [1795721285.926071864] [rviz2]: Stereo is NOT SUPPORTED[0m
+[kautham_ros_node-1] Warning: link 'kthm_robot0_base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] Warning: link 'kthm_robot0_base_cover_link' material 'OrangeCover' undefined.
+[kautham_ros_node-1]          at line 85 in ./urdf_parser/src/model.cpp
+[kautham_ros_node-1] [31m[ERROR] [1795721286.583295036] [rviz2]: The link kthm_robot0_arm_1_link has unrealistic inertia, so the equivalent inertia box will not be shown.
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 714 states (322 start + 392 goal)
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 4.485148 seconds
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] EXACT_SOLUTION found
+[kautham_ros_node-1] OMPLPLANNER || OMPLCONSTRPLANNER
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (0.3, -0.03, 0.0055)
+[kautham_ros_node-1] setRobControlsNoquery - Setting control file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/controls/tiago_only_mobile.cntr
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [0.3 -0.03 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0 1]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 31 states (22 start + 9 goal)
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 0.187551 seconds
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] EXACT_SOLUTION found
+[kautham_ros_node-1] OMPLPLANNER || OMPLCONSTRPLANNER
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (1.2, -1.2, 0.0055)
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (1.2, -1.2, 0.0055)
+[kautham_ros_node-1] setRobControlsNoquery - Setting control file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_recycling.cntr
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.315 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 2131 states (1163 start + 968 goal)
+[kautham_ros_node-1] [0m[36mInfo:    ProblemDefinition: Adding approximate solution from planner RRTConnect
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 30.108412 seconds
+[kautham_ros_node-1] [0mAPPROXIMATE_SOLUTION - No exact solution found
+[kautham_ros_node-1] Difference = 0.589712
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (1.2, -1.2, 0.0055)
+[kautham_ros_node-1] setRobControlsNoquery - Setting control file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_recycling.cntr
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.315 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 2360 states (1200 start + 1160 goal)
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 15.261288 seconds
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] EXACT_SOLUTION found
+[kautham_ros_node-1] OMPLPLANNER || OMPLCONSTRPLANNER
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (1.2, -1.2, 0.0055)
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Object cokecan_1 detached at position (1.17,-0.4,0.91)
+[kautham_ros_node-1] detachfunction returned TRUE
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] startompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.315 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] goalompl:
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] Compound state [
+[kautham_ros_node-1] RealVectorState [1.2 -1.2 0.0055]
+[kautham_ros_node-1] SO3State [0 0 0.707107 0.707107]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] ]
+[kautham_ros_node-1] [36mInfo:    RRTConnect: Starting planning with 1 states already in datastructure
+[kautham_ros_node-1] [0m[36mInfo:    RRTConnect: Created 2761 states (1293 start + 1468 goal)
+[kautham_ros_node-1] [0m[36mInfo:    Solution found in 7.889981 seconds
+[kautham_ros_node-1] [0m
+[kautham_ros_node-1] EXACT_SOLUTION found
+[kautham_ros_node-1] OMPLPLANNER || OMPLCONSTRPLANNER
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] srvGetRobotPos service ***********
+[kautham_ros_node-1] Robot tiago at position (1.2, -1.2, 0.0055)
+[kautham_ros_node-1] Response for collision checking service is: Collision free
+[kautham_ros_node-1] [0m[INFO] [1795721362.254756896] [kautham_ros_node]: ++++++++  closeProblem ++++++++++[0m
+[ERROR] [kautham_ros_node-1]: process has died [pid 9420, exit code -11, cmd '/home/costin/rob3_ws/ros_tamp_dependency_ws/install/kautham_ros/lib/kautham_ros/kautham_ros_node --ros-args'].

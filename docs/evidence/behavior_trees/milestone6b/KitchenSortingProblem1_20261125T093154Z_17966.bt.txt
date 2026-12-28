@@ -1,0 +1,36 @@
+[1795599115.347]: Problem1PDDLPlan          [36mIDLE[0m -> [33mRUNNING[0m
+[1795599115.347]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795599116.751]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599116.751]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795599116.751]: VerifiedPick              [36mIDLE[0m -> [33mRUNNING[0m
+[1795599116.752]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795599116.802]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599116.802]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795599127.534]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599127.534]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599127.534]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599127.534]: VerifiedPick              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599127.534]: VerifiedPick              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599127.534]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599127.534]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795599127.534]: VerifiedMove              [36mIDLE[0m -> [33mRUNNING[0m
+[1795599127.535]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	picked
+[1795599127.585]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599127.585]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: FAIL	Blocked: loaded path state 38/54 collides: Robot 0 (tiago) is in collision with obstacle 2 (kitchen)
+[1795599129.340]: MoveToStation             [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599129.340]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599129.340]: MoveToStation             [31mFAILURE[0m -> [36mIDLE[0m
+[1795599129.340]: VerifiedMove              [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599129.340]: VerifiedMove              [31mFAILURE[0m -> [36mIDLE[0m
+[1795599129.340]: MoveToStationTask         [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599129.340]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599129.340]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599129.340]: MoveToStationTask         [31mFAILURE[0m -> [36mIDLE[0m
+[1795599129.340]: Problem1PDDLPlan          [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599129.340]: Problem1PDDLPlan          [31mFAILURE[0m -> [36mIDLE[0m
+BT RESULT: FAILURE

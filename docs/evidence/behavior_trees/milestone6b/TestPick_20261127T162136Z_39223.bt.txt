@@ -1,0 +1,22 @@
+[1795796496.991]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795796496.991]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795796499.651]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796499.651]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795796499.651]: VerifiedPick              [36mIDLE[0m -> [33mRUNNING[0m
+[1795796499.652]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795796499.702]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796499.702]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795796519.386]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796519.386]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795796519.386]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795796519.386]: VerifiedPick              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796519.387]: VerifiedPick              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795796519.387]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796519.387]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795796519.387]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795796519.387]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795796519.387]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS

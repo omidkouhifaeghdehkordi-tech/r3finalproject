@@ -1,0 +1,134 @@
+# Autonomous Kitchen Sorting with Task and Motion Planning
+
+**Costin Boiciuc and Omid Kouhifaeghdehkordi**
+Robotics III · UPC Master in Automatic Control and Robotics
+
+Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. After releasing the can, Tiago returns empty from its actual robot configuration, picks up the glass and completes the second delivery. The goal check verifies the sorting records and independently queries both object poses.
+
+## Task planning and Behavior Trees
+
+Fast Downward 26.6 solved the typed STRIPS domain with `astar(lmcut())`. The ROS stage server matches each BT action against the saved plan and advances it after the runtime checks pass.
+
+| PDDL action | Behavior and BT entry |
+| --- | --- |
+| `classify_for_sorting` | `ClassifyForSorting` checks the object and destination against known semantic permissions and records an assignment. |
+| `pick_for_sorting` | `PickForSortingTask` requires the assignment, source poses and an empty gripper, then verifies attachment. |
+| `transport_object` | `TransportObjectTask` follows a loaded path to the recorded destination while checking the grasp. |
+| `return_empty` | `ReturnEmpty` checks that the can is released and plans the return from the actual robot state. |
+| `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
+| `store_glass` | `StoreGlassTask` uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
+
+The assignment constrains pickup, transport and placement. Verified placement consumes it and records completion. Both trees share the sorting subtrees and use one ROS client per scene. See the [PDDL design](docs/PDDL_DESIGN.md), [BT architecture](docs/BT_ARCHITECTURE.md), and [PDDL-to-BT mapping](docs/PDDL_TO_BT_MAPPING.md).
+
+| Problem | Saved plan | Validation |
+| --- | ---: | --- |
+| 1 · Single can | 4 actions | Independent PDDL replay and live BT SUCCESS. Can upright and detached at `(1.470000267, -0.579999924, 0.909999669)` m. |
+| 2 · Mixed sorting | 9 actions | Independent PDDL replay and continuous BT SUCCESS in visual smooth and fast modes. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
+| 3 · Alternative start | 6 actions | Symbolic validation only. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
+
+## Motion planning and evidence
+
+Kautham uses OMPL to plan arm and mobile-base paths. The shared runtime checks collision validity, verifies the rigid gripper-to-object transform, and restores the verified robot state after planning queries. Glass placement uses bounded RRTConnect attempts at Range 0.10/30 s and 0.05/60 s, with a final pre-motion attempt at 0.10/90 s. Smooth playback paces visual updates and collision-checks interpolated arm waypoints before replay. A rejected interpolation falls back to the original checked path. Fast playback uses the original path directly and retains the collision, attachment and final goal checks.
+
+The archived benchmark contains **60 trials**, ten per planner setting on each of two queries with a 15 s cap. The arm query approaches the static can, and the base query has an empty gripper. Times are medians over exact solutions.
+
+| Planner, range | Arm exact solutions / median | Empty base exact solutions / median |
+| --- | --- | --- |
+| RRT, 0.10 | 0/10 / — | 10/10 / 4.10 s |
+| RRTConnect, 0.10 | 10/10 / 4.99 s | 10/10 / 0.93 s |
+| RRTConnect, 0.05 | 10/10 / 7.44 s | 10/10 / 1.25 s |
+
+Range 0.10 is the starting setting used in the runtime. Loaded routes and glass placement were validated by executions outside this benchmark. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
+
+## Install and build
+
+The tested stack is Ubuntu 24.04, ROS 2 Jazzy, Kautham 5.3.0 with OMPL, BehaviorTree.CPP 4.11, CMake and a C++17 compiler. The ROS runtime also uses xacro, rclpy, TF2, NumPy and SciPy. RViz is needed for visual runs. Install ROS Jazzy and Kautham using the [setup record](docs/SETUP.md) and [tested ROS workspace instructions](docs/ROS_RUNTIME_SETUP.md). Once the package sources are configured, install the build and runtime prerequisites:
+
+```bash
+sudo apt install kautham build-essential cmake git python3-colcon-common-extensions \
+  python3-numpy python3-scipy libcoin-dev ros-jazzy-behaviortree-cpp \
+  ros-jazzy-xacro ros-jazzy-rclpy ros-jazzy-tf2-ros ros-jazzy-tf2-msgs \
+  ros-jazzy-rviz2 ros-jazzy-robot-state-publisher
+
+# Run from the project root. Keep the course dependency in a sibling workspace.
+mkdir -p ../ros_tamp_dependency_ws/src
+git clone --recurse-submodules \
+  https://gitioc.upc.edu/rostutorials/task_and_motion_planning2.git \
+  ../ros_tamp_dependency_ws/src/task_and_motion_planning2
+git -C ../ros_tamp_dependency_ws/src/task_and_motion_planning2 checkout ecaca957e64e413e0c40e9332503c859b1a370ae
+git -C ../ros_tamp_dependency_ws/src/task_and_motion_planning2 submodule update --init --recursive
+(
+  cd ../ros_tamp_dependency_ws
+  source /opt/ros/jazzy/setup.bash
+  colcon build --symlink-install --packages-up-to kautham_ros
+)
+```
+
+The launchers source ROS and the dependency workspace. Override `ROS_SETUP` or `TAMP_WS` if these live elsewhere. The BT launcher builds the local C++ adapter under `build/bt_runtime/` and replays the saved PDDL plan as part of preflight. Fast Downward is optional for solving new plans, Java and Owlready2 are optional for OWL reasoning, and the OMPL statistics utility with Matplotlib is optional for regenerating the archived benchmark results.
+
+## Run and validate
+
+Start Kautham in one terminal:
+
+```bash
+./scripts/run_kautham_ros_server.sh
+```
+
+In a second terminal, run one client at a time:
+
+```bash
+# Headless execution and negative test
+./scripts/run_bt_problem1.sh --playback fast
+./scripts/run_bt_problem2.sh --playback fast
+./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup
+
+# Visual smooth and fast playback
+./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback smooth
+./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback fast
+```
+
+**Close the previous RViz window and restart the Kautham server before each visual run.** The visual server can exit with code `-11` during shutdown after a successful BT. Use the BT result and final goal checks to assess task success. The installed wrapper also briefly displays collision-query poses even though the runtime restores the verified robot state.
+
+```bash
+./scripts/run_kitchen_sorting.sh --check  # Graphical preflight with a display session
+python3 scripts/validate_project.py
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/validate_ontology.py
+
+pddl=scenarios/kitchen_sorting/pddl
+for problem in "$pddl"/problem_*.pddl; do
+  name=${problem##*/}
+  number=${name:8:2}
+  python3 scripts/validate_pddl_plan.py "$pddl/domain.pddl" "$problem" \
+    "$pddl/solutions/problem_${number}_plan.txt"
+done
+```
+
+## OWL and Protégé
+
+The shared OWL schema and three standalone snapshots map the PDDL predicates, scene individuals, sorting roles and initial facts. HermiT inferred `RecyclingCandidate(cokecan_1)` in all three problems and `GlassStorageCandidate(glass_1)` in Problems 2 and 3. It also rejected temporary contradictory object typing and gripper-state assertions. The BT uses this verified semantic mapping with the problem's permissions. Classification runs without online perception or a live reasoner.
+
+```bash
+python3 -m pip install --target /tmp/rob3_owlready2 owlready2==0.51
+PYTHONPATH=/tmp/rob3_owlready2 python3 scripts/validate_ontology.py --reason --negative-test
+```
+
+With Java installed, the second command runs HermiT. In Protégé Desktop, open `ontologies/problem_02_initial.owl`, select **HermiT** in the **Reasoner** menu, start the reasoner and inspect the inferred types for the can and glass. **Protégé screenshots remain pending.** See the [ontology design](docs/ONTOLOGY_DESIGN.md) and [reasoning reproduction guide](docs/ONTOLOGY_REASONING_TESTS.md).
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, reference problems, motion controls, RViz settings, PDDL plans and BT XML. |
+| [models/](models/) | Robot and obstacles, with [source attribution](docs/SOURCE_INVENTORY.md). |
+| [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. |
+| [ontologies/](ontologies/) | OWL schema and three initial state snapshots. |
+| [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
+| [tests/](tests/) | Ten unit tests. |
+| [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md) and [evidence](docs/evidence/). |
+
+## Limits of the demonstration
+
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The two sorting trees have been executed in simulation. Problem 3 has only symbolic validation.
+
+Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.

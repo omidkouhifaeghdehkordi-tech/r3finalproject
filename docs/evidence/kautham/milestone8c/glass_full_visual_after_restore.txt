@@ -1,0 +1,131 @@
+[37;1m2026-11-26 22:44:20.092 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7002: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+initial glass: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+RViz glass scene loaded through Kautham service
+TF_COMPARE initial scene: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) tf_stamp_ns=1795729464498264603 position_error=0.00000000m rotation_error=0.00000000rad
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass home: collisionfree=True; Collision free
+glass open grasp: collisionfree=True; Collision free
+glass partial closure: collisionfree=True; Collision free
+set glass home: endpoint set
+glass approach: solved; 160 actual path states
+TF_COMPARE restored glass approach start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) tf_stamp_ns=1795729492447896697 position_error=0.00000000m rotation_error=0.00000000rad
+glass approach planning succeeded on attempt 1/3
+glass approach: replay 1/160; local error 0.000000 m / 0.000000 rad
+glass approach: replay 101/160; local error 0.000000 m / 0.000000 rad
+glass approach: replay 160/160; local error 0.000000 m / 0.000000 rad
+PASS glass approach: 160 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_approach_20261126T214452Z_25743.csv
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial glass closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+TF_COMPARE after attachment: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) tf_stamp_ns=1795729495197727514 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after attachment: gripper_parent=kthm_world relative_translation_error=0.00000000m relative_rotation_error=0.00000000rad
+glass loaded lift goal: collisionfree=True; Collision free
+restore glass grasp after collision query: endpoint set
+glass loaded lift: solved; 4 actual path states
+TF_COMPARE restored glass loaded lift start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.3999999761581421, 0.8999997973442078) RVizTF=(1.2999999523162842, 0.3999999761581421, 0.8999997973442078) tf_stamp_ns=1795729495297799338 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE restored glass loaded lift start after planner query: gripper_parent=kthm_world relative_translation_error=0.00000018m relative_rotation_error=0.00000007rad
+glass loaded lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+glass loaded lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS glass loaded lift: 4 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_lift_20261126T214455Z_25743.csv
+glass loaded retreat goal: collisionfree=True; Collision free
+restore glass lift after collision query: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass loaded retreat: solved; 143 actual path states
+TF_COMPARE restored glass loaded retreat start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362) RVizTF=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362) tf_stamp_ns=1795729513098231258 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE restored glass loaded retreat start after planner query: gripper_parent=kthm_world relative_translation_error=0.00000019m relative_rotation_error=0.00000007rad
+glass loaded retreat plan succeeded on attempt 1/3 (Range=.1, time=30s)
+glass loaded retreat: replay 1/143; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 101/143; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 143/143; local error 0.000000 m / 0.000001 rad
+PASS glass loaded retreat: 143 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_retreat_20261126T214513Z_25743.csv
+PICK GLASS PASS: approach, attachment, lift and full rigid retreat
+TF_COMPARE after loaded arm retreat: parent=kthm_world child=kthm_glass_1_base Kautham=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) RVizTF=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) tf_stamp_ns=1795729516197668807 position_error=0.00000000m rotation_error=0.00000003rad
+TF_RELATIVE after loaded arm retreat: gripper_parent=kthm_world relative_translation_error=0.00000045m relative_rotation_error=0.00000054rad
+control mode: controls/tiago_only_mobile.cntr
+TF_COMPARE after mobile control switch: parent=kthm_world child=kthm_glass_1_base Kautham=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) RVizTF=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) tf_stamp_ns=1795729516247632770 position_error=0.00000000m rotation_error=0.00000003rad
+TF_RELATIVE after mobile control switch: gripper_parent=kthm_world relative_translation_error=0.00000045m relative_rotation_error=0.00000054rad
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass loaded base start: collisionfree=True; Collision free
+glass loaded base goal: collisionfree=True; Collision free
+restore glass pickup base: endpoint set
+glass loaded route: solved
+glass loaded route: 771 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass loaded path preflight PASS: 771 states, attempt 1/3
+loaded replay 1/771; glass_1 error 0.00000 m
+loaded replay 101/771; glass_1 error 0.00000 m
+loaded replay 201/771; glass_1 error 0.00000 m
+loaded replay 301/771; glass_1 error 0.00000 m
+loaded replay 401/771; glass_1 error 0.00000 m
+loaded replay 501/771; glass_1 error 0.00000 m
+loaded replay 601/771; glass_1 error 0.00000 m
+loaded replay 701/771; glass_1 error 0.00000 m
+loaded replay 771/771; glass_1 error 0.00000 m
+PASS MOVE replay: 771 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/loaded_path_20261126T214521Z_25743.csv
+MOVE GLASS PASS: loaded path replayed to sink-side station
+TF_COMPARE after loaded base replay: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729537747942309 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after loaded base replay: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+TF_COMPARE after storage arm control switch: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729537798721926 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after storage arm control switch: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass place arm home: collisionfree=True; Collision free
+TF_COMPARE after arm-home collision query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729537848837022 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after arm-home collision query: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+glass attached place goal: collisionfree=True; Collision free
+TF_COMPARE after attached goal collision query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) RVizTF=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) tf_stamp_ns=1795729537897969032 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after attached goal collision query: gripper_parent=kthm_world relative_translation_error=0.78768986m relative_rotation_error=3.08707462rad
+restore glass place home: endpoint set
+TF_COMPARE after restoring arm home: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729537947611013 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE after restoring arm home: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+TF_COMPARE restored glass attached placement start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729568148407606 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE restored glass attached placement start after planner query: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+glass placement plan attempt 1/3 failed (Range=.1, time=30s): glass attached placement planner failed
+planner parameter: Range=.05
+planner parameter: _Max Planning Time=60
+TF_COMPARE restored glass attached placement start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729628398201962 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE restored glass attached placement start after planner query: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+glass placement plan attempt 2/3 failed (Range=.05, time=60s): glass attached placement planner failed
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=90
+glass attached placement: solved; 251 actual path states
+TF_COMPARE restored glass attached placement start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) RVizTF=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222) tf_stamp_ns=1795729663698353570 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE restored glass attached placement start after planner query: gripper_parent=kthm_world relative_translation_error=0.00000030m relative_rotation_error=0.00000043rad
+glass placement plan succeeded on attempt 3/3 (Range=.1, time=90s)
+glass attached placement: replay 1/251; local error 0.000000 m / 0.000000 rad
+glass attached placement: replay 101/251; local error 0.000000 m / 0.000000 rad
+glass attached placement: replay 201/251; local error 0.000001 m / 0.000001 rad
+glass attached placement: replay 251/251; local error 0.000000 m / 0.000000 rad
+PASS glass attached placement: 251 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_attached_placement_20261126T214743Z_25743.csv
+glass before detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass placement quaternion=(9.68575363916002e-07, 1.4901159772804364e-07, 2.1681187263372957e-06, 0.9999999999971695); upright tilt=0.00000196 rad
+glass after detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+TF_COMPARE after detachment: parent=kthm_world child=kthm_glass_1_base Kautham=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) RVizTF=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) tf_stamp_ns=1795729669597945681 position_error=0.00000000m rotation_error=0.00000000rad
+glass release open fingers: collisionfree=True; Collision free
+open fingers after glass detach: endpoint set
+glass postrelease retreat goal: collisionfree=True; Collision free
+restore glass release before retreat: endpoint set
+glass postrelease retreat: solved; 224 actual path states
+TF_COMPARE restored glass postrelease retreat start after planner query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) RVizTF=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) tf_stamp_ns=1795729699497864930 position_error=0.00000000m rotation_error=0.00000000rad
+glass retreat plan succeeded on attempt 1/2
+glass postrelease retreat: replay 1/224; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 101/224; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 201/224; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 224/224; local error 0.000000 m / 0.000000 rad
+PASS glass postrelease retreat: 224 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_postrelease_retreat_20261126T214819Z_25743.csv
+glass final: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass final quaternion=(9.68575363916002e-07, 1.4901159772804364e-07, 2.1681187263372957e-06, 0.9999999999971695); upright tilt=0.00000196 rad
+GLASS TRANSFER PASS: detached upright in blue sink tray, arm retreated
+TF_COMPARE after postrelease retreat: parent=kthm_world child=kthm_glass_1_base Kautham=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) RVizTF=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708) tf_stamp_ns=1795729703548196883 position_error=0.00000000m rotation_error=0.00000000rad
+problem closed

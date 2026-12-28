@@ -1,0 +1,39 @@
+Kautham is opening a problem file:
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/problem_01_can1_west_gripper_partial_close.xml
+Kautham will search the problem control folder in:
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/
+Kautham will search robots and obstacles models in:
+	/home/costin/rob3_ws/robotics-iii-final-work/models
+
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.04455 0.04455]
+]
+]
+setRobControlsNoquery - Setting control file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_can1_west_source.cntr
+Attaching obstacle cokecan_1 (cokecan_1) to link gripper_link (gripper_link) of robot tiago (tiago).
+Object cokecan_1 attached at position (1.1,0,0.905)
+attachfunction returned TRUE
+attached gripper=    1.04386 -0.00746545     1.14342 gripper_q=-0.0591169  -0.103492   0.679096   0.724309 can=  1.1     0 0.905 local= -0.00600809 -8.18381e-05    -0.244978 q=0.0591169  0.103492 -0.679096  0.724309
+lift gripper=    1.04386 -0.00746545     1.14842 gripper_q=-0.0591169  -0.103492   0.679096   0.724309 can=         1.1 -1.75554e-07         0.91 local= -0.00600828 -8.17077e-05    -0.244978 q=0.0591169  0.103492 -0.679096  0.724309
+retreat gripper= 0.444318 -0.379135  0.438976 gripper_q=-0.0164021  -0.643978   0.764648  0.0183689 can=  0.46226 -0.138302  0.397407 local= -0.00600827 -8.16475e-05    -0.244978 q=0.0591169  0.103492 -0.679096  0.724309

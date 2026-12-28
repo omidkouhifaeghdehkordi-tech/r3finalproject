@@ -1,0 +1,7 @@
+experiment,planner,runs,successes,success_rate,solved_time_median_s,solved_time_mean_s,solved_time_iqr_s,solved_time_min_s,solved_time_max_s,solved_length_median,solved_length_mean,solved_length_iqr,collision_checks_median_all,collision_checks_mean_all,collision_checks_iqr_all
+arm,rrt_r010,10,0,0,,,,,,,,,52721,52676,2205.8
+arm,connect_r010,10,10,1,4.9931,5.3175,2.1515,3.5818,8.1884,12.864,12.63,2.1581,33820,34454,8755
+arm,connect_r005,10,10,1,7.442,7.8852,2.6724,4.9673,11.83,13.411,13.037,1.7094,44568,45680,7307.2
+base_empty,rrt_r010,10,10,1,4.0956,4.8034,1.432,3.1955,7.6429,2.9033,3.0641,0.41696,43162,45401,6198.2
+base_empty,connect_r010,10,10,1,0.93088,1.1109,0.53295,0.7308,1.8366,2.5302,2.6493,0.1334,35648,36452,3167.2
+base_empty,connect_r005,10,10,1,1.2507,1.2917,0.36282,0.95663,1.6234,2.5933,2.7028,0.091493,40814,41202,4413.5

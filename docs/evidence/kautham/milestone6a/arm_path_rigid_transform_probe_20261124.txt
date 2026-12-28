@@ -1,0 +1,14 @@
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+pickup: endpoint set
+can-to-gripper 6D reference captured at attachment
+lift: solved
+lift states 2 dofs 41
+lift 0 (0.0, 0.0)
+lift 1 (0.0, 0.0)
+retreat: solved
+retreat states 576 dofs 41
+retreat 0 (0.0, 0.0)
+retreat 5 (0.00544, 0.0)
+can detached
+after detach: can position=(1.1133548021316528, -0.011698795482516289, 0.912834107875824)
+problem closed

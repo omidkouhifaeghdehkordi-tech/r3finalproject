@@ -1,0 +1,339 @@
+# Validation log
+
+## Milestone 5B — 2026-11-21
+
+| Command / check | Actual result |
+| --- | --- |
+| Open official Kautham benchmarking tutorial | Accessible; confirmed same problem except planner/parameters, `Benchmark` XML fields, `kautham-console -b`, and official OMPL SQLite converter. |
+| Generate `benchmark_*.xml` from verified can-1 west arm and pickup-to-recycling empty-hand base problems | Three planner configurations per experiment: `omplRRT` Range 0.10, `omplRRTConnect` Range 0.10 and 0.05. Independent XML normalization check confirmed each set shares robot, obstacles, controls, query and all other parameters. 15 s and 10 runs set in both full benchmark XML files. |
+| `./scripts/run_all_benchmarks.sh --smoke arm`, `--smoke base_empty` | Both exited 0 with one trial per configuration, real OMPL and console logs retained under `benchmarking/raw/`. Official converter parsed all three configs for each smoke log. |
+| `./scripts/run_all_benchmarks.sh --run arm` | Exit 0; full raw log `benchmarking/raw/benchmark_arm_10runs_20261121T193202Z_20625.log`. Official converter found exactly 10 rows per configuration. RRT 0/10 (all status 5 timeout), RRTConnect 0.10 10/10 and 0.05 10/10 (status 6 exact). Solved-time medians 4.993 and 7.442 s for the latter two. |
+| `./scripts/run_all_benchmarks.sh --run base_empty` | Kautham wrote a complete raw log `benchmarking/raw/benchmark_base_empty_10runs_20261121T194553Z_21764.log`; official converter found exactly 10 rows per configuration, all status 6 exact. The shell process printed `BENCHMARK COMPLETED` then exited 2 with a parse error because the script was edited while that Bash process was still reading it. This affected the runner exit status **after** log completion, not the 30 benchmark rows. |
+| `bash -n scripts/run_all_benchmarks.sh`; rerun `./scripts/run_all_benchmarks.sh --smoke base_empty` after edit | Syntax check passed; final smoke exited 0 and saved `benchmarking/raw/benchmark_base_empty_smoke_20261121T195711Z_22793.log`. The current runner is verified. |
+| Move Kautham ancillary `ompl_costin_*.console` files to `benchmarking/raw/`; run the final smoke after changing runner working directory | Six automatically generated files retained, none overwritten. New smoke `benchmark_base_empty_smoke_20261121T200022Z_23136.log` exited 0 with three planner blocks; its ancillary console appeared directly in `benchmarking/raw/`. |
+| `python3 scripts/analyze_benchmarks.py <arm log> <base log>` | Exit 0; official converter created two `.db` files with 30 rows each; analysis created trial/summary CSVs and eight PNG charts. Base success was 10/10 for all configs; solved-time medians RRT 4.096 s, RRTConnect 0.10 0.931 s, RRTConnect 0.05 1.251 s. Exact data and limits in `BENCHMARK_RESULTS.md`. |
+| Final `python3 scripts/validate_project.py`, `python3 -m unittest discover -s tests -q`, `bash -n scripts/run_all_benchmarks.sh`, `git diff --check` | Static validator PASS (0 issues); six tests passed; Bash syntax and tracked whitespace check passed. `./scripts/run_can_transfer_checks.sh --check` and custom scene `--check` also passed, including 31 expanded Tiago mesh references. Original `kautham_demos` checkout remained clean. |
+
+The two full experiments benchmark **static-object can-1 arm approach** and **empty-hand base navigation**. Neither measures loaded-object traversal, finger movement, or collision-free PLACE. GUI screenshots remain pending.
+
+## Milestone 5A.3 — 2026-11-21
+
+| Command / check | Actual result |
+| --- | --- |
+| Clone `task_and_motion_planning2` recursively to sibling ROS workspace | Official meta checkout `ecaca957e64e413e0c40e9332503c859b1a370ae`, `kautham_ros` submodule `77c67436dd1ab01ee22ee6acdd15a992cc0116d5`; outside final-work repository. Original `kautham_demos` not changed. |
+| `colcon build --symlink-install --packages-up-to kautham_ros` | Initial `kautham_ros` compilation failed on missing `Inventor/nodes/SoSeparator.h`; interfaces built. `sudo -n` required a password after user authorized `libcoin-dev`. Downloaded and extracted Ubuntu `libcoin-dev` locally, then rebuilt with its include path; both packages succeeded. No system package installed. Build log `/tmp/rob3_m5a3_local_coin_build.txt` is local scratch evidence. |
+| Launch `ros2 launch kautham_ros kautham_ros_node.launch.py`; discover services | ROS node `/kautham_ros_node` launched; ten required `/kautham_node/*` services found with `kautham_ros_interfaces/srv/*` types. ROS `OpenProblem` accepted the project can-1 problem; `CloseProblem` completed. |
+| Source interface and Tiago TAMP example inspection | Attachment request has string `obstacle_name`, `robot_name`, `robot_link_name`. Course example uses `gripper_link`, source-derived arm and mobile controls, and can-2 topgrasp. Upstream Python PICK calls attachment but does not verify its boolean response. Original Tiago TAMP demo not run because `ktmpb_client` and `downward_ros2` were not built. |
+| Exploratory ROS attach / lift / retreat / loaded base probes | Attach true at west partial-finger grasp; 5 mm torso lift followed by can; full arm retreat solved with can attached; loaded mobile route solved. Absolute control-file switch failed; relative `controls/tiago_only_mobile.cntr` worked. `GetPath(true)` returned empty state vectors, whereas `GetPath(false)` returned full 41-value states. |
+| Exploratory attached placement check | Switching to copied `controls/tiago_torso_arm_gripper_recycling.cntr` worked, but `CheckCollision` for arm home and place goal returned false: left gripper finger versus can. Collision query moved the displayed attached can to the target pose; no valid place plan/goal move was executed. Probe detached only to clean up. Not a successful PLACE. |
+| `./scripts/check_manipulation_runtime.sh --services` | Exit 0: both packages and all ten required service types available. |
+| `./scripts/run_can1_attachment_test.sh --transport` | Exit 0. Real service responses: attachment true; collision-free 5 mm lift solved and can Z rose `.905→.910`; attached retreat solved and can moved with arm; loaded route solved with 765 full path states and correct base endpoints; can rigidly followed base endpoint within 3 mm; detach true with unchanged can position; problem closed. Raw log in `docs/evidence/kautham/milestone5a3/can1_loaded_transfer_ros.txt`. This test sets solved endpoints and does not replay all path states. |
+| `./scripts/run_can1_attachment_test.sh` | Exit 0 independently for the smaller attach/5 mm lift/detach sequence; raw output in `docs/evidence/kautham/milestone5a3/can1_small_lift_ros.txt`. |
+
+The repeated planner benchmark, continuous loaded traversal, can-to-gripper 6D transform measurement, collision-free recycling placement, and BT integration remain unverified.
+
+2026-11-13, audit shell:
+
+| Command/check | Result |
+| --- | --- |
+| `git remote -v`, `git branch --show-current`, `git status --short`, `git rev-parse HEAD` in source clone | Remote `https://gitioc.upc.edu/kautham/kautham_demos.git`; branch `BT_Tutorials_scenarios`; clean; commit recorded in source inventory. |
+| `cat /etc/os-release`, `python3 --version`, command checks | Ubuntu 24.04.5, Python 3.12.3; ROS 2 Jazzy present, `xacro` available; listed Kautham/planner commands absent from shell PATH. |
+| Parse Tiago_BT XML variants with Python `xml.etree.ElementTree` | All five scenario XML files and benchmark XML parsed as well-formed. This does not establish Kautham validity. |
+| `source /opt/ros/jazzy/setup.bash; xacro .../tiago.urdf.xacro > /tmp/tiago_baseline.urdf` | Exit 0 on original model. Mesh existence in resolved URDF not yet checked. |
+| Open both official course URLs with web tool | Both returned access errors. Search did not retrieve either exact page. |
+
+| `python3 scripts/validate_project.py` | Initial run found one unused copied upstream Gazebo xacro with unbound XML prefixes. Removed that file from our copy only. Rerun: PASS (0 issues). |
+| `python3 -m unittest discover -s tests -v` | 2 tests passed, covering missing-mesh and machine-specific-path detection. |
+| `source /opt/ros/jazzy/setup.bash; xacro models/robots/robot_instances/tiago_robot/tiago.urdf.xacro > /tmp/tiago_project.urdf` | Exit 0 on copied model. All 31 distinct generated mesh paths exist. |
+| `git status --short`, `git ls-files | wc -l` | New local repository had untracked scaffold and 0 tracked files before staging; after `git add .`, 195 tracked files, approximately 40 MB including Git metadata. |
+| `git -C ../kautham_demos status --short` | No output; original clone remains clean. |
+
+No GUI query, PDDL planner, benchmark, BT, or ontology reasoner was run.
+
+## Milestone 2 — 2026-11-13
+
+| Command/check | Actual result |
+| --- | --- |
+| `ros2 pkg list` filtered for Kautham/KTMPB; file searches in `/home/costin`, `/opt`, `/usr/local`, `/usr/bin`; `dpkg-query` and `apt-cache policy kautham` | No Kautham executable, ROS package, library, installed Debian package, or configured `kautham` apt candidate found. ROS `ompl` is present but is not Kautham. |
+| `env` GUI/ROS variables; `ls -l /tmp/.X11-unix/X0`; `xset q` | Jazzy sourced, `DISPLAY=:0`, Wayland/XWayland session present, X11 socket present; `xset q` exit 0. This confirms display connectivity, not Kautham rendering. |
+| `cmp` source Tiago problem vs authored scenario, and reference vs authored scenario | Both exit 0: copied problem is byte-for-byte unchanged. |
+| `bash -n scripts/check_tiago_baseline.sh scripts/run_tiago_baseline.sh` | Exit 0 after fixing nounset around ROS setup sourcing. |
+| `python3 scripts/validate_project.py` | PASS, 0 issues. It checks XML syntax and local model/control references, not Kautham semantics. |
+| `python3 -m unittest discover -s tests -v` | 2 tests passed. |
+| `./scripts/run_tiago_baseline.sh --check` | Exit 1 as intended: scenario, XML references, ROS, 31 expanded URDF meshes, and display passed; `kautham-gui` failed availability. |
+| `./scripts/run_tiago_baseline.sh` | Exit 1 with useful preflight error; GUI was not launched. |
+| Invoke the absolute script path with `--check` from `/tmp` | Same expected exit 1 solely for missing Kautham; project-root detection worked. |
+| `git -C ../kautham_demos status --short` | No output; source clone remains clean. |
+| `git diff --check`; `bash -n` on both new scripts | Both exit 0 when run from the project repository. A `git diff --check` attempt from `/tmp` was invalid because `/tmp` is not a Git repository; the correctly scoped rerun passed. |
+
+**Pending manual test:** open authored problem in Kautham, verify scene and query, click GetPath and Start Move, then attach real screenshots and record result. No path or runtime result is claimed.
+
+## Milestone 2 user follow-up and Milestone 3 — 2026-11-20
+
+| Check | Actual result and source |
+| --- | --- |
+| Baseline GUI with `QT_QPA_PLATFORM=xcb ./scripts/run_tiago_baseline.sh` | **User-reported manual result:** Tiago, kitchen, both cans and both glasses displayed; `omplRRTConnect` GetPath succeeded and Start Move completed. No screenshot or timing was supplied. Without xcb, user observed the Coin3D current-GL-context assertion. |
+| Baseline `_Speed_Factor` | **User-reported warning:** current planner does not have `_Speed_Factor`. XML inspection found it in the reference and custom problem; installed Kautham 5.3.0 GUI help and official Kautham tutorial spell the supported animation setting `_Speed Factor`. Corrected only in custom XML. |
+| `command -v kautham-gui`, `command -v kautham-console`, `dpkg-query -W kautham` | `/usr/bin/kautham-gui`, `/usr/bin/kautham-console`, package `kautham 5.3.0-1~urp24+1`. |
+| Open the two specified course URLs | Both still returned access errors. Used the user's requirements and local official examples; also checked accessible SIR Kautham documentation for parameter spelling and console syntax. |
+| `./scripts/run_kitchen_sorting.sh --check` | PASS: XML/model/control references, ROS setup, xacro expansion with 31 meshes, Kautham executable, and X11/XWayland display. Manual GUI planning remains separate. |
+| One-run `kautham-console -b` on temporary benchmark XML with custom problem | Kautham loaded the custom XML and ran RRTConnect. Raw log saved as `docs/evidence/kautham/milestone3_single_query_console.txt`; run row has `solved=1`, `status=6` (Exact solution). This is one path probe, not a planner benchmark comparison. Temporary XML/log/console files were removed after retaining the raw log. |
+| `./scripts/run_kitchen_sorting.sh` | Preflight passed; Kautham GUI process and window started with xcb. Desktop/window captures were black, so visual contents and custom Start Move were not verified. The launched test process was stopped; no screenshot was retained. |
+| Final `python3 scripts/validate_project.py`, `python3 -m unittest discover -s tests -v`, `bash -n` on three launch/check scripts, `git diff --check` | Static validator PASS (0 issues), 2 unit tests passed, shell syntax and whitespace checks passed. |
+| Final baseline and custom `--check` preflights | Both PASS, including 31 resolved Tiago mesh references. |
+| XML comparison script and `cmp` against university problem | Baseline objects: kitchen, two glasses, two cans; custom: kitchen, `glass_1`, `cokecan_1`. All eight query endpoints reversed; speed value retained as 5 with corrected parameter name. Immutable reference matches university XML byte-for-byte. |
+| `git -C ../kautham_demos status --short` | No output; university clone remains clean. |
+
+After the local feature commit, `git diff --cached --check` exposed extra EOF blank lines in authored files and trailing spaces in the generated Kautham log. Authored endings were normalized. The raw log was kept byte-for-byte and exempted from Git whitespace diagnostics via `.gitattributes`. The staged check and `git diff --check HEAD~1` then passed. Static validation and both unit tests passed again.
+
+**Milestone 3 status:** custom console path solved, custom GUI animation and destination placement clearance pending. No PDDL, ontology or BT execution was attempted.
+
+## Milestone 3 user follow-up and Milestone 4 — 2026-11-20
+
+| Command/check | Actual result |
+| --- | --- |
+| Custom Kautham GUI GetPath and Start Move | **User-reported manual result:** one can, one glass, Tiago and kitchen loaded; RRTConnect found a collision-free path and Tiago completed the arm retract. This verifies only that motion, not MOVE/PICK/PLACE. No screenshot was supplied. |
+| Official course final-work URL | Access error again through the web tool. Used the user-provided rubric and local university PDDL examples; did not claim to review the inaccessible page. |
+| Local planner search (`command -v`, filesystem search, Python module checks) | No Fast Downward, FF, pyperplan, VAL or equivalent planner found. |
+| `git clone --depth 1 --branch release-26.6.0 https://github.com/aibasel/downward.git /tmp/robotics3_fast_downward` | Official release cloned at commit `7ea2755`; temporary local tool only, not committed or installed system-wide. |
+| `/tmp/robotics3_fast_downward/build.py -j 4`; `fast-downward.py --version` | Build succeeded; reported Fast Downward 26.6, revision `7ea2755`. Host had CMake, GNU C++ and make. |
+| `fast-downward.py --plan-file ... domain.pddl problem_01_single_can.pddl --search 'astar(lmcut())'` | Translator and search exit 0; solution found, 3 actions, unit-cost plan cost 3. Saved `solutions/problem_01_plan.txt`. |
+| Same planner/search on `problem_02_mixed_sorting.pddl` | Translator and search exit 0; solution found, 7 actions, plan cost 7. Saved `solutions/problem_02_plan.txt`. |
+| Same planner/search on `problem_03_alternative_start.pddl` | Translator and search exit 0; solution found, 5 actions, plan cost 5. Saved `solutions/problem_03_plan.txt`. |
+| `python3 scripts/validate_pddl_plan.py domain problem plan` for each of the three | 3, 7 and 5 applicable actions respectively; final goals and object/gripper/robot-location invariants satisfied. This is a supported-subset action-state replay, not VAL or geometric validation. |
+| `python3 -m unittest discover -s tests -v`; `python3 scripts/validate_project.py` | 6 tests passed, including rejection of invalid pickup, wrong destination and second pickup with a full gripper; static validator PASS (0 issues). |
+
+Final rerun: all three saved plans replayed successfully (3, 7 and 5 actions), 6 unit tests passed, static project validation reported 0 issues, `git diff --check` passed, and `git -C ../kautham_demos status --short` produced no output.
+
+The exact portable planner commands and physical limitations are in `docs/PDDL_DESIGN.md`. Plan files are genuine Fast Downward outputs. No mobile-base route, grasp, attachment, placement, BT, or ontology reasoning was executed in this milestone.
+
+
+## Milestone 5A — 2026-11-20
+
+| Command/check | Actual result |
+| --- | --- |
+| Read `AGENTS.md`, README, matrix, task/scenario/PDDL/BT design and validation docs; inspect custom XML, controls, URDF, upstream Tiago/Tiago_BT TAMP and benchmark references | Source can-2 topgrasp, `gripper_link`, eight-control arm home/goal and three-control base route found. No source can-1 grasp. Original clone not edited. |
+| Open SIR Kautham overview, TAMP and benchmarking tutorials | All three accessible. TAMP tutorial names `kautham_ros`/`ktmpb`; current `ros2 pkg list` did not list them. |
+| `kautham-console --help` | Confirmed `-s absolute_problem [models]` and `-b absolute_benchmark [models]`. |
+| `kautham-console -s .../problem_01_reference_arm_approach.xml .../models` | Exit 0, `EXACT_SOLUTION`, successful path. Raw console output in `benchmarking/raw/`. Endpoint is upstream can-2 topgrasp tuple, not verified can-1 grasp. |
+| `kautham-console -s .../problem_01_reference_base_route.xml .../models` | Exit 0, `EXACT_SOLUTION`, successful empty-hand mobile path. Kautham resolved base start `(1.2,-1.2,0.0055)` and goal `(-.15,.3,.0055)`. No attachment. Raw console output in `benchmarking/raw/`. |
+| `kautham-console -b .../kitchen_sorting_benchmarking_smoke.xml .../models` | Exit 0; both planners configured; one run each. RRTConnect exact (`status=6`, 7.77901 s); RRT timeout (`status=5`, 15.0154 s). Raw OMPL and console logs saved under `benchmarking/raw/`. This is a smoke test only. |
+| Binary STL AABB calculation from local `cokecan.stl` | 599 triangles; scaled collision bounds X `[-.03775,.03327]`, Y `[-.03680,.03422]`, Z `[-.00255,.12702]` m. Surface clearance not established. |
+| `python3 scripts/validate_project.py`; `python3 scripts/check_problem1_geometry.py`; `./scripts/run_problem1_geometry_checks.sh --check`; `bash -n scripts/run_problem1_geometry_checks.sh` | Passed after fixing an initial checker implementation error; checker now validates controls, dimensions, normalized bounds, planner names, common geometry/query/parameters, benchmark references and budgets. Static checks do not prove Kautham paths. |
+
+The 10-run comparison, can-1 grasp, attached transport, recycling placement, and GUI inspection of the new files remain pending. No full Problem 1 geometric feasibility claim is made.
+
+| Follow-up check | Actual result |
+| --- | --- |
+| `./scripts/run_problem1_geometry_checks.sh --run base` | Exit 0 and `PATH SOLVED`; unique raw log saved. |
+| First `./scripts/run_problem1_geometry_checks.sh --smoke` | Reported failure because Kautham prepended the scenario directory to an absolute output filename. Preserved the console log; changed the generated XML to use a relative output path. |
+| Corrected `./scripts/run_problem1_geometry_checks.sh --smoke` | Exit 0, both planner runs completed, unique raw OMPL log saved. RRTConnect exact (8.37489 s); RRT timeout (15.1094 s). |
+| ROS 2 Jazzy `xacro` on copied Tiago model, then parse expanded URDF | Exit 0; `gripper_link`, both finger joints, and seven arm joints present. |
+| Final `python3 scripts/check_problem1_geometry.py`, `python3 scripts/validate_project.py`, `python3 -m unittest discover -s tests -q`, `bash -n` | Static checks PASS, six tests passed, Bash syntax passed. |
+| `./scripts/run_kitchen_sorting.sh --check`, Problem 1 PDDL action-state replay | Existing scene preflight PASS including 31 URDF meshes; PDDL plan replay valid for three actions. |
+| `git -C ../kautham_demos status --short` | No output; original clone clean. |
+
+## Milestone 5A.2 — 2026-11-20
+
+| Command / probe | Actual observation |
+| --- | --- |
+| `./scripts/run_problem1_geometry_checks.sh --gui arm` and `--gui base` | Both print the correct prior XML and File → Open / GetPath → Start Move instructions. New GUI visual checks are still pending. |
+| Read Kautham/Tiago URDF, gripper controls, upstream TAMP config/taskfile; inspect `/usr/include/kautham/kauthamshell.h` | Upstream can-2 topgrasp and `gripper_link` identified. Installed C++ shell declares attach/detach and IK methods. |
+| `ros2 pkg list` filtered for `kautham_ros`, `ktmpb`, `downward_ros`; workspace file search | None found. `PyKDL`, SciPy and `urdf_parser_py` are present; Python `kdl_parser_py` and `pykautham` absent. |
+| `g++ -std=c++17 -I/usr/include/eigen3 /tmp/rob3_shell_probe.cpp -lkautham ...` | Failed at missing `Inventor/nodes/SoSeparator.h`; `libcoin-dev` is absent. No attachment call executed. |
+| Translated source base `(1.13,-0.8)` arm and base probes with `kautham-console -s` | Both invalid: `base_link` in collision with kitchen; no path. Interpolated station `(1.165,-1.0)` solved, while `(1.1475,-0.9)` collided. Logs retained compressed. |
+| Source-derived rotated can-1 west arm query, `kautham-console -s` | Base `(0.3,-0.03)`, yaw 0°, no endpoint collision warning, `EXACT_SOLUTION` and successful path. A second temporary rotated station `(0.513,0.544)` also solved; several other rotations collided. |
+| `kautham-console -s .../problem_01_pickup_west_to_recycling_base_empty.xml .../models` | `EXACT_SOLUTION`; can remained static at pickup, so this is an empty-hand route. |
+| `kautham-console -s .../problem_01_recycling_static_can_arm_approach.xml .../models` | `EXACT_SOLUTION` with can-1 **pre-positioned** at `(1.17,-.4,.91)` in separate XML. No carried-object or release motion. |
+| Reversed west arm and static-target arm queries | Both `EXACT_SOLUTION`, with can static; no attached retreat was tested. |
+| Coupled-finger query from normalized `1` to `0` at west can pose | Goal in collision: `gripper_left_finger_link` versus `cokecan_1`; no solution. Collision checking stayed enabled. Quick probes: `0.25` colliding, `0.5`, `0.75`, `0.9` non-colliding; saved `0.5` partial-close path solved. No physical grasp inferred. |
+| `bash -lc "source /opt/ros/jazzy/setup.bash && python3 scripts/report_can_gripper_fk.py"` | Expanded the copied Tiago xacro and reproduced source gripper-link `(1.177466,-.456139,1.049918)` and rotated west target `(1.043861,-.007466,1.044918)` m. Optional NumPy/SciPy check; no collision or grip proof. |
+| `./scripts/run_can_transfer_checks.sh --run pickup-arm` and `--run gripper-full-collision` | Runner correctly reported one exact path and one expected collision blocker, each with unique raw log. |
+| `python3 scripts/derive_can_stations.py`, `./scripts/run_can_transfer_checks.sh --check`, `--status` | Recomputed pickup `(0.3,-.03)`, recycle `(1.2,-1.2)`, torso goal `0.885714286`, station separation `1.476` m; project/geometry/can wiring checks passed; Kautham present and `kautham_ros` absent. |
+
+All initial Kautham console outputs (successes and rejected probes) are preserved as `.console.txt.gz` under `docs/evidence/kautham/milestone5a2/`. No visual marker was added, no PDDL or known-good scenario was changed, no full benchmark was run, and no BT/ontology was authored.
+
+Final Milestone 5A.2 regression run: `./scripts/run_can_transfer_checks.sh --check` PASS, `./scripts/run_problem1_geometry_checks.sh --check` PASS, custom and baseline `--check` preflights PASS (31 expanded URDF meshes), `python3 -m unittest discover -s tests -v` 6/6 passed, all three saved PDDL plans replayed validly (3, 7 and 5 actions), `bash -n` passed, and the university clone's `git status --short` produced no output. New GUI GetPath/Start Move screenshots remain pending; no complete transfer is claimed.
+
+## Milestone 6A — 2026-11-24
+
+| Command / diagnostic | Actual result |
+| --- | --- |
+| `./scripts/run_can_transfer.sh --preflight` | Static validator PASS; installed ROS packages and required Kautham services discovered. |
+| `./scripts/run_can_transfer.sh --stage attach` | PASS: can attached with source-derived open-finger control; finger joints moved 0.04500 → 0.04275 m at collision-free diagnostic command .95, then reopened. No force closure inferred. |
+| First service-level full transfer prototype | Replayed all 53 returned loaded mobile states, collision-free and base-relative can pose consistent; open-finger place plan solved at 30 s; detach at `(1.1700003,-0.39999998,0.90999967)` m, postrelease arm retreat solved. Raw `full_transfer_20261124.txt` says PASS, but predates independent FK check and is superseded. |
+| `./scripts/run_can_transfer.sh --stage full` with strict FK | **BLOCKED, exit 2** at arm retreat: can/gripper local translation changed 0.10897 m; no MOVE/PLACE attempted by guarded run. Raw `full_transfer_strict_20261124.txt`. |
+| Actual arm path replay diagnostic | Lift path 2 states held local transform; retreat path 576 states exceeded 5 mm local translation drift at state 5. Raw `arm_path_rigid_transform_probe_20261124.txt`. |
+| Placement finger-collision and timeout probes | Recycling finger .5/.75/.9 collided with attached can; fully open 1.0 was collision free. One 15 s RRTConnect PLACE solve timed out; a 30 s solve succeeded and postrelease retreat preserved can target. No physical support screenshot. |
+| `python3 scripts/validate_project.py` and `python3 -m unittest discover -s tests -v` | Static PASS (0 issues); six tests passed. |
+| `./scripts/run_can_transfer_checks.sh --check`, `--run pickup-arm`, `--run base-empty`, `--run place-static` | Wiring checks PASS; three independent console probes found exact paths. Unique raw logs in `evidence/kautham/milestone5a2/`. |
+| `python3 scripts/validate_pddl_plan.py` for all three saved domain/problem/plan sets | VALID: 3, 7 and 5 applicable actions, goals and invariants satisfied. |
+| `./scripts/run_can1_attachment_test.sh --transport` | Existing legacy regression passed; solved 764-state loaded route and moved to base endpoint. This test does **not** check the independent can/gripper transform and does not override the strict blocker. |
+
+No new RViz screenshots were taken. Source `kautham_demos` and external course ROS source were not modified. See `COMPLETE_CAN_TRANSFER.md` for the geometry and interpretation.
+
+## Milestone 6B — 2026-11-25
+
+| Command / diagnostic | Actual result |
+| --- | --- |
+| Native Kautham link probe and independent URDF FK | Kautham attached-link pose and corrected FK agreed at pickup, 5 mm lift and arm retreat. The old FK omitted Tiago's fixed `base_footprint_joint` (+0.0985 m world Z); rotation of that offset produced the former 0.10897 m apparent local can/gripper drift. Native probe and corrected-link output are in `evidence/kautham/milestone6b/`. |
+| `./scripts/run_can_transfer.sh --diagnose` | PASS across 501 real retreat states: maximum 0.00000077 m translation and 0.00000138 rad rotation error relative to the initial can/gripper transform. `attachment_diagnostic.txt` and waypoint CSV retained. The original 6A failing log remains under `evidence/kautham/milestone6a/`. |
+| `./scripts/run_can_transfer.sh --stage full` | Final strict rerun PASS; `evidence/kautham/milestone6b/full_final_strict.txt`. Replayed 4 attached lift, 137 attached retreat, 71 loaded base, 718 attached placement and 1306 postrelease retreat states. Final detached can `(1.170000315,-0.399999976,0.909999669)` m; upright tilt below displayed precision; no collision failures. Earlier simplified paths correctly failed at PLACE state 9/26 and loaded base state 38/54; failures retained and path simplification disabled for attached motions. |
+| `./scripts/run_bt_problem1.sh --tree TestPick`, `TestMove`, `TestPlace` | All three genuine BehaviorTree.CPP 4.11.0 SubTree tests returned `BT RESULT: SUCCESS` using the Kautham ROS services and real path replay. Each tree starts a fresh scenario; Move includes Pick prerequisite, Place includes Pick and Move. Traces in `evidence/behavior_trees/milestone6b/`. |
+| `./scripts/run_bt_problem1.sh` | Main PDDL Problem 1 BT returned `BT RESULT: SUCCESS`; final trace `KitchenSortingProblem1_20261125T093746Z_19087.bt.txt` plus matching server log. Replayed 4 lift, 144 retreat, 77 loaded base, 669 placement and 1130 postrelease states. Maximum attached local error across those CSVs: 0.000000891 m / 0.000001101 rad. Final can pose and detached, upright, collision-free robot goal independently checked. |
+| `./scripts/run_bt_problem1.sh --inject-place-plan-failure-once` | Controlled pre-motion PlanPlace failure triggered a bounded built-in BT retry; second real plan and final goal succeeded. This tests recovery logic, not stochastic planner reliability. Trace `KitchenSortingProblem1_20261125T093512Z_18704.bt.txt`. |
+| `./scripts/run_can1_attachment_test.sh --transport` | Legacy service regression exit 0; solved a 764-state loaded route and detached at its endpoint. This older test does not replay waypoints or prove PLACE; raw `evidence/kautham/milestone6b/legacy_attachment_transport_regression.txt`. |
+| `python3 scripts/validate_project.py`; `python3 -m unittest discover -s tests -q`; three `validate_pddl_plan.py` saved-plan replays | Static PASS (0 issues); 6 unit tests passed; PDDL plans valid with 3, 7 and 5 applicable actions. Validator skips generated `build/` files, which initially caused a false machine-path finding. An initial replay command used a nonexistent `.plan` filename; rerun with the actual `problem_01_plan.txt` passed. |
+| `./scripts/run_can_transfer_checks.sh --check`; `./scripts/run_can_transfer.sh --preflight`; `./scripts/check_bt_runtime.sh`; `python3 -m py_compile` on six changed Python helpers; `bash -n` on four 6B shell wrappers; `git diff --check` | All PASS. BT executor built against installed BehaviorTree.CPP 4.11.0; required ROS packages and Kautham services available. University `kautham_demos` and `task_and_motion_planning2` source worktrees clean. |
+
+The selected RRTConnect Range `0.1` comes from the earlier arm and **empty-hand** base benchmark; loaded navigation succeeded in the runs above but has no repeated loaded-object benchmark. The official Robotics III BT and final-work page fetches were inaccessible; implementation used installed BehaviorTree.CPP, installed Kautham ROS interfaces and locally available course examples. RViz execution and screenshots remain pending; the CLI traces establish Kautham state changes, not physical grip force or gravity-supported placement.
+
+## Milestone 7 ontology — 2026-11-26
+
+| Command / check | Actual result |
+| --- | --- |
+| Open official Robotics III final-work URL via browsing tool | Inaccessible. Requirements used from the user's reproduced assignment and local project records; no inaccessible page content is claimed. The official [Protégé getting-started guide](https://protegeproject.github.io/protege/getting-started/) was accessible and used for manual GUI instructions. |
+| `command -v protege`; local Protégé/JAR search | No Protégé Desktop executable/install found. Java was present (`openjdk 21.0.13.1`). No GUI ontology or screenshot result is claimed. |
+| `python3 -m pip install --disable-pip-version-check --no-deps --target /tmp/rob3_m7_owlready2 owlready2==0.51` | Completed in `/tmp` only; no global/system package changed and no dependency vendored. The bundled HermiT manifest reports version `1.3.8.1099`. |
+| `PYTHONPATH=/tmp/rob3_m7_owlready2 python3 scripts/build_ontology.py` | Generated one schema and three standalone RDF/XML OWL initial snapshots from exact PDDL and active scene IDs. No PDDL, scene, robot, benchmark or BT source was modified. |
+| `python3 scripts/validate_ontology.py` | PASS: RDF/XML syntax, IRI/schema, all six predicate mappings, models and exact PDDL initial facts (8/10/10) checked; no mixed initial facts. |
+| `PYTHONPATH=/tmp/rob3_m7_owlready2 python3 scripts/validate_ontology.py --reason --negative-test` | PASS: real HermiT classified can as `RecyclingCandidate` in all three snapshots and glass as `GlassStorageCandidate` in Problems 2/3, with neither candidate directly asserted. Shared schema inferred no candidate. All four files consistent. Temporary contradictory can/glass and empty-hand/holding assertions were detected as inconsistent. Raw transcript `docs/evidence/ontology/milestone7_reasoning_20261126.txt`. |
+| `python3 -m unittest discover -s tests -q` | 9 tests passed, including regression checks for exact snapshot fact coverage and rejection of an asserted candidate type. |
+| Regenerate four OWL files and compare before/after `sha256sum` | Byte-for-byte identical; generator is deterministic for the current PDDL and scene. |
+| `python3 scripts/validate_project.py`; replay all three saved PDDL plans | Project static PASS (0 issues); plans valid with 3, 7 and 5 applicable actions. |
+| `./scripts/run_kautham_ros_server.sh` then `./scripts/run_bt_problem1.sh` | Unchanged Problem 1 BehaviorTree.CPP integration returned `BT RESULT: SUCCESS` and `VerifyGoal: PASS`. Replayed 137 attached retreat, 69 loaded-base, 1287 placement approach and 911 postrelease retreat states. Final can `(1.170000315,-0.399999976,0.909999669)` m. Raw trace `docs/evidence/behavior_trees/milestone6b/KitchenSortingProblem1_20261126T135905Z_7543.bt.txt`, matching server log and five waypoint CSVs. Server stopped cleanly afterward. |
+
+Protégé Desktop opening, GUI reasoning and genuine screenshots remain pending. The ontology reasoning is programmatically verified but the screenshots required by the professor are not yet present. The worktree already contained an RViz config change and new Milestone 6B visual-run logs before the ontology branch was created; they were preserved and excluded from this milestone's changes.
+
+## Visual-run handoff evidence reviewed on 2026-11-26
+
+Two previously uncommitted 2026-11-25 BT runs returned `SUCCESS`; their matching stage logs end with `VerifyGoal: PASS`. One of them explicitly loaded the RViz scene through Kautham. A third run has no final BT result and shows an invalid ROS context during placement replay; it is retained as an interrupted-run diagnostic. The saved RViz YAML parses successfully and removes stale scene object entries, but contains user-specific camera/window settings. No screenshot was found or newly captured. Exact filenames and interpretation are in `BT_EXECUTION_TEST.md`; these files were preserved for teammate handoff.
+
+## Milestone 8A sorting containers — 2026-11-26
+
+| Command / observation | Actual result |
+| --- | --- |
+| `python3 scripts/check_sorting_containers.py` | PASS: both URDFs have five matching visual/collision box links, both active scenes reference their local models at the intended coordinates, original can/glass and exact PDDL locations remain. Measured counter top z=0.902256 m, tray underside gap 0.001044 m, can collision bottom z=0.907450 m and tray floor top z=0.904300 m. Static AABBs do not overlap. |
+| `./scripts/run_kitchen_sorting.sh --check`; `python3 scripts/validate_project.py` | GUI preflight PASS including 31 Tiago mesh paths and X11; project static PASS (0 issues). |
+| `kautham-console -s "$PWD/scenarios/kitchen_sorting/problem_01_can1_west_gripper_partial_close.xml" "$PWD/models"` | Exit 0, active scene loaded and `EXACT_SOLUTION found`; raw `docs/evidence/kautham/milestone8a/active_scene_console.txt`. |
+| `./scripts/run_kautham_ros_server.sh` then `./scripts/run_bt_problem1.sh` | **BT RESULT: SUCCESS**, `VerifyGoal: PASS` with both real tray obstacles. Replayed 4 attached lift, 110 attached retreat, 73 loaded base, 1352 attached placement and 995 postrelease arm retreat states; no collision failure. Final detached upright can `(1.170000315,-0.399999976,0.909999669)` m. Raw `problem1_bt_with_trays_attempt1.txt` and matching 19:14:44 BT/stage/CSV logs. |
+| `./scripts/run_bt_problem1.sh --visualize --delay 0.02` | Three additional full visual runs ended `BT RESULT: SUCCESS` and `VerifyGoal: PASS`. RViz subscribed to `/kthm/recycling_tray/robot_description` and `/kthm/glass_storage_tray/robot_description`; a genuine RViz window capture was saved as `rviz_trays_during_loaded_transfer.png`. The shallow trays are small in the view; no final-state screenshot was captured. |
+| Kautham ROS server after first visual run | The ROS process exited with code -11 after `closeProblem`, after the successful goal verification. The next attempt failed preflight with missing `/kautham_node/OpenProblem`; restarting the server restored it. Later successful visual runs also ended with the node exiting after close. This lifecycle issue is documented, not treated as a motion collision or BT success. |
+| `PYTHONPATH=/tmp/rob3_m8a_owlready2 python3 scripts/build_ontology.py`; `python3 scripts/validate_ontology.py`; `PYTHONPATH=/tmp/rob3_m8a_owlready2 python3 scripts/validate_ontology.py --reason --negative-test` | Four OWL files regenerated with actual tray fixture individuals and `marksLocation`; static snapshots still have 8/10/10 exact PDDL facts. Real HermiT inference/consistency and negative tests PASS; prior can/glass classifications preserved. Raw reasoning transcript in `docs/evidence/kautham/milestone8a/ontology_reasoning_regression.txt`. The pinned owlready2 0.51 was installed only under `/tmp` for this run. |
+| `python3 -m unittest discover -s tests -q`; three saved `validate_pddl_plan.py` replays | Nine unit tests passed; saved PDDL plans remain valid with 3, 7 and 5 applicable actions. No PDDL domain, problems or plans changed. |
+
+The Kautham [basic overview](https://sir.upc.edu/projects/kautham_tutorials/basic/overview/overview.html) was accessible and checked for scene/model conventions. Glass reachability and placement remain untested; the tray is a candidate fixture for Milestone 8B.
+
+## Milestone 8B relocated trays and glass transfer — 2026-11-26
+
+Historical Milestone 8A status above refers to the previous tray layout. The active orange recycling tray is centered at `(1.47,-0.58,0.9038)` m and the blue sink-side glass tray at `(0.75,1.20,0.9038)` m. Both have explicit visual and collision boxes. See [scene enhancements](SCENE_ENHANCEMENTS.md).
+
+| Actual command or experiment | Result |
+| --- | --- |
+| `./scripts/run_bt_problem1.sh` against the relocated scene | **BT RESULT: SUCCESS** and independent `VerifyGoal: PASS`; 4 loaded lift, 113 attached retreat, 73 loaded base, 487 attached placement and 426 postrelease retreat states replayed. Detached can after retreat `(1.470000267,-0.579999924,0.909999669)` m. Raw `docs/evidence/kautham/milestone8b/problem1_bt_relocated_trays.txt` and matching BT/stage trace. |
+| `./scripts/run_glass_transfer.sh --stage pick` | PASS: real arm approach, partial finger closure, glass attachment, 5 mm lift and attached retreat. Glass/gripper six-dimensional transform stayed within submicrometre and microradian numerical drift. This is kinematic attachment, not a grip-force test. |
+| `./scripts/run_glass_transfer.sh --stage full` | PASS in a no-GUI real Kautham run: pickup, loaded retreat, 58-state loaded route, attached placement, detachment, upright final glass pose and postrelease retreat. Raw `docs/evidence/kautham/milestone8b/glass_full_nongui_success.txt`; final visual success log is archived below. |
+| `./scripts/run_glass_transfer.sh --stage full --visualize --delay 0.005` | **GLASS TRANSFER PASS** after 134 approach, 4 lift, 170 loaded retreat, 58 loaded base, 506 attached placement and 593 postrelease retreat states. Final glass `(0.750000060,1.199999571,0.903999448)` m, quaternion `(0.000000969,0.000000149,0.000002168,0.999999999997)` `(x,y,z,w)`, tilt `0.00000196` rad. Maximum attached arm-path local drift `0.000001029` m and `0.000001048` rad. Placement used a bounded pre-motion fallback from Range 0.10/30 s to 0.05/60 s; retreat succeeded on second bounded pre-motion plan. Raw `docs/evidence/kautham/milestone8b/glass_full_visual_success.txt`, CSVs and two genuine RViz screenshots. |
+| `./scripts/run_glass_transfer.sh --stage transition` from a **seeded** post-can state | PASS: 119 collision-free empty-hand path states from can recycling base to glass pickup base; seeded can remained at recycling. This is not a continuous Problem 2 run. Raw `docs/evidence/kautham/milestone8b/problem2_seeded_return.txt`. |
+| `python3 scripts/check_sorting_containers.py`; `python3 scripts/validate_project.py`; `./scripts/run_kitchen_sorting.sh --check` | PASS: model references, both tray geometries/poses, counter support, final object AABB clearances, original scene objects and exact PDDL identifiers; static project 0 issues, GUI preflight PASS. |
+| `python3 -m unittest discover -s tests -q`; three `validate_pddl_plan.py` replays | 9 tests passed; saved plans replay-valid with 3, 7 and 5 actions. |
+| `python3 scripts/validate_ontology.py`; `PYTHONPATH=/tmp/rob3_m8a_owlready2 python3 scripts/validate_ontology.py --reason --negative-test` | Static validation PASS for four OWL files; real HermiT consistent and prior can/glass inferred classifications preserved; both negative contradiction tests PASS. |
+| `bash -n scripts/run_glass_transfer.sh`; `python3 -m py_compile` for modified Python helpers; `git diff --check`; `git -C ../kautham_demos status --short`; `git -C ../ros_tamp_dependency_ws/src/task_and_motion_planning2 status --short` | Syntax and formatting checks passed; both university source repositories had clean working trees. |
+| Visual-run server after task; separate `./scripts/check_bt_runtime.sh` probe | Glass task and `problem closed` were logged, then Kautham ROS process exited with code `-11` after `closeProblem`. The same lifecycle issue was observed in 8A visual runs. Restart server before another visual run. The BT XML parsed and BehaviorTree.CPP 4.11 rebuilt, but the standalone ROS CLI service preflight did **not** pass: separate attempts reported missing `OpenProblem` or `CloseProblem` despite the node running and a service-list probe showing both names. Treat this CLI discovery result as an unresolved preflight limitation; the actual BT and glass service clients had completed their tasks. |
+
+The complete seven-action Problem 2 Behavior Tree and a continuous can-to-glass scene handoff remain untested. The glass destination path was not part of the 60-trial benchmark. A physically secure grip and gravity-supported placement are outside the geometric Kautham result.
+
+## Problem 2 visualization consistency investigation — 2026-11-26
+
+| Actual check | Result |
+| --- | --- |
+| Source inspection: installed `kautham_ros.cpp` `srvCheckCollision` and `kautham_ros_viz.cpp` `updateRVIZ` | With visualization active, the collision service sets the queried robot configuration; the 20 Hz timer reads Kautham obstacle poses and publishes entity root transforms on `/tf_static`. The attach/detach callbacks have no separate RViz parent-frame update. |
+| Process and ROS graph inspection before fresh launch | 18 stale `robot_state_publisher` executables (three visual runs × six models) and three publishers for `/kthm/glass_1/robot_description` remained after Kautham server close. Each glass root TF uses `kthm_world -> kthm_glass_1_base`. |
+| `./scripts/run_kautham_ros_server.sh` with new stale-publisher cleanup | Signaled 36 old wrapper/executable processes, zero still present after 0.3 s; fresh visual session had six model publishers total and one publisher for the glass description topic. No university source was changed. |
+| `./scripts/run_glass_transfer.sh --stage pose-probe --visualize --trace-rviz` with object and gripper TF timestamps checked | Diagnostic robot state was set directly to the grasp for isolation, then glass was attached. `CheckCollision` at a future retreat state moved the actual Kautham glass pose by 0.828936 m; fresh RViz glass root TF matched the query pose. Once both TF frames were fresh, RViz gripper-relative drift was only 0.00000045 m / 0.00000054 rad. Restoring prior robot controls returned the glass to its initial pose within displayed precision. Not a task execution. Raw `docs/evidence/kautham/milestone8c/glass_collision_query_tf_probe.txt`. |
+| Repeated pose probe with world orientation logged | The queried glass orientation was 0.774436 rad (44.4°) from upright and returned to nearly upright after restoration. This is a temporary queried pose; this run did not show a full 90° horizontal orientation. Raw `docs/evidence/kautham/milestone8c/glass_query_orientation_probe.txt`. Startup gripper TF was unavailable at the query sample, so this run is used for world orientation only; the prior synchronized probe supplies the gripper-relative result. |
+| Visual glass full-run attempt before planner-state restoration | Three retreat-planning attempts failed. The installed planner left Kautham at a sampled attached-glass pose `(1.487626,-0.153891,0.998592)` m before cleanup. No task success was claimed. Raw `docs/evidence/kautham/milestone8c/glass_planner_failure_before_restore.txt`. |
+| `./scripts/run_glass_transfer.sh --stage full --visualize --trace-rviz --delay 0.005` after planner-state restoration | **GLASS TRANSFER PASS**: 160 approach, 4 lift, 143 loaded retreat, 771 loaded base, 251 attached placement, 224 postrelease retreat states; every saved waypoint collision free. Maximum attached local drift `0.000000912` m / `0.000000959` rad. Placement needed bounded pre-motion plans at Range 0.10/30 s, 0.05/60 s, then succeeded at 0.10/90 s. Final detached glass `(0.750000060,1.199999571,0.903999448)` m, upright and stable after retreat. At the storage-arm control switch Kautham/RViz glass pose was unchanged. A placement-goal collision query moved both by 0.787690 m to the future target and restoring arm-home moved both back before path replay. Raw `docs/evidence/kautham/milestone8c/glass_full_visual_after_restore.txt` and matching waypoint CSVs under `milestone8b/`. |
+| `./scripts/run_bt_problem1.sh` after the visualization changes | **BT RESULT: SUCCESS**, independent `VerifyGoal: PASS`; actual can Pick, loaded Move, Place and final retreat still passed. The TF diagnostic and glass state restoration did not change this BT's motion or goal checks. New BT trace `KitchenSortingProblem1_20261126T215004Z_27284.bt.txt`, matching stage log and its linked waypoint CSVs are under `docs/evidence/behavior_trees/milestone6b/` and `docs/evidence/kautham/milestone6b/`. |
+| `python3 scripts/validate_project.py`; `python3 scripts/check_sorting_containers.py`; `python3 -m unittest discover -s tests -q`; three saved PDDL plan replays; syntax and `git diff --check` | Static project and scene checks PASS, nine unit tests PASS, PDDL plans replay-valid with 3/7/5 actions, syntax and formatting PASS. |
+| `git -C ../kautham_demos status --short`; `git -C ../ros_tamp_dependency_ws/src/task_and_motion_planning2 status --short` | Both university/source dependency working trees remained clean; the correction is in this project's launcher and glass runner only. |
+
+The query-state preview produced by the university wrapper remains a visualization limitation; Milestone 9A owns arm trajectory smoothing. At the end of the preceding visual-consistency milestone the full seven-action Problem 2 BT was still pending.
+
+## Milestone 8C continuous multi-object sorting — 2026-11-27
+
+| Command | Observed result |
+| --- | --- |
+| `./scripts/run_kautham_ros_server.sh`; `./scripts/run_bt_problem1.sh` | Problem 1 regression returned `BT RESULT: SUCCESS` and `VerifyGoal: PASS`. Trace and stage log under `docs/evidence/behavior_trees/milestone1/`; subsequent wrapper runs use the corrected `milestone6b/` location. |
+| `./scripts/run_bt_problem2.sh --visualize --delay 0.02` | First continuous Problem 2 run returned `BT RESULT: SUCCESS`. All seven saved PDDL actions passed in order with one `OpenProblem`, one client, actual 73-state empty-hand return, and no object seeding. Can `(1.470000267,-0.579999924,0.909999669)` m; glass `(0.750000060,1.199999571,0.903999448)` m; both detached and upright at independent final queries. Glass placement solved on Range 0.10/30 s first attempt; 0.05/60 s fallback was unused. Trace and stage log: `docs/evidence/behavior_trees/milestone8c/KitchenSortingProblem2_20261127T105845Z_32907.*`. |
+| Second `./scripts/run_bt_problem2.sh --visualize --delay 0.02` | `BT RESULT: SUCCESS`; actual empty return replayed 91 states. Glass placement first Range 0.10/30 s query failed, then Range 0.05/60 s solved after state restoration. Both independent final queries returned the same detached object poses. Trace and stage log: `docs/evidence/behavior_trees/milestone8c/KitchenSortingProblem2_20261127T110307Z_33683.*`. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'`; Python compile and `git diff --check` | Nine tests, syntax and whitespace checks passed. |
+
+The Kautham ROS process exited with code `-11` after `CloseProblem` following BT success, consistent with prior visual runs. This remains an upstream shutdown issue, not a failed action.
+
+## Milestone 9A.1 motion quality — 2026-11-27
+
+| Command | Observed result |
+| --- | --- |
+| `./scripts/run_bt_problem1.sh --tree TestPick --visualize --delay 0.02` before and after replay change | Both BT `SUCCESS`. Baseline attached retreat: 125 states, max normalized joint step `0.031493`, median/max move interval `0.0321/0.0590 s`, replay `4.098 s`. Improved path: 132 planner states interpolated to 275 collision-checked states, max step `0.032453` to `0.011879`, median/max interval `0.0588/0.0720 s`, replay `16.171 s`. Trace/stage logs `TestPick_20261127T161829Z_38623.*` and `TestPick_20261127T162136Z_39223.*`. |
+| First `./scripts/run_bt_problem2.sh --visualize --delay 0.02` | BT `FAILURE` at glass `PlanPlace` after four bounded pre-motion queries failed. Can transfer, empty return, glass pick and loaded move passed; no glass placement or final goal was claimed. Trace/stage logs `KitchenSortingProblem2_20261127T162251Z_39715.*`. |
+| Fresh second `./scripts/run_bt_problem2.sh --visualize --delay 0.02` | BT `SUCCESS` after seven actions and independent final checks: detached can `(1.470000267,-0.579999924,0.909999669)` m, detached glass `(0.750000060,1.199999571,0.903999448)` m. Glass attached placement replayed 547 validated states from 244 planner states; max normalized joint step `0.042890` to `0.011998`, attached drift at most `0.000001 m / 0.000001 rad`. Several collision-rejected interpolation candidates fell back to original paths. Trace/stage logs `KitchenSortingProblem2_20261127T163017Z_40759.*`. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'`, Python compile, `git diff --check` | Nine existing tests, syntax and whitespace checks passed. |
+
+## Milestone 9A.2 runtime reliability — 2026-11-27
+
+| Command | Observed result |
+| --- | --- |
+| `./scripts/run_glass_transfer.sh --stage full --playback fast` | `GLASS TRANSFER PASS`; attached placement solved at Range 0.10/30 s on first query, replayed 221 checked states with rigid error at most 0.000001 m/rad, and ended detached at `(0.750000060,1.199999571,0.903999448)` m. Evidence `docs/evidence/behavior_trees/milestone9a2/glass_targeted_fast.txt`. |
+| `./scripts/run_bt_problem1.sh --playback fast` | `BT RESULT: SUCCESS`, `VerifyGoal: PASS`. Trace/stage logs `docs/evidence/behavior_trees/milestone6b/KitchenSortingProblem1_20261127T170002Z_43790.*`. |
+| `./scripts/run_bt_problem2.sh --playback fast` | `BT RESULT: SUCCESS`, all seven actions in one scene, actual 79-state empty return, glass placement first Range 0.10/30 s query solved. Independent final can `(1.470000267,-0.579999924,0.909999669)` m and glass `(0.750000060,1.199999571,0.903999448)` m, both detached. Trace/stage logs `docs/evidence/behavior_trees/milestone8c/KitchenSortingProblem2_20261127T170043Z_44067.*`. |
+| `./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback smooth` | `BT RESULT: SUCCESS`, all seven actions in one scene, actual 99-state empty return, first glass placement query solved. Collision preflight rejected interpolation at attached glass placement state 296/558; original 248-state valid path replayed. Independent final can/glass poses and detached states matched fast run. Trace/stage logs `docs/evidence/behavior_trees/milestone8c/KitchenSortingProblem2_20261127T170240Z_44496.*`. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'`; Python compile; shell syntax; `git diff --check` | Nine existing tests, syntax, and whitespace checks passed. |
+
+Earlier visual Problem 2 placement failures had collision-free checked endpoints and unsolved planner responses on both 0.10/30 s and 0.05/60 s queries in each of two BT rounds. Recovery now bounds the BT to these two queries plus one 0.10/90 s query, with state and rigid-grasp verification before retry. The new 90 s fallback was not needed in these runs; the results do not quantify reliability. The visual Kautham server exited `-11` after `closeProblem` following the successful smooth BT; nonvisual close cycles did not crash in this session. Shutdown timer interaction is a source-based inference, without a stack trace. Restart the server before another visual run. The supported `CheckCollision` service has no query-only visualization option, so transient query previews remain.
+
+## Milestone 8D sorting-specific actions — 2026-12-19
+
+| Check | Observed result |
+| --- | --- |
+| Fast Downward 26.6 `astar(lmcut())` and independent `validate_pddl_plan.py` | All three saved plans solved and replayed to goal in 4, 9 and 6 actions. Problem 3 was a symbolic test. |
+| `./scripts/run_bt_problem1.sh --tree TestInvalidAssignment` | Expected BT FAILURE at classification, `invalid sorting assignment: cokecan_1 -> glass_storage`. No pick executed. An initial development attempt stopped at startup because the goal parser assumed a conjunction. The corrected parser handled both goal forms. Trace `docs/evidence/behavior_trees/milestone6b/TestInvalidAssignment_20261219T112928Z_13136.*`. |
+| `./scripts/run_bt_problem1.sh --playback smooth` | BT SUCCESS, `VerifyGoal: PASS`, all four saved actions. Can verified upright and detached at the recycling target. Trace `docs/evidence/behavior_trees/milestone6b/KitchenSortingProblem1_20261219T112944Z_13344.*`. |
+| `./scripts/run_bt_problem2.sh --playback smooth` | BT SUCCESS, `VerifyGoal: PASS`, all nine actions in one scene with a 99-state actual empty return. Detached can `(1.470000267,-0.579999924,0.909999669)` m and detached glass `(0.750000060,1.199999571,0.903999448)` m. Glass placement planned on the first Range 0.10/30 s attempt. Collision-rejected glass interpolation candidates fell back to the original paths, including 273 checked attached placement states with maximum rigid drift 0.000001 m/rad. Trace `docs/evidence/behavior_trees/milestone8c/KitchenSortingProblem2_20261219T113014Z_13624.*`. |
+| OWL regeneration and `validate_ontology.py --reason --negative-test` | All four files consistent. HermiT preserved the expected recycling and glass storage inferences and detected both temporary contradictions. Evidence `docs/evidence/ontology/milestone8d_reasoning_20261219.txt`. |
+| Unit, syntax and whitespace checks | 10 unit tests passed, including rejection of an empty return while loaded. Python compile, shell syntax and `git diff --check` passed. |
+
+The live tests used smooth interpolation with RViz disabled. Classification uses preverified semantic facts and the active problem's permissions. The sorting state advances on measured results, with no online perception or reasoner.
+
+## Final runtime reliability — 2026-12-19
+
+Runtime under test was the sorting implementation at `b21e51a`, including `e47ab56`. BT elapsed time is the first-to-last trace timestamp and includes planning and navigation. Arm replay time sums the logged arm replay intervals and excludes base replay and planning. Launcher times also include preflight and teardown.
+
+| Test | Result | BT elapsed / arm replay / launcher | Kautham shutdown |
+| --- | --- | --- | --- |
+| Problem 2, `--visualize --delay 0.02 --playback smooth` | SUCCESS, 9/9 actions and VerifyGoal. 95-state empty return. | 413.716 / 186.628 / 430.065 s | Close returned, then process exited `-11`. |
+| Problem 2, `--visualize --delay 0.02 --playback fast`, after server restart | SUCCESS, 9/9 actions and VerifyGoal. 93-state empty return. | 182.378 / 61.796 / 196.588 s | Close returned, then process exited `-11`. |
+| Problem 1, `--playback smooth` | SUCCESS, 4/4 actions and VerifyGoal. | 46.981 / 19.890 / 68.168 s | Closed. Server stayed up. |
+| Problem 1, `--tree TestInvalidAssignment` | Expected FAILURE at can-to-glass classification, before pickup. | 1.605 / 0.000 / 18.783 s | Closed. Server stayed up. |
+| `python3 -m unittest discover -s tests -p 'test_*.py'` | 10/10 passed. | — | — |
+
+Each Problem 2 run opened one scene and independently verified a detached, upright can at `(1.470000267, -0.579999924, 0.909999669)` m and glass at `(0.750000060, 1.199999571, 0.903999448)` m. Glass placement solved on the first Range 0.10/30 s query in both runs. Attached placement replayed 568 states in 33.205 s (smooth) and 236 states in 6.815 s (fast), both with maximum local error at most 0.000001 m/rad at log precision. Two glass pickup approach queries failed in the smooth run. The third succeeded within the existing approach retry budget. Smooth interpolation for the postrelease glass retreat was rejected on collision and the original checked path ran. The paths and planner times varied between runs.
+
+The visual-only shutdown failure reproduced on both a reused server and a fresh server. Source inspection identified the RViz scene timer reading obstacle data after the close handler closes the scene, without confirming a stack trace. The supported ROS calls cannot independently stop that timer or suppress collision-query previews. Use a fresh server for each visual execution. The planner, replay, and sorting code remain as validated. [Selected BT and server output](evidence/behavior_trees/milestone9a2/final_sorting_runtime_20261219.txt).
+
+## Milestone 9B.1 final repository cleanup — 2026-12-19
+
+A verified full Git bundle preceded the cleanup. The sibling backup also holds the archived files and their SHA-256 manifest, the previous README, and the fresh-clone run logs. The cleanup removed three unreferenced byte-identical logs, the unused oversized can primitive and 15 empty placeholders from populated directories. Referenced duplicates and diagnostics needed to reproduce historical experiments were kept. All 35 Markdown paths, the required directory layout, the benchmark results and figures, the screenshots and source attribution were preserved. The archive includes 52 identified outputs from earlier agent runs. The other 52 untracked files remained in the original working tree.
+
+A fresh local clone of the baseline received the staged cleanup and built the BT adapter using the documented external ROS workspace. The initial tray check found an outdated location list after the glass pickup station was introduced. The checker now reads the existing location contract. Its physical dimensions and clearance checks are unchanged.
+
+| Fresh-clone check | Result |
+| --- | --- |
+| Static validator and model/configuration audit | PASS for the active setup. Resolved 18 robot references, 60 obstacle references, 18 control files, 16 benchmark problem links, two BT includes and 31 distinct mesh paths in the expanded default Tiago. Two optional upstream sensor DAE textures were already absent before cleanup and are unused by the default robot. |
+| Tray geometry, shell syntax and unit tests | Tray geometry PASS after the checker correction. Shell syntax PASS. All 10 unit tests passed. |
+| Saved PDDL replay and OWL reasoning | Plans of 4, 9 and 6 actions reached their symbolic goals. HermiT preserved the expected candidate inferences, and both intentional contradictions remained detectable. |
+| `./scripts/run_bt_problem1.sh --playback fast` | BT SUCCESS and final sorting goal PASS. |
+| `./scripts/run_bt_problem2.sh --playback fast` | Continuous BT SUCCESS, nine actions and a 132-state empty return. The 0.10/30 s and 0.05/60 s glass placement attempts failed; the existing 0.10/90 s attempt succeeded. All 1,805 attached placement states replayed with at most 0.000001 m/rad local error at log precision. Final goal verification found the can at `(1.470000267, -0.579999924, 0.909999669)` m and the glass at `(0.750000060, 1.199999571, 0.903999448)` m, both upright and detached. |
+| `./scripts/run_bt_problem1.sh --tree TestInvalidAssignment` | Expected BT FAILURE before pickup. The classification node rejected `cokecan_1 -> glass_storage`. |
+
+The headless scene closed after each live test. The external runtime dependencies were reused from the documented workspace. No benchmarking campaign or visual shutdown investigation was rerun.

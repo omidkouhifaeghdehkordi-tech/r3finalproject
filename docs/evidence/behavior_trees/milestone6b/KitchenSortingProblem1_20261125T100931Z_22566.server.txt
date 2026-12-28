@@ -1,0 +1,126 @@
+BT stage server ready: /tmp/rob3_bt_c4OULC/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+BT initial pickup configuration: endpoint set
+BT initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage InitializeScenario: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage CheckPick: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+can-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+planner parameter: _Simplify Solution=0
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved; 4 actual path states
+attached lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+attached lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS attached lift: 4 planner states; max local error 0.000000 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_lift_20261125T100933Z_22697.csv
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved; 127 actual path states
+attached arm retreat: replay 1/127; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 101/127; local error 0.000000 m / 0.000001 rad
+attached arm retreat: replay 127/127; local error 0.000000 m / 0.000001 rad
+PASS attached arm retreat: 127 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_arm_retreat_20261125T100935Z_22697.csv
+after arm retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+BT stage PickObject: PASS; phase=picked
+BT stage CheckMove: PASS; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=0.1
+planner parameter: _Simplify Solution=0
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded mobile route: solved
+loaded mobile route: 76 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded path preflight PASS: 76 states, attempt 1/3
+loaded replay 1/76; can error 0.00000 m
+loaded replay 76/76; can error 0.00000 m
+PASS MOVE replay: 76 real planner states; max can/base error 0.000000 m / 0.000001 rad; max can/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/loaded_path_20261125T100949Z_22697.csv
+after loaded replay: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+BT stage MoveToStation: PASS; phase=moved
+BT stage CheckPlace: PASS; phase=moved
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+planner parameter: Range=0.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+place arm home: collisionfree=True; Collision free
+place arm goal: collisionfree=True; Collision free
+restore place home: endpoint set
+PLACE planned 746 states before any placement movement
+BT stage PlanPlace: PASS; phase=moved
+attached placement approach: replay 1/746; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 101/746; local error 0.000001 m / 0.000001 rad
+BT request failed: RCLError: failed to check service availability: rcl node's context is invalid, at ./src/rcl/node.c:404
+----------------------------------------
+Exception occurred during processing of request from
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.12/socketserver.py", line 761, in __init__
+    self.handle()
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/bt_stage_server.py", line 155, in handle
+    self.wfile.write(response.encode("utf-8"))
+  File "/usr/lib/python3.12/socketserver.py", line 840, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+Traceback (most recent call last):
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 132, in close
+    response = self.call("DetachObstacle", DetachObstacle,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 52, in call
+    self.clients[name] = self.node.create_client(typ, "/kautham_node/" + name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1687, in create_client
+    client_impl = _rclpy.Client(
+                  ^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to create client: rcl node's context is invalid, at ./src/rcl/node.c:404
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 141, in close
+    self.call("CloseProblem", CloseProblem, CloseProblem.Request())
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 52, in call
+    self.clients[name] = self.node.create_client(typ, "/kautham_node/" + name)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1687, in create_client
+    client_impl = _rclpy.Client(
+                  ^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to create client: rcl node's context is invalid, at ./src/rcl/node.c:404
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/bt_stage_server.py", line 168, in <module>
+    main()
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/bt_stage_server.py", line 164, in main
+    session.close()
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/bt_stage_server.py", line 48, in close
+    self.client.close()
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 147, in close
+    rclpy.shutdown()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+    context.shutdown()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333

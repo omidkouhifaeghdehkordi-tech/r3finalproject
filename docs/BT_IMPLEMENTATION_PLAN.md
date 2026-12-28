@@ -1,0 +1,15 @@
+# Behavior Tree implementation plan (Milestone 6A preparation)
+
+**Historical plan.** Milestone 6B implemented and executed Problem 1 in [BT architecture](BT_ARCHITECTURE.md) and [BT execution test](BT_EXECUTION_TEST.md). The earlier blocked assessment below is retained as the 6A design record.
+
+No BT XML or course action node is implemented yet. Problem 1's saved PDDL plan orders `pick(tiago,cokecan_1,pickup_area)`, `move(tiago,pickup_area,recycling_area)`, then `place(tiago,cokecan_1,recycling_area)`. The prospective BT must execute these actions in order and check their postconditions, using course `ktmpb` action IDs only after inspecting the built runtime. The current can/gripper transform blocker prevents calling these actions verified.
+
+| Action module | Inputs, required mode and initial state | Service operations and planner | Required success/failure check |
+| --- | --- | --- | --- |
+| Pick | Object ID, pickup station, robot/link IDs; west source 9-control mode; empty hand, can at pickup | Collision check and set approach, small finger diagnostic, reopen, `AttachObstacle2RobotLink`, arm `SetQueryByControlName`/`Solve`/`GetPath` and path execution. Start from RRTConnect Range 0.1, benchmarked only for static can approach. | Attachment response, can pose unchanged on attach, can/gripper 6D transform within 5 mm and .02 rad through retreat, collision-free path. **Currently blocked at retreat.** |
+| Move | Source/destination stations, held object; mobile 3-control mode; safe carry posture | `SetRobControlsNoQuery`, loaded route `SetQueryByControlName`/`Solve`/`GetPath(false)`, replay actual path states | Every state collision free, base reaches target within 3 mm, held object stays within 5 mm/.02 rad of gripper frame. RRTConnect Range 0.1 is from the empty-hand benchmark, not a loaded benchmark. |
+| Place | Object ID, target `(1.170,-.400,.910)`; recycling 9-control mode; robot at station holding can | Open finger 1.0, arm plan with RRTConnect Range 0.1 and 30 s limit, execute path, `DetachObstacle`, verify world pose, plan/execute arm retreat | Can within 3 mm of target, under 1 mm movement on detach/retreat, collision-free postrelease path; visually confirm support. One 30 s service-level solve succeeded, but strict end-to-end validation is pending. |
+
+Separate reusable ROS client and planner operations from the three action modules. Pass object/station names as parameters and resolve them through an explicit geometry map; reject unknown mappings. A task-level sequence should consume the saved PDDL plan and update symbolic facts **only after** each physical postcondition passes. Failure from any service, collision check, planner, pose check or path replay returns BT failure and stops the sequence. Do not add retry/recovery until the basic chain is verified. Use the current runner as a diagnostic prototype, not as a BT node.
+
+Next step: resolve the measured retreat transform discrepancy, inspect the course `ktmpb` registered node interfaces, then implement and execute Pick as the first modular SubTree. Retest Move and Place with the same strict geometry checks before chaining the PDDL plan.

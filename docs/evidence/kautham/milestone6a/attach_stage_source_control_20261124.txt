@@ -1,0 +1,9 @@
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=False; Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+problem closed
+FAIL: small finger closure diagnostic is in collision

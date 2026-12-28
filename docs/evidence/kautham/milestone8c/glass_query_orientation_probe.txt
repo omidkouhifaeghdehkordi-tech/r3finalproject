@@ -1,0 +1,24 @@
+[37;1m2026-11-26 22:52:56.550 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7002: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[37;1m2026-11-26 22:52:56.550 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7003: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+initial glass: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+RViz glass scene loaded through Kautham service
+TF_COMPARE initial scene: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) world_quaternion_xyzw=(0.0, 0.0, 0.0, 1.0) upright_tilt_rad=0.00000000 tf_stamp_ns=1795729980780410900 position_error=0.00000000m rotation_error=0.00000000rad
+diagnostic grasp robot state: endpoint set
+diagnostic partial finger closure: endpoint set
+glass_1-to-gripper 6D reference captured at attachment
+TF_COMPARE diagnostic attached grasp: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) RVizTF=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421) world_quaternion_xyzw=(0.0, 0.0, 0.0, 1.0) upright_tilt_rad=0.00000000 tf_stamp_ns=1795729982324224395 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE diagnostic attached grasp: gripper TF stale or unavailable (gripper_stamp_ns=-1, sample_start_ns=1795729980862006638)
+diagnostic future retreat query: collisionfree=True; Collision free
+TF_COMPARE diagnostic after collision query: parent=kthm_world child=kthm_glass_1_base Kautham=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) RVizTF=(0.6722713112831116, 0.2687503695487976, 0.3747716546058655) world_quaternion_xyzw=(0.22574779318121735, -0.30270466110348454, 0.6352002600109572, 0.6737421255213653) upright_tilt_rad=0.77443588 tf_stamp_ns=1795729983824395648 position_error=0.00000000m rotation_error=0.00000003rad
+TF_RELATIVE diagnostic after collision query: gripper TF stale or unavailable (gripper_stamp_ns=-1, sample_start_ns=1795729982388478655)
+restore diagnostic grasp: endpoint set
+TF_COMPARE diagnostic restored grasp: parent=kthm_world child=kthm_glass_1_base Kautham=(1.2999999523162842, 0.3999999761581421, 0.8999997973442078) RVizTF=(1.2999999523162842, 0.3999999761581421, 0.8999997973442078) world_quaternion_xyzw=(-1.4901159417490828e-08, -2.980231883498166e-08, -3.7252898543727067e-09, 0.9999999999999994) upright_tilt_rad=0.00000007 tf_stamp_ns=1795729985090605526 position_error=0.00000000m rotation_error=0.00000000rad
+TF_RELATIVE diagnostic restored grasp: gripper_parent=kthm_world gripper_stamp_ns=1795729985133513289 relative_translation_error=0.00000018m relative_rotation_error=0.00000007rad
+POSE_PROBE query displacement=0.828936m; restoration error=0.000000m. The robot was set directly to a grasp state for this diagnostic only; this is not a task-execution result.
+glass_1 detached
+after detach: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.8999997973442078)
+problem closed

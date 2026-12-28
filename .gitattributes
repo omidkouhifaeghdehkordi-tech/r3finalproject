@@ -1,0 +1,17 @@
+*.dae binary
+*.stl binary
+*.iv binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.db binary
+*.xml text eol=lf
+*.xacro text eol=lf
+*.pddl text eol=lf
+docs/evidence/kautham/milestone3_single_query_console.txt -whitespace
+
+benchmarking/raw/*.log -whitespace
+benchmarking/raw/*.txt -whitespace
+benchmarking/raw/*.console -whitespace
+scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_recycling.cntr -whitespace

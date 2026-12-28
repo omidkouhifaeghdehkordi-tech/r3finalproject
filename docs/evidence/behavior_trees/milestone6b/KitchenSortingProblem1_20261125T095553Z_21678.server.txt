@@ -1,0 +1,102 @@
+BT stage server ready: /tmp/rob3_bt_1xfqaf/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+BT initial pickup configuration: endpoint set
+BT initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage InitializeScenario: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage CheckPick: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+can-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+planner parameter: _Simplify Solution=0
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved; 4 actual path states
+attached lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+attached lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS attached lift: 4 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_lift_20261125T095555Z_21812.csv
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved; 137 actual path states
+attached arm retreat: replay 1/137; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 101/137; local error 0.000000 m / 0.000001 rad
+attached arm retreat: replay 137/137; local error 0.000000 m / 0.000001 rad
+PASS attached arm retreat: 137 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_arm_retreat_20261125T095558Z_21812.csv
+after arm retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+BT stage PickObject: PASS; phase=picked
+BT stage CheckMove: PASS; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=0.1
+planner parameter: _Simplify Solution=0
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded mobile route: solved
+loaded mobile route: 73 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded path preflight PASS: 73 states, attempt 1/3
+loaded replay 1/73; can error 0.00000 m
+loaded replay 73/73; can error 0.00000 m
+PASS MOVE replay: 73 real planner states; max can/base error 0.000000 m / 0.000001 rad; max can/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/loaded_path_20261125T095613Z_21812.csv
+after loaded replay: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+BT stage MoveToStation: PASS; phase=moved
+BT stage CheckPlace: PASS; phase=moved
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+planner parameter: Range=0.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+place arm home: collisionfree=True; Collision free
+place arm goal: collisionfree=True; Collision free
+restore place home: endpoint set
+PLACE planned 1534 states before any placement movement
+BT stage PlanPlace: PASS; phase=moved
+attached placement approach: replay 1/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 101/1534; local error 0.000000 m / 0.000001 rad
+attached placement approach: replay 201/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 301/1534; local error 0.000001 m / 0.000000 rad
+attached placement approach: replay 401/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 501/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 601/1534; local error 0.000001 m / 0.000001 rad
+attached placement approach: replay 701/1534; local error 0.000001 m / 0.000000 rad
+attached placement approach: replay 801/1534; local error 0.000001 m / 0.000001 rad
+attached placement approach: replay 901/1534; local error 0.000001 m / 0.000001 rad
+attached placement approach: replay 1001/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 1101/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 1201/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 1301/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 1401/1534; local error 0.000001 m / 0.000000 rad
+attached placement approach: replay 1501/1534; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 1534/1534; local error 0.000000 m / 0.000001 rad
+PASS attached placement approach: 1534 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_placement_approach_20261125T095640Z_21812.csv
+can before detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+can placement quaternion=(-1.6391270207805215e-07, 1.0617072376817408e-07, 0.7071066498756474, 0.7071069124973963); upright tilt=0.000000 rad
+can after detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+released-can retreat goal: collisionfree=True; Collision free
+restore placement after retreat check: endpoint set
+release retreat attempt 1/2: solved=True
+post-release arm retreat: replay 1/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 101/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 201/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 301/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 401/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 501/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 601/697; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 697/697; local error 0.000000 m / 0.000000 rad
+PASS post-release arm retreat: 697 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/post-release_arm_retreat_20261125T095939Z_21812.csv
+final can after arm retreat: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+PASS PLACE: can at recycling target, detached, arm retreated
+BT stage PlaceObject: PASS; phase=placed
+BT verified final can: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+BT stage VerifyGoal: PASS; phase=done
+problem closed

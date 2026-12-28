@@ -1,0 +1,13 @@
+Static checks: PASS (0 issues)
+Package available: kautham_ros
+Package available: kautham_ros_interfaces
+Service available: /kautham_node/OpenProblem
+Service available: /kautham_node/CloseProblem
+Service available: /kautham_node/Solve
+Service available: /kautham_node/GetPath
+Service available: /kautham_node/SetRobotsConfig
+Service available: /kautham_node/CheckCollision
+Service available: /kautham_node/GetObstaclePos
+Service available: /kautham_node/SetObstaclePos
+Service available: /kautham_node/AttachObstacle2RobotLink
+Service available: /kautham_node/DetachObstacle

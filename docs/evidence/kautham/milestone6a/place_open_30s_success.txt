@@ -1,0 +1,38 @@
+pickup open: collisionfree=True; Collision free
+pickup open: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+lift: collisionfree=True; Collision free
+restore pickup: endpoint set
+lift: solved
+lift: endpoint set
+retreat: collisionfree=True; Collision free
+restore lift: endpoint set
+retreat: solved
+retreat: endpoint set
+after retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+control mode: controls/tiago_only_mobile.cntr
+base start: collisionfree=True; Collision free
+base goal: collisionfree=True; Collision free
+restore start: endpoint set
+loaded base: solved
+loaded base: 764 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+base goal: endpoint set
+after base: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+place home: collisionfree=True; Collision free
+place goal: collisionfree=True; Collision free
+restore home: endpoint set
+planner parameter Range 0.1 True
+planner parameter _Max Planning Time 30 True
+place approach: solved
+place goal: endpoint set
+before detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+after detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+postrelease retreat goal: collisionfree=True; Collision free
+restore place: endpoint set
+postrelease retreat: solved
+postrelease retreat: endpoint set
+after arm retreat: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+PASS candidate place and retreat
+problem closed

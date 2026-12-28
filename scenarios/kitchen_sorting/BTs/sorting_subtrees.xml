@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="PickForSortingTask">
+    <Sequence>
+      <CheckPick robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+      <PickForSorting robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="TransportObjectTask">
+    <Sequence>
+      <CheckTransport robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+      <TransportObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="PrepareSortingPlacement">
+    <Sequence>
+      <CheckPlace robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      <RetryUntilSuccessful num_attempts="2">
+        <PlanPlace robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </RetryUntilSuccessful>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="RecycleCanTask">
+    <Sequence>
+      <SubTree ID="PrepareSortingPlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      <RecycleCan robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+    </Sequence>
+  </BehaviorTree>
+  <BehaviorTree ID="StoreGlassTask">
+    <Sequence>
+      <SubTree ID="PrepareSortingPlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      <StoreGlass robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

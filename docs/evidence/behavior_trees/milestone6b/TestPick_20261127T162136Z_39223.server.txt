@@ -1,0 +1,50 @@
+BT stage server ready: /tmp/rob3_bt_UtPelt/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+BT initial pickup configuration: endpoint set
+BT initial can: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage InitializeScenario: PASS; phase=ready
+BT pickup precondition: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage CheckPick: PASS; phase=ready
+BT pickup precondition: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+initial can: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+planner parameter: _Simplify Solution=0
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved; 4 actual path states
+MOTION PLANNER attached lift: 4 arm states; normalized joint step median=0.018775 max=0.018814 sum=0.037627
+MOTION SPACING attached lift: 4 planner states -> 6 validated replay states; max normalized joint step .012
+MOTION REPLAY attached lift: 6 states; normalized joint step median=0.009388 max=0.009407 sum=0.037627
+attached lift: replay 1/6; local error 0.000000 m / 0.000000 rad
+attached lift: replay 6/6; local error 0.000000 m / 0.000000 rad
+PASS attached lift: 6 validated replay states; max local error 0.000000 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_lift_20261127T162139Z_39392.csv
+MOTION TIMING attached lift: elapsed=0.295s move interval median=0.0562s max=0.0596s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved; 132 actual path states
+MOTION PLANNER attached arm retreat: 132 arm states; normalized joint step median=0.017792 max=0.032453 sum=2.480243
+MOTION SPACING attached arm retreat: 132 planner states -> 275 validated replay states; max normalized joint step .012
+MOTION REPLAY attached arm retreat: 275 states; normalized joint step median=0.008670 max=0.011879 sum=2.480243
+attached arm retreat: replay 1/275; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 101/275; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 201/275; local error 0.000000 m / 0.000001 rad
+attached arm retreat: replay 275/275; local error 0.000000 m / 0.000001 rad
+PASS attached arm retreat: 275 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_arm_retreat_20261127T162143Z_39392.csv
+MOTION TIMING attached arm retreat: elapsed=16.171s move interval median=0.0588s max=0.0720s
+after arm retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+BT stage PickObject: PASS; phase=picked
+cokecan_1 detached
+after detach: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+problem closed

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="KitchenSortingProblem2">
+  <include path="sorting_subtrees.xml"/>
+  <BehaviorTree ID="KitchenSortingProblem2">
+    <Sequence>
+      <InitializeScenario/>
+      <ClassifyForSorting robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
+      <ReturnEmpty robot="tiago" source="recycling_area" destination="glass_pickup_area"/>
+      <ClassifyForSorting robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
+      <VerifyGoal/>
+    </Sequence>
+  </BehaviorTree>
+</root>

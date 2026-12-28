@@ -1,0 +1,36 @@
+pickup open: collisionfree=True; Collision free
+pickup open: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+lift: collisionfree=True; Collision free
+restore pickup: endpoint set
+lift: solved
+lift: endpoint set
+retreat: collisionfree=True; Collision free
+restore lift: endpoint set
+retreat: solved
+retreat: endpoint set
+after retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+control mode: controls/tiago_only_mobile.cntr
+base start: collisionfree=True; Collision free
+base goal: collisionfree=True; Collision free
+restore start: endpoint set
+loaded base: solved
+loaded base: 765 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+base goal: endpoint set
+after base: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+place home: collisionfree=True; Collision free
+place goal: collisionfree=True; Collision free
+restore home: endpoint set
+can detached
+after detach: can position=(0.8258202075958252, -0.737826406955719, 0.08895744383335114)
+problem closed
+Traceback (most recent call last):
+  File "/tmp/rob3_m6a_place_open_probe.py", line 30, in <module>
+    c.plan(ARM_NAMES,home,place,'place approach',get_path=False)
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 86, in plan
+    require(response.is_solved, label + " planner failed")
+  File "/home/costin/rob3_ws/robotics-iii-final-work/scripts/test_can1_attachment.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: place approach planner failed

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="glass_storage_tray">
+  <material name="glass_storage_tray_color">
+    <color rgba="0.05 0.35 0.90 1" />
+  </material>
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.160 0.001" />
+      </geometry>
+      <material name="glass_storage_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.160 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rim_west">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.154 0.012" />
+      </geometry>
+      <material name="glass_storage_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.154 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_west_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_west" />
+    <origin xyz="-0.0970 0.0000 0.0065" rpy="0 0 0" />
+  </joint>
+  <link name="rim_east">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.154 0.012" />
+      </geometry>
+      <material name="glass_storage_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.154 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_east_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_east" />
+    <origin xyz="0.0970 0.0000 0.0065" rpy="0 0 0" />
+  </joint>
+  <link name="rim_south">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.006 0.012" />
+      </geometry>
+      <material name="glass_storage_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.006 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_south_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_south" />
+    <origin xyz="0.0000 -0.0770 0.0065" rpy="0 0 0" />
+  </joint>
+  <link name="rim_north">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.006 0.012" />
+      </geometry>
+      <material name="glass_storage_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200 0.006 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_north_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_north" />
+    <origin xyz="0.0000 0.0770 0.0065" rpy="0 0 0" />
+  </joint>
+</robot>

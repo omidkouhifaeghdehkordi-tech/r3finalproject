@@ -1,0 +1,70 @@
+pickup: endpoint set
+pickup: endpoint set
+attached: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+lift: endpoint set
+retreat: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+base goal: endpoint set
+at destination base: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+arm home: endpoint set
+HOME 0.5 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+home pose: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+restore home: endpoint set
+GOAL 0.5 0.5 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1699408292770386, -0.3987797796726227, 0.9102922677993774)
+restore home: endpoint set
+GOAL 0.5 0.55 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+restore home: endpoint set
+arm home: endpoint set
+HOME 0.75 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+home pose: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+restore home: endpoint set
+GOAL 0.75 0.5 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1699408292770386, -0.3987797796726227, 0.9102922677993774)
+restore home: endpoint set
+GOAL 0.75 0.55 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+restore home: endpoint set
+arm home: endpoint set
+HOME 0.9 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+home pose: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+restore home: endpoint set
+GOAL 0.9 0.5 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1699408292770386, -0.3987797796726227, 0.9102922677993774)
+restore home: endpoint set
+GOAL 0.9 0.55 True False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+goal check pose: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+restore home: endpoint set
+arm home: endpoint set
+HOME 1.0 True True Collision free
+home pose: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+restore home: endpoint set
+GOAL 1.0 0.5 True True Collision free
+goal check pose: can position=(1.1699408292770386, -0.3987797796726227, 0.9102922677993774)
+restore home: endpoint set
+GOAL 1.0 0.55 True True Collision free
+goal check pose: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+restore home: endpoint set
+can detached
+after detach: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+problem closed

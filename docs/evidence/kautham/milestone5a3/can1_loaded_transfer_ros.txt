@@ -1,0 +1,34 @@
+initial: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+grasp open: collisionfree=True; Collision free
+grasp open: endpoint set
+grasp partial: collisionfree=True; Collision free
+grasp partial: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+attached cokecan_1 to tiago/gripper_link
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+attached grasp: collisionfree=True; Collision free
+restore grasp after collision query: endpoint set
+5 mm lift goal: collisionfree=True; Collision free
+restore grasp after lift query: endpoint set
+attached lift: solved
+attached lift: endpoint set
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS: can followed 5 mm arm lift
+carry posture goal: collisionfree=True; Collision free
+restore lift after carry check: endpoint set
+attached arm retreat: solved
+attached arm retreat: endpoint set
+after arm retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+control mode: controls/tiago_only_mobile.cntr
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded base route: solved
+loaded base route: 765 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded base goal: endpoint set
+after base goal: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+PASS: loaded route solved and can followed base endpoint
+Placement is unverified: the carried can collides with a gripper finger at the recycling arm goal.
+can detached
+after detach: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+problem closed

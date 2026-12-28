@@ -1,0 +1,7 @@
+(return_empty tiago recycling_area pickup_area)
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_can tiago cokecan_1 recycling_area)
+(return_empty tiago recycling_area pickup_area)
+; cost = 6 (unit cost)

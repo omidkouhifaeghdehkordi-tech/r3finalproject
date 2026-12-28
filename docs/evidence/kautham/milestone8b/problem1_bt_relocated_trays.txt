@@ -1,0 +1,83 @@
+BT XML static structure: PASS; runtime registration checked at execution
+-- Found behaviortree_cpp: 4.11.0 (/opt/ros/jazzy/share/behaviortree_cpp/cmake)
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/costin/rob3_ws/robotics-iii-final-work/build/bt_runtime
+[100%] Built target rob3_bt_problem1
+Package available: kautham_ros
+Package available: kautham_ros_interfaces
+Service available: /kautham_node/OpenProblem
+Service available: /kautham_node/CloseProblem
+Service available: /kautham_node/Solve
+Service available: /kautham_node/GetPath
+Service available: /kautham_node/SetRobotsConfig
+Service available: /kautham_node/CheckCollision
+Service available: /kautham_node/GetObstaclePos
+Service available: /kautham_node/SetObstaclePos
+Service available: /kautham_node/AttachObstacle2RobotLink
+Service available: /kautham_node/DetachObstacle
+BehaviorTree.CPP runtime and Kautham services: available
+VALID: 3 applicable actions; goal and invariants satisfied
+[1795724765.293]: Problem1PDDLPlan          [36mIDLE[0m -> [33mRUNNING[0m
+[1795724765.293]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795724766.998]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724766.998]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795724766.998]: VerifiedPick              [36mIDLE[0m -> [33mRUNNING[0m
+[1795724766.998]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795724767.048]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724767.049]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795724771.211]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724771.211]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724771.211]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724771.211]: VerifiedPick              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724771.211]: VerifiedPick              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724771.211]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724771.211]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795724771.211]: VerifiedMove              [36mIDLE[0m -> [33mRUNNING[0m
+[1795724771.211]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	picked
+[1795724771.262]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724771.262]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: PASS	moved
+[1795724772.065]: MoveToStation             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724772.065]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724772.065]: MoveToStation             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724772.065]: VerifiedMove              [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724772.065]: VerifiedMove              [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724772.065]: MoveToStationTask         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724772.065]: PlaceObjectTask           [36mIDLE[0m -> [33mRUNNING[0m
+[1795724772.065]: VerifiedPlace             [36mIDLE[0m -> [33mRUNNING[0m
+[1795724772.065]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1795724772.115]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724772.115]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1795724772.115]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1795724774.021]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724774.021]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724774.021]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724774.021]: PlaceObject               [36mIDLE[0m -> [33mRUNNING[0m
+stage PlaceObject: PASS	placed
+[1795724779.439]: PlaceObject               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724779.439]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.439]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.439]: PlaceObject               [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.439]: VerifiedPlace             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724779.439]: VerifiedPlace             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.439]: PlaceObjectTask           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724779.439]: VerifyGoal                [36mIDLE[0m -> [33mRUNNING[0m
+stage VerifyGoal: PASS	done
+[1795724779.489]: VerifyGoal                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724779.489]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.489]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.489]: MoveToStationTask         [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.489]: PlaceObjectTask           [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.489]: VerifyGoal                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795724779.489]: Problem1PDDLPlan          [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795724779.489]: Problem1PDDLPlan          [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS
+BT trace: /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/behavior_trees/milestone6b/KitchenSortingProblem1_20261126T202604Z_17654.bt.txt
+Kautham stage log: /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/behavior_trees/milestone6b/KitchenSortingProblem1_20261126T202604Z_17654.server.txt

@@ -1,0 +1,8 @@
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+partial finger diagnostic: collisionfree=True; Collision free
+partial finger diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04455,0.04455) m
+problem closed
+FAIL: gripper joint values did not change

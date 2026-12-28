@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Benchmark Name="kitchen_sorting_arm_smoke">
+    <Problem File="benchmark_arm_rrt_r010.xml" PlannerAlias="rrt_r010" />
+    <Problem File="benchmark_arm_connect_r010.xml" PlannerAlias="connect_r010" />
+    <Problem File="benchmark_arm_connect_r005.xml" PlannerAlias="connect_r005" />
+    <Parameter Name="maxTime" Value="15.0" />
+    <Parameter Name="maxMem" Value="8000.0" />
+    <Parameter Name="runCount" Value="1" />
+    <Parameter Name="displayProgress" Value="false" />
+    <Parameter Name="filename" Value="benchmark_arm_smoke.log" />
+</Benchmark>

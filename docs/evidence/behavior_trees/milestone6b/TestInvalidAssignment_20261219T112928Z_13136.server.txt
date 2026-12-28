@@ -1,0 +1,6 @@
+BT stage server ready: /tmp/rob3_bt_KmBXne/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial pickup configuration: endpoint set
+BT stage InitializeScenario: PASS; action=0/4; phase=ready
+BT request failed: RuntimeError: invalid sorting assignment: cokecan_1 -> glass_storage
+problem closed

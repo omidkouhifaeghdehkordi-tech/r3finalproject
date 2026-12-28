@@ -1,0 +1,23 @@
+# Local builds and Python environments
+/build/
+/install/
+/log/
+/.venv/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Kautham's temporary model copies
+/models/**/*.urdf.tmp
+/models/**/*.urdf.xacro.tmp
+
+# Temporary benchmark wrapper input
+/scenarios/kitchen_sorting/.benchmark_runtime_*.xml
+
+# Fast Downward outputs from ad hoc runs in the project root
+/output.sas
+/sas_plan
+/sas_plan.[0-9]*
+
+# Recorded evidence stays eligible for version control, including .log and .csv files.

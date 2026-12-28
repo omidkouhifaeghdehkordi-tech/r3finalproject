@@ -1,0 +1,62 @@
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.04455 0.04455]
+]
+]
+The problem file has been loaded successfully.
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.04455 0.04455]
+]
+]
+Info:    RRTConnect: Starting planning with 1 states already in datastructure
+Info:    RRTConnect: Created 4 states (2 start + 2 goal)
+Info:    Solution found in 0.018743 seconds
+
+EXACT_SOLUTION found
+Info:    SimpleSetup: Path simplification took 0.086181 seconds and changed from 3 to 2 states
+digraph G {
+0;
+1;
+2;
+3;
+0->1 ;
+3->2 ;
+0->3 ;
+}
+The problem has been solved successfully.

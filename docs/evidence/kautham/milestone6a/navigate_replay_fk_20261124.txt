@@ -1,0 +1,25 @@
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+can-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved
+attached lift: endpoint set
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved
+attached arm retreat: endpoint set
+can detached
+after detach: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+problem closed
+FAIL: attached arm retreat: can-to-gripper transform changed by 0.10897 m, 0.00000 rad

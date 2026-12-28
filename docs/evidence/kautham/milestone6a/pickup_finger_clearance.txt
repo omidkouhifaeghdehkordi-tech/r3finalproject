@@ -1,0 +1,18 @@
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+0.5 1.0 True Collision free
+0.5 0.99 True Collision free
+0.5 0.98 True Collision free
+0.5 0.97 True Collision free
+0.5 0.95 True Collision free
+0.5 0.9 False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+0.55 1.0 True Collision free
+0.55 0.99 True Collision free
+0.55 0.98 True Collision free
+0.55 0.97 True Collision free
+0.55 0.95 True Collision free
+0.55 0.9 False Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+
+problem closed

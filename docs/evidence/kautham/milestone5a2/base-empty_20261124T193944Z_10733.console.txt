@@ -1,0 +1,138 @@
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [1.2 -1.2 0.0055]
+SO3State [0 0 0.707107 0.707107]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+The problem file has been loaded successfully.
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [1.2 -1.2 0.0055]
+SO3State [0 0 0.707107 0.707107]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+Info:    RRTConnect: Starting planning with 1 states already in datastructure
+Info:    RRTConnect: Created 42 states (17 start + 25 goal)
+Info:    Solution found in 1.107831 seconds
+
+EXACT_SOLUTION found
+Info:    SimpleSetup: Path simplification took 9.977206 seconds and changed from 29 to 4 states
+digraph G {
+0;
+1;
+2;
+3;
+4;
+5;
+6;
+7;
+8;
+9;
+10;
+11;
+12;
+13;
+14;
+15;
+16;
+17;
+18;
+19;
+20;
+21;
+22;
+23;
+24;
+25;
+26;
+27;
+28;
+29;
+30;
+31;
+32;
+33;
+34;
+35;
+36;
+37;
+38;
+39;
+40;
+41;
+0->1 ;
+1->2 ;
+2->3 ;
+3->4 ;
+4->5 ;
+5->6 ;
+6->7 ;
+7->8 ;
+8->9 ;
+0->10 ;
+2->11 ;
+0->12 ;
+11->13 ;
+9->14 ;
+10->15 ;
+13->16 ;
+18->17 ;
+19->18 ;
+20->19 ;
+21->20 ;
+22->21 ;
+23->22 ;
+24->17 ;
+25->23 ;
+26->25 ;
+27->26 ;
+28->27 ;
+29->28 ;
+30->29 ;
+31->30 ;
+32->31 ;
+33->32 ;
+34->33 ;
+35->34 ;
+36->35 ;
+37->36 ;
+38->37 ;
+39->38 ;
+40->39 ;
+41->40 ;
+13->41 ;
+}
+The problem has been solved successfully.

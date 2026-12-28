@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="recycling_tray">
+  <material name="recycling_tray_color">
+    <color rgba="0.95 0.30 0.03 1" />
+  </material>
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.180 0.001" />
+      </geometry>
+      <material name="recycling_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.180 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rim_west">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.174 0.020" />
+      </geometry>
+      <material name="recycling_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.174 0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_west_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_west" />
+    <origin xyz="-0.0870 0.0000 0.0105" rpy="0 0 0" />
+  </joint>
+  <link name="rim_east">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.174 0.020" />
+      </geometry>
+      <material name="recycling_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.174 0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_east_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_east" />
+    <origin xyz="0.0870 0.0000 0.0105" rpy="0 0 0" />
+  </joint>
+  <link name="rim_south">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.006 0.020" />
+      </geometry>
+      <material name="recycling_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.006 0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_south_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_south" />
+    <origin xyz="0.0000 -0.0870 0.0105" rpy="0 0 0" />
+  </joint>
+  <link name="rim_north">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.006 0.020" />
+      </geometry>
+      <material name="recycling_tray_color" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.180 0.006 0.020" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rim_north_fixed" type="fixed">
+    <parent link="base" />
+    <child link="rim_north" />
+    <origin xyz="0.0000 0.0870 0.0105" rpy="0 0 0" />
+  </joint>
+</robot>

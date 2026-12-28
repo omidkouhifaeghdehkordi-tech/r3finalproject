@@ -1,0 +1,47 @@
+# Tiago initial robot joint configuration.
+# Equivalent to the <StartingRobotJointConfiguration robot="tiago"> block
+# previously defined inline in kautham_example_1_tampconfig_ex1.xml.
+
+robot: tiago
+
+joint_values:
+  # Base pose
+  X: 1.2
+  Y: -1.2
+  Z: 0.006
+  X1: 0.000000  # Roll
+  X2: 3.141590  # Pitch
+  X3: 1.570795  # Yaw
+
+  # Mobile base wheels
+  wheel_right_joint: 0.5
+  wheel_left_joint: 0.5
+
+  # Torso
+  torso_lift_joint: 0.070000
+
+  # Right arm joints
+  arm_1_joint: 0.054978
+  arm_2_joint: -0.000436
+  arm_3_joint: -0.011781
+  arm_4_joint: 1.668971
+  arm_5_joint: -1.466077
+  arm_6_joint: 1.300619
+  arm_7_joint: 0.000000
+
+  # # Left arm joints
+  # arm_left_1_joint: 0.240332
+  # arm_left_2_joint: 1.515818
+  # arm_left_3_joint: 1.457699
+  # arm_left_4_joint: 1.751438
+  # arm_left_5_joint: 1.633628
+  # arm_left_6_joint: -1.114009
+  # arm_left_7_joint: 0.050265
+
+  # Gripper configuration (closed/open depending on value convention)
+  gripper_left_finger_joint: 0.045000
+  gripper_right_finger_joint: 0.045000
+
+  # Head orientation
+  head_1_joint: 0.000000
+  head_2_joint: 0.418879

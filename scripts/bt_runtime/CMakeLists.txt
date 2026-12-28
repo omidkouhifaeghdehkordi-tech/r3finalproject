@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(rob3_bt_problem1 LANGUAGES CXX)
+find_package(behaviortree_cpp 4 REQUIRED)
+add_executable(rob3_bt_problem1 main.cpp)
+target_compile_features(rob3_bt_problem1 PRIVATE cxx_std_17)
+target_link_libraries(rob3_bt_problem1 PRIVATE behaviortree_cpp::behaviortree_cpp)

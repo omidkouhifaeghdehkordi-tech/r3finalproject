@@ -1,0 +1,342 @@
+BT stage server ready: /tmp/rob3_bt_HrzFWd/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+Problem 2 initial pickup configuration: endpoint set
+initial can: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage InitializeScenario: PASS; action=0/7; phase=ready
+BT stage CheckPick: PASS; action=0/7; phase=ready
+initial can: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+planner parameter: _Simplify Solution=0
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved; 4 actual path states
+MOTION PLANNER attached lift: 4 arm states; normalized joint step median=0.041707 max=0.041887 sum=0.083773
+MOTION SPACING attached lift: 4 planner states -> 10 validated replay states; max normalized joint step .012
+MOTION REPLAY attached lift: 10 states; normalized joint step median=0.010427 max=0.010472 sum=0.083773
+attached lift: replay 1/10; local error 0.000000 m / 0.000000 rad
+attached lift: replay 10/10; local error 0.000000 m / 0.000000 rad
+PASS attached lift: 10 validated replay states; max local error 0.000000 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_lift_20261127T162254Z_39885.csv
+MOTION TIMING attached lift: elapsed=0.545s move interval median=0.0595s max=0.0671s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved; 126 actual path states
+MOTION PLANNER attached arm retreat: 126 arm states; normalized joint step median=0.018635 max=0.041881 sum=2.367367
+MOTION FALLBACK attached arm retreat: interpolated state 108/262 collides: Robot 0 (tiago) is in collision with obstacle 3 (kitchen)
+Collision between links 27 (arm_5_link) and 0 (base)
+
+MOTION REPLAY attached arm retreat: 126 states; normalized joint step median=0.018635 max=0.041881 sum=2.367367
+attached arm retreat: replay 1/126; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 101/126; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 126/126; local error 0.000000 m / 0.000001 rad
+PASS attached arm retreat: 126 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_arm_retreat_20261127T162258Z_39885.csv
+MOTION TIMING attached arm retreat: elapsed=7.492s move interval median=0.0594s max=0.0710s
+after arm retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+BT stage PickObject: PASS; action=1/7; phase=picked
+BT stage CheckMove: PASS; action=1/7; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=0.1
+planner parameter: _Simplify Solution=0
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded mobile route: solved
+loaded mobile route: 70 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded path preflight PASS: 70 states, attempt 1/3
+loaded replay 1/70; cokecan_1 error 0.00000 m
+loaded replay 70/70; cokecan_1 error 0.00000 m
+PASS MOVE replay: 70 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/loaded_path_20261127T162307Z_39885.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+BT stage MoveToStation: PASS; action=2/7; phase=moved
+BT stage CheckPlace: PASS; action=2/7; phase=moved
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+planner parameter: Range=0.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+place arm home: collisionfree=True; Collision free
+place arm goal: collisionfree=True; Collision free
+restore place home: endpoint set
+PLACE planned 488 states before any placement movement
+BT stage PlanPlace: PASS; action=2/7; phase=moved
+MOTION PLANNER attached placement approach: 488 arm states; normalized joint step median=0.002498 max=0.003878 sum=1.216398
+MOTION REPLAY attached placement approach: 488 states; normalized joint step median=0.002498 max=0.003878 sum=1.216398
+attached placement approach: replay 1/488; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 101/488; local error 0.000000 m / 0.000000 rad
+attached placement approach: replay 201/488; local error 0.000000 m / 0.000001 rad
+attached placement approach: replay 301/488; local error 0.000000 m / 0.000001 rad
+attached placement approach: replay 401/488; local error 0.000001 m / 0.000001 rad
+attached placement approach: replay 488/488; local error 0.000000 m / 0.000001 rad
+PASS attached placement approach: 488 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_placement_approach_20261127T162314Z_39885.csv
+MOTION TIMING attached placement approach: elapsed=28.776s move interval median=0.0588s max=0.0748s
+can before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+can placement quaternion=(-1.6391270207805215e-07, 1.0617072376817408e-07, 0.7071066498756474, 0.7071069124973963); upright tilt=0.000000 rad
+can after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+released-can retreat goal: collisionfree=True; Collision free
+restore placement after retreat check: endpoint set
+release retreat attempt 1/2: solved=True
+MOTION PLANNER post-release arm retreat: 469 arm states; normalized joint step median=0.002622 max=0.007434 sum=1.298922
+MOTION REPLAY post-release arm retreat: 469 states; normalized joint step median=0.002622 max=0.007434 sum=1.298922
+post-release arm retreat: replay 1/469; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 101/469; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 201/469; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 301/469; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 401/469; local error 0.000000 m / 0.000000 rad
+post-release arm retreat: replay 469/469; local error 0.000000 m / 0.000000 rad
+PASS post-release arm retreat: 469 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/post-release_arm_retreat_20261127T162347Z_39885.csv
+MOTION TIMING post-release arm retreat: elapsed=27.648s move interval median=0.0586s max=0.1011s
+final can after arm retreat: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS PLACE: can at recycling target, detached, arm retreated
+after can placement: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+BT stage PlaceObject: PASS; action=3/7; phase=placed
+empty return precondition: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+BT stage CheckMove: PASS; action=3/7; phase=placed
+before empty return: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+actual empty return start: collisionfree=True; Collision free
+empty return goal: collisionfree=True; Collision free
+Problem 2 actual empty return: solved
+Problem 2 actual empty return: 119 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty return state 0: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 1: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 2: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 3: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 4: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 5: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 6: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 7: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 8: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 9: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 10: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 11: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 12: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 13: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 14: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 15: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 16: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 17: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 18: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 19: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 20: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 21: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 22: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 23: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 24: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 25: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 26: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 27: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 28: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 29: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 30: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 31: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 32: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 33: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 34: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 35: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 36: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 37: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 38: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 39: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 40: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 41: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 42: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 43: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 44: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 45: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 46: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 47: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 48: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 49: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 50: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 51: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 52: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 53: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 54: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 55: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 56: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 57: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 58: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 59: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 60: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 61: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 62: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 63: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 64: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 65: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 66: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 67: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 68: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 69: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 70: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 71: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 72: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 73: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 74: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 75: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 76: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 77: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 78: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 79: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 80: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 81: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 82: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 83: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 84: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 85: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 86: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 87: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 88: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 89: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 90: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 91: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 92: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 93: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 94: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 95: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 96: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 97: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 98: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 99: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 100: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 101: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 102: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 103: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 104: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 105: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 106: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 107: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 108: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 109: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 110: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 111: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 112: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 113: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 114: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 115: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 116: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 117: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+empty return state 118: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+EMPTY RETURN PASS: 119 actual path states
+BT stage MoveToStation: PASS; action=4/7; phase=ready
+BT stage CheckPick: PASS; action=4/7; phase=ready
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass home: collisionfree=True; Collision free
+glass open grasp: collisionfree=True; Collision free
+glass partial closure: collisionfree=True; Collision free
+set glass home: endpoint set
+glass approach planning attempt 1/3 failed: glass approach planner failed
+glass approach: solved; 179 actual path states
+glass approach planning succeeded on attempt 2/3
+MOTION PLANNER glass approach: 179 arm states; normalized joint step median=0.020091 max=0.052511 sum=3.916312
+MOTION FALLBACK glass approach: interpolated state 158/408 collides: Robot 0 (tiago) is in collision with obstacle 3 (kitchen)
+Collision between links 34 (gripper_right_finger_link) and 0 (base)
+
+MOTION REPLAY glass approach: 179 states; normalized joint step median=0.020091 max=0.052511 sum=3.916312
+glass approach: replay 1/179; local error 0.000000 m / 0.000000 rad
+glass approach: replay 101/179; local error 0.000000 m / 0.000000 rad
+glass approach: replay 179/179; local error 0.000000 m / 0.000000 rad
+PASS glass approach: 179 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_approach_20261127T162508Z_39885.csv
+MOTION TIMING glass approach: elapsed=10.581s move interval median=0.0589s max=0.0681s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial glass closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass loaded lift goal: collisionfree=True; Collision free
+restore glass grasp after collision query: endpoint set
+glass loaded lift: solved; 3 actual path states
+MOTION PLANNER glass loaded lift: 3 arm states; normalized joint step median=0.018485 max=0.018485 sum=0.036969
+MOTION SPACING glass loaded lift: 3 planner states -> 5 validated replay states; max normalized joint step .012
+MOTION REPLAY glass loaded lift: 5 states; normalized joint step median=0.009242 max=0.009242 sum=0.036969
+glass loaded lift: replay 1/5; local error 0.000000 m / 0.000000 rad
+glass loaded lift: replay 5/5; local error 0.000000 m / 0.000000 rad
+PASS glass loaded lift: 5 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_lift_20261127T162519Z_39885.csv
+MOTION TIMING glass loaded lift: elapsed=0.259s move interval median=0.0613s max=0.0620s
+glass loaded retreat goal: collisionfree=True; Collision free
+restore glass lift after collision query: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass loaded retreat: solved; 113 actual path states
+glass loaded retreat plan succeeded on attempt 1/3 (Range=.1, time=30s)
+MOTION PLANNER glass loaded retreat: 113 arm states; normalized joint step median=0.021280 max=0.046507 sum=2.516349
+MOTION FALLBACK glass loaded retreat: interpolated state 250/271 collides: Attached object glass_1 is in collision with obstacle 3 (kitchen)
+Collision between links 0 (base) and 0 (base)
+
+MOTION REPLAY glass loaded retreat: 113 states; normalized joint step median=0.021280 max=0.046507 sum=2.516349
+glass loaded retreat: replay 1/113; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 101/113; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 113/113; local error 0.000000 m / 0.000001 rad
+PASS glass loaded retreat: 113 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_retreat_20261127T162533Z_39885.csv
+MOTION TIMING glass loaded retreat: elapsed=6.864s move interval median=0.0607s max=0.0717s
+PICK GLASS PASS: approach, attachment, lift and full rigid retreat
+BT stage PickObject: PASS; action=5/7; phase=picked
+BT stage CheckMove: PASS; action=5/7; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass loaded base start: collisionfree=True; Collision free
+glass loaded base goal: collisionfree=True; Collision free
+restore glass pickup base: endpoint set
+glass loaded route: solved
+glass loaded route: 840 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass loaded path preflight PASS: 840 states, attempt 1/3
+loaded replay 1/840; glass_1 error 0.00000 m
+loaded replay 101/840; glass_1 error 0.00000 m
+loaded replay 201/840; glass_1 error 0.00000 m
+loaded replay 301/840; glass_1 error 0.00000 m
+loaded replay 401/840; glass_1 error 0.00000 m
+loaded replay 501/840; glass_1 error 0.00000 m
+loaded replay 601/840; glass_1 error 0.00000 m
+loaded replay 701/840; glass_1 error 0.00000 m
+loaded replay 801/840; glass_1 error 0.00000 m
+loaded replay 840/840; glass_1 error 0.00000 m
+PASS MOVE replay: 840 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/loaded_path_20261127T162545Z_39885.csv
+MOVE GLASS PASS: loaded path replayed to sink-side station
+after glass loaded move: can final pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); detached
+BT stage MoveToStation: PASS; action=6/7; phase=moved
+BT stage CheckPlace: PASS; action=6/7; phase=moved
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass place arm home: collisionfree=True; Collision free
+glass attached place goal: collisionfree=True; Collision free
+restore glass place home: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass placement plan attempt 1/2 failed (Range=.1, time=30s): glass attached placement planner failed
+planner parameter: Range=.05
+planner parameter: _Max Planning Time=60
+glass placement plan attempt 2/2 failed (Range=.05, time=60s): glass attached placement planner failed
+BT request failed: RuntimeError: glass placement failed after two pre-motion plans
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass place arm home: collisionfree=True; Collision free
+glass attached place goal: collisionfree=True; Collision free
+restore glass place home: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass placement plan attempt 1/2 failed (Range=.1, time=30s): glass attached placement planner failed
+planner parameter: Range=.05
+planner parameter: _Max Planning Time=60
+glass placement plan attempt 2/2 failed (Range=.05, time=60s): glass attached placement planner failed
+BT request failed: RuntimeError: glass placement failed after two pre-motion plans
+glass_1 detached
+after detach: glass_1 position=(0.5012496709823608, 0.6722713112831116, 0.3747718632221222)
+problem closed

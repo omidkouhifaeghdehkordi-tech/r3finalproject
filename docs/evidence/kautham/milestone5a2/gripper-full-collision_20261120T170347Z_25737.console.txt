@@ -1,0 +1,71 @@
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+
+[1;93m[WARNING] The goal sample is in collision. The problem will load, but planning may fail or be invalid.[0m
+[33mRobot 0 (tiago) is in collision with obstacle 0 (cokecan_1)
+Collision between links 33 (gripper_left_finger_link) and 0 (base)
+[0m
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.02205 0.02205]
+]
+]
+The problem file has been loaded successfully.
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.02205 0.02205]
+]
+]
+Info:    RRTConnect: Starting planning with 1 states already in datastructure
+Warning: RRTConnect: Skipping invalid goal state (invalid state)
+         at line 320 in ./src/ompl/base/src/Planner.cpp
+Debug:   RRTConnect: Discarded goal state:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.31 1.37445 0 0.904517 -0.1309 -0.369137 1.17417 1.36136 -1.1027 0.20944 0 0 0 0.02205 0.02205]
+]
+]
+
+Debug:   RRTConnect: Waiting for goal region samples ...
+Error:   RRTConnect: Unable to sample any valid states for goal tree
+         at line 253 in ./src/ompl/geometric/planners/rrt/src/RRTConnect.cpp
+Info:    RRTConnect: Created 1 states (1 start + 0 goal)
+Info:    No solution found after 15.026031 seconds
+TIMEOUT - No solution found
+The problem has NOT been solved successfully.

@@ -1,0 +1,54 @@
+BT stage server ready: /tmp/rob3_bt_jJsf3g/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+BT initial pickup configuration: endpoint set
+BT initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage InitializeScenario: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+BT stage CheckPick: PASS; phase=ready
+BT pickup precondition: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+can-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved; 2 actual path states
+attached lift: replay 1/2; local error 0.000000 m / 0.000000 rad
+attached lift: replay 2/2; local error 0.000000 m / 0.000000 rad
+PASS attached lift: 2 planner states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_lift_20261125T093156Z_18114.csv
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved; 467 actual path states
+attached arm retreat: replay 1/467; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 101/467; local error 0.000000 m / 0.000000 rad
+attached arm retreat: replay 201/467; local error 0.000000 m / 0.000001 rad
+attached arm retreat: replay 301/467; local error 0.000001 m / 0.000001 rad
+attached arm retreat: replay 401/467; local error 0.000000 m / 0.000001 rad
+attached arm retreat: replay 467/467; local error 0.000000 m / 0.000001 rad
+PASS attached arm retreat: 467 planner states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6b/attached_arm_retreat_20261125T093206Z_18114.csv
+after arm retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+BT stage PickObject: PASS; phase=picked
+BT stage CheckMove: PASS; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=0.1
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded mobile route: solved
+loaded mobile route: 54 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded replay 1/54; can error 0.00000 m
+BT request failed: Blocked: loaded path state 38/54 collides: Robot 0 (tiago) is in collision with obstacle 2 (kitchen)
+Collision between links 5 (base_dock_link) and 0 (base)
+
+can detached
+after detach: can position=(0.9917907118797302, -0.7918635606765747, 0.3974073827266693)
+problem closed

@@ -1,0 +1,107 @@
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+initial glass: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass home: collisionfree=True; Collision free
+glass open grasp: collisionfree=True; Collision free
+glass partial closure: collisionfree=True; Collision free
+set glass home: endpoint set
+glass approach: solved; 190 actual path states
+glass approach planning succeeded on attempt 1/3
+MOTION PLANNER glass approach: 190 arm states; normalized joint step median=0.020383 max=0.052026 sum=4.096052
+MOTION REPLAY glass approach: 190 states; normalized joint step median=0.020383 max=0.052026 sum=4.096052
+glass approach: replay 1/190; local error 0.000000 m / 0.000000 rad
+glass approach: replay 101/190; local error 0.000000 m / 0.000000 rad
+glass approach: replay 190/190; local error 0.000000 m / 0.000000 rad
+PASS glass approach: 190 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_approach_20261127T165826Z_43549.csv
+MOTION TIMING glass approach: elapsed=0.825s move interval median=0.0044s max=0.0071s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial glass closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass loaded lift goal: collisionfree=True; Collision free
+restore glass grasp after collision query: endpoint set
+glass loaded lift: solved; 4 actual path states
+MOTION PLANNER glass loaded lift: 4 arm states; normalized joint step median=0.015889 max=0.015898 sum=0.031795
+MOTION REPLAY glass loaded lift: 4 states; normalized joint step median=0.015889 max=0.015898 sum=0.031795
+glass loaded lift: replay 1/4; local error 0.000000 m / 0.000000 rad
+glass loaded lift: replay 4/4; local error 0.000000 m / 0.000000 rad
+PASS glass loaded lift: 4 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_lift_20261127T165827Z_43549.csv
+MOTION TIMING glass loaded lift: elapsed=0.028s move interval median=0.0072s max=0.0072s
+glass loaded retreat goal: collisionfree=True; Collision free
+restore glass lift after collision query: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass loaded retreat: solved; 111 actual path states
+glass loaded retreat plan succeeded on attempt 1/3 (Range=.1, time=30s)
+MOTION PLANNER glass loaded retreat: 111 arm states; normalized joint step median=0.021042 max=0.035537 sum=2.390837
+MOTION REPLAY glass loaded retreat: 111 states; normalized joint step median=0.021042 max=0.035537 sum=2.390837
+glass loaded retreat: replay 1/111; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 101/111; local error 0.000000 m / 0.000000 rad
+glass loaded retreat: replay 111/111; local error 0.000000 m / 0.000001 rad
+PASS glass loaded retreat: 111 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_loaded_retreat_20261127T165845Z_43549.csv
+MOTION TIMING glass loaded retreat: elapsed=0.820s move interval median=0.0081s max=0.0141s
+PICK GLASS PASS: approach, attachment, lift and full rigid retreat
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass loaded base start: collisionfree=True; Collision free
+glass loaded base goal: collisionfree=True; Collision free
+restore glass pickup base: endpoint set
+glass loaded route: solved
+glass loaded route: 775 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass loaded path preflight PASS: 775 states, attempt 1/3
+loaded replay 1/775; glass_1 error 0.00000 m
+loaded replay 101/775; glass_1 error 0.00000 m
+loaded replay 201/775; glass_1 error 0.00000 m
+loaded replay 301/775; glass_1 error 0.00000 m
+loaded replay 401/775; glass_1 error 0.00000 m
+loaded replay 501/775; glass_1 error 0.00000 m
+loaded replay 601/775; glass_1 error 0.00000 m
+loaded replay 701/775; glass_1 error 0.00000 m
+loaded replay 775/775; glass_1 error 0.00000 m
+PASS MOVE replay: 775 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/loaded_path_20261127T165848Z_43549.csv
+MOVE GLASS PASS: loaded path replayed to sink-side station
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass place arm home: collisionfree=True; Collision free
+glass attached place goal: collisionfree=True; Collision free
+restore glass place home: endpoint set
+planner parameter: Range=.1
+planner parameter: _Max Planning Time=30
+glass attached placement: solved; 221 actual path states
+glass placement plan succeeded on attempt 1/3 (Range=.1, time=30s)
+MOTION PLANNER glass attached placement: 221 arm states; normalized joint step median=0.019973 max=0.050923 sum=4.716132
+MOTION REPLAY glass attached placement: 221 states; normalized joint step median=0.019973 max=0.050923 sum=4.716132
+glass attached placement: replay 1/221; local error 0.000000 m / 0.000000 rad
+glass attached placement: replay 101/221; local error 0.000001 m / 0.000000 rad
+glass attached placement: replay 201/221; local error 0.000001 m / 0.000001 rad
+glass attached placement: replay 221/221; local error 0.000000 m / 0.000000 rad
+PASS glass attached placement: 221 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_attached_placement_20261127T165912Z_43549.csv
+MOTION TIMING glass attached placement: elapsed=1.161s move interval median=0.0050s max=0.0222s
+glass before detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass placement quaternion=(9.68575363916002e-07, 1.4901159772804364e-07, 2.1681187263372957e-06, 0.9999999999971695); upright tilt=0.00000196 rad
+glass after detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass release open fingers: collisionfree=True; Collision free
+open fingers after glass detach: endpoint set
+glass postrelease retreat goal: collisionfree=True; Collision free
+restore glass release before retreat: endpoint set
+glass postrelease retreat: solved; 249 actual path states
+glass retreat plan succeeded on attempt 1/2
+MOTION PLANNER glass postrelease retreat: 249 arm states; normalized joint step median=0.021125 max=0.080134 sum=5.527926
+MOTION REPLAY glass postrelease retreat: 249 states; normalized joint step median=0.021125 max=0.080134 sum=5.527926
+glass postrelease retreat: replay 1/249; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 101/249; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 201/249; local error 0.000000 m / 0.000000 rad
+glass postrelease retreat: replay 249/249; local error 0.000000 m / 0.000000 rad
+PASS glass postrelease retreat: 249 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone8b/glass_postrelease_retreat_20261127T165928Z_43549.csv
+MOTION TIMING glass postrelease retreat: elapsed=0.974s move interval median=0.0031s max=0.0252s
+glass final: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+glass final quaternion=(9.68575363916002e-07, 1.4901159772804364e-07, 2.1681187263372957e-06, 0.9999999999971695); upright tilt=0.00000196 rad
+GLASS TRANSFER PASS: detached upright in blue sink tray, arm retreated
+problem closed

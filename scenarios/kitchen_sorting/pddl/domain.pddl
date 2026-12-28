@@ -1,0 +1,60 @@
+; Symbolic sorting lifecycle. Kautham verifies motion and placement geometry.
+(define (domain kitchen_sorting)
+  (:requirements :strips :typing :equality)
+  (:types robot movable_object location)
+  (:predicates
+    (robot_at ?r - robot ?l - location)
+    (object_at ?o - movable_object ?l - location)
+    (hand_empty ?r - robot)
+    (holding ?r - robot ?o - movable_object)
+    (connected ?from - location ?to - location)
+    (valid_destination ?o - movable_object ?l - location)
+    (recycling_candidate ?o - movable_object)
+    (glass_storage_candidate ?o - movable_object)
+    (recycling_station ?l - location)
+    (glass_storage_station ?l - location)
+    (awaiting_classification ?o - movable_object)
+    (assigned_destination ?o - movable_object ?l - location)
+    (sorted_at ?o - movable_object ?l - location)
+  )
+
+  (:action classify_for_sorting
+    :parameters (?r - robot ?o - movable_object ?from ?to - location)
+    :precondition (and (robot_at ?r ?from) (hand_empty ?r) (object_at ?o ?from)
+                       (awaiting_classification ?o) (valid_destination ?o ?to)
+                       (connected ?from ?to))
+    :effect (and (assigned_destination ?o ?to) (not (awaiting_classification ?o))))
+
+  (:action pick_for_sorting
+    :parameters (?r - robot ?o - movable_object ?from ?to - location)
+    :precondition (and (robot_at ?r ?from) (object_at ?o ?from) (hand_empty ?r)
+                       (assigned_destination ?o ?to) (connected ?from ?to))
+    :effect (and (holding ?r ?o) (not (object_at ?o ?from)) (not (hand_empty ?r))))
+
+  (:action transport_object
+    :parameters (?r - robot ?o - movable_object ?from ?to - location)
+    :precondition (and (robot_at ?r ?from) (holding ?r ?o)
+                       (assigned_destination ?o ?to) (connected ?from ?to)
+                       (not (= ?from ?to)))
+    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))))
+
+  (:action return_empty
+    :parameters (?r - robot ?from ?to - location)
+    :precondition (and (robot_at ?r ?from) (hand_empty ?r) (connected ?from ?to)
+                       (not (= ?from ?to)))
+    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))))
+
+  (:action recycle_can
+    :parameters (?r - robot ?o - movable_object ?to - location)
+    :precondition (and (robot_at ?r ?to) (holding ?r ?o) (assigned_destination ?o ?to)
+                       (recycling_candidate ?o) (recycling_station ?to))
+    :effect (and (object_at ?o ?to) (sorted_at ?o ?to) (hand_empty ?r)
+                 (not (holding ?r ?o)) (not (assigned_destination ?o ?to))))
+
+  (:action store_glass
+    :parameters (?r - robot ?o - movable_object ?to - location)
+    :precondition (and (robot_at ?r ?to) (holding ?r ?o) (assigned_destination ?o ?to)
+                       (glass_storage_candidate ?o) (glass_storage_station ?to))
+    :effect (and (object_at ?o ?to) (sorted_at ?o ?to) (hand_empty ?r)
+                 (not (holding ?r ?o)) (not (assigned_destination ?o ?to))))
+)

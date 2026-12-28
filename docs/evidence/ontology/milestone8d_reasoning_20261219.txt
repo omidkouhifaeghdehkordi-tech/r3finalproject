@@ -1,0 +1,11 @@
+STATIC PASS problem_01_initial.owl: 10 exact PDDL initial facts
+STATIC PASS problem_02_initial.owl: 15 exact PDDL initial facts
+STATIC PASS problem_03_initial.owl: 14 exact PDDL initial facts
+STATIC PASS schema, RDF/XML, scene models, mappings and snapshot separation
+REASONER Owlready2 0.51; HermiT 1.3.8.1099
+HERMIT PASS kitchen_sorting.owl: consistent; newly inferred []
+HERMIT PASS problem_01_initial.owl: consistent; newly inferred [('cokecan_1', 'RecyclingCandidate')]
+HERMIT PASS problem_02_initial.owl: consistent; newly inferred [('cokecan_1', 'RecyclingCandidate'), ('glass_1', 'GlassStorageCandidate')]
+HERMIT PASS problem_03_initial.owl: consistent; newly inferred [('cokecan_1', 'RecyclingCandidate'), ('glass_1', 'GlassStorageCandidate')]
+HERMIT PASS temporary contradiction: Can + DrinkingGlass detected inconsistent
+HERMIT PASS temporary contradiction: hand_empty + holding detected inconsistent

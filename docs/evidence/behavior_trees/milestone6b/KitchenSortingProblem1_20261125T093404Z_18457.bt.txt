@@ -1,0 +1,22 @@
+[1795599244.772]: Problem1PDDLPlan          [36mIDLE[0m -> [33mRUNNING[0m
+[1795599244.772]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795599245.725]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599245.725]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795599245.725]: VerifiedPick              [36mIDLE[0m -> [33mRUNNING[0m
+[1795599245.725]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795599245.775]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795599245.775]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: FAIL	RuntimeError: attached arm retreat state 323/617 collides: Robot 0 (tiago) is in collision with obstacle 2 (kitchen)
+[1795599255.854]: PickObject                [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599255.854]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599255.854]: PickObject                [31mFAILURE[0m -> [36mIDLE[0m
+[1795599255.854]: VerifiedPick              [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599255.854]: VerifiedPick              [31mFAILURE[0m -> [36mIDLE[0m
+[1795599255.854]: PickObjectTask            [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599255.854]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795599255.854]: PickObjectTask            [31mFAILURE[0m -> [36mIDLE[0m
+[1795599255.854]: Problem1PDDLPlan          [33mRUNNING[0m -> [31mFAILURE[0m
+[1795599255.854]: Problem1PDDLPlan          [31mFAILURE[0m -> [36mIDLE[0m
+BT RESULT: FAILURE

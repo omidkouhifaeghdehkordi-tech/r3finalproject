@@ -1,0 +1,52 @@
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial can: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+open gripper pickup: collisionfree=True; Collision free
+open gripper pickup: endpoint set
+small finger closure diagnostic: collisionfree=True; Collision free
+small finger closure diagnostic: endpoint set
+finger joints open=(0.04500,0.04500) m, partial=(0.04275,0.04275) m
+reopen for source-style attachment: endpoint set
+before attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+after attach: can position=(1.100000023841858, 0.0, 0.9049999713897705)
+can-to-gripper 6D reference captured at attachment
+PASS PICK attach: source-style open-finger kinematic attachment
+attached lift goal: collisionfree=True; Collision free
+restore pickup after lift collision check: endpoint set
+attached lift: solved
+attached lift: endpoint set
+after lift: can position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+attached retreat goal: collisionfree=True; Collision free
+restore lift after retreat collision check: endpoint set
+attached arm retreat: solved
+attached arm retreat: endpoint set
+after arm retreat: can position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS PICK retreat: attached can followed collision-checked arm
+control mode: controls/tiago_only_mobile.cntr
+planner parameter: Range=0.1
+loaded mobile start: collisionfree=True; Collision free
+loaded mobile goal: collisionfree=True; Collision free
+restore loaded mobile start: endpoint set
+loaded mobile route: solved
+loaded mobile route: 53 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.2000000476837158, -1.2000000476837158, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+loaded replay 1/53; can error 0.00000 m
+loaded replay 53/53; can error 0.00000 m
+PASS MOVE replay: 53 real planner states; max can/base error 0.000000 m / 0.000000 rad; max can/gripper error 0.000001 m / 0.000001 rad; evidence /home/costin/rob3_ws/robotics-iii-final-work/docs/evidence/kautham/milestone6a/loaded_path_20261125T085956Z_13604.csv
+after loaded replay: can position=(1.3083019256591797, -1.0377403497695923, 0.3974074721336365)
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+planner parameter: Range=0.1
+planner parameter: _Max Planning Time=30
+place arm home: collisionfree=True; Collision free
+place arm goal: collisionfree=True; Collision free
+restore place home: endpoint set
+place attempt 1/2: solved=True
+attached placement goal: endpoint set
+can before detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+can after detach: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+released-can retreat goal: collisionfree=True; Collision free
+restore placement after retreat check: endpoint set
+release retreat attempt 1/2: solved=True
+post-release arm retreat: endpoint set
+final can after arm retreat: can position=(1.1700003147125244, -0.3999999761581421, 0.909999668598175)
+PASS PLACE: can at recycling target, detached, arm retreated
+PASS FULL TRANSFER
+problem closed

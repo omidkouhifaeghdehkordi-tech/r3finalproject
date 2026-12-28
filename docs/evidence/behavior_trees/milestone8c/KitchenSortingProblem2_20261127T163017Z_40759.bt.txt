@@ -1,0 +1,124 @@
+[1795797018.911]: SavedProblem2PDDLPlan     [36mIDLE[0m -> [33mRUNNING[0m
+[1795797018.911]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1795797021.319]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797021.321]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795797021.321]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797021.321]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795797021.373]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797021.373]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795797034.905]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797034.905]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797034.905]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797034.905]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797034.905]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797034.905]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797034.905]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795797034.905]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797034.905]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	picked
+[1795797034.956]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797034.956]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: PASS	moved
+[1795797040.134]: MoveToStation             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797040.134]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797040.134]: MoveToStation             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797040.134]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797040.134]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797040.134]: MoveToStationTask         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797040.134]: PlaceObjectTask           [36mIDLE[0m -> [33mRUNNING[0m
+[1795797040.134]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797040.134]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1795797040.184]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797040.185]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1795797040.185]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1795797042.697]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797042.697]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797042.697]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797042.697]: PlaceObject               [36mIDLE[0m -> [33mRUNNING[0m
+stage PlaceObject: PASS	placed
+[1795797109.003]: PlaceObject               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797109.003]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797109.003]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797109.003]: PlaceObject               [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797109.003]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797109.003]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797109.003]: PlaceObjectTask           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797109.003]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795797109.003]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797109.003]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	placed
+[1795797109.054]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797109.054]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: PASS	ready
+[1795797116.160]: MoveToStation             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797116.160]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797116.160]: MoveToStation             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797116.160]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797116.160]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797116.160]: MoveToStationTask         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797116.160]: PickObjectTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1795797116.160]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797116.161]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1795797116.211]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797116.212]: PickObject                [36mIDLE[0m -> [33mRUNNING[0m
+stage PickObject: PASS	picked
+[1795797164.377]: PickObject                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797164.377]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797164.377]: PickObject                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797164.377]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797164.377]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797164.377]: PickObjectTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797164.377]: MoveToStationTask         [36mIDLE[0m -> [33mRUNNING[0m
+[1795797164.377]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797164.378]: CheckMove                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckMove: PASS	picked
+[1795797164.428]: CheckMove                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797164.428]: MoveToStation             [36mIDLE[0m -> [33mRUNNING[0m
+stage MoveToStation: PASS	moved
+[1795797218.350]: MoveToStation             [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797218.350]: CheckMove                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797218.350]: MoveToStation             [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797218.350]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797218.350]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797218.350]: MoveToStationTask         [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797218.350]: PlaceObjectTask           [36mIDLE[0m -> [33mRUNNING[0m
+[1795797218.350]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1795797218.350]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1795797218.401]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797218.401]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1795797218.401]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1795797247.149]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797247.149]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797247.149]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797247.149]: PlaceObject               [36mIDLE[0m -> [33mRUNNING[0m
+stage PlaceObject: PASS	placed
+[1795797352.828]: PlaceObject               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797352.828]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.828]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.828]: PlaceObject               [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.828]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797352.828]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.828]: PlaceObjectTask           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797352.828]: VerifyGoal                [36mIDLE[0m -> [33mRUNNING[0m
+stage VerifyGoal: PASS	done
+[1795797352.879]: VerifyGoal                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797352.879]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: MoveToStationTask         [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: PlaceObjectTask           [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: MoveToStationTask         [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: PickObjectTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: MoveToStationTask         [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: PlaceObjectTask           [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: VerifyGoal                [32mSUCCESS[0m -> [36mIDLE[0m
+[1795797352.879]: SavedProblem2PDDLPlan     [33mRUNNING[0m -> [32mSUCCESS[0m
+[1795797352.879]: SavedProblem2PDDLPlan     [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS

@@ -1,0 +1,70 @@
+Kautham is opening the benchmarking file: /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/.benchmark_runtime_wcoZhulw.xml
+The file exists
+The file was correctly parsed
+Reading benchmark number 1
+Adding problem number 1
+Kautham is opening a problem file:
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/benchmark_base_empty_rrt_r010.xml
+Kautham will search the problem control folder in:
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/
+Kautham will search robots and obstacles models in:
+	/home/costin/rob3_ws/robotics-iii-final-work/models
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/../../models/
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/
+	/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/../../models/
+
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+Warning: link 'base_cover_link' material 'OrangeCover' undefined.
+         at line 85 in ./urdf_parser/src/model.cpp
+
+startompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [0.3 -0.03 0.0055]
+SO3State [0 0 0 1]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+goalompl:
+Compound state [
+Compound state [
+Compound state [
+RealVectorState [1.2 -1.2 0.0055]
+SO3State [0 0 0.707107 0.707107]
+]
+RealVectorState [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0.0549779 0 -0.000436332 -0.1309 -0.011781 1.66897 -1.46608 1.30062 0 0 0 0 0.045 0.045]
+]
+]
+problem = /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/benchmark_base_empty_rrt_r010.xml
+add problem ok=1
+Adding problem number 2
+5
+6
+problem = /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/benchmark_base_empty_connect_r010.xml
+add problem ok=1
+Adding problem number 3
+5
+6
+problem = /home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/benchmark_base_empty_connect_r005.xml
+add problem ok=1
+add Parameter ok=1
+add Parameter ok=1
+add Parameter ok=1
+add Parameter ok=1
+add Parameter ok=1
+Running benchmark number 1
+Info:    Configuring planners ...
+Info:    Configured geometric_rrt_r010
+Info:    Configured geometric_connect_r010
+Info:    Configured geometric_connect_r005
+Info:    Done configuring planners.
+Info:    Saving planner setup information ...
+Info:    Done saving information
+Info:    Beginning benchmark
+Info:    Benchmark complete
+Info:    Results saved to '/home/costin/rob3_ws/robotics-iii-final-work/scenarios/kitchen_sorting/../../benchmarking/raw/benchmark_base_empty_smoke_20261121T193038Z_20202.log'
+1 benchmarkings were done

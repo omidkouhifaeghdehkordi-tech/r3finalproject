@@ -1,0 +1,134 @@
+[1797679815.521]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679815.522]: InitializeScenario        [36mIDLE[0m -> [33mRUNNING[0m
+stage InitializeScenario: PASS	ready
+[1797679816.926]: InitializeScenario        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679816.926]: ClassifyForSorting        [36mIDLE[0m -> [33mRUNNING[0m
+stage ClassifyForSorting: PASS	ready
+[1797679816.977]: ClassifyForSorting        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679816.977]: PickForSortingTask        [36mIDLE[0m -> [33mRUNNING[0m
+[1797679816.977]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679816.977]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1797679817.027]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679817.027]: PickForSorting            [36mIDLE[0m -> [33mRUNNING[0m
+stage PickForSorting: PASS	picked
+[1797679822.394]: PickForSorting            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679822.394]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679822.394]: PickForSorting            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679822.394]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679822.394]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679822.394]: PickForSortingTask        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679822.394]: TransportObjectTask       [36mIDLE[0m -> [33mRUNNING[0m
+[1797679822.394]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679822.394]: CheckTransport            [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckTransport: PASS	picked
+[1797679822.445]: CheckTransport            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679822.445]: TransportObject           [36mIDLE[0m -> [33mRUNNING[0m
+stage TransportObject: PASS	moved
+[1797679823.047]: TransportObject           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679823.047]: CheckTransport            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679823.047]: TransportObject           [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679823.047]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679823.047]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679823.047]: TransportObjectTask       [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679823.047]: RecycleCanTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1797679823.047]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679823.047]: PrepareSortingPlacement   [36mIDLE[0m -> [33mRUNNING[0m
+[1797679823.047]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679823.047]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1797679823.097]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679823.097]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1797679823.097]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1797679824.102]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679824.102]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679824.102]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679824.102]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679824.102]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679824.102]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679824.102]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679824.102]: PrepareSortingPlacement   [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679824.102]: RecycleCan                [36mIDLE[0m -> [33mRUNNING[0m
+stage RecycleCan: PASS	placed
+[1797679832.930]: RecycleCan                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679832.930]: PrepareSortingPlacement   [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679832.930]: RecycleCan                [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679832.930]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679832.930]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679832.930]: RecycleCanTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679832.930]: ReturnEmpty               [36mIDLE[0m -> [33mRUNNING[0m
+stage ReturnEmpty: PASS	ready
+[1797679833.482]: ReturnEmpty               [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679833.482]: ClassifyForSorting        [36mIDLE[0m -> [33mRUNNING[0m
+stage ClassifyForSorting: PASS	ready
+[1797679833.532]: ClassifyForSorting        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679833.532]: PickForSortingTask        [36mIDLE[0m -> [33mRUNNING[0m
+[1797679833.532]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679833.532]: CheckPick                 [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPick: PASS	ready
+[1797679833.582]: CheckPick                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679833.583]: PickForSorting            [36mIDLE[0m -> [33mRUNNING[0m
+stage PickForSorting: PASS	picked
+[1797679867.640]: PickForSorting            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679867.640]: CheckPick                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679867.640]: PickForSorting            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679867.640]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679867.640]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679867.640]: PickForSortingTask        [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679867.640]: TransportObjectTask       [36mIDLE[0m -> [33mRUNNING[0m
+[1797679867.640]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679867.640]: CheckTransport            [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckTransport: PASS	picked
+[1797679867.690]: CheckTransport            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679867.691]: TransportObject           [36mIDLE[0m -> [33mRUNNING[0m
+stage TransportObject: PASS	moved
+[1797679874.311]: TransportObject           [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679874.311]: CheckTransport            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679874.311]: TransportObject           [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679874.311]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679874.311]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679874.311]: TransportObjectTask       [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679874.312]: StoreGlassTask            [36mIDLE[0m -> [33mRUNNING[0m
+[1797679874.312]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679874.312]: PrepareSortingPlacement   [36mIDLE[0m -> [33mRUNNING[0m
+[1797679874.312]: Sequence                  [36mIDLE[0m -> [33mRUNNING[0m
+[1797679874.312]: CheckPlace                [36mIDLE[0m -> [33mRUNNING[0m
+stage CheckPlace: PASS	moved
+[1797679874.362]: CheckPlace                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679874.362]: RetryUntilSuccessful      [36mIDLE[0m -> [33mRUNNING[0m
+[1797679874.362]: PlanPlace                 [36mIDLE[0m -> [33mRUNNING[0m
+stage PlanPlace: PASS	moved
+[1797679904.460]: PlanPlace                 [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679904.460]: PlanPlace                 [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679904.460]: RetryUntilSuccessful      [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679904.460]: CheckPlace                [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679904.460]: RetryUntilSuccessful      [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679904.460]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679904.460]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679904.460]: PrepareSortingPlacement   [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679904.460]: StoreGlass                [36mIDLE[0m -> [33mRUNNING[0m
+stage StoreGlass: PASS	placed
+[1797679918.303]: StoreGlass                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679918.303]: PrepareSortingPlacement   [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.303]: StoreGlass                [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.303]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679918.303]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.303]: StoreGlassTask            [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679918.303]: VerifyGoal                [36mIDLE[0m -> [33mRUNNING[0m
+stage VerifyGoal: PASS	done
+[1797679918.354]: VerifyGoal                [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679918.354]: InitializeScenario        [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: ClassifyForSorting        [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: PickForSortingTask        [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: TransportObjectTask       [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: RecycleCanTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: ReturnEmpty               [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: ClassifyForSorting        [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: PickForSortingTask        [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: TransportObjectTask       [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: StoreGlassTask            [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: VerifyGoal                [32mSUCCESS[0m -> [36mIDLE[0m
+[1797679918.354]: Sequence                  [33mRUNNING[0m -> [32mSUCCESS[0m
+[1797679918.354]: Sequence                  [32mSUCCESS[0m -> [36mIDLE[0m
+BT RESULT: SUCCESS
