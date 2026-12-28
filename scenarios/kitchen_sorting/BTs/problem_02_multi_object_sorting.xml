@@ -4,12 +4,12 @@
   <BehaviorTree ID="KitchenSortingProblem2">
     <Sequence>
       <InitializeScenario/>
-      <ClassifyForSorting robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
       <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
       <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
       <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
-      <ReturnEmpty robot="tiago" source="recycling_area" destination="glass_pickup_area"/>
-      <ClassifyForSorting robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="ReturnEmptyTask" robot="tiago" source="recycling_area" destination="glass_pickup_area"/>
+      <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
       <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
       <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
       <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>

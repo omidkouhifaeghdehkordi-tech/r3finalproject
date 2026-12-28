@@ -13,7 +13,7 @@
 #include <string>
 
 namespace {
-bool request_stage(const std::string& socket_path, const std::string& request) {
+std::string ask_server(const std::string& socket_path, const std::string& request) {
   int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
   if (fd < 0) throw std::runtime_error("cannot create BT stage socket");
   struct Guard { int fd; ~Guard() { ::close(fd); } } guard{fd};
@@ -35,14 +35,19 @@ bool request_stage(const std::string& socket_path, const std::string& request) {
   char character;
   while (reply.size() < 4096 && ::read(fd, &character, 1) == 1 && character != '\n')
     reply += character;
-  if (reply.rfind("PASS\t", 0) == 0) {
-    std::cout << "stage " << request.substr(0, request.find('\t')) << ": " << reply << std::endl;
-    return true;
-  }
-  std::cerr << "stage " << request.substr(0, request.find('\t')) << ": " << reply << std::endl;
-  return false;
+  return reply;
 }
 
+// Read a port as text and keep it safe for the tab-separated request.
+std::string port_text(const BT::TreeNode& node, const char* key) {
+  auto value = node.getInput<std::string>(key);
+  std::string text = value ? value.value() : std::string{};
+  if (text.find_first_of("\t\r\n") != std::string::npos)
+    throw std::runtime_error(std::string("invalid BT port value: ") + key);
+  return text;
+}
+
+// Runs one stage on the server. The planner ports are used by PlanMotion only.
 class StageAction : public BT::StatefulActionNode {
 public:
   StageAction(const std::string& name, const BT::NodeConfig& config,
@@ -53,20 +58,23 @@ public:
     return {BT::InputPort<std::string>("robot", "tiago", "PDDL robot ID"),
             BT::InputPort<std::string>("object_id", "", "PDDL object ID"),
             BT::InputPort<std::string>("source", "", "PDDL source location"),
-            BT::InputPort<std::string>("destination", "", "PDDL destination location")};
+            BT::InputPort<std::string>("destination", "", "PDDL destination location"),
+            BT::InputPort<std::string>("motion", "", "motion to plan"),
+            BT::InputPort<std::string>("planner", "", "Kautham planner name"),
+            BT::InputPort<std::string>("range", "", "planner Range parameter"),
+            BT::InputPort<std::string>("max_time", "", "planning time limit in seconds")};
   }
 
   BT::NodeStatus onStart() override {
-    auto port = [this](const char* key) {
-      auto value = getInput<std::string>(key);
-      return value ? value.value() : std::string{};
-    };
-    std::string request = stage_ + "\t" + port("robot") + "\t" + port("object_id") +
-                          "\t" + port("source") + "\t" + port("destination");
-    for (char c : request)
-      if (c == '\n' || c == '\r') throw std::runtime_error("invalid BT port value");
-    future_ = std::async(std::launch::async, [socket = socket_, request] {
-      return request_stage(socket, request);
+    std::string request = stage_;
+    for (const char* key : {"robot", "object_id", "source", "destination",
+                            "motion", "planner", "range", "max_time"})
+      request += "\t" + port_text(*this, key);
+    future_ = std::async(std::launch::async, [socket = socket_, stage = stage_, request] {
+      std::string reply = ask_server(socket, request);
+      bool passed = reply.rfind("PASS\t", 0) == 0;
+      (passed ? std::cout : std::cerr) << "stage " << stage << ": " << reply << std::endl;
+      return passed;
     });
     return BT::NodeStatus::RUNNING;
   }
@@ -91,6 +99,35 @@ private:
   std::string stage_, socket_;
   std::future<bool> future_;
 };
+
+// Asks the server a yes/no question about the measured state. A server error
+// stops the tree, because an unknown state must not be read as "false".
+class StageCondition : public BT::ConditionNode {
+public:
+  StageCondition(const std::string& name, const BT::NodeConfig& config,
+                 std::string condition, std::string socket_path)
+      : BT::ConditionNode(name, config), condition_(std::move(condition)),
+        socket_(std::move(socket_path)) {}
+
+  static BT::PortsList providedPorts() {
+    return {BT::InputPort<std::string>("robot", "tiago", "PDDL robot ID"),
+            BT::InputPort<std::string>("object_id", "", "PDDL object ID"),
+            BT::InputPort<std::string>("location", "", "PDDL location")};
+  }
+
+  BT::NodeStatus tick() override {
+    std::string request = "CONDITION\t" + condition_;
+    for (const char* key : {"robot", "object_id", "location"})
+      request += "\t" + port_text(*this, key);
+    std::string reply = ask_server(socket_, request);
+    if (reply == "TRUE") return BT::NodeStatus::SUCCESS;
+    if (reply == "FALSE") return BT::NodeStatus::FAILURE;
+    throw std::runtime_error("condition " + condition_ + ": " + reply);
+  }
+
+private:
+  std::string condition_, socket_;
+};
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -100,11 +137,14 @@ int main(int argc, char** argv) {
   }
   try {
     BT::BehaviorTreeFactory factory;
-    for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "CheckPick",
-                                 "PickForSorting", "CheckTransport", "TransportObject",
-                                 "ReturnEmpty", "CheckPlace", "PlanPlace", "RecycleCan",
-                                 "StoreGlass", "VerifyGoal"})
-      factory.registerNodeType<StageAction>(id, id, std::string(argv[2]));
+    const std::string socket = argv[2];
+    for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "PlanMotion",
+                                 "GraspObject", "RetreatWithObject", "TransportObject",
+                                 "RecycleCan", "StoreGlass", "ClearPlacement",
+                                 "ReturnEmpty", "VerifyGoal"})
+      factory.registerNodeType<StageAction>(id, id, socket);
+    for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted"})
+      factory.registerNodeType<StageCondition>(id, id, socket);
     factory.registerBehaviorTreeFromFile(argv[1]);
     BT::Tree tree = factory.createTree(argc == 4 ? argv[3] : "KitchenSortingProblem1");
     BT::StdCoutLogger logger(tree);

@@ -11,12 +11,14 @@ Fast Downward 26.6 solved the typed STRIPS domain with `astar(lmcut())`. The ROS
 
 | PDDL action | Behavior and BT entry |
 | --- | --- |
-| `classify_for_sorting` | `ClassifyForSorting` checks the object and destination against known semantic permissions and records an assignment. |
-| `pick_for_sorting` | `PickForSortingTask` requires the assignment, source poses and an empty gripper, then verifies attachment. |
+| `classify_for_sorting` | `ClassifyTask` checks the object and destination against known semantic permissions and records an assignment. |
+| `pick_for_sorting` | `PickForSortingTask` requires the assignment, source poses and an empty gripper, follows a planned approach, then verifies attachment. |
 | `transport_object` | `TransportObjectTask` follows a loaded path to the recorded destination while checking the grasp. |
-| `return_empty` | `ReturnEmpty` checks that the can is released and plans the return from the actual robot state. |
+| `return_empty` | `ReturnEmptyTask` checks that the can is released and plans the return from the actual robot state. |
 | `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
 | `store_glass` | `StoreGlassTask` uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
+
+Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
 
 The assignment constrains pickup, transport and placement. Verified placement consumes it and records completion. Both trees share the sorting subtrees and use one ROS client per scene. See the [PDDL design](docs/PDDL_DESIGN.md), [BT architecture](docs/BT_ARCHITECTURE.md), and [PDDL-to-BT mapping](docs/PDDL_TO_BT_MAPPING.md).
 

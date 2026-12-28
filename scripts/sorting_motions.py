@@ -1,0 +1,294 @@
+"""Sorting motions split into plan-only and execute steps for the Behavior Trees.
+
+A plan step never moves the robot: it queries Kautham with the planner settings
+chosen by the BT, restores the committed state and stores the path. An execute
+step replays a stored path once. A failed plan can therefore be retried by a BT
+Fallback, while a motion that has started is never repeated.
+"""
+
+from dataclasses import dataclass
+import math
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+from kautham_ros_interfaces.srv import (AttachObstacle2RobotLink, CheckCollision,
+                                        DetachObstacle, SetPlannerByName)
+
+import can_transfer_runtime as can
+import run_glass_transfer as glass
+from arm_path_runtime import MotionPacer, replay_arm_path
+from can_transfer_runtime import (PlannerUnsolved, arm_path, can_upright_error,
+                                  check_gripper_transform, path_controls,
+                                  pose_position, pose_quaternion, replay_loaded_path)
+from test_can1_attachment import ROOT, SCENE, distance, require
+
+ARM_HOME = can.ARM_HOME
+BASE_NAMES = ["tiago_x", "tiago_y", "tiago_rz"]
+# Base stations as (x, y, yaw), shared by the RobotAt condition and the checks.
+STATIONS = {
+    "pickup_area": (.3, -.03, 0.),
+    "recycling_area": (1.5, -1.38, math.pi / 2),
+    "glass_pickup_area": (*glass.PICKUP_BASE, 0.),
+    "glass_storage": (*glass.STORAGE_BASE, math.pi / 2),
+}
+
+
+@dataclass(frozen=True)
+class SortingObject:
+    """Verified geometry of one object. Arm vectors are normalized controls."""
+    name: str
+    source: tuple
+    target: tuple
+    pickup_station: str
+    place_station: str
+    pickup_controls: str
+    place_controls: str
+    base_start: list
+    base_goal: list
+    grasp_open: list      # end of the approach
+    finger_check: list    # partial closure that must visibly move the fingers
+    grasp_attached: list  # finger state used while the object is attached
+    lift: list
+    carry: list
+    place: list
+    place_open: list      # finger state after release
+    evidence: Path
+    carried_to: tuple = None
+
+
+OBJECTS = {
+    can.CAN: SortingObject(
+        name=can.CAN, source=(1.1, 0., .905), target=can.TARGET,
+        pickup_station="pickup_area", place_station="recycling_area",
+        pickup_controls="controls/tiago_torso_arm_gripper_can1_west_source.cntr",
+        place_controls="controls/tiago_torso_arm_gripper_recycling.cntr",
+        base_start=can.BASE_START, base_goal=can.BASE_GOAL,
+        grasp_open=can.PICKUP, finger_check=can.GRASP + [.95],
+        # The can is attached with open fingers, as in the course Tiago example.
+        grasp_attached=can.PICKUP,
+        lift=can.LIFT, carry=can.ARM_HOME, place=can.PLACE, place_open=can.PLACE,
+        evidence=ROOT / "docs/evidence/kautham/milestone6b",
+        carried_to=(1.6083019, -1.2177403, .3974075)),
+    glass.GLASS: SortingObject(
+        name=glass.GLASS, source=(1.3, .4, .9), target=glass.GLASS_TARGET,
+        pickup_station="glass_pickup_area", place_station="glass_storage",
+        pickup_controls="controls/tiago_torso_arm_gripper_glass_pickup.cntr",
+        place_controls="controls/tiago_torso_arm_gripper_glass_storage.cntr",
+        base_start=glass.BASE_START, base_goal=glass.BASE_GOAL,
+        grasp_open=glass.GLASS_OPEN, finger_check=glass.GLASS_CLOSED,
+        grasp_attached=glass.GLASS_CLOSED,
+        lift=glass.GLASS_LIFT, carry=glass.GLASS_RETREAT,
+        place=glass.GLASS_PLACE, place_open=glass.GLASS_PLACE_OPEN,
+        evidence=glass.EVIDENCE),
+}
+
+
+class SortingMotions:
+    def __init__(self, client, args):
+        self.c = client
+        self.args = args
+        self.paths = {}
+        self.released = None
+        self.planner = "omplRRTConnect"  # set by the opened Kautham problem
+        root = ET.parse(SCENE / "problem_01_can1_west_gripper_partial_close.xml").getroot()
+        self.limits = {e.get("name"): (float(e.get("min")), float(e.get("max")))
+                       for e in root.findall("./Robot/Limits")}
+
+    # --- planning -----------------------------------------------------------
+
+    def configure_planner(self, planner, planner_range, max_time):
+        require(planner and max_time, "the BT must name a planner and a time limit")
+        if planner != self.planner:
+            response = self.c.call("SetPlannerByName", SetPlannerByName,
+                                   SetPlannerByName.Request(name=planner))
+            require(response.response, f"Kautham rejected planner {planner}")
+            self.planner = planner
+        if planner_range:
+            self.c.planner_parameter("Range", planner_range)
+        self.c.planner_parameter("_Max Planning Time", max_time)
+        # Simplified paths have collided with an attached object in earlier tests.
+        self.c.planner_parameter("_Simplify Solution", "0")
+
+    def plan(self, motion, obj, settings):
+        """Plan one motion from the committed state. The robot does not move."""
+        self.paths.pop(motion, None)
+        planners = {"approach": self._plan_approach, "retreat": self._plan_retreat,
+                    "transport": self._plan_transport, "place": self._plan_place,
+                    "clear": self._plan_clear, "return": self._plan_return}
+        require(motion in planners, f"unknown motion {motion}")
+        path = planners[motion](OBJECTS.get(obj), settings)
+        self.paths[motion] = path
+        print(f"PLAN PASS {motion}: {len(path)} states; planner={settings[0]} "
+              f"range={settings[1]} max_time={settings[2]}s", flush=True)
+
+    def take_path(self, motion):
+        path = self.paths.pop(motion, None)
+        require(path is not None, f"{motion} has no successful plan")
+        return path
+
+    def _plan_arm(self, start, goal, label, settings, also_check=()):
+        c = self.c
+        for controls, name in ((start, "start"), *also_check, (goal, "goal")):
+            c.collisionfree(controls, f"{label} {name}")
+        self._restore(start, f"restore {label} start before planning")
+        self.configure_planner(*settings)
+        try:
+            return arm_path(c, start, goal, label)
+        finally:
+            # A Kautham query can leave the robot at its last sampled state.
+            self._restore(start, f"restore {label} start after planning")
+
+    def _restore(self, controls, label):
+        state = self.c.move(controls, label, quiet=True)
+        if self.c.attached:
+            check_gripper_transform(self.c, state, self.c.obstacle_pose(), label)
+        return state
+
+    def _plan_approach(self, o, settings):
+        self.c.switch(o.pickup_controls)
+        return self._plan_arm(ARM_HOME, o.grasp_open, f"{o.name} approach", settings,
+                              also_check=((o.finger_check, "finger closure"),))
+
+    def _plan_retreat(self, o, settings):
+        return self._plan_arm(o.lift, o.carry, f"{o.name} loaded retreat", settings)
+
+    def _plan_place(self, o, settings):
+        self.c.switch(o.place_controls)
+        return self._plan_arm(o.carry, o.place, f"{o.name} loaded placement", settings)
+
+    def _plan_clear(self, o, settings):
+        return self._plan_arm(o.place_open, ARM_HOME, f"{o.name} postrelease retreat", settings)
+
+    def _plan_base(self, start, goal, start_station, goal_station, label, settings):
+        c = self.c
+        c.switch("controls/tiago_only_mobile.cntr")
+        c.collisionfree(start, f"{label} start")
+        c.collisionfree(goal, f"{label} goal")
+        self._restore(start, f"restore {label} start before planning")
+        self.configure_planner(*settings)
+        try:
+            states = c.plan(BASE_NAMES, start, goal, label, get_path=True,
+                            expected_base_start=STATIONS[start_station][:2],
+                            expected_base_goal=STATIONS[goal_station][:2])
+            for index, state in enumerate(states):
+                result = c.call("CheckCollision", CheckCollision,
+                                CheckCollision.Request(config=self._base_controls(state)))
+                if not result.response or not result.collisionfree:
+                    raise PlannerUnsolved(f"{label} state {index}/{len(states)} collides: {result.msg}")
+        finally:
+            self._restore(start, f"restore {label} start after planning")
+        return states
+
+    def _base_controls(self, state):
+        return path_controls(list(state.v), self.limits["X"], self.limits["Y"])
+
+    def _plan_transport(self, o, settings):
+        return self._plan_base(o.base_start, o.base_goal, o.pickup_station,
+                               o.place_station, f"{o.name} loaded route", settings)
+
+    def _plan_return(self, _, settings):
+        return self._plan_base(glass.CAN_RECYCLING_BASE, glass.BASE_START,
+                               "recycling_area", "glass_pickup_area", "empty return", settings)
+
+    # --- execution ----------------------------------------------------------
+
+    def _replay_arm(self, path, start, goal, label, o, station, loaded=False):
+        replay_arm_path(self.c, path, start, goal, label,
+                        verify=check_gripper_transform if loaded else None,
+                        delay=self.args.delay, allowed_stations=(STATIONS[station][:2],),
+                        evidence_dir=o.evidence)
+
+    def grasp(self, obj):
+        """Follow the approach, close the fingers, attach the object and lift it 5 mm."""
+        c, o = self.c, OBJECTS[obj]
+        path = self.take_path("approach")
+        c.object_id, c.grasp_relative = obj, None
+        before = c.pose("before approach")
+        self._replay_arm(path, ARM_HOME, o.grasp_open, f"{obj} approach", o, o.pickup_station)
+        require(distance(c.pose("after approach"), before) < .001,
+                "object moved before attachment")
+        opened = c.move(o.grasp_open, "confirm open grasp", quiet=True)
+        closed = c.move(o.finger_check, "partial finger closure")
+        for joint in (-2, -1):
+            require(opened.config[0].joints[joint] - closed.config[0].joints[joint] > .002,
+                    "gripper joint values did not change")
+        state = c.move(o.grasp_attached, "finger state for attachment", quiet=True)
+        response = c.call("AttachObstacle2RobotLink", AttachObstacle2RobotLink,
+                          AttachObstacle2RobotLink.Request(obstacle_name=obj, robot_name="tiago",
+                                                            robot_link_name="gripper_link"))
+        require(response.response, f"{obj} attachment rejected")
+        c.attached = True
+        require(distance(c.pose("after attach"), before) < .001, "object jumped during attachment")
+        check_gripper_transform(c, state, c.obstacle_pose(), f"{obj} attachment")
+        c.collisionfree(o.lift, f"{obj} lift goal")
+        self._restore(o.grasp_attached, "restore grasp after lift check")
+        path = arm_path(c, o.grasp_attached, o.lift, f"{obj} lift")
+        self._restore(o.grasp_attached, "restore grasp after lift planning")
+        self._replay_arm(path, o.grasp_attached, o.lift, f"{obj} lift", o,
+                         o.pickup_station, loaded=True)
+        require(abs(c.pose("after lift")[2] - before[2] - .005) < .001,
+                "object did not follow the 5 mm lift")
+        print(f"PASS GRASP {obj}", flush=True)
+
+    def retreat(self, obj):
+        c, o = self.c, OBJECTS[obj]
+        path = self.take_path("retreat")
+        lifted = c.pose("before loaded retreat")
+        self._replay_arm(path, o.lift, o.carry, f"{obj} loaded retreat", o,
+                         o.pickup_station, loaded=True)
+        require(distance(c.pose("after loaded retreat"), lifted) > .1,
+                "object did not follow the arm")
+        print(f"PASS RETREAT {obj}", flush=True)
+
+    def transport(self, obj):
+        o = OBJECTS[obj]
+        replay_loaded_path(self.c, self.take_path("transport"), self.args,
+                           start_controls=o.base_start, goal_controls=o.base_goal,
+                           expected_object_end=o.carried_to, evidence_dir=o.evidence)
+        print(f"PASS TRANSPORT {obj}", flush=True)
+
+    def place(self, obj):
+        """Follow the placement path, check the pose, detach and open the fingers."""
+        c, o = self.c, OBJECTS[obj]
+        self._replay_arm(self.take_path("place"), o.carry, o.place, f"{obj} loaded placement",
+                         o, o.place_station, loaded=True)
+        state = c.move(o.place, "confirm placement", quiet=True)
+        check_gripper_transform(c, state, c.obstacle_pose(), f"{obj} placement goal")
+        before = c.pose("before detach")
+        require(distance(before, o.target) < .003,
+                f"{obj} misses its target by {distance(before, o.target):.4f} m")
+        require(can_upright_error(c.obstacle_pose()) < .02, f"{obj} is not upright")
+        response = c.call("DetachObstacle", DetachObstacle,
+                          DetachObstacle.Request(obstacle_name=obj))
+        require(response.response, f"{obj} detach rejected")
+        c.attached = False
+        require(distance(c.pose("after detach"), before) < .001, "object jumped on detach")
+        self.released = c.obstacle_pose()
+        if o.place_open != o.place:
+            c.collisionfree(o.place_open, "open fingers after release")
+            c.move(o.place_open, "open fingers after release")
+        print(f"PASS RELEASE {obj}", flush=True)
+
+    def clear(self, obj):
+        c, o = self.c, OBJECTS[obj]
+        self._replay_arm(self.take_path("clear"), o.place_open, ARM_HOME,
+                         f"{obj} postrelease retreat", o, o.place_station)
+        final = c.obstacle_pose()
+        dot = min(1., abs(sum(a * b for a, b in zip(pose_quaternion(final),
+                                                    pose_quaternion(self.released)))))
+        require(distance(pose_position(final), pose_position(self.released)) < .001 and
+                2 * math.acos(dot) < .02, f"{obj} moved during the retreat")
+        print(f"PASS CLEAR {obj}", flush=True)
+
+    def return_empty(self, verify):
+        """Replay the empty-gripper route, calling verify after every state."""
+        c = self.c
+        states = self.take_path("return")
+        pacer = MotionPacer(self.args.delay, self.args.visualize and
+                            self.args.playback == "smooth")
+        for index, state in enumerate(states):
+            pacer.wait()
+            c.move(self._base_controls(state), f"empty return state {index}", quiet=True)
+            pacer.moved()
+            verify(f"empty return state {index}")
+        print(f"PASS EMPTY RETURN: {len(states)} states", flush=True)
