@@ -12,6 +12,7 @@
       <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
       <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
       <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="EmptyGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
       <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
       <VerifyGoal/>
     </Sequence>

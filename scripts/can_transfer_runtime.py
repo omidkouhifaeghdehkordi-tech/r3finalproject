@@ -103,9 +103,9 @@ def check_gripper_transform(c, robot_state, can_pose, label):
     return translation, angle
 
 
-def arm_path(c, start, goal, label):
+def arm_path(c, start, goal, label, names=ARM_NAMES):
     response = c.call("SetQueryByControlName", SetControlQuery,
-                      SetControlQuery.Request(control_names=ARM_NAMES, init=start, goal=goal))
+                      SetControlQuery.Request(control_names=names, init=start, goal=goal))
     require(response.response, label + " query rejected")
     response = c.call("Solve", Solve, Solve.Request())
     if not response.is_solved:

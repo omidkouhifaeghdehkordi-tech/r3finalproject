@@ -16,7 +16,8 @@ Fast Downward 26.6 solved the typed STRIPS domain with `astar(lmcut())`. The ROS
 | `transport_object` | `TransportObjectTask` follows a loaded path to the recorded destination while checking the grasp. |
 | `return_empty` | `ReturnEmptyTask` checks that the can is released and plans the return from the actual robot state. |
 | `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
-| `store_glass` | `StoreGlassTask` uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
+| `empty_glass` | `EmptyGlassTask` tips a glass that holds liquid over the sink with the wrist joints only, then turns it upright. An empty glass skips this step. |
+| `store_glass` | `StoreGlassTask` requires an empty glass, uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
 
 Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
 
@@ -25,7 +26,7 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | Problem | Saved plan | Validation |
 | --- | ---: | --- |
 | 1 · Single can | 4 actions | Independent PDDL replay and live BT SUCCESS. Can upright and detached at `(1.470000267, -0.579999924, 0.909999669)` m. |
-| 2 · Mixed sorting | 9 actions | Independent PDDL replay and continuous BT SUCCESS in visual smooth and fast modes. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
+| 2 · Mixed sorting | 10 actions | Independent PDDL replay and continuous BT SUCCESS. The glass holds liquid, is carried upright and emptied at the sink. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
 | 3 · Alternative start | 6 actions | Symbolic validation only. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
 
 ## Motion planning and evidence
@@ -75,6 +76,8 @@ Start Kautham in one terminal:
 ```bash
 ./scripts/run_kautham_ros_server.sh
 ```
+
+On Windows, follow [testing with WSL](docs/LOCAL_TESTING_WSL.md).
 
 In a second terminal, run one client at a time:
 

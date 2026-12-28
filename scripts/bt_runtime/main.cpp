@@ -140,10 +140,11 @@ int main(int argc, char** argv) {
     const std::string socket = argv[2];
     for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "PlanMotion",
                                  "GraspObject", "RetreatWithObject", "TransportObject",
-                                 "RecycleCan", "StoreGlass", "ClearPlacement",
+                                 "EmptyGlass", "RecycleCan", "StoreGlass", "ClearPlacement",
                                  "ReturnEmpty", "VerifyGoal"})
       factory.registerNodeType<StageAction>(id, id, socket);
-    for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted"})
+    for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
+                                 "ContainsLiquid", "IsEmpty"})
       factory.registerNodeType<StageCondition>(id, id, socket);
     factory.registerBehaviorTreeFromFile(argv[1]);
     BT::Tree tree = factory.createTree(argc == 4 ? argv[3] : "KitchenSortingProblem1");

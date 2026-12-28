@@ -1,0 +1,379 @@
+[WARN] [1798490444.306293567] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798490444.306323754] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+BT stage server ready: /tmp/rob3_bt_tc5Bzj/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+BT stage InitializeScenario: PASS; action=0/10; phase=ready
+BT condition IsAssigned tiago cokecan_1 recycling_area: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+BT stage ClassifyForSorting: PASS; action=1/10; phase=ready
+BT condition IsHolding tiago cokecan_1: False
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 119 actual path states
+PLAN PASS approach: 119 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion approach: PASS; action=1/10; phase=ready
+before approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+MOTION PLANNER cokecan_1 approach: 119 arm states; normalized joint step median=0.020777 max=0.063995 sum=2.493434
+MOTION REPLAY cokecan_1 approach: 119 states; normalized joint step median=0.020777 max=0.063995 sum=2.493434
+cokecan_1 approach: replay 1/119; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 101/119; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 119/119; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 approach: 119 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/cokecan_1_approach_20261228T204046Z_21965.csv
+MOTION TIMING cokecan_1 approach: elapsed=3.024s move interval median=0.0223s max=0.3476s
+after approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+cokecan_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+cokecan_1 lift: solved; 18 actual path states
+MOTION PLANNER cokecan_1 lift: 18 arm states; normalized joint step median=0.001105 max=0.001462 sum=0.014564
+MOTION REPLAY cokecan_1 lift: 18 states; normalized joint step median=0.001105 max=0.001462 sum=0.014564
+cokecan_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+cokecan_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/cokecan_1_lift_20261228T204049Z_21965.csv
+MOTION TIMING cokecan_1 lift: elapsed=0.383s move interval median=0.0222s max=0.0247s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS GRASP cokecan_1
+BT stage GraspObject: PASS; action=1/10; phase=grasped
+BT condition ContainsLiquid tiago cokecan_1: False
+cokecan_1 loaded retreat start: collisionfree=True; Collision free
+cokecan_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat: solved; 116 actual path states
+PLAN PASS retreat: 116 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion retreat: PASS; action=1/10; phase=grasped
+before loaded retreat: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+MOTION PLANNER cokecan_1 loaded retreat: 116 arm states; normalized joint step median=0.020506 max=0.040903 sum=2.315206
+MOTION REPLAY cokecan_1 loaded retreat: 116 states; normalized joint step median=0.020506 max=0.040903 sum=2.315206
+cokecan_1 loaded retreat: replay 1/116; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 101/116; local error 0.000000 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 116/116; local error 0.000001 m / 0.000001 rad
+PASS cokecan_1 loaded retreat: 116 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/cokecan_1_loaded_retreat_20261228T204050Z_21965.csv
+MOTION TIMING cokecan_1 loaded retreat: elapsed=2.645s move interval median=0.0223s max=0.0330s
+after loaded retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS RETREAT cokecan_1
+BT stage RetreatWithObject: PASS; action=2/10; phase=picked
+BT condition IsHolding tiago cokecan_1: True
+BT condition RobotAt tiago recycling_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+cokecan_1 loaded route start: collisionfree=True; Collision free
+cokecan_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded route: solved
+cokecan_1 loaded route: 928 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+PLAN PASS transport: 928 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=2/10; phase=picked
+loaded replay 1/928; cokecan_1 error 0.00000 m
+loaded replay 101/928; cokecan_1 error 0.00000 m
+loaded replay 201/928; cokecan_1 error 0.00000 m
+loaded replay 301/928; cokecan_1 error 0.00000 m
+loaded replay 401/928; cokecan_1 error 0.00000 m
+loaded replay 501/928; cokecan_1 error 0.00000 m
+loaded replay 601/928; cokecan_1 error 0.00000 m
+loaded replay 701/928; cokecan_1 error 0.00000 m
+loaded replay 801/928; cokecan_1 error 0.00000 m
+loaded replay 901/928; cokecan_1 error 0.00000 m
+loaded replay 928/928; cokecan_1 error 0.00000 m
+PASS MOVE replay: 928 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/loaded_path_20261228T204055Z_21965.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+PASS TRANSPORT cokecan_1
+BT stage TransportObject: PASS; action=3/10; phase=moved
+BT condition IsSorted tiago cokecan_1 recycling_area: False
+BT condition IsHolding tiago cokecan_1: True
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+cokecan_1 loaded placement start: collisionfree=True; Collision free
+cokecan_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement: solved; 51 actual path states
+PLAN PASS place: 51 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion place: PASS; action=3/10; phase=moved
+MOTION PLANNER cokecan_1 loaded placement: 51 arm states; normalized joint step median=0.020334 max=0.052089 sum=1.061488
+MOTION REPLAY cokecan_1 loaded placement: 51 states; normalized joint step median=0.020334 max=0.052089 sum=1.061488
+cokecan_1 loaded placement: replay 1/51; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 51/51; local error 0.000000 m / 0.000001 rad
+PASS cokecan_1 loaded placement: 51 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/cokecan_1_loaded_placement_20261228T204117Z_21965.csv
+MOTION TIMING cokecan_1 loaded placement: elapsed=1.153s move interval median=0.0223s max=0.0294s
+before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS RELEASE cokecan_1
+BT stage RecycleCan: PASS; action=3/10; phase=released
+cokecan_1 postrelease retreat start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat: solved; 662 actual path states
+PLAN PASS clear: 662 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion clear: PASS; action=3/10; phase=released
+MOTION PLANNER cokecan_1 postrelease retreat: 662 arm states; normalized joint step median=0.002647 max=0.006357 sum=1.814325
+MOTION REPLAY cokecan_1 postrelease retreat: 662 states; normalized joint step median=0.002647 max=0.006357 sum=1.814325
+cokecan_1 postrelease retreat: replay 1/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 101/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 201/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 301/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 401/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 501/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 601/662; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 662/662; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 postrelease retreat: 662 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/eg1/docs/evidence/kautham/milestone6b/cokecan_1_postrelease_retreat_20261228T204119Z_21965.csv
+MOTION TIMING cokecan_1 postrelease retreat: elapsed=14.986s move interval median=0.0221s max=0.0410s
+PASS CLEAR cokecan_1
+SORT COMPLETE: cokecan_1 -> recycling_area; pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); upright and detached
+BT stage ClearPlacement: PASS; action=4/10; phase=placed
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: False
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty return start: collisionfree=True; Collision free
+empty return goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty return: solved
+empty return: 83 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+PLAN PASS return: 83 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=4/10; phase=placed
+PASS EMPTY RETURN: 83 states
+BT stage ReturnEmpty: PASS; action=5/10; phase=ready
+BT condition IsAssigned tiago glass_1 glass_storage: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: True
+SORT ASSIGNED: glass_1 -> glass_storage (glass_storage_candidate)
+BT stage ClassifyForSorting: PASS; action=6/10; phase=ready
+BT condition IsHolding tiago glass_1: False
+BT condition IsAssigned tiago glass_1 glass_storage: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+glass_1 approach start: collisionfree=True; Collision free
+glass_1 approach finger closure: collisionfree=True; Collision free
+glass_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach: solved; 1346 actual path states
+PLAN PASS approach: 1346 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion approach: PASS; action=6/10; phase=ready
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+MOTION PLANNER glass_1 approach: 1346 arm states; normalized joint step median=0.002559 max=0.006601 sum=3.637837
+MOTION REPLAY glass_1 approach: 1346 states; normalized joint step median=0.002559 max=0.006601 sum=3.637837
+glass_1 approach: replay 1/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 101/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 201/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 301/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 401/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 501/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 601/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 701/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 801/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 901/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 1001/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 1101/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 1201/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 1301/1346; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 1346/1346; local error 0.000000 m / 0.000000 rad
+PASS glass_1 approach: 1346 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_approach_20261228T204150Z_21965.csv
+MOTION TIMING glass_1 approach: elapsed=31.017s move interval median=0.0223s max=0.0377s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial finger closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 lift: solved; 18 actual path states
+glass_1 stays upright: largest tilt in lift plan 0.2 deg
+MOTION PLANNER glass_1 lift: 18 arm states; normalized joint step median=0.001228 max=0.001505 sum=0.015717
+MOTION REPLAY glass_1 lift: 18 states; normalized joint step median=0.001228 max=0.001505 sum=0.015717
+glass_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+glass_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS glass_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_lift_20261228T204221Z_21965.csv
+MOTION TIMING glass_1 lift: elapsed=0.416s move interval median=0.0226s max=0.0344s
+after lift: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+PASS GRASP glass_1
+BT stage GraspObject: PASS; action=6/10; phase=grasped
+BT condition ContainsLiquid tiago glass_1: True
+glass_1 loaded retreat start: collisionfree=True; Collision free
+glass_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 loaded retreat: solved; 30 actual path states
+glass_1 stays upright: largest tilt in loaded retreat plan 0.6 deg
+PLAN PASS retreat: 30 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion retreat: PASS; action=6/10; phase=grasped
+before loaded retreat: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+MOTION PLANNER glass_1 loaded retreat: 30 arm states; normalized joint step median=0.005573 max=0.005573 sum=0.156888
+MOTION REPLAY glass_1 loaded retreat: 30 states; normalized joint step median=0.005573 max=0.005573 sum=0.156888
+glass_1 loaded retreat: replay 1/30; local error 0.000000 m / 0.000000 rad
+glass_1 loaded retreat: replay 30/30; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded retreat: 30 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_loaded_retreat_20261228T204221Z_21965.csv
+MOTION TIMING glass_1 loaded retreat: elapsed=0.679s move interval median=0.0227s max=0.0285s
+after loaded retreat: glass_1 position=(1.2679789066314697, 0.2588003873825073, 0.9449999928474426)
+PASS RETREAT glass_1
+BT stage RetreatWithObject: PASS; action=7/10; phase=picked
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago glass_storage: False
+BT condition RobotAt tiago glass_pickup_area: True
+control mode: controls/tiago_only_mobile_glass_upright.cntr
+glass_1 loaded route start: collisionfree=True; Collision free
+glass_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded route: solved
+glass_1 loaded route: 825 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+PLAN PASS transport: 825 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=7/10; phase=picked
+loaded replay 1/825; glass_1 error 0.00000 m
+loaded replay 101/825; glass_1 error 0.00000 m
+loaded replay 201/825; glass_1 error 0.00000 m
+loaded replay 301/825; glass_1 error 0.00000 m
+loaded replay 401/825; glass_1 error 0.00000 m
+loaded replay 501/825; glass_1 error 0.00000 m
+loaded replay 601/825; glass_1 error 0.00000 m
+loaded replay 701/825; glass_1 error 0.00000 m
+loaded replay 801/825; glass_1 error 0.00000 m
+loaded replay 825/825; glass_1 error 0.00000 m
+PASS MOVE replay: 825 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/loaded_path_20261228T204224Z_21965.csv
+PASS TRANSPORT glass_1
+BT stage TransportObject: PASS; action=8/10; phase=moved
+BT condition IsEmpty tiago glass_1: False
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago glass_storage: True
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 971 actual path states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 971 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion tip: PASS; action=8/10; phase=moved
+MOTION PLANNER glass_1 tip over sink: 971 arm states; normalized joint step median=0.000582 max=0.000582 sum=0.564637
+MOTION REPLAY glass_1 tip over sink: 971 states; normalized joint step median=0.000582 max=0.000582 sum=0.564637
+glass_1 tip over sink: replay 1/971; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 101/971; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 201/971; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 301/971; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 401/971; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 501/971; local error 0.000000 m / 0.000001 rad
+glass_1 tip over sink: replay 601/971; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 701/971; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 801/971; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 901/971; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 971/971; local error 0.000001 m / 0.000000 rad
+PASS glass_1 tip over sink: 971 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_tip_over_sink_20261228T204244Z_21965.csv
+MOTION TIMING glass_1 tip over sink: elapsed=22.677s move interval median=0.0225s max=0.0425s
+POURED glass_1: tilt 125.0 deg, rim at (0.446, 1.234, 1.067) m over the basin
+MOTION PLANNER glass_1 turn back upright: 971 arm states; normalized joint step median=0.000582 max=0.000582 sum=0.564637
+MOTION REPLAY glass_1 turn back upright: 971 states; normalized joint step median=0.000582 max=0.000582 sum=0.564637
+glass_1 turn back upright: replay 1/971; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 101/971; local error 0.000001 m / 0.000001 rad
+glass_1 turn back upright: replay 201/971; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 301/971; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 401/971; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 501/971; local error 0.000000 m / 0.000001 rad
+glass_1 turn back upright: replay 601/971; local error 0.000000 m / 0.000001 rad
+glass_1 turn back upright: replay 701/971; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 801/971; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 901/971; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 971/971; local error 0.000000 m / 0.000000 rad
+PASS glass_1 turn back upright: 971 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_turn_back_upright_20261228T204308Z_21965.csv
+MOTION TIMING glass_1 turn back upright: elapsed=22.499s move interval median=0.0224s max=0.0402s
+PASS EMPTY glass_1
+BT stage EmptyGlass: PASS; action=9/10; phase=moved
+BT condition IsSorted tiago glass_1 glass_storage: False
+BT condition IsEmpty tiago glass_1: True
+BT condition IsHolding tiago glass_1: True
+BT condition IsAssigned tiago glass_1 glass_storage: True
+BT condition RobotAt tiago glass_storage: True
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 40 actual path states
+PLAN PASS place: 40 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion place: PASS; action=9/10; phase=moved
+MOTION PLANNER glass_1 loaded placement: 40 arm states; normalized joint step median=0.019282 max=0.029200 sum=0.771412
+MOTION REPLAY glass_1 loaded placement: 40 states; normalized joint step median=0.019282 max=0.029200 sum=0.771412
+glass_1 loaded placement: replay 1/40; local error 0.000000 m / 0.000000 rad
+glass_1 loaded placement: replay 40/40; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded placement: 40 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_loaded_placement_20261228T204331Z_21965.csv
+MOTION TIMING glass_1 loaded placement: elapsed=0.909s move interval median=0.0224s max=0.0283s
+before detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+after detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+open fingers after release: collisionfree=True; Collision free
+open fingers after release: endpoint set
+PASS RELEASE glass_1
+BT stage StoreGlass: PASS; action=9/10; phase=released
+glass_1 postrelease retreat start: collisionfree=True; Collision free
+glass_1 postrelease retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat: solved; 2208 actual path states
+PLAN PASS clear: 2208 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion clear: PASS; action=9/10; phase=released
+MOTION PLANNER glass_1 postrelease retreat: 2208 arm states; normalized joint step median=0.002629 max=0.007264 sum=6.034763
+MOTION REPLAY glass_1 postrelease retreat: 2208 states; normalized joint step median=0.002629 max=0.007264 sum=6.034763
+glass_1 postrelease retreat: replay 1/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 101/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 201/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 301/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 401/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 501/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 601/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 701/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 801/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 901/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1001/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1101/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1201/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1301/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1401/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1501/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1601/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1701/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1801/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 1901/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 2001/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 2101/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 2201/2208; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 2208/2208; local error 0.000000 m / 0.000000 rad
+PASS glass_1 postrelease retreat: 2208 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/eg1/docs/evidence/kautham/milestone8b/glass_1_postrelease_retreat_20261228T204348Z_21965.csv
+MOTION TIMING glass_1 postrelease retreat: elapsed=51.972s move interval median=0.0225s max=0.0394s
+PASS CLEAR glass_1
+SORT COMPLETE: glass_1 -> glass_storage; pose=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708); upright and detached
+BT stage ClearPlacement: PASS; action=10/10; phase=placed
+BT stage VerifyGoal: PASS; action=10/10; phase=done
+problem closed

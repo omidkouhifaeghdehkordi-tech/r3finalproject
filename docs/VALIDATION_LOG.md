@@ -357,3 +357,27 @@ Decisions, preconditions and planner recovery moved from Python into `BTs/sortin
 Final poses match earlier runs: can `(1.470000267, -0.579999924, 0.909999669)` m and glass `(0.750000060, 1.199999571, 0.903999448)` m, upright and detached. Traces and stage logs are in `evidence/behavior_trees/core_fixes/`. RViz playback was not tested with the new code.
 
 **The loaded glass retreat runs close to its 30 s limit.** Repeated planning of this one query with RRTConnect, Range 0.10 and 30 s, alternating the previous and the new code on three servers at once, solved 17/21 with the previous code (median 13.1 s) and 14/22 with the new code (median 15.6 s). Including smaller earlier rounds the totals are 25/30 and 23/37. Both versions send the same query and planner settings, and the difference may be chance, but these samples do not rule out a small effect. This query and the glass placement are not covered by the existing benchmark. Range 0.05/60 s also failed both times it was reached here, so the order of the recovery settings should be benchmarked.
+
+## Emptying the glass — 2026-12-28
+
+New PDDL action `empty_glass` with predicates `contains_liquid`, `is_empty` and `sink_station`, its BT subtree, an upright carry for the glass and a wrist-only pour. Problem 2 now starts with liquid in the glass and has ten actions. See [BT architecture](BT_ARCHITECTURE.md) and [PDDL design](PDDL_DESIGN.md). Tests ran in the course environment; times include server start and most runs shared the machine with two others.
+
+| Test | Result |
+| --- | --- |
+| Fast Downward `astar(lmcut())` | 4, 10 and 6 actions. `empty_glass` appears only in Problem 2. All plans pass the independent replay. |
+| Problem 2, headless | BT SUCCESS in 8 of 8 runs since the last motion fix (6 fast, 2 smooth), 88 to 136 s |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, 241 s, on a virtual display with software rendering. [Pour sequence](evidence/behavior_trees/empty_glass/rviz_empty_glass_sequence.png) |
+| Problem 1, fast, and in RViz with smooth playback | BT SUCCESS |
+| `--inject-place-plan-failure-once` | BT SUCCESS after the second planner setting |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| Glass tilt before the pour | At most 1.1° in the headless plans checked; the limit is 5° |
+| Pour | 125° in every run, lowest rim point at `(0.446, 1.234, 1.067)` m over the right basin |
+| HermiT | All four ontologies consistent. `NeedsEmptying(glass_1)` inferred in Problem 2 only. Three intentional contradictions detected. |
+| Unit tests and static validator | 18/18 passed, 0 issues |
+
+Runs that failed during development, both caught by the new tilt check before any pour:
+
+- The base control file fixes the arm at home, so changing to it moved the glass from its upright pose to 44° (2 runs). The glass now has its own base control file, and planning stops if a change of controls moves the held object.
+- The 5 mm lift after the grasp was planned with Range 0.10 and tilted the glass by 5.8° (1 run). It now uses Range 0.01 and is checked before moving.
+
+Placing the glass from the new carry pose solved in 0.1 to 1.3 s in all 30 test queries over the ten poses compared, where the old carry pose often needed 30 s or more. The RViz layout opened its window outside most screens (x = 3063) and listed objects that are not in the scene; both are fixed. Not tested: Windows with WSL, and the pour with real liquid, which Kautham cannot simulate.

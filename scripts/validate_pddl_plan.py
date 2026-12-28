@@ -128,6 +128,13 @@ def invariants(state, objects):
         if count != 1:
             raise ValueError(f"object must be at one location or held once: {obj}")
 
+        full, empty = ("contains_liquid", obj) in state, ("is_empty", obj) in state
+        is_glass = ("glass_storage_candidate", obj) in state
+        if full + empty != is_glass:
+            raise ValueError(f"a glass is either full or empty, other objects are neither: {obj}")
+        if full and any(fact[:2] == ("sorted_at", obj) for fact in state):
+            raise ValueError(f"glass stored with liquid in it: {obj}")
+
         pending = ("awaiting_classification", obj) in state
         assigned = [fact[2] for fact in state
                     if fact[:2] == ("assigned_destination", obj)]

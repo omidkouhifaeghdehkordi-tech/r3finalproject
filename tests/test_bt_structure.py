@@ -8,15 +8,16 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
 PLANS = ROOT / "scenarios/kitchen_sorting/pddl/solutions"
-CONTROL = {"Sequence", "Fallback", "SubTree"}
-CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted"}
+CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
+CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
+              "ContainsLiquid", "IsEmpty"}
 # The SubTree that carries out each PDDL action.
 SUBTREE_OF_ACTION = {
     "classify_for_sorting": "ClassifyTask", "pick_for_sorting": "PickForSortingTask",
     "transport_object": "TransportObjectTask", "return_empty": "ReturnEmptyTask",
-    "recycle_can": "RecycleCanTask", "store_glass": "StoreGlassTask",
+    "empty_glass": "EmptyGlassTask", "recycle_can": "RecycleCanTask", "store_glass": "StoreGlassTask",
 }
-MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "RecycleCan",
+MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
                  "StoreGlass", "ClearPlacement", "ReturnEmpty"}
 
 
@@ -54,7 +55,7 @@ class BehaviorTreeStructureTest(unittest.TestCase):
 
     def test_only_planning_is_retried(self):
         """A Fallback over alternatives may hold plan attempts, never started motions."""
-        for name in ("PlanArmMotion", "PlanBaseMotion"):
+        for name in ("PlanArmMotion", "PlanBaseMotion", "PlanCarefulMotion"):
             attempts = list(self.shared[name].find("Fallback"))
             self.assertGreaterEqual(len(attempts), 2)
             self.assertEqual({node.tag for node in attempts}, {"PlanMotion"})

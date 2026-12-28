@@ -96,6 +96,10 @@
   <rdfs:subClassOf rdf:resource="#Location"/>
 </owl:Class>
 
+<owl:Class rdf:about="#SinkLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
 <owl:Class rdf:about="#KitchenFixture">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
@@ -148,6 +152,31 @@
           <owl:onProperty rdf:resource="#valid_destination"/>
           <owl:someValuesFrom rdf:resource="#GlassStorageLocation"/>
         </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ContainsLiquid">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EmptyGlass">
+  <rdfs:subClassOf rdf:resource="#DrinkingGlass"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#ContainsLiquid"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#NeedsEmptying">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#GlassStorageCandidate"/>
+        <rdf:Description rdf:about="#ContainsLiquid"/>
       </owl:intersectionOf>
     </owl:Class>
   </owl:equivalentClass>
@@ -206,6 +235,7 @@
 
 <owl:NamedIndividual rdf:about="#glass_storage">
   <rdf:type rdf:resource="#GlassStorageLocation"/>
+  <rdf:type rdf:resource="#SinkLocation"/>
 </owl:NamedIndividual>
 
 <owl:AllDifferent>

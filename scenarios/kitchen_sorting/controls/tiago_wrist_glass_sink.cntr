@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wrist-only control for tipping the glass at the sink. The base stands at the
+     glass storage station. Torso, upper arm and fingers are fixed at the upright
+     carry pose (GLASS_CARRY in scripts/sorting_motions.py), so a pour is a 3-DOF query. -->
+<ControlSet>
+    <Offset>
+        <DOF robot="tiago" name="X" value="0.566666667" />
+        <DOF robot="tiago" name="Y" value="0.583333333" />
+        <DOF robot="tiago" name="Z" value="0.5" />
+        <DOF robot="tiago" name="X1" value="0" />
+        <DOF robot="tiago" name="X2" value="0.5" />
+        <DOF robot="tiago" name="X3" value="0.25" />
+        <DOF robot="tiago" name="wheel_right_joint" value="0.5" />
+        <DOF robot="tiago" name="wheel_left_joint" value="0.5" />
+        <DOF robot="tiago" name="torso_lift_joint" value="0.91525" />
+        <DOF robot="tiago" name="arm_1_joint" value="0.239836" />
+        <DOF robot="tiago" name="arm_2_joint" value="0.969983" />
+        <DOF robot="tiago" name="arm_3_joint" value="0.473227" />
+        <DOF robot="tiago" name="arm_4_joint" value="0.743805" />
+        <DOF robot="tiago" name="arm_5_joint" value="0.5" />
+        <DOF robot="tiago" name="arm_6_joint" value="0.5" />
+        <DOF robot="tiago" name="arm_7_joint" value="0.5" />
+        <DOF robot="tiago" name="gripper_left_finger_joint" value="0.2" />
+        <DOF robot="tiago" name="gripper_right_finger_joint" value="0.2" />
+        <DOF robot="tiago" name="head_1_joint" value="0.5" />
+        <DOF robot="tiago" name="head_2_joint" value="0.5" />
+    </Offset>
+    <Control name="arm_5_joint" eigValue="1.0">
+        <DOF robot="tiago" name="arm_5_joint" value="1.0" />
+    </Control>
+    <Control name="arm_6_joint" eigValue="1.0">
+        <DOF robot="tiago" name="arm_6_joint" value="1.0" />
+    </Control>
+    <Control name="arm_7_joint" eigValue="1.0">
+        <DOF robot="tiago" name="arm_7_joint" value="1.0" />
+    </Control>
+</ControlSet>

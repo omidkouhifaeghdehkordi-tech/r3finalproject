@@ -24,6 +24,7 @@ MOTIONS = {
     "approach": ("ready", "pick_for_sorting"),
     "retreat": ("grasped", "pick_for_sorting"),
     "transport": ("picked", "transport_object"),
+    "tip": ("moved", "empty_glass"),
     "place": ("moved", "placement"),
     "clear": ("released", "placement"),
     "return": ("placed", "return_empty"),
@@ -52,6 +53,10 @@ class StageSession:
                                     record=None, trace_rviz=False)
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
+        # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
+        self.liquid = self.motions.liquid
+        self.liquid.update(fact[1] for fact in self.permissions if fact[0] == "contains_liquid")
+        self.empty = {fact[1] for fact in self.permissions if fact[0] == "is_empty"}
         self.phase = "new"
         self.inject_plan_failure_once = inject_plan_failure_once
         self.action_index = 0
@@ -98,6 +103,10 @@ class StageSession:
             return self.robot_at(location)
         if name == "IsAssigned":
             return self.assignments.get(obj) == location
+        if name == "ContainsLiquid":
+            return obj in self.liquid
+        if name == "IsEmpty":
+            return obj in self.empty
         if name == "IsSorted":
             return self.sorted.get(obj) == location and self.object_at_target(obj)
         raise ValueError("unknown BT condition " + name)
@@ -120,6 +129,10 @@ class StageSession:
         require(obj in OBJECTS, f"unknown object {obj}")
         if action == "placement":
             self.require_plan(PLACEMENTS[obj][1], robot, obj, destination)
+        elif action == "empty_glass":
+            self.require_plan(action, robot, obj, destination)
+            require(("sink_station", destination) in self.permissions, f"no sink at {destination}")
+            require(obj in self.liquid, f"{obj} holds no liquid")
         else:
             self.require_plan(action, robot, obj, source, destination)
         require(self.assignments.get(obj) == destination,
@@ -200,9 +213,16 @@ class StageSession:
             require(self.robot_at(destination), f"transport missed {destination}")
             self.verify_sorted("after loaded transport")
             self.complete("moved")
+        elif stage == "EmptyGlass":
+            self.enter("empty_glass", "moved", *action)
+            self.motions.empty(obj)
+            self.empty.add(obj)
+            self.verify_sorted("after emptying")
+            self.complete("moved")
         elif stage in ("RecycleCan", "StoreGlass"):
             self.enter("placement", "moved", *action)
             require(stage == PLACEMENTS[obj][0], f"{stage} cannot place {obj}")
+            require(obj not in self.liquid, f"{obj} still holds liquid")
             self.motions.place(obj)
             self.phase = "released"
         elif stage == "ClearPlacement":

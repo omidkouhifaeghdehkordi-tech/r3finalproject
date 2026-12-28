@@ -9,8 +9,10 @@ Fallback, while a motion that has started is never repeated.
 from dataclasses import dataclass
 import math
 from pathlib import Path
+import time
 import xml.etree.ElementTree as ET
 
+from geometry_msgs.msg import Pose
 from kautham_ros_interfaces.srv import (AttachObstacle2RobotLink, CheckCollision,
                                         DetachObstacle, SetPlannerByName)
 
@@ -20,9 +22,11 @@ from arm_path_runtime import MotionPacer, replay_arm_path
 from can_transfer_runtime import (PlannerUnsolved, arm_path, can_upright_error,
                                   check_gripper_transform, path_controls,
                                   pose_position, pose_quaternion, replay_loaded_path)
-from test_can1_attachment import ROOT, SCENE, distance, require
+from test_can1_attachment import ARM_NAMES, ROOT, SCENE, distance, require
+from tiago_gripper_fk import pose_matrix
 
 ARM_HOME = can.ARM_HOME
+EMPTY_BASE_CONTROLS = "controls/tiago_only_mobile.cntr"  # arm fixed at home
 BASE_NAMES = ["tiago_x", "tiago_y", "tiago_rz"]
 # Base stations as (x, y, yaw), shared by the RobotAt condition and the checks.
 STATIONS = {
@@ -31,6 +35,39 @@ STATIONS = {
     "glass_pickup_area": (*glass.PICKUP_BASE, 0.),
     "glass_storage": (*glass.STORAGE_BASE, math.pi / 2),
 }
+
+# The glass is carried upright. The same arm pose is collision-free at the pickup
+# and storage stations, and from it the wrist alone can tip the glass over the sink.
+GLASS_CARRY = [0.91525, 0.239836, 0.969983, 0.473227,
+               0.743805, 0.699198, 0.268784, 0.61722, .2]
+WRIST_POUR = [0.136703, 0.357541, 0.503061]
+WRIST = slice(5, 8)  # arm_5 to arm_7 in ARM_NAMES
+WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
+
+# Measured on glass.stl and on the right basin of kitchen_simple.dae, in metres.
+RIM_HEIGHT, RIM_RADIUS = .2559, .048
+BASIN_X, BASIN_Y = (.20, .48), (1.07, 1.25)
+# Chosen limits, in degrees. A straight glass a third full starts to pour at about 60.
+UPRIGHT_LIMIT, POURING, POUR_GOAL = 5., 60., 110.
+
+
+def tilt_and_rim(glass_pose):
+    """Tilt from vertical in degrees, and the lowest point of the rim."""
+    axis, origin = glass_pose[:3, 2], glass_pose[:3, 3]
+    tilt = math.degrees(math.acos(max(-1., min(1., axis[2]))))
+    down = axis * axis[2] - (0., 0., 1.)  # steepest descent within the rim plane
+    length = math.sqrt(sum(down * down))
+    rim = origin + RIM_HEIGHT * axis + (RIM_RADIUS / length * down if length > 1e-6 else 0.)
+    return tilt, rim
+
+
+def pour_error(glass_pose):
+    """Explain why liquid could miss the basin in this pose, or return None."""
+    tilt, rim = tilt_and_rim(glass_pose)
+    if tilt > POURING and not (BASIN_X[0] < rim[0] < BASIN_X[1] and
+                               BASIN_Y[0] < rim[1] < BASIN_Y[1]):
+        return f"glass tilted {tilt:.0f} deg with its rim at ({rim[0]:.3f}, {rim[1]:.3f}), outside the basin"
+    return None
 
 
 @dataclass(frozen=True)
@@ -43,6 +80,7 @@ class SortingObject:
     place_station: str
     pickup_controls: str
     place_controls: str
+    base_controls: str    # must fix the arm at the carry pose
     base_start: list
     base_goal: list
     grasp_open: list      # end of the approach
@@ -62,6 +100,7 @@ OBJECTS = {
         pickup_station="pickup_area", place_station="recycling_area",
         pickup_controls="controls/tiago_torso_arm_gripper_can1_west_source.cntr",
         place_controls="controls/tiago_torso_arm_gripper_recycling.cntr",
+        base_controls=EMPTY_BASE_CONTROLS,
         base_start=can.BASE_START, base_goal=can.BASE_GOAL,
         grasp_open=can.PICKUP, finger_check=can.GRASP + [.95],
         # The can is attached with open fingers, as in the course Tiago example.
@@ -74,10 +113,11 @@ OBJECTS = {
         pickup_station="glass_pickup_area", place_station="glass_storage",
         pickup_controls="controls/tiago_torso_arm_gripper_glass_pickup.cntr",
         place_controls="controls/tiago_torso_arm_gripper_glass_storage.cntr",
+        base_controls="controls/tiago_only_mobile_glass_upright.cntr",
         base_start=glass.BASE_START, base_goal=glass.BASE_GOAL,
         grasp_open=glass.GLASS_OPEN, finger_check=glass.GLASS_CLOSED,
         grasp_attached=glass.GLASS_CLOSED,
-        lift=glass.GLASS_LIFT, carry=glass.GLASS_RETREAT,
+        lift=glass.GLASS_LIFT, carry=GLASS_CARRY,
         place=glass.GLASS_PLACE, place_open=glass.GLASS_PLACE_OPEN,
         evidence=glass.EVIDENCE),
 }
@@ -89,6 +129,7 @@ class SortingMotions:
         self.args = args
         self.paths = {}
         self.released = None
+        self.liquid = set()  # objects that must stay upright until emptied
         self.planner = "omplRRTConnect"  # set by the opened Kautham problem
         root = ET.parse(SCENE / "problem_01_can1_west_gripper_partial_close.xml").getroot()
         self.limits = {e.get("name"): (float(e.get("min")), float(e.get("max")))
@@ -114,7 +155,8 @@ class SortingMotions:
         self.paths.pop(motion, None)
         planners = {"approach": self._plan_approach, "retreat": self._plan_retreat,
                     "transport": self._plan_transport, "place": self._plan_place,
-                    "clear": self._plan_clear, "return": self._plan_return}
+                    "clear": self._plan_clear, "return": self._plan_return,
+                    "tip": self._plan_tip}
         require(motion in planners, f"unknown motion {motion}")
         path = planners[motion](OBJECTS.get(obj), settings)
         self.paths[motion] = path
@@ -126,14 +168,14 @@ class SortingMotions:
         require(path is not None, f"{motion} has no successful plan")
         return path
 
-    def _plan_arm(self, start, goal, label, settings, also_check=()):
+    def _plan_arm(self, start, goal, label, settings, also_check=(), names=ARM_NAMES):
         c = self.c
         for controls, name in ((start, "start"), *also_check, (goal, "goal")):
             c.collisionfree(controls, f"{label} {name}")
         self._restore(start, f"restore {label} start before planning")
         self.configure_planner(*settings)
         try:
-            return arm_path(c, start, goal, label)
+            return arm_path(c, start, goal, label, names)
         finally:
             # A Kautham query can leave the robot at its last sampled state.
             self._restore(start, f"restore {label} start after planning")
@@ -150,7 +192,46 @@ class SortingMotions:
                               also_check=((o.finger_check, "finger closure"),))
 
     def _plan_retreat(self, o, settings):
-        return self._plan_arm(o.lift, o.carry, f"{o.name} loaded retreat", settings)
+        path = self._plan_arm(o.lift, o.carry, f"{o.name} loaded retreat", settings)
+        self._require_upright(o, path, "loaded retreat")
+        return path
+
+    def _require_upright(self, o, path, label):
+        """Reject a planned path that would spill. The robot has not moved yet."""
+        if o.name in self.liquid:
+            worst = max(tilt_and_rim(pose)[0] for pose in self._object_poses(path))
+            if worst > UPRIGHT_LIMIT:
+                raise PlannerUnsolved(f"{o.name} {label} would tilt {worst:.1f} deg and spill")
+            print(f"{o.name} stays upright: largest tilt in {label} plan {worst:.1f} deg", flush=True)
+
+    def _object_poses(self, path):
+        """Pose of the grasped object in every planned state, from the forward kinematics."""
+        names = self.c.path_dof_names()
+        for state in path:
+            base = Pose()
+            base.position.x, base.position.y, base.position.z = state.v[:3]
+            (base.orientation.x, base.orientation.y,
+             base.orientation.z, base.orientation.w) = state.v[3:7]
+            joints = dict(zip(names[7:], state.v[7:]))
+            yield self.c.fk.gripper_matrix(base, joints) @ self.c.grasp_relative
+
+    def _plan_tip(self, o, settings):
+        """Plan the pour with the wrist joints only, starting from the carry pose."""
+        c = self.c
+        c.switch(WRIST_CONTROLS)
+        try:
+            path = self._plan_arm(o.carry[WRIST], WRIST_POUR, f"{o.name} tip over sink",
+                                  settings, names=ARM_NAMES[WRIST])
+        finally:
+            c.switch(o.place_controls)
+            self._restore(o.carry, "restore full arm control after the wrist query")
+        poses = list(self._object_poses(path))
+        errors = [error for error in map(pour_error, poses) if error]
+        if errors:
+            raise PlannerUnsolved(errors[0])
+        final = tilt_and_rim(poses[-1])[0]
+        require(final > POUR_GOAL, f"pour pose tilts the glass only {final:.0f} deg")
+        return path
 
     def _plan_place(self, o, settings):
         self.c.switch(o.place_controls)
@@ -159,12 +240,17 @@ class SortingMotions:
     def _plan_clear(self, o, settings):
         return self._plan_arm(o.place_open, ARM_HOME, f"{o.name} postrelease retreat", settings)
 
-    def _plan_base(self, start, goal, start_station, goal_station, label, settings):
+    def _plan_base(self, start, goal, start_station, goal_station, label, settings,
+                   controls=EMPTY_BASE_CONTROLS):
         c = self.c
-        c.switch("controls/tiago_only_mobile.cntr")
+        before = c.obstacle_pose()
+        c.switch(controls)
         c.collisionfree(start, f"{label} start")
         c.collisionfree(goal, f"{label} goal")
         self._restore(start, f"restore {label} start before planning")
+        # A base control file also fixes the arm. A wrong one would move the object.
+        require(distance(pose_position(c.obstacle_pose()), pose_position(before)) < .002,
+                f"{label}: switching to {controls} moved {c.object_id}")
         self.configure_planner(*settings)
         try:
             states = c.plan(BASE_NAMES, start, goal, label, get_path=True,
@@ -184,7 +270,8 @@ class SortingMotions:
 
     def _plan_transport(self, o, settings):
         return self._plan_base(o.base_start, o.base_goal, o.pickup_station,
-                               o.place_station, f"{o.name} loaded route", settings)
+                               o.place_station, f"{o.name} loaded route", settings,
+                               controls=o.base_controls)
 
     def _plan_return(self, _, settings):
         return self._plan_base(glass.CAN_RECYCLING_BASE, glass.BASE_START,
@@ -192,9 +279,22 @@ class SortingMotions:
 
     # --- execution ----------------------------------------------------------
 
-    def _replay_arm(self, path, start, goal, label, o, station, loaded=False):
+    def _verify_upright(self, c, state, pose, label):
+        tilt = math.degrees(can_upright_error(pose))
+        require(tilt < UPRIGHT_LIMIT, f"{label}: {c.object_id} tilted {tilt:.1f} deg with liquid in it")
+        return check_gripper_transform(c, state, pose, label)
+
+    @staticmethod
+    def _verify_pour(c, state, pose, label):
+        error = pour_error(pose_matrix(pose))
+        require(error is None, f"{label}: {error}")
+        return check_gripper_transform(c, state, pose, label)
+
+    def _replay_arm(self, path, start, goal, label, o, station, loaded=False, verify=None):
+        if loaded and verify is None:
+            verify = self._verify_upright if o.name in self.liquid else check_gripper_transform
         replay_arm_path(self.c, path, start, goal, label,
-                        verify=check_gripper_transform if loaded else None,
+                        verify=verify,
                         delay=self.args.delay, allowed_stations=(STATIONS[station][:2],),
                         evidence_dir=o.evidence)
 
@@ -222,7 +322,10 @@ class SortingMotions:
         check_gripper_transform(c, state, c.obstacle_pose(), f"{obj} attachment")
         c.collisionfree(o.lift, f"{obj} lift goal")
         self._restore(o.grasp_attached, "restore grasp after lift check")
+        # A detour grows with Range, so keep it tiny for this 5 mm motion.
+        self.configure_planner(self.planner, "0.01", "10")
         path = arm_path(c, o.grasp_attached, o.lift, f"{obj} lift")
+        self._require_upright(o, path, "lift")
         self._restore(o.grasp_attached, "restore grasp after lift planning")
         self._replay_arm(path, o.grasp_attached, o.lift, f"{obj} lift", o,
                          o.pickup_station, loaded=True)
@@ -245,7 +348,30 @@ class SortingMotions:
         replay_loaded_path(self.c, self.take_path("transport"), self.args,
                            start_controls=o.base_start, goal_controls=o.base_goal,
                            expected_object_end=o.carried_to, evidence_dir=o.evidence)
+        if obj in self.liquid:
+            tilt = math.degrees(can_upright_error(self.c.obstacle_pose()))
+            require(tilt < UPRIGHT_LIMIT, f"{obj} arrived tilted {tilt:.1f} deg with liquid in it")
         print(f"PASS TRANSPORT {obj}", flush=True)
+
+    def empty(self, obj):
+        """Tip the glass over the basin, hold it, and turn it back along the same path."""
+        c, o = self.c, OBJECTS[obj]
+        path, pour = self.take_path("tip"), list(o.carry)
+        pour[WRIST] = WRIST_POUR
+        self._replay_arm(path, o.carry, pour, f"{obj} tip over sink", o, o.place_station,
+                         loaded=True, verify=self._verify_pour)
+        tilt, rim = tilt_and_rim(pose_matrix(c.obstacle_pose()))
+        require(tilt > POUR_GOAL, f"{obj} tilted only {tilt:.0f} deg")
+        print(f"POURED {obj}: tilt {tilt:.1f} deg, rim at ({rim[0]:.3f}, {rim[1]:.3f}, "
+              f"{rim[2]:.3f}) m over the basin", flush=True)
+        if self.args.visualize:
+            time.sleep(1.5)  # keep the pour visible
+        self._replay_arm(path[::-1], pour, o.carry, f"{obj} turn back upright", o,
+                         o.place_station, loaded=True, verify=self._verify_pour)
+        require(math.degrees(can_upright_error(c.obstacle_pose())) < UPRIGHT_LIMIT,
+                f"{obj} is not upright after emptying")
+        self.liquid.discard(obj)
+        print(f"PASS EMPTY {obj}", flush=True)
 
     def place(self, obj):
         """Follow the placement path, check the pose, detach and open the fingers."""

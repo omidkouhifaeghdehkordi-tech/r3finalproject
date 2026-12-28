@@ -26,6 +26,9 @@ EXPECTED_SIGNATURES = {
     "awaiting_classification": ["movable_object"],
     "assigned_destination": ["movable_object", "location"],
     "sorted_at": ["movable_object", "location"],
+    "contains_liquid": ["movable_object"],
+    "is_empty": ["movable_object"],
+    "sink_station": ["location"],
 }
 SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1",
              "recycling_tray", "glass_storage_tray"}
@@ -41,6 +44,9 @@ UNARY_CLASSES = {
     "recycling_station": "RecyclingLocation",
     "glass_storage_station": "GlassStorageLocation",
     "awaiting_classification": "AwaitingClassification",
+    "contains_liquid": "ContainsLiquid",
+    "is_empty": "EmptyGlass",
+    "sink_station": "SinkLocation",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",

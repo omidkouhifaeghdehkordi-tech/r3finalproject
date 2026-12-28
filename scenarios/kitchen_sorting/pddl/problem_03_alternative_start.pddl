@@ -15,10 +15,12 @@
     (valid_destination glass_1 glass_storage)
     (recycling_station recycling_area)
     (glass_storage_station glass_storage)
+    (sink_station glass_storage)
     (recycling_candidate cokecan_1)
     (awaiting_classification cokecan_1)
     (glass_storage_candidate glass_1)
-    (sorted_at glass_1 glass_storage))
+    (sorted_at glass_1 glass_storage)
+    (is_empty glass_1))
   (:goal (and
     (sorted_at cokecan_1 recycling_area)
     (sorted_at glass_1 glass_storage)

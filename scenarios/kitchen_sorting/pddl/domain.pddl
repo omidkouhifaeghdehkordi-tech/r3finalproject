@@ -16,6 +16,10 @@
     (awaiting_classification ?o - movable_object)
     (assigned_destination ?o - movable_object ?l - location)
     (sorted_at ?o - movable_object ?l - location)
+    ; A glass is in exactly one of these two states. Cans have neither.
+    (contains_liquid ?o - movable_object)
+    (is_empty ?o - movable_object)
+    (sink_station ?l - location)
   )
 
   (:action classify_for_sorting
@@ -51,10 +55,18 @@
     :effect (and (object_at ?o ?to) (sorted_at ?o ?to) (hand_empty ?r)
                  (not (holding ?r ?o)) (not (assigned_destination ?o ?to))))
 
+  ; Only a glass that holds liquid can and must be emptied, and only at a sink.
+  (:action empty_glass
+    :parameters (?r - robot ?o - movable_object ?at - location)
+    :precondition (and (robot_at ?r ?at) (holding ?r ?o) (glass_storage_candidate ?o)
+                       (contains_liquid ?o) (sink_station ?at))
+    :effect (and (is_empty ?o) (not (contains_liquid ?o))))
+
   (:action store_glass
     :parameters (?r - robot ?o - movable_object ?to - location)
     :precondition (and (robot_at ?r ?to) (holding ?r ?o) (assigned_destination ?o ?to)
-                       (glass_storage_candidate ?o) (glass_storage_station ?to))
+                       (glass_storage_candidate ?o) (glass_storage_station ?to)
+                       (is_empty ?o))
     :effect (and (object_at ?o ?to) (sorted_at ?o ?to) (hand_empty ?r)
                  (not (holding ?r ?o)) (not (assigned_destination ?o ?to))))
 )

@@ -21,7 +21,8 @@ RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 CLASSES = {"Robot", "MovableObject", "Can", "DrinkingGlass", "Location",
            "PickupLocation", "RecyclingLocation", "GlassStorageLocation",
     "KitchenFixture", "HandEmptyRobot", "RecyclingCandidate",
-           "GlassStorageCandidate", "AwaitingClassification"}
+           "GlassStorageCandidate", "AwaitingClassification",
+           "SinkLocation", "ContainsLiquid", "EmptyGlass", "NeedsEmptying"}
 PROPERTIES = set(EXPECTED_SIGNATURES) - UNARY_CLASSES.keys() - CANDIDATE_STATIONS.keys()
 ROLE = {"tiago": "Robot", "cokecan_1": "Can", "glass_1": "DrinkingGlass",
         "kitchen": "KitchenFixture", "recycling_tray": "KitchenFixture",
@@ -31,7 +32,9 @@ ROLE = {"tiago": "Robot", "cokecan_1": "Can", "glass_1": "DrinkingGlass",
 SUBCLASS = {"Can": "MovableObject", "DrinkingGlass": "MovableObject",
             "PickupLocation": "Location", "RecyclingLocation": "Location",
             "GlassStorageLocation": "Location", "HandEmptyRobot": "Robot",
-            "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject", "GlassStorageCandidate": "MovableObject"}
+            "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject", "GlassStorageCandidate": "MovableObject",
+            "SinkLocation": "Location", "ContainsLiquid": "MovableObject",
+            "EmptyGlass": "DrinkingGlass", "NeedsEmptying": "MovableObject"}
 OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
                   "holding": ("Robot", "MovableObject"),
@@ -40,11 +43,14 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "assigned_destination": ("MovableObject", "Location"),
                   "sorted_at": ("MovableObject", "Location"),
                   "marksLocation": ("KitchenFixture", "Location")}
+# Never asserted in the files; HermiT has to find them.
+INFERRED = ("RecyclingCandidate", "GlassStorageCandidate", "NeedsEmptying")
 EXPECTED_REASONING = {
     "kitchen_sorting.owl": set(),
     "problem_01_initial.owl": {("cokecan_1", "RecyclingCandidate")},
     "problem_02_initial.owl": {("cokecan_1", "RecyclingCandidate"),
-                               ("glass_1", "GlassStorageCandidate")},
+                               ("glass_1", "GlassStorageCandidate"),
+                               ("glass_1", "NeedsEmptying")},
     "problem_03_initial.owl": {("cokecan_1", "RecyclingCandidate"),
                                ("glass_1", "GlassStorageCandidate")},
 }
@@ -103,6 +109,11 @@ def parse_owl(path):
         if not any(local_ref(e, "about") == "MovableObject"
                    for e in equivalent.iter("{" + RDF + "}Description")):
             raise ValueError(f"{path.name}: {candidate} axiom omits MovableObject")
+    needs = classes["NeedsEmptying"].find("{" + OWL + "}equivalentClass")
+    parts = set() if needs is None else {local_ref(e, "about")
+                                         for e in needs.iter("{" + RDF + "}Description")}
+    if parts != {"GlassStorageCandidate", "ContainsLiquid"}:
+        raise ValueError(f"{path.name}: NeedsEmptying no longer means a storable glass with liquid")
     individuals = {}
     facts = set()
     markers = {}
@@ -114,11 +125,11 @@ def parse_owl(path):
         types = {local_ref(child, "resource") for child in node.findall("{" + RDF + "}type")}
         if ROLE.get(name) not in types:
             raise ValueError(f"{path.name}: {name} lacks expected direct type")
-        if types & {"RecyclingCandidate", "GlassStorageCandidate"}:
+        if types & set(INFERRED):
             raise ValueError(f"{path.name}: inferred candidate was explicitly asserted")
         for predicate, cls in UNARY_CLASSES.items():
             if cls in types and (path.name != "kitchen_sorting.owl" or
-                                 predicate not in {"recycling_station", "glass_storage_station"}):
+                                 predicate not in {"recycling_station", "glass_storage_station", "sink_station"}):
                 facts.add((predicate, name))
         for child in node:
             predicate = child.tag.rsplit("}", 1)[-1]
@@ -221,7 +232,7 @@ def reasoning_check(negative_test=False):
         sync_reasoner([onto], debug=0)
         actual = {(name, candidate)
                   for name in ("cokecan_1", "glass_1")
-                  for candidate in ("RecyclingCandidate", "GlassStorageCandidate")
+                  for candidate in INFERRED
                   if onto[candidate] in onto[name].INDIRECT_is_a}
         if actual != expected:
             raise ValueError(f"{filename}: HermiT inferred {actual}, expected {expected}")
@@ -245,6 +256,15 @@ def reasoning_check(negative_test=False):
             print("HERMIT PASS temporary contradiction: hand_empty + holding detected inconsistent")
         else:
             raise ValueError("HermiT missed intentional hand_empty/holding contradiction")
+        world = World()
+        onto = world.get_ontology((OUT / "problem_02_initial.owl").resolve().as_uri()).load()
+        onto.glass_1.is_a.append(onto.EmptyGlass)
+        try:
+            sync_reasoner([onto], debug=0)
+        except OwlReadyInconsistentOntologyError:
+            print("HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent")
+        else:
+            raise ValueError("HermiT missed intentional empty/liquid contradiction")
 
 
 def main():

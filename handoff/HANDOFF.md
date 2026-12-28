@@ -11,7 +11,10 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - **Oral presentation: 12 January 2027, 15:00** (from the course intro slides). By then the GitLab project named exactly **Final Work** must exist.
 - The review is finished. **Step 1 (core fixes) is done on branch `core-fixes`** and tested in the course environment; see the last entry of `docs/VALIDATION_LOG.md`. `main` does not contain it: the user and Costin have not reviewed it yet.
 - Findings 1 (hidden BT logic) and 2 (no can approach) below describe `main` and are fixed on that branch. New layout: decisions in `BTs/sorting_subtrees.xml`, conditions and plan cursor in `scripts/bt_stage_server.py`, geometry plus plan/execute steps in `scripts/sorting_motions.py`, structure test in `tests/test_bt_structure.py`.
-- Next proposed step: the new `empty_glass` action. Agree it with the user first.
+- **Step 2 (`empty_glass`) is done on branch `empty-glass`**, which contains `core-fixes`. Problem 2 has ten actions. The glass is carried upright (`GLASS_CARRY`), driven with its own base control file and poured with a wrist-only control file. Details: "Emptying the glass" in `docs/BT_ARCHITECTURE.md`.
+- The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL: `docs/LOCAL_TESTING_WSL.md`.
+- Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
+- Next proposed step: benchmark the glass motions in the real scene (step 3 below). The new carry pose already made glass placement fast. Agree it with the user first.
 - **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.
 - `main` starts with an unmodified import of the 19 December project. Make changes on a separate branch.
 - The repository was public on 28 December. The user was told that and chose to include this file.

@@ -6,5 +6,6 @@
 (classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
 (pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
 (transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
 (store_glass tiago glass_1 glass_storage)
-; cost = 9 (unit cost)
+; cost = 10 (unit cost)

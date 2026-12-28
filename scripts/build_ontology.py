@@ -62,6 +62,7 @@ def create_ontology(filename, models, problem=None):
         class PickupLocation(Location): pass
         class RecyclingLocation(Location): pass
         class GlassStorageLocation(Location): pass
+        class SinkLocation(Location): pass
         class KitchenFixture(Thing): pass
 
         class robot_at(ObjectProperty, FunctionalProperty):
@@ -112,7 +113,18 @@ def create_ontology(filename, models, problem=None):
         class GlassStorageCandidate(MovableObject):
             equivalent_to = [MovableObject & valid_destination.some(GlassStorageLocation)]
 
+        class ContainsLiquid(MovableObject):
+            pass
+
+        class EmptyGlass(DrinkingGlass):
+            pass
+
+        # Built on another inferred class: HermiT must first find the storage candidate.
+        class NeedsEmptying(MovableObject):
+            equivalent_to = [GlassStorageCandidate & ContainsLiquid]
+
         Can.is_a.append(Not(DrinkingGlass))
+        EmptyGlass.is_a.append(Not(ContainsLiquid))
         # PDDL uses distinct names; OWL does not assume this without an axiom.
         individuals = {
             "tiago": Robot("tiago"),
@@ -126,6 +138,7 @@ def create_ontology(filename, models, problem=None):
             "recycling_area": RecyclingLocation("recycling_area"),
             "glass_storage": GlassStorageLocation("glass_storage"),
         }
+        individuals["glass_storage"].is_a.append(SinkLocation)  # in front of the right basin
         AllDifferent(list(individuals.values()))
         for name, path in models.items():
             individuals[name].modelPath = path
