@@ -42,6 +42,28 @@ def spaced_arm_controls(controls, max_step=.012):
     return result
 
 
+def thinned_arm_controls(controls, step):
+    """Drop states nearer than step to the last kept one. Start and goal stay.
+
+    With a small Range the planner returns states only .001 apart, and showing all of
+    them would make a short motion slow.
+    """
+    kept = [controls[0]]
+    for previous, current in zip(controls, controls[1:]):
+        if previous is not kept[-1] and max(abs(a-b) for a, b in zip(current, kept[-1])) > step:
+            kept.append(previous)
+    return kept + [controls[-1]]
+
+
+def spaced_base_controls(controls, max_step):
+    """The same for (x, y, yaw). Yaw 0 equals yaw 1, and the base turns the short way."""
+    unwrapped = [list(controls[0])]
+    for x, y, yaw in controls[1:]:
+        previous = unwrapped[-1][2]
+        unwrapped.append([x, y, previous + (yaw - previous + .5) % 1. - .5])
+    return [[x, y, yaw % 1.] for x, y, yaw in spaced_arm_controls(unwrapped, max_step)]
+
+
 def validated_arm_controls(client, controls, label, verify):
     candidate = spaced_arm_controls(controls)
     if len(candidate) == len(controls):
@@ -68,7 +90,11 @@ def validated_arm_controls(client, controls, label, verify):
 
 
 def replay_arm_path(client, path, start, goal, label, verify=None, delay=0.0,
-                    allowed_stations=None, evidence_dir=None):
+                    allowed_stations=None, evidence_dir=None, checked=False, step=.012):
+    """Follow a path. With checked=True its interpolated states passed a check when planned.
+
+    A checked path is then shown in steps of about the given size.
+    """
     names = client.path_dof_names()
     require(names[:7] == ["x", "y", "z", "qx", "qy", "qz", "qw"],
             "unexpected full-state path DOF ordering")
@@ -103,7 +129,10 @@ def replay_arm_path(client, path, start, goal, label, verify=None, delay=0.0,
           f"step median={statistics.median(increments):.6f} "
           f"max={max(increments):.6f} sum={sum(increments):.6f}", flush=True)
     smooth = getattr(client, "playback_mode", "smooth") == "smooth"
-    playback = validated_arm_controls(client, controls, label, verify) if smooth else controls
+    if checked:
+        playback = thinned_arm_controls(spaced_arm_controls(controls) if smooth else controls, step)
+    else:
+        playback = validated_arm_controls(client, controls, label, verify) if smooth else controls
     replay_increments = [max(abs(a-b) for a, b in zip(previous, current))
                          for previous, current in zip(playback, playback[1:])]
     print(f"MOTION REPLAY {label}: {len(playback)} states; normalized joint "

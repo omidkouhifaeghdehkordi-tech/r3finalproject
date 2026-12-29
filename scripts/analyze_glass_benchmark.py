@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Summarize the trials of benchmark_glass_motions.py as a CSV table and two figures.
 
+Bold settings are the first ones that the Behavior Tree file uses for that motion.
+
 A run is usable only if Kautham solved it, the independent check found no collision
 and the project's own checks accepted it. Times are those of all solved runs.
 """
@@ -10,15 +12,18 @@ import csv
 import math
 from pathlib import Path
 import statistics
+import xml.etree.ElementTree as ET
 
-MOTIONS = {"approach": "Approach the glass", "retreat": "Lift away, glass full",
-           "transport": "Drive with the glass", "tip": "Tip over the sink",
-           "place": "Place the glass", "clear": "Retreat from the glass"}
+BT_XML = Path(__file__).resolve().parents[1] / "scenarios/kitchen_sorting/BTs/sorting_subtrees.xml"
+GLASS, CAN = "glass_1", "cokecan_1"
+MOTIONS = {(GLASS, "approach"): "Approach the glass", (GLASS, "retreat"): "Lift away, glass full",
+           (GLASS, "transport"): "Drive with the glass", (GLASS, "tip"): "Tip over the sink",
+           (GLASS, "place"): "Place the glass", (GLASS, "clear"): "Retreat from the glass",
+           (CAN, "approach"): "Approach the can", (CAN, "retreat"): "Lift the can away",
+           (CAN, "transport"): "Drive with the can", (CAN, "place"): "Place the can",
+           (CAN, "clear"): "Retreat from the can", (CAN, "return"): "Drive back empty"}
 PLANNERS = {"omplRRT": "RRT", "omplRRTConnect": "RRTConnect", "omplPRM": "PRM"}
 MODES = {"open_fingers": ", no poses on the way", "all_joints": ", fingers planned too"}
-# First setting used by the Behavior Tree for each motion.
-IN_USE = {motion: ("connect_r002" if motion in ("retreat", "tip") else "connect_r010",
-                   "guided" if motion in ("approach", "clear") else "") for motion in MOTIONS}
 OUTCOMES = {"usable": ("Usable", "#257de0"), "touches": ("Path touches something", "#f47230"),
             "spills": ("Refused: would spill", "#00b894"), "unsolved": ("No path in time", "#d5d5d5")}
 INK, SOFT, GRID = "#191919", "#666666", "#e7e7e7"
@@ -27,9 +32,25 @@ INK, SOFT, GRID = "#191919", "#666666", "#e7e7e7"
 def outcome(row):
     if row["outcome"] == "unsolved":
         return "unsolved"
-    if row["collision_free"] == "no":
+    if row["collision_free"] == "no" or "touches something" in row["note"]:
         return "touches"
     return "usable" if row["outcome"] == "solved" else "spills"
+
+
+def bt_settings(motion, obj):
+    """Planner, Range and time limit of the Behavior Tree, in the order it tries them."""
+    trees = {tree.get("ID"): tree for tree in ET.parse(BT_XML).getroot().iter("BehaviorTree")}
+    names = {node.get("ID") for tree in trees.values() for node in tree.iter("SubTree")
+             if node.get("motion") == motion}
+    if len(names) == 2:  # the retreat is planned with more care if there is liquid
+        names = {"PlanCarefulMotion"} if obj == GLASS else names - {"PlanCarefulMotion"}
+    return [(node.get("planner"), node.get("range"), node.get("max_time"))
+            for node in trees[names.pop()].iter("PlanMotion")]
+
+
+def in_use(key, row):
+    return (row["control_mode"] in ("", "guided") and
+            (row["planner"], row["range"]) == bt_settings(key[1], key[0])[0][:2])
 
 
 def label(row):
@@ -49,10 +70,11 @@ def read(files):
         rounds = {}
         with file.open(newline="") as handle:
             for row in csv.DictReader(handle):
+                key = (row.get("object", GLASS), row["motion"])  # the first trials had no can
                 if row["config"] == "straight_line":
-                    straight[row["motion"], row["control_mode"]] = row["collision_free"]
+                    straight[key, row["control_mode"]] = row["collision_free"]
                 else:
-                    rounds.setdefault(row["motion"], {}).setdefault(row["run"], []).append(row)
+                    rounds.setdefault(key, {}).setdefault(row["run"], []).append(row)
         # An interrupted benchmark ends within a round. Counting that round would give
         # some settings more runs than others.
         for motion, runs in rounds.items():
@@ -73,7 +95,7 @@ def summarize(groups, target):
 
     with target.open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(["motion", "config", "control_mode", "planner", "range", "limit_s", "used_by_bt",
+        writer.writerow(["object", "motion", "config", "control_mode", "planner", "range", "limit_s", "used_by_bt",
                          "runs", *OUTCOMES, "usable_rate_low95", "usable_rate_high95",
                          "solved_time_median_s", "solved_time_min_s", "solved_time_max_s",
                          "travel_median", "travel_unit", "largest_tilt_deg", "distinct_paths"])
@@ -83,15 +105,15 @@ def summarize(groups, target):
             times = [float(row["time_s"]) for row in solved]
             low, high = wilson(count["usable"], len(rows))
             tilts = [float(row["max_tilt_deg"]) for row in solved if row["max_tilt_deg"]]
-            writer.writerow([motion, config, mode, rows[0]["planner"], rows[0]["range"], rows[0]["limit_s"],
-                             "yes" if IN_USE[motion] == (config, mode) else "", len(rows), *count.values(),
+            writer.writerow([*motion, config, mode, rows[0]["planner"], rows[0]["range"], rows[0]["limit_s"],
+                             "yes" if in_use(motion, rows[0]) else "", len(rows), *count.values(),
                              f"{low:.2f}", f"{high:.2f}", middle(times),
                              f"{min(times):.3f}" if times else "", f"{max(times):.3f}" if times else "",
                              middle([float(row["travel"]) for row in solved]),
                              solved[0]["travel_unit"] if solved else "",
                              f"{max(tilts):.1f}" if tilts else "",
                              len({row["path_id"] for row in solved})])
-            print(f"{motion:10}{label(rows[0]):40}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
+            print(f"{MOTIONS[motion]:24}{label(rows[0]):40}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
                   (f"  median {statistics.median(times):6.2f} s, max {max(times):6.2f} s" if times else ""))
 
 
@@ -116,8 +138,8 @@ def figures(groups, folder, name):
             rows = [(key, group) for key, group in groups.items() if key[0] == motion]
             ax.set_title(MOTIONS[motion])
             ax.set_yticks(range(len(rows)), [label(group[0]) for _, group in rows])
-            for tick, (key, _) in zip(ax.get_yticklabels(), rows):
-                if IN_USE[motion] == key[1:]:
+            for tick, (_, group) in zip(ax.get_yticklabels(), rows):
+                if in_use(motion, group[0]):
                     tick.set_fontweight("bold")
             ax.set_ylim(len(rows) - .45, -.55)
             ax.tick_params(length=0)
@@ -187,7 +209,7 @@ def main():
     groups, straight = read(args.trials)
     summarize(groups, folder / f"{name}_summary.csv")
     for (motion, mode), free in straight.items():
-        print(f"straight line {motion} {mode}: collision free {free}")
+        print(f"straight line {MOTIONS[motion]} {mode}: collision free {free}")
     figures(groups, folder, name)
     print(f"Table and figures: {folder / name}_summary.csv, _outcomes.png, _times.png")
 

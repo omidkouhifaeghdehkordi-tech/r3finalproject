@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Benchmark every glass motion of Problem 2 in the state where the BT plans it.
+"""Benchmark the glass or can motions of Problem 2 in the state where the BT plans them.
 
 kautham-console -b cannot hold an object, so this script uses the ROS services. It
 executes the saved Problem 2 plan with the project's own motion code. Before each
 glass motion it stops and plans that motion repeatedly with every configuration,
 without moving the robot. The can is then already sorted, both trays are present and
-the glass is attached whenever the robot carries it. Every returned path is checked
+the glass is attached whenever the robot carries it. With --object cokecan_1 it does
+the same for the can motions, before the glass is touched. Every returned path is checked
 again for collisions in small steps, independently of the planner.
 
 Needs a running Kautham server; scripts/run_glass_benchmark.sh starts one.
@@ -26,14 +27,14 @@ import time
 from kautham_ros_interfaces.srv import CheckCollision
 
 import sorting_motions
-from arm_path_runtime import spaced_arm_controls
+from analyze_glass_benchmark import CAN, GLASS, MOTIONS, bt_settings
+from arm_path_runtime import spaced_arm_controls, spaced_base_controls
 from bt_stage_server import StageSession
 from can_transfer_runtime import PlannerUnsolved
 from sorting_motions import ARM_HOME, OBJECTS, WRIST, WRIST_POUR, tilt_and_rim
 from test_can1_attachment import ARM_NAMES
 
-GLASS = "glass_1"
-FIELDS = ["motion", "config", "planner", "range", "limit_s", "control_mode", "run", "outcome",
+FIELDS = ["object", "motion", "config", "planner", "range", "limit_s", "control_mode", "run", "outcome",
           "time_s", "queries", "states", "travel", "travel_unit", "max_tilt_deg",
           "collision_free", "states_checked", "states_touching", "started_unix", "path_id", "note"]
 # Planner and Range. The first three are those of the earlier can and base benchmark.
@@ -52,47 +53,47 @@ CAREFUL = ("rrt_r002", "connect_r010", "connect_r005", "connect_r002", "connect_
 # Largest step, in normalized controls, of the independent collision check: about
 # 1 to 2 degrees per arm joint, and 6 mm or 0.4 degrees for the base.
 ARM_STEP, BASE_STEP = .005, .001
-# How the empty-handed motions are controlled. "guided" is what the project uses.
-GUIDED, OPEN, FULL = "guided", "open_fingers", "all_joints"
-MODES = ((OPEN, "connect_r010"), (FULL, "connect_r010"))
-PLAN = {
-    "approach": [(GUIDED, p) for p in ARM] + list(MODES),
-    "retreat": [("", p) for p in CAREFUL],
-    "transport": [("", p) for p in BASE],
-    "tip": [("", p) for p in CAREFUL],
-    "place": [("", p) for p in ARM],
-    "clear": [(GUIDED, p) for p in ARM] + list(MODES),
+# How the motions near an object are controlled. "guided" is what the project uses:
+# open fingers and fixed poses on the way. The other mode is one search in which the
+# planner also moves the fingers.
+GUIDED, ONE = "guided", "all_joints"
+BY_POSES = [(GUIDED, p) for p in ARM] + [(ONE, "connect_r010")]
+PLANS = {
+    GLASS: {"approach": BY_POSES, "retreat": [("", p) for p in CAREFUL],
+            "transport": [("", p) for p in BASE], "tip": [("", p) for p in CAREFUL],
+            "place": BY_POSES, "clear": BY_POSES},
+    CAN: {"approach": BY_POSES, "retreat": BY_POSES, "transport": [("", p) for p in BASE],
+          "place": BY_POSES, "clear": BY_POSES, "return": [("", p) for p in BASE]},
 }
-# First setting of each planner recovery SubTree, to continue the task.
-BT_CHOICE = {motion: ("omplRRTConnect", "0.02" if motion in ("retreat", "tip") else "0.10", "60")
-             for motion in (*PLAN, "return")}
 
 
 def with_mode(obj, mode):
-    """The same object, planned with another control mode for its empty-handed motions."""
-    if mode == OPEN:   # fingers fixed, one search between arm home and the glass
-        return replace(obj, approach_via=(), clear_via=())
-    if mode == FULL:   # the planner also moves the fingers, one search
-        return replace(obj, approach_controls=None, clear_controls=None,
-                       approach_via=(), clear_via=())
+    """The same object, planned with another control mode."""
+    if mode == ONE:    # one search, in which the planner also moves the fingers
+        return replace(obj, approach_via=(), retreat_via=(), place_via=(), clear_via=())
     return obj
 
 
 def waypoints(motion, o):
     """Full controls at the start, at the fixed poses on the way, and at the goal."""
+    def past(poses, fingers=1.):
+        return [[*pose, fingers] for pose in poses]
+
     pour = list(o.carry)
     pour[WRIST] = WRIST_POUR
-    return {"approach": [ARM_HOME, *([*pose, 1.] for pose in o.approach_via), o.grasp_open],
-            "retreat": [o.lift, o.carry], "transport": [o.base_start, o.base_goal],
-            "tip": [o.carry, pour], "place": [o.carry, o.place],
-            "clear": [o.place_open, *([*pose, 1.] for pose in o.clear_via), ARM_HOME]}[motion]
+    return {"approach": [ARM_HOME, *past(o.approach_via), o.grasp_open],
+            "retreat": [o.lift, *past(o.retreat_via, o.lift[-1]), o.carry],
+            "transport": [o.base_start, o.base_goal], "tip": [o.carry, pour],
+            "place": [o.carry, *past(o.place_via, o.place[-1]), o.place],
+            "clear": [o.place_open, *past(o.clear_via), ARM_HOME],
+            "return": [OBJECTS[CAN].base_goal, OBJECTS[GLASS].base_start]}[motion]
 
 
 class Recorder:
     """Times the Solve calls and keeps the returned paths, also of rejected plans."""
 
-    def __init__(self, session):
-        self.session, self.client = session, session.client
+    def __init__(self, session, obj):
+        self.session, self.client, self.obj = session, session.client, obj
         self.solves, self.paths, self.last_second = [], [], 0
         call, arm_path, plan = self.client.call, sorting_motions.arm_path, self.client.plan
 
@@ -124,7 +125,7 @@ class Recorder:
             time.sleep(.02)
         self.solves, self.paths, note = [], [], ""
         try:
-            self.session.motions.plan(motion, GLASS, settings)
+            self.session.motions.plan(motion, self.obj, settings)
             outcome = "solved"
         except RuntimeError as exc:
             note = str(exc)
@@ -145,33 +146,28 @@ class Recorder:
                "started_unix": f"{self.solves[0][0]:.3f}"}
         if outcome != "unsolved" and states:
             row.update(self.path_metrics(motion, states))
-            row.update(self.check(motion, [self.controls(motion, state) for state in states]))
+            row.update(self.check(motion, self.controls(motion, states)))
             if outcome == "rejected":
                 row["note"] = note
         return row
 
-    def controls(self, motion, state):
-        """Normalized controls of a planned state."""
-        if motion == "transport":
-            return self.session.motions._base_controls(state)
-        values = dict(zip(self.client.path_dof_names(), state.v))
-        row = []
-        for name in ARM_NAMES:
-            joint = "gripper_left_finger_joint" if name == "gripper_finger_joint" else name
-            low, high = self.client.fk.limits[joint]
-            row.append(min(1., max(0., (values[joint] - low) / (high - low))))
-        return row
+    def controls(self, motion, path):
+        """Normalized controls of every planned state."""
+        if motion in ("transport", "return"):
+            return [self.session.motions._base_controls(state) for state in path]
+        return self.session.motions._arm_controls(path)
 
     def check(self, motion, controls):
         """Test a path for collisions in small steps, then restore the committed state."""
-        dense = spaced_arm_controls(controls, BASE_STEP if motion == "transport" else ARM_STEP)
+        dense = (spaced_base_controls(controls, BASE_STEP) if motion in ("transport", "return") else
+                 spaced_arm_controls(controls, ARM_STEP))
         touching = []
         for state in dense:
             response = self.client.call("CheckCollision", CheckCollision,
                                         CheckCollision.Request(config=state))
             if not (response.response and response.collisionfree):
                 touching.append(" ".join(response.msg.split()))
-        self.session.motions._restore(waypoints(motion, OBJECTS[GLASS])[0], "restore after path check")
+        self.session.motions._restore(waypoints(motion, OBJECTS[self.obj])[0], "restore after path check")
         row = {"collision_free": "no" if touching else "yes", "states_checked": len(dense),
                "states_touching": len(touching)}
         if touching:
@@ -180,7 +176,7 @@ class Recorder:
 
     def path_metrics(self, motion, states):
         values = [list(state.v) for state in states]
-        if motion == "transport":
+        if motion in ("transport", "return"):
             points, unit = [v[:2] for v in values], "m"
         else:
             names = self.client.path_dof_names()
@@ -190,7 +186,7 @@ class Recorder:
                "travel": f"{sum(map(math.dist, points, points[1:])):.4f}",
                "path_id": hashlib.sha1(repr([[round(x, 6) for x in v] for v in values])
                                        .encode()).hexdigest()[:10]}
-        if motion == "retreat":
+        if motion == "retreat" and self.obj == GLASS:
             row["max_tilt_deg"] = f"{max(tilt_and_rim(p)[0] for p in self.session.motions._object_poses(states)):.2f}"
         return row
 
@@ -200,7 +196,7 @@ class Benchmark:
         self.args, self.writer, self.handle, self.log = args, writer, handle, log
         with redirect_stdout(log):
             self.session = StageSession(problem=2, playback="fast")
-        self.recorder = Recorder(self.session)
+        self.recorder = Recorder(self.session, args.object)
         self.remaining = set(args.motions)
 
     def stage(self, name, robot, obj="", source="", destination="", motion="", *settings):
@@ -208,35 +204,34 @@ class Benchmark:
             self.session.execute(name, robot, obj, source, destination, motion, *settings)
 
     def motion(self, motion, robot, obj, source, destination):
-        if obj == GLASS and motion in self.remaining:
+        if (obj == self.args.object or motion == "return") and motion in self.remaining:
             self.measure(motion)
             self.remaining.discard(motion)
         if not self.remaining:
             return False
-        for attempt in range(3):  # continue the task as the BT would
+        for settings in bt_settings(motion, obj):  # continue the task as the BT would
             try:
-                self.stage("PlanMotion", robot, obj, source, destination, motion, *BT_CHOICE[motion])
+                self.stage("PlanMotion", robot, obj, source, destination, motion, *settings)
                 return True
-            except PlannerUnsolved:
-                if attempt == 2:
-                    raise
-        return False
+            except PlannerUnsolved as exc:
+                print(f"  continuing after: {exc}", flush=True)
+        raise RuntimeError(f"no setting of the Behavior Tree solved {motion}")
 
     def measure(self, motion):
-        configs = [c for c in PLAN[motion] if not self.args.configs or c[1] in self.args.configs]
+        configs = [c for c in PLANS[self.args.object][motion] if not self.args.configs or c[1] in self.args.configs]
         print(f"{motion}: {len(configs)} configurations, {self.args.runs} runs each", flush=True)
-        original = OBJECTS[GLASS]
+        original = OBJECTS[self.args.object]
         # Would joining the fixed poses with straight joint-space lines already do?
         for mode in dict.fromkeys(mode for mode, _ in configs):
-            OBJECTS[GLASS] = with_mode(original, mode)
+            OBJECTS[self.args.object] = with_mode(original, mode)
             try:
                 with redirect_stdout(self.log):
                     print(f"STRAIGHT LINE {motion} {mode}", flush=True)
                     self.activate(motion)
-                    row = self.recorder.check(motion, waypoints(motion, OBJECTS[GLASS]))
+                    row = self.recorder.check(motion, waypoints(motion, OBJECTS[self.args.object]))
             finally:
-                OBJECTS[GLASS] = original
-            row.update(motion=motion, config="straight_line", control_mode=mode, run=0, outcome="checked")
+                OBJECTS[self.args.object] = original
+            row.update(object=self.args.object, motion=motion, config="straight_line", control_mode=mode, run=0, outcome="checked")
             self.writer.writerow(row)
             print(f"  straight line {mode or '':13} collision free: {row['collision_free']}", flush=True)
         for run in range(1, self.args.runs + 1):
@@ -245,14 +240,14 @@ class Benchmark:
             for mode, config in configs:
                 planner, planner_range = PLANNERS[config]
                 settings = (planner, planner_range, f"{self.args.limit:g}")
-                OBJECTS[GLASS] = with_mode(original, mode)
+                OBJECTS[self.args.object] = with_mode(original, mode)
                 try:
                     with redirect_stdout(self.log):
                         print(f"TRIAL {motion} {mode} {config} run {run}", flush=True)
                         row = self.recorder.trial(motion, settings)
                 finally:
-                    OBJECTS[GLASS] = original
-                row.update(motion=motion, config=config, planner=planner, range=planner_range,
+                    OBJECTS[self.args.object] = original
+                row.update(object=self.args.object, motion=motion, config=config, planner=planner, range=planner_range,
                            limit_s=settings[2], control_mode=mode, run=run)
                 self.writer.writerow(row)
                 self.handle.flush()
@@ -261,8 +256,9 @@ class Benchmark:
 
     def activate(self, motion):
         """Load the control file that moves every joint used by the collision check."""
-        o = OBJECTS[GLASS]
-        self.session.client.switch(o.base_controls if motion == "transport" else
+        o = OBJECTS[self.args.object]
+        self.session.client.switch(sorting_motions.EMPTY_BASE_CONTROLS if motion == "return" else
+                                   o.base_controls if motion == "transport" else
                                    o.pickup_controls if motion in ("approach", "retreat") else
                                    o.place_controls)
 
@@ -295,12 +291,17 @@ class Benchmark:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--motions", nargs="+", choices=tuple(PLAN), default=list(PLAN))
+    parser.add_argument("--object", choices=(GLASS, CAN), default=GLASS)
+    parser.add_argument("--motions", nargs="+", choices=dict.fromkeys(m for _, m in MOTIONS), help="default: all")
     parser.add_argument("--configs", nargs="+", choices=tuple(PLANNERS), help="default: all")
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--limit", type=float, default=15., help="seconds per Kautham query")
     parser.add_argument("--output", type=Path, required=True, help="new CSV file for the trials")
     args = parser.parse_args()
+    available = PLANS[args.object]
+    args.motions = args.motions or list(available)
+    if not set(args.motions) <= set(available):
+        parser.error(f"motions of {args.object}: {', '.join(available)}")
     log_path = args.output.with_suffix(".log")
     if args.output.exists() or log_path.exists():
         parser.error(f"refusing to overwrite {args.output}")
@@ -311,7 +312,8 @@ def main():
         writer.writeheader()
         benchmark = Benchmark(args, writer, handle, log)
         try:
-            print("Preparing Problem 2: the can is sorted first (about half a minute)", flush=True)
+            if args.object == GLASS:
+                print("Preparing Problem 2: the can is sorted first (about half a minute)", flush=True)
             benchmark.run()
         finally:
             benchmark.close()

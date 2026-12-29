@@ -4,6 +4,9 @@ A plan step never moves the robot: it queries Kautham with the planner settings
 chosen by the BT, restores the committed state and stores the path. An execute
 step replays a stored path once. A failed plan can therefore be retried by a BT
 Fallback, while a motion that has started is never repeated.
+
+Kautham can call a path solved although it touches something between two of its
+states. Every plan is therefore checked in small steps, and refused if it does.
 """
 
 from dataclasses import dataclass
@@ -18,7 +21,7 @@ from kautham_ros_interfaces.srv import (AttachObstacle2RobotLink, CheckCollision
 
 import can_transfer_runtime as can
 import run_glass_transfer as glass
-from arm_path_runtime import MotionPacer, replay_arm_path
+from arm_path_runtime import MotionPacer, replay_arm_path, spaced_arm_controls, spaced_base_controls
 from can_transfer_runtime import (PlannerUnsolved, arm_path, can_upright_error,
                                   check_gripper_transform, path_controls,
                                   pose_position, pose_quaternion, replay_loaded_path)
@@ -43,13 +46,30 @@ GLASS_CARRY = [0.91525, 0.239836, 0.969983, 0.473227,
 WRIST_POUR = [0.136703, 0.357541, 0.503061]
 WRIST = slice(5, 8)  # arm_5 to arm_7 in ARM_NAMES
 WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
+POUR_STEP = .004  # a third of the usual playback step, to tip the glass slowly
 
-# Arm poses that lead around the counter, between arm home and the glass. A single
-# search from home took up to 46 s, because the way past the counter is narrow.
+# Arm poses on the way between arm home and an object. The way past the counter and the
+# last centimetres next to the object are narrow: a single search took up to 46 s, or
+# its path touched something. The straight line between neighbouring poses is free.
+# The open hand moves 16 cm straight up from the can, at the counter and at the tray.
+ABOVE_CAN = [.8351, .5169, .968, .6374, .4464, .8169, .2272, .4581]
+UNFOLD_TO_CAN = [.6259, .3122, .8564, .8525, .4669, .5753, .4726, .2576]
 UNFOLD_AT_COUNTER = [.792, .1087, .9391, .7743, .472, .4441, .3821, .6214]
+# The grasp pose moved back by 15 cm against the direction of the fingers, so that the
+# open hand reaches the glass in a straight line, with the glass between the fingers.
+IN_FRONT_OF_GLASS = [.8858, .2444, .999, .3898, .7422, .6619, .1526, .7094]
+# The held glass comes down from here, 12 cm above and 7 cm beside its place in the tray.
+# After the release the open hand leaves sideways, 14 cm away from the glass.
+ABOVE_GLASS_TRAY = [.8598, .3975, .987, .5947, .5579, .6183, .1012, .9224]
+BESIDE_STORED_GLASS = [.869, .4946, .9882, .6612, .6135, .6979, .1303, .8218]
 FOLD_AT_SINK = [GLASS_CARRY[:8],
+                [.98, .98, .3114, .1082, .5765, .4839, .4062, .6886],
                 [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
                 [0.454, 0.5, 0.121, 0.533, 0.739, 0.283, 0.835, 0.641]]
+
+# Largest step between two checked states of a plan, as a share of each control's
+# range. Kautham leaves up to .027 between the states of an arm path.
+ARM_CHECK_STEP, BASE_CHECK_STEP = .005, .001
 
 # Measured on glass.stl and on the right basin of kitchen_simple.dae, in metres.
 RIM_HEIGHT, RIM_RADIUS = .2559, .048
@@ -99,11 +119,13 @@ class SortingObject:
     place_open: list      # finger state after release
     evidence: Path
     carried_to: tuple = None
-    # Empty-handed motions of an object with narrow surroundings: control files that keep
-    # the fingers open, and the poses to pass on the way.
-    approach_controls: str = None
+    # Control files that keep the fingers open, at the pickup and at the place station,
+    # and the poses to pass on the way. Without poses a motion is planned in one search.
+    open_pickup_controls: str = None
+    open_place_controls: str = None
     approach_via: tuple = ()
-    clear_controls: str = None
+    retreat_via: tuple = ()
+    place_via: tuple = ()
     clear_via: tuple = ()
 
 
@@ -120,7 +142,11 @@ OBJECTS = {
         grasp_attached=can.PICKUP,
         lift=can.LIFT, carry=can.ARM_HOME, place=can.PLACE, place_open=can.PLACE,
         evidence=ROOT / "docs/evidence/kautham/milestone6b",
-        carried_to=(1.6083019, -1.2177403, .3974075)),
+        carried_to=(1.6083019, -1.2177403, .3974075),
+        open_pickup_controls="controls/tiago_torso_arm_open_gripper_can1_west_source.cntr",
+        open_place_controls="controls/tiago_torso_arm_open_gripper_recycling.cntr",
+        approach_via=(UNFOLD_TO_CAN, ABOVE_CAN), retreat_via=(ABOVE_CAN, UNFOLD_TO_CAN),
+        place_via=(ABOVE_CAN,), clear_via=(ABOVE_CAN,)),
     glass.GLASS: SortingObject(
         name=glass.GLASS, source=(1.3, .4, .9), target=glass.GLASS_TARGET,
         pickup_station="glass_pickup_area", place_station="glass_storage",
@@ -133,10 +159,10 @@ OBJECTS = {
         lift=glass.GLASS_LIFT, carry=GLASS_CARRY,
         place=glass.GLASS_PLACE, place_open=glass.GLASS_PLACE_OPEN,
         evidence=glass.EVIDENCE,
-        approach_controls="controls/tiago_torso_arm_open_gripper_glass_pickup.cntr",
-        approach_via=(UNFOLD_AT_COUNTER,),
-        clear_controls="controls/tiago_torso_arm_open_gripper_glass_storage.cntr",
-        clear_via=tuple(FOLD_AT_SINK)),
+        open_pickup_controls="controls/tiago_torso_arm_open_gripper_glass_pickup.cntr",
+        open_place_controls="controls/tiago_torso_arm_open_gripper_glass_storage.cntr",
+        approach_via=(UNFOLD_AT_COUNTER, IN_FRONT_OF_GLASS),
+        place_via=(ABOVE_GLASS_TRAY,), clear_via=(BESIDE_STORED_GLASS, *FOLD_AT_SINK)),
 }
 
 
@@ -192,34 +218,66 @@ class SortingMotions:
         require(path is not None, f"{motion} has no successful plan")
         return path
 
-    def _plan_arm(self, start, goal, label, settings, also_check=(), names=ARM_NAMES):
+    def _plan_arm(self, start, goal, label, settings, names=ARM_NAMES):
         c = self.c
-        for controls, name in ((start, "start"), *also_check, (goal, "goal")):
+        for controls, name in ((start, "start"), (goal, "goal")):
             c.collisionfree(controls, f"{label} {name}")
         self._restore(start, f"restore {label} start before planning")
         self.configure_planner(*settings, query=(names, start, goal))
         try:
-            return arm_path(c, start, goal, label, names)
+            path = arm_path(c, start, goal, label, names)
+            # The first spacing is the one used in playback, so every replayed state is checked.
+            playback = spaced_arm_controls(self._arm_controls(path, names))
+            self._require_touch_free(spaced_arm_controls(playback, ARM_CHECK_STEP), label)
+            return path
         finally:
             # A Kautham query can leave the robot at its last sampled state.
             self._restore(start, f"restore {label} start after planning")
 
-    def _plan_open_handed(self, start, goal, via, label, settings, controls, full_controls):
-        """Plan an empty-handed motion leg by leg, with the fingers kept open.
+    def _arm_controls(self, path, names=ARM_NAMES):
+        """Normalized controls of every planned state."""
+        dofs = self.c.path_dof_names()
+        columns = []
+        for name in names:
+            joint = "gripper_left_finger_joint" if name == "gripper_finger_joint" else name
+            columns.append((dofs.index(joint), *self.c.fk.limits[joint]))
+        return [[min(1., max(0., (state.v[index] - low) / (high - low)))
+                 for index, low, high in columns] for state in path]
 
-        If the planner may also move the fingers, nearly every sample next to the glass
-        closes them onto it and is rejected.
+    def _require_touch_free(self, states, label):
+        """Refuse a planned path that touches something. The caller restores the robot."""
+        for index, state in enumerate(states):
+            result = self.c.call("CheckCollision", CheckCollision, CheckCollision.Request(config=state))
+            if not result.response or not result.collisionfree:
+                raise PlannerUnsolved(f"{label} path touches something at state {index}/{len(states)}: "
+                                      f"{' '.join(result.msg.split())}")
+        print(f"{label}: touches nothing in {len(states)} states", flush=True)
+
+    def _plan_by_poses(self, start, goal, via, label, settings, controls, open_controls):
+        """Plan a motion leg by leg past fixed arm poses, or in one search without them.
+
+        With an open hand the fingers stay open. If the planner may also move them, nearly
+        every sample next to an object closes them onto it and is rejected.
         """
-        poses = [start[:-1], *via, goal[:-1]]
+        if not via:
+            return self._plan_arm(start, goal, label, settings)
+        fingers = start[-1:]
+        require(goal[-1:] == fingers, f"{label} must not move the fingers")
+        open_handed = fingers == [1.]
+        if open_handed:
+            poses, names = [start[:-1], *via, goal[:-1]], ARM_NAMES[:-1]
+            self.c.switch(open_controls)
+        else:
+            poses, names = [start, *([*pose, *fingers] for pose in via), goal], ARM_NAMES
         path = []
-        self.c.switch(controls)
         try:
             for leg, (a, b) in enumerate(zip(poses, poses[1:]), 1):
                 states = self._plan_arm(list(a), list(b), f"{label} leg {leg}/{len(poses) - 1}",
-                                        settings, names=ARM_NAMES[:-1])
+                                        settings, names=names)
                 path += states[1:] if path else states
         finally:
-            self.c.switch(full_controls)
+            if open_handed:
+                self.c.switch(controls)
             self._restore(start, f"restore {label} start after planning")
         return path
 
@@ -231,16 +289,13 @@ class SortingMotions:
 
     def _plan_approach(self, o, settings):
         self.c.switch(o.pickup_controls)
-        if o.approach_controls:
-            self.c.collisionfree(o.finger_check, f"{o.name} approach finger closure")
-            return self._plan_open_handed(ARM_HOME, o.grasp_open, o.approach_via,
-                                          f"{o.name} approach", settings,
-                                          o.approach_controls, o.pickup_controls)
-        return self._plan_arm(ARM_HOME, o.grasp_open, f"{o.name} approach", settings,
-                              also_check=((o.finger_check, "finger closure"),))
+        self.c.collisionfree(o.finger_check, f"{o.name} approach finger closure")
+        return self._plan_by_poses(ARM_HOME, o.grasp_open, o.approach_via, f"{o.name} approach",
+                                   settings, o.pickup_controls, o.open_pickup_controls)
 
     def _plan_retreat(self, o, settings):
-        path = self._plan_arm(o.lift, o.carry, f"{o.name} loaded retreat", settings)
+        path = self._plan_by_poses(o.lift, o.carry, o.retreat_via, f"{o.name} loaded retreat",
+                                   settings, o.pickup_controls, o.open_pickup_controls)
         self._require_upright(o, path, "loaded retreat")
         return path
 
@@ -283,14 +338,13 @@ class SortingMotions:
 
     def _plan_place(self, o, settings):
         self.c.switch(o.place_controls)
-        return self._plan_arm(o.carry, o.place, f"{o.name} loaded placement", settings)
+        return self._plan_by_poses(o.carry, o.place, o.place_via, f"{o.name} loaded placement",
+                                   settings, o.place_controls, o.open_place_controls)
 
     def _plan_clear(self, o, settings):
-        if o.clear_controls:
-            return self._plan_open_handed(o.place_open, ARM_HOME, o.clear_via,
-                                          f"{o.name} postrelease retreat", settings,
-                                          o.clear_controls, o.place_controls)
-        return self._plan_arm(o.place_open, ARM_HOME, f"{o.name} postrelease retreat", settings)
+        return self._plan_by_poses(o.place_open, ARM_HOME, o.clear_via,
+                                   f"{o.name} postrelease retreat", settings,
+                                   o.place_controls, o.open_place_controls)
 
     def _plan_base(self, start, goal, start_station, goal_station, label, settings,
                    controls=EMPTY_BASE_CONTROLS):
@@ -308,11 +362,8 @@ class SortingMotions:
             states = c.plan(BASE_NAMES, start, goal, label, get_path=True,
                             expected_base_start=STATIONS[start_station][:2],
                             expected_base_goal=STATIONS[goal_station][:2])
-            for index, state in enumerate(states):
-                result = c.call("CheckCollision", CheckCollision,
-                                CheckCollision.Request(config=self._base_controls(state)))
-                if not result.response or not result.collisionfree:
-                    raise PlannerUnsolved(f"{label} state {index}/{len(states)} collides: {result.msg}")
+            self._require_touch_free(spaced_base_controls(
+                [self._base_controls(state) for state in states], BASE_CHECK_STEP), label)
         finally:
             self._restore(start, f"restore {label} start after planning")
         return states
@@ -342,13 +393,14 @@ class SortingMotions:
         require(error is None, f"{label}: {error}")
         return check_gripper_transform(c, state, pose, label)
 
-    def _replay_arm(self, path, start, goal, label, o, station, loaded=False, verify=None):
+    def _replay_arm(self, path, start, goal, label, o, station, loaded=False, verify=None,
+                    checked=True, step=.012):
         if loaded and verify is None:
             verify = self._verify_upright if o.name in self.liquid else check_gripper_transform
         replay_arm_path(self.c, path, start, goal, label,
                         verify=verify,
                         delay=self.args.delay, allowed_stations=(STATIONS[station][:2],),
-                        evidence_dir=o.evidence)
+                        evidence_dir=o.evidence, checked=checked, step=step)
 
     def grasp(self, obj):
         """Follow the approach, close the fingers, attach the object and lift it 5 mm."""
@@ -380,7 +432,7 @@ class SortingMotions:
         self._require_upright(o, path, "lift")
         self._restore(o.grasp_attached, "restore grasp after lift planning")
         self._replay_arm(path, o.grasp_attached, o.lift, f"{obj} lift", o,
-                         o.pickup_station, loaded=True)
+                         o.pickup_station, loaded=True, checked=False)
         require(abs(c.pose("after lift")[2] - before[2] - .005) < .001,
                 "object did not follow the 5 mm lift")
         print(f"PASS GRASP {obj}", flush=True)
@@ -411,7 +463,7 @@ class SortingMotions:
         path, pour = self.take_path("tip"), list(o.carry)
         pour[WRIST] = WRIST_POUR
         self._replay_arm(path, o.carry, pour, f"{obj} tip over sink", o, o.place_station,
-                         loaded=True, verify=self._verify_pour)
+                         loaded=True, verify=self._verify_pour, step=POUR_STEP)
         tilt, rim = tilt_and_rim(pose_matrix(c.obstacle_pose()))
         require(tilt > POUR_GOAL, f"{obj} tilted only {tilt:.0f} deg")
         print(f"POURED {obj}: tilt {tilt:.1f} deg, rim at ({rim[0]:.3f}, {rim[1]:.3f}, "
@@ -419,7 +471,7 @@ class SortingMotions:
         if self.args.visualize:
             time.sleep(1.5)  # keep the pour visible
         self._replay_arm(path[::-1], pour, o.carry, f"{obj} turn back upright", o,
-                         o.place_station, loaded=True, verify=self._verify_pour)
+                         o.place_station, loaded=True, verify=self._verify_pour, step=POUR_STEP)
         require(math.degrees(can_upright_error(c.obstacle_pose())) < UPRIGHT_LIMIT,
                 f"{obj} is not upright after emptying")
         self.liquid.discard(obj)

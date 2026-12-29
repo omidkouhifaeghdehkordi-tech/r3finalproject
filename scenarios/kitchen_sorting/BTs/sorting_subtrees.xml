@@ -7,18 +7,19 @@
            plan, then execute     planning may be retried, motion never is -->
 <root BTCPP_format="4">
 
-  <!-- Planner recovery for arm motions. The 10-run benchmark in
-       docs/BENCHMARK_RESULTS.md puts RRTConnect with Range 0.10 first: it solved
-       10/10 arm queries with the lowest median time, while RRT solved 0/10. If a
+  <!-- Planner recovery for arm motions. The benchmarks in docs/BENCHMARK_RESULTS.md
+       compare RRT, RRTConnect and PRM. RRTConnect with Range 0.10 is fast, but close to
+       an object its paths often touch something, and PlanMotion refuses those. Range
+       0.05 comes first: all 140 benchmarked paths of the seven arm motions were usable. If a
        harder query fails, try a finer Range, then the first choice with more time.
        PlanMotion never moves the robot, so every attempt starts from the same state. -->
   <BehaviorTree ID="PlanArmMotion">
     <Fallback name="arm_planner_recovery">
-      <PlanMotion name="benchmark_choice" motion="{motion}" planner="omplRRTConnect" range="0.10" max_time="30"
+      <PlanMotion name="benchmark_choice" motion="{motion}" planner="omplRRTConnect" range="0.05" max_time="30"
                   robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
-      <PlanMotion name="finer_range" motion="{motion}" planner="omplRRTConnect" range="0.05" max_time="60"
+      <PlanMotion name="finer_range" motion="{motion}" planner="omplRRTConnect" range="0.02" max_time="60"
                   robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
-      <PlanMotion name="more_time" motion="{motion}" planner="omplRRTConnect" range="0.10" max_time="90"
+      <PlanMotion name="more_time" motion="{motion}" planner="omplRRTConnect" range="0.05" max_time="90"
                   robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
     </Fallback>
   </BehaviorTree>
@@ -40,7 +41,7 @@
 
   <!-- Planner recovery for the mobile base, a 3-DOF problem. RRTConnect with Range
        0.10 was also the fastest benchmarked choice here (median 0.93 s, 10/10).
-       A plan also fails if any returned state collides with the carried object. -->
+       A path that touches something, also with the carried object, is refused. -->
   <BehaviorTree ID="PlanBaseMotion">
     <Fallback name="base_planner_recovery">
       <PlanMotion name="benchmark_choice" motion="{motion}" planner="omplRRTConnect" range="0.10" max_time="30"
