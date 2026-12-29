@@ -410,3 +410,33 @@ Both empty-handed glass motions now use control files that keep the fingers open
 **Repeated runs are not always independent.** Queries sent within the same second grew identical trees, also in separate Kautham processes. This fits a planner seeded from the clock in whole seconds. Several earlier runs that were started together, including some of the 8 headless runs in the previous section, are therefore repeats, and that section overstates the evidence. Start repeated trials in different seconds.
 
 Not tested: this change on the Windows laptop. The can motions still plan the gripper joint and took up to 10.6 s there.
+
+## Tests on the target laptop — 2026-12-29
+
+Windows, Docker Desktop 4.103, Ubuntu 24.04 in WSL2, course image `upcrobotics/jazzy-dev:roboticsIII`, branch `empty-glass`. The tests were run by hand on 28 and 29 December; results are from the terminal output, screenshots and a screen recording of that session.
+
+| Test | Result |
+| --- | --- |
+| Problem 1, fast, without graphics | First start stopped with `Missing service: /kautham_node/CloseProblem`, before the BT began. The second gave BT SUCCESS. |
+| Problem 2 in RViz, fast, delay 0.02, before the glass planning change | Can sorted; the glass approach needed 42.6 s at the third attempt and the run was stopped by hand |
+| Problem 2 in RViz, fast, delay 0.02, with that change (`7855850`) | BT SUCCESS, one run |
+| Protégé with HermiT, Problem 2 | `NeedsEmptying` inferred for `glass_1` ([types](evidence/ontology/protege_problem02_glass_20261229.png), [explanation](evidence/ontology/protege_problem02_explanation_20261229.png)) |
+| Protégé with HermiT, Problem 3 | `GlassStorageCandidate` inferred for the empty `glass_1`, `NeedsEmptying` absent ([types](evidence/ontology/protege_problem03_glass_20261229.png)) |
+| Kautham GUI, `problem_01_can1_west_arm_approach.xml`, RRTConnect Range 0.10 | Get Path found a path and Start Move showed it from the arm's start pose to the can ([start, halfway and goal](evidence/kautham/arm_approach_gui/sequence.png), taken from the screen recording) |
+
+Not tested on the laptop: smooth playback, an injected planning failure, and Problem 2 more than once with the change.
+
+### Startup check
+
+The missing service on the first start came from ROS discovery: services become visible one after another, and `check_manipulation_runtime.sh --services` stopped at the first one it could not see. It now asks again for up to 30 s (`KAUTHAM_SERVICE_WAIT` changes this) and then lists everything that is missing.
+
+| Test, in the course environment | Old check | New check |
+| --- | --- | --- |
+| Stand-in server that offers one service at once and the others 6 to 10 s later | 2 of 2 failed, one with the same message as on the laptop | 2 of 2 passed after 11 s |
+| Services later than the time limit | Not run | Failed as intended and listed the nine missing services |
+| No server | Not run | Failed as intended after 30 s |
+| Real server started 0 to 2.5 s before the check | 6 of 6 passed, so the laptop failure did not occur here | 6 of 6 passed |
+| Problems 1 and 2, fast, each started at the same moment as the real server | Not run | BT SUCCESS |
+| `TestInvalidAssignment` | Not run | Expected BT FAILURE before pickup |
+
+Unit tests 18/18, static validator 0 issues.

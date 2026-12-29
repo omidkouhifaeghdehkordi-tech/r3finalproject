@@ -31,15 +31,24 @@ PYTHONPATH=/tmp/rob3_m7_owlready2 python3 scripts/validate_ontology.py --reason 
 
 The first command uses only the Python standard library and checks RDF/XML parsing, IRI/schema, PDDL types and every exact initial fact, model references, equivalent-class axioms, and snapshot separation. The last command invokes Java HermiT for classification and consistency. To regenerate the OWL files after a reviewed PDDL/scene change, run `PYTHONPATH=/tmp/rob3_m7_owlready2 python3 scripts/build_ontology.py`, then rerun both checks. No package installation is needed merely to open the committed `.owl` files in Protégé.
 
-## Protégé Desktop demonstration — pending on this host
+## Protégé Desktop demonstration
 
-Protégé Desktop was **not installed or opened** during this milestone, so there are **no Protégé screenshots yet**. The [official Protégé getting-started guide](https://protegeproject.github.io/protege/getting-started/) describes the Entities views, HermiT selection, `Ctrl+R` classification, and asserted/inferred hierarchy switch. On a computer with Protégé Desktop and HermiT:
+**Update, 2026-12-29:** Protégé from the course image was used with HermiT on the target laptop.
+
+| Snapshot | `glass_1` in Protégé | Picture |
+| --- | --- | --- |
+| Problem 2, glass with liquid | Asserted `ContainsLiquid`, inferred `NeedsEmptying` | [types](evidence/ontology/protege_problem02_glass_20261229.png), [explanation](evidence/ontology/protege_problem02_explanation_20261229.png) |
+| Problem 3, empty glass | Asserted `EmptyGlass`, inferred `GlassStorageCandidate`, no `NeedsEmptying` | [types](evidence/ontology/protege_problem03_glass_20261229.png) |
+
+In Problem 2 Protégé shows only the most specific inferred type. `GlassStorageCandidate` also holds there, because it is part of the definition of `NeedsEmptying`. The class hierarchy and the inferred type of the can have not been captured yet.
+
+During the original milestone Protégé Desktop was not installed or opened. The [official Protégé getting-started guide](https://protegeproject.github.io/protege/getting-started/) describes the Entities views, HermiT selection, `Ctrl+R` classification, and asserted/inferred hierarchy switch. On a computer with Protégé Desktop and HermiT:
 
 1. In **File → Open…**, select `ontologies/problem_02_initial.owl` from this project. It is standalone; do not open the schema file as a separate import.
 2. In **Entities → Classes**, inspect the **asserted** hierarchy. Select `RecyclingCandidate` and `GlassStorageCandidate`; capture the equivalent-class descriptions on the right.
 3. In **Entities → Object properties**, inspect `valid_destination`, `connected`, `robot_at`, `object_at`, `holding`, and `marksLocation`. In **Individuals**, inspect `cokecan_1`, `glass_1`, `recycling_area`, `glass_storage`, `kitchen`, `recycling_tray`, and `glass_storage_tray` and their asserted facts.
 4. In **Reasoner → HermiT**, select HermiT, then choose **Reasoner → Start reasoner** or press **Ctrl+R**. Wait for classification to finish. Check that Protégé reports a consistent ontology.
-5. In the Classes view, switch the hierarchy selector from **Asserted** to **Inferred**. In the Individuals view, select `cokecan_1` and `glass_1`; inspect their **inferred types**. Confirm `RecyclingCandidate` on the can and `GlassStorageCandidate` on the glass. The inferred entries are distinct from their asserted direct types (`Can`, `DrinkingGlass`).
+5. In the Classes view, switch the hierarchy selector from **Asserted** to **Inferred**. In the Individuals view, select `cokecan_1` and `glass_1`; inspect their **inferred types**. Confirm `RecyclingCandidate` on the can and `NeedsEmptying` on the glass (`GlassStorageCandidate` in Problem 3). The inferred entries are distinct from their asserted direct types (`Can`, `DrinkingGlass`).
 6. Repeat with `problem_01_initial.owl` to show that can classification survives a different PDDL problem; repeat with `problem_03_initial.owl` to show changed initial location facts. Do not save inferred types back as asserted types in the committed source.
 
-Save genuine screenshots under `ontologies/evidence/` or `docs/evidence/ontology/` with descriptive names. Required capture checklist: asserted class hierarchy; object property and individual assertions; equivalent-class definition; inferred can and glass types after HermiT; consistency status. An optional screenshot may show Problem 3's changed robot/glass start. Record the actual Protégé and HermiT versions shown on the GUI host. **All screenshot items remain pending**, and complete professor rubric compliance cannot yet be claimed.
+Save genuine screenshots under `ontologies/evidence/` or `docs/evidence/ontology/` with descriptive names. Required capture checklist: asserted class hierarchy; object property and individual assertions; equivalent-class definition; inferred can and glass types after HermiT; consistency status. An optional screenshot may show Problem 3's changed robot/glass start. Record the actual Protégé and HermiT versions shown on the GUI host. The pictures listed above cover the glass; the remaining items are pending, and complete professor rubric compliance cannot yet be claimed.

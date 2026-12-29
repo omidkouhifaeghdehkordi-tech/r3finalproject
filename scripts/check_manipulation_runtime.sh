@@ -14,10 +14,29 @@ for package in kautham_ros kautham_ros_interfaces; do
   echo "Package available: $package"
 done
 if [[ "${1:-}" == "--services" ]]; then
-  for service in OpenProblem CloseProblem Solve GetPath SetRobotsConfig CheckCollision GetObstaclePos SetObstaclePos AttachObstacle2RobotLink DetachObstacle; do
-    ros2 service type "/kautham_node/$service" | grep -q '^kautham_ros_interfaces/srv/' || {
-      echo "Missing service: /kautham_node/$service" >&2; exit 1;
-    }
-    echo "Service available: /kautham_node/$service"
+  # ROS discovery finds the services one by one in the first seconds after the
+  # server starts, so keep asking until all are there or the time is up.
+  wait_seconds="${KAUTHAM_SERVICE_WAIT:-30}"
+  services=(OpenProblem CloseProblem Solve GetPath SetRobotsConfig CheckCollision GetObstaclePos SetObstaclePos AttachObstacle2RobotLink DetachObstacle)
+  deadline=$((SECONDS + wait_seconds))
+  announced=0
+  while true; do
+    found="$(ros2 service list -t 2>/dev/null || true)"
+    missing=()
+    for service in "${services[@]}"; do
+      grep -q "^/kautham_node/$service \[kautham_ros_interfaces/srv/" <<< "$found" || missing+=("$service")
+    done
+    [[ "${#missing[@]}" == 0 ]] && break
+    if (( SECONDS >= deadline )); then
+      printf 'Missing service: /kautham_node/%s\n' "${missing[@]}" >&2
+      echo "Not available after $wait_seconds s. Is ./scripts/run_kautham_ros_server.sh still running in another terminal?" >&2
+      exit 1
+    fi
+    if [[ "$announced" == 0 ]]; then
+      echo "Waiting up to $wait_seconds s for the Kautham server..."
+      announced=1
+    fi
+    sleep 1
   done
+  printf 'Service available: /kautham_node/%s\n' "${services[@]}"
 fi

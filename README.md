@@ -118,7 +118,7 @@ python3 -m pip install --target /tmp/rob3_owlready2 owlready2==0.51
 PYTHONPATH=/tmp/rob3_owlready2 python3 scripts/validate_ontology.py --reason --negative-test
 ```
 
-With Java installed, the second command runs HermiT. In Protégé Desktop, open `ontologies/problem_02_initial.owl`, select **HermiT** in the **Reasoner** menu, start the reasoner and inspect the inferred types for the can and glass. **Protégé screenshots remain pending.** See the [ontology design](docs/ONTOLOGY_DESIGN.md) and [reasoning reproduction guide](docs/ONTOLOGY_REASONING_TESTS.md).
+With Java installed, the second command runs HermiT. In Protégé Desktop, open `ontologies/problem_02_initial.owl`, select **HermiT** in the **Reasoner** menu, start the reasoner and inspect the inferred types for the can and glass. Screenshots of the inferred glass types are in [`docs/evidence/ontology/`](docs/evidence/ontology/); the class hierarchy and the can are still to be captured. See the [ontology design](docs/ONTOLOGY_DESIGN.md) and [reasoning reproduction guide](docs/ONTOLOGY_REASONING_TESTS.md).
 
 ## Repository guide
 

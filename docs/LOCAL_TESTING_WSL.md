@@ -1,26 +1,28 @@
 # Testing on Windows with WSL
 
-These steps use the course Docker image from an Ubuntu 24.04 terminal in WSL2. If you already followed the course setup page, skip step 1. They were checked on Linux with the same image as a normal user, but **not on Windows**.
+These steps use the course Docker image from an Ubuntu 24.04 terminal in WSL2. They were followed on a Windows laptop with Docker Desktop 4.103 on 2026-12-29; the results are in the [validation log](VALIDATION_LOG.md).
 
 ## 1. Install Docker and the course image (once)
 
 If WSL is missing, run `wsl --install -d Ubuntu-24.04` in PowerShell as administrator, restart, and open **Ubuntu 24.04**. Everything below is typed in that Ubuntu terminal.
 
-```bash
-sudo apt update && sudo apt install -y docker.io git
-```
+**With Docker Desktop**, start it and wait for "Engine running". In its settings, search for `wsl`, open **WSL integration**, switch on **Ubuntu-24.04** and click **Apply**. Close Ubuntu and open it again. This should print `Docker Desktop`:
 
 ```bash
-sudo usermod -aG docker $USER
+docker info --format '{{.OperatingSystem}}'
 ```
 
-Close every Ubuntu window, run `wsl --shutdown` in PowerShell, and open Ubuntu again. Then download the image (about 2 GB, 6 GB unpacked):
+**Without Docker Desktop**, install Docker inside Ubuntu instead. Do not install both. Afterwards close every Ubuntu window, run `wsl --shutdown` in PowerShell, and open Ubuntu again. If Docker says the daemon is not running, use `sudo service docker start`. This way was not tested on Windows.
+
+```bash
+sudo apt update && sudo apt install -y docker.io git && sudo usermod -aG docker $USER
+```
+
+Then download the image (about 2 GB, 6 GB unpacked):
 
 ```bash
 docker pull upcrobotics/jazzy-dev:roboticsIII
 ```
-
-If Docker says the daemon is not running, use `sudo service docker start`.
 
 ## 2. Get the project
 
@@ -47,6 +49,8 @@ Terminal 2, in a second Ubuntu window:
 docker exec -it rob3 bash
 ```
 
+Both terminals are now in the same container. Typing `exit` in terminal 1 stops it; the project folder stays as it is.
+
 ## 4. Watch Problem 2 in RViz
 
 Terminal 1 starts the server. Leave it running:
@@ -61,12 +65,14 @@ Terminal 2 runs the Behavior Tree. RViz opens by itself after a few seconds:
 ./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback smooth
 ```
 
-Expect several minutes and `BT RESULT: SUCCESS` at the end. Check by eye:
+You can start it right after the server: it waits up to 30 s for Kautham. Expect several minutes and `BT RESULT: SUCCESS` at the end. Check by eye:
 
 - Tiago reaches the can from its home pose. It does not start at the grasp.
 - The glass stays upright from the pick until the sink.
 - At the sink only the wrist turns. The glass tips over the right basin, holds, and turns back.
 - The glass ends upright in the blue tray and the can in the orange tray.
+
+Before a base movement the robot may rush along the route once, jump back, and then drive it at normal speed. The fast pass is the collision check of the planned route, not the execution.
 
 Before another visual run, close RViz, press Ctrl+C in terminal 1 and start the server again. The server may crash with code -11 after a visual run has finished. That is a known problem of the visualization and does not change the result.
 
@@ -74,31 +80,44 @@ Before another visual run, close RViz, press Ctrl+C in terminal 1 and start the 
 
 ## 5. Kautham screenshots for the report
 
-Stop the server first, then in either terminal:
+Stop the server with Ctrl+C first, then in either terminal:
 
 ```bash
 ./scripts/run_kitchen_sorting.sh
 ```
 
-It prints the problem file to open with **File > Open** and the `models` folder to add if Kautham asks for it. Capture the start and goal of the query, press the button that solves it, and capture the path.
+1. Click the yellow folder and open the arm motion used in the benchmark: `/work/scenarios/kitchen_sorting/problem_01_can1_west_arm_approach.xml`. If Kautham asks for a models folder, choose `/work/models`.
+2. Open the **WSpace** tab for the 3D view. With the **hand** icon, drag up to tilt the view and scroll down to zoom in.
+3. Open the **ompl RRTConnect Planner** tab on the left edge and click **Get Path**. It needs several seconds. If **Start Move** stays grey for more than 15 s, no path was found; click **Get Path** again.
+4. Click **Start Move**. The path repeats until **Stop Move**. Capture the arm halfway.
+5. For the start and goal, stop the movement and open the **Samplers** tab. Set **Sample** to `1` for the goal and then to `0` for the start. The list already shows `0` when the tab opens, and choosing the same number again does not move the arm, so go to `1` first.
+
+The pictures from the laptop are in [`evidence/kautham/arm_approach_gui/`](evidence/kautham/arm_approach_gui/).
 
 ## 6. Protégé screenshots for the report
+
+This does not need the server:
 
 ```bash
 /opt/protege/run.sh /work/ontologies/problem_02_initial.owl
 ```
 
-1. Capture the class tree and `glass_1` under **Individuals** before reasoning.
-2. Choose **Reasoner > HermiT**, then **Reasoner > Start reasoner**.
-3. Capture `glass_1` again. It should now also show `GlassStorageCandidate` and `NeedsEmptying` as inferred types, and `cokecan_1` should show `RecyclingCandidate`.
-4. Open `problem_03_initial.owl` and repeat. `glass_1` must **not** become `NeedsEmptying` there, because it is already empty.
+1. Choose **Reasoner > HermiT**, then **Reasoner > Start reasoner**.
+2. Open **Entities > Individuals** and click `:glass_1`. Bold types are written in the file; types on a yellow background were inferred.
+3. `NeedsEmptying` must be inferred. Click the **?** next to it to see why. `GlassStorageCandidate` is also true, but Protégé leaves it out here because `NeedsEmptying` already implies it.
+4. Close Protégé and repeat with `/work/ontologies/problem_03_initial.owl`. There `glass_1` is already empty, so `GlassStorageCandidate` is inferred and `NeedsEmptying` must **not** appear.
+
+The **x** buttons on the bold rows delete facts. If Protégé asks to save, choose **No**.
+
+The pictures from the laptop are in [`evidence/ontology/`](evidence/ontology/).
 
 ## If something fails
 
 | Problem | Try |
 | --- | --- |
 | `cannot connect to X server` or no window | Run `wsl --update` in PowerShell, then `wsl --shutdown`, and reopen Ubuntu. `echo $DISPLAY` in Ubuntu should print `:0`. |
-| `Missing service: /kautham_node/...` | The server was still starting. Wait ten seconds and run terminal 2 again. |
+| `Missing service: /kautham_node/...` | Kautham was not reachable within 30 s. Check that the server in terminal 1 is still running, start it again if needed, and repeat the command. |
+| `docker: command not found` or no answer from Docker | Start Docker Desktop, check **WSL integration** as in step 1, and open a new Ubuntu window. |
 | `Kautham ROS server is already running` | Use Ctrl+C in the terminal that runs it. |
 | CMake complains about a different source folder | `rm -rf build` in the project, then run again. |
 | `BT RESULT: FAILURE` | Keep the two files whose paths are printed at the end. The `.server.txt` file says which step failed and why. |

@@ -12,7 +12,7 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - The review is finished. **Step 1 (core fixes) is done on branch `core-fixes`** and tested in the course environment; see the last entry of `docs/VALIDATION_LOG.md`. `main` does not contain it: the user and Costin have not reviewed it yet.
 - Findings 1 (hidden BT logic) and 2 (no can approach) below describe `main` and are fixed on that branch. New layout: decisions in `BTs/sorting_subtrees.xml`, conditions and plan cursor in `scripts/bt_stage_server.py`, geometry plus plan/execute steps in `scripts/sorting_motions.py`, structure test in `tests/test_bt_structure.py`.
 - **Step 2 (`empty_glass`) is done on branch `empty-glass`**, which contains `core-fixes`. Problem 2 has ten actions. The glass is carried upright (`GLASS_CARRY`), driven with its own base control file and poured with a wrist-only control file. Details: "Emptying the glass" in `docs/BT_ARCHITECTURE.md`.
-- The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL: `docs/LOCAL_TESTING_WSL.md`.
+- The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL and Docker Desktop: `docs/LOCAL_TESTING_WSL.md`. All tests there passed on 29 December, see the last entry of `docs/VALIDATION_LOG.md`.
 - Trap: Kautham seems to reseed its planners from the clock in whole seconds, so runs started together repeat each other. Stagger repeated trials.
 - Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
 - Next proposed step: benchmark the glass motions in the real scene (step 3 below). The new carry pose already made glass placement fast. Agree it with the user first.
@@ -76,7 +76,7 @@ Key numbers (metres, yaw in degrees; arm vectors are normalised 0-1 in the scrip
 - The BTs load `problem_01_can1_west_gripper_partial_close.xml`, **not** `kitchen_sorting_kautham_problem.xml`. Both contain the trays; the benchmark scenes do not.
 - Kautham's `CheckCollision` and `Solve` can leave the robot (and an attached object) at the queried or sampled pose. Always restore the last verified state afterwards, as the existing code does.
 - One Kautham server and one client at a time per `ROS_DOMAIN_ID`. Restart the server before each visual (RViz) run; it may exit with -11 after a successful visual run.
-- Wait until all Kautham services are listed before starting a client. Starting too early gives "Missing service".
+- Kautham services become visible one by one after the server starts. The run scripts wait up to 30 s for them; a client started without those scripts must wait itself.
 - **Changing the PDDL breaks hard-coded checks.** Update together: `validate_pddl_plan.py` (`invariants`), `ontology_contract.py` (`EXPECTED_SIGNATURES`, `SCENE_IDS`, `LOCATIONS`, `SORTING_ROUTES`), `build_ontology.py`, `validate_ontology.py` (`CLASSES`, `ROLE`, axiom checks), the tests, the plans in `solutions/`, the node list in `main.cpp`, and `bt_stage_server.py`.
 - `validate_pddl_plan.py` accepts only `:strips :typing :equality`. Action costs or other features need validator support first.
 - `validate_ontology.py --reason` insists on `owlready2==0.51`; the course image ships 0.46.

@@ -10,7 +10,7 @@
 | 5 Benchmark | Challenging query, comparable planner runs, logs and interpretation | Tested: can-1 arm and empty-hand base, 10 runs × 3 configs each, raw logs/DB/CSV/charts; GUI screenshots and loaded-object benchmark remain pending |
 | 6 Modular BTs | Move/Pick/Place action SubTrees executed individually | Tested for Problem 1; only can-1 geometry mapped |
 | 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for Problem 1 in Kautham ROS; screenshots pending |
-| 8 Ontology | OWL model, actual inference and Protégé evidence | OWL model and HermiT inference tested; Protégé screenshots pending. Called Milestone 7 in the current work request. |
+| 8 Ontology | OWL model, actual inference and Protégé evidence | OWL model and HermiT inference tested; Protégé screenshots of the glass captured, class hierarchy and can pending. Called Milestone 7 in the current work request. |
 | 9 Optional enhancement | One scoped improvement after required workflow | Optional, not started |
 | 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Not started |
 
