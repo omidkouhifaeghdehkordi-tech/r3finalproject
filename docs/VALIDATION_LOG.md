@@ -460,3 +460,36 @@ Method, results and limits: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md). Raw tr
 **Correction:** "Faster planning next to the glass" reports 0.2 to 2.8 s for the glass approach, from six runs. In 20 runs with a 15 s limit the same setting took up to 9.0 s and found no path in 9 of them. The BT then continues with its other settings.
 
 Not tested: the benchmark on the Windows laptop.
+
+
+## Paths that touch nothing — 2026-12-29
+
+The three consequences of the benchmark above are applied: see "Paths that touch nothing" in [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md), and "Motions next to the objects with fixed poses" in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) for the measurement.
+
+### On the target laptop, before this change
+
+Branch `glass-benchmark`, run by hand. Results are from the two figures and the terminal output.
+
+| Test | Result |
+| --- | --- |
+| `run_glass_benchmark.sh --quick`, 2 runs per setting, 5 s limit | Completed. Lifting the glass away, driving with it and tipping it: 2 of 2 usable for every setting the BT uses. One lift with RRTConnect 0.10 was refused because it would spill, one tip with RRT 0.02 found no path in time |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, one run |
+
+### In the course environment
+
+| Test | Result |
+| --- | --- |
+| Benchmark, 50 settings of nine motions, 20 runs each | 1,000 trials. First setting of the BT: 140 of 140 arm paths usable, before 50 of 140 |
+| Problem 2, headless, fast and smooth | BT SUCCESS in 5 of 5 runs, 39 and 41 s with the final version. The version before took 51 s under the same load, one run |
+| Refusal in a full task | In one of these runs the first plan for leaving the glass touched it and was refused. The second setting solved it |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS in 2 of 2 runs, 123 s with the final version on a virtual display. The same command took 162 s before |
+| Problem 2 in RViz, smooth, delay 0.02 | BT SUCCESS, one run, about four minutes. The three drives take 150 s of it |
+| Problem 2 with `--inject-place-plan-failure-once` | BT SUCCESS after the second planner setting |
+| Problem 1, fast and smooth | BT SUCCESS, one run each |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| `run_glass_benchmark.sh --quick` and `--can --quick` as a normal user | Completed in 147 and 85 s, running at the same time |
+| Unit tests and static validator | 18/18 passed, 0 issues |
+
+**What did not work at first.** Refusing touching paths without new poses for the can made Problem 2 slow, 131 s in one run, because the can approach needed 22 s of planning with the second setting. The first version of the finer check also reported contacts of the driving base that do not exist, because it turned the long way round at yaw 0. Both are fixed. Kautham returns paths with many more states at a small Range, 623 instead of about 120 for the can approach, which first made the visible motion slower. Playback now skips nearly identical states.
+
+Not tested: this change on the Windows laptop.

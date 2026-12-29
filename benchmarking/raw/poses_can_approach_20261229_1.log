@@ -1,0 +1,1405 @@
+Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39; 4 logical CPUs; Namespace(object='cokecan_1', motions=['approach'], configs=None, runs=10, limit=15.0, output=PosixPath('/work/camp/benchmarking/new/poses_can_approach_20261229_1.csv'))
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+BT stage InitializeScenario: PASS; action=0/10; phase=ready
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+BT stage ClassifyForSorting: PASS; action=1/10; phase=ready
+STRAIGHT LINE approach guided
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+STRAIGHT LINE approach all_joints
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+TRIAL approach guided rrt_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 45 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 221 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 246 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 246 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 43 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 298 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 122 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 162 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 162 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 31 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 200 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 470 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 470 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 82 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 110 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 110 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 620 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1180 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1180 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 260 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 260 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1538 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 109 actual path states
+TRIAL approach guided rrt_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 81 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 429 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 212 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 212 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 10 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 46 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 301 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 32 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 122 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 160 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 160 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 32 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 199 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 82 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 112 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 112 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 626 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1178 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1178 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 268 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 268 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1544 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 110 actual path states
+TRIAL approach guided rrt_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 46 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 215 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 284 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 284 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 27 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 336 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 120 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 162 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 162 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 30 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 200 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 82 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 112 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 112 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 626 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1179 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1179 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 101 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 262 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 262 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1539 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 140 actual path states
+TRIAL approach guided rrt_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 58 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 311 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 262 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 262 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+TRIAL approach guided connect_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 119 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 161 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 161 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 41 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 198 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 475 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 475 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 83 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 111 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 111 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 625 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1179 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1179 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 264 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 264 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1541 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 123 actual path states
+TRIAL approach guided rrt_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 67 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 329 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 228 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 228 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+TRIAL approach guided connect_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 123 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 161 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 161 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 29 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 198 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 472 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 472 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 81 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 109 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 109 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 620 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1174 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1174 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 101 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 262 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 262 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1534 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 125 actual path states
+TRIAL approach guided rrt_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 56 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 304 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 244 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 244 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 27 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 306 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 121 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 161 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 161 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 44 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 199 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 80 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 109 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 109 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 622 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1174 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1174 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 264 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 264 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1536 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 128 actual path states
+TRIAL approach guided rrt_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 46 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 216 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 291 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 291 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 31 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 343 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 32 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 125 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 165 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 165 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 43 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 204 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 80 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 107 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 107 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 620 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1178 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1178 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 101 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 101 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 264 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 264 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1541 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 131 actual path states
+TRIAL approach guided rrt_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 56 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 288 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 308 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 308 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 27 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 370 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL approach guided connect_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 32 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 124 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 164 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 164 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 10 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 36 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 204 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 471 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 471 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 82 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 113 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 113 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 624 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1177 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1177 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 263 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 263 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1538 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 141 actual path states
+TRIAL approach guided rrt_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 53 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 277 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 372 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 372 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+TRIAL approach guided connect_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 119 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 164 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 164 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 9 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 31 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 202 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 84 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 112 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 112 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 626 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1175 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1175 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 100 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 100 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 260 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 260 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1533 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 135 actual path states
+TRIAL approach guided rrt_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 41 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 194 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+TRIAL approach guided connect_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 31 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 121 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 159 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 159 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 8 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 39 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 196 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL approach guided connect_r005 run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 474 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 474 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 81 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 116 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 116 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 629 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL approach guided connect_r002 run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 1178 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 1178 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 101 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 102 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 262 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 262 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 1539 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL approach guided prm run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 16 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 136 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 11 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 61 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 5 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 37 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 30 states; planner=omplPRM range= max_time=15s
+TRIAL approach all_joints connect_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+cokecan_1 approach start: collisionfree=True; Collision free
+cokecan_1 approach goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+cokecan_1 approach: solved; 123 actual path states
+cokecan_1 approach: touches nothing in 637 states
+PLAN PASS approach: 123 states; planner=omplRRTConnect range=0.10 max_time=15s
+problem closed

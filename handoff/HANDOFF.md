@@ -15,7 +15,9 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL and Docker Desktop: `docs/LOCAL_TESTING_WSL.md`. All tests there passed on 29 December, see the last entry of `docs/VALIDATION_LOG.md`.
 - Trap: Kautham seems to reseed its planners from the clock in whole seconds, so runs started together repeat each other. Stagger repeated trials.
 - Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
-- **Step 3 (glass benchmark) is done on branch `glass-benchmark`**, which contains `empty-glass`. Results: `docs/BENCHMARK_RESULTS.md`. Next proposed step: apply its three consequences for the BT (smaller Ranges for place and clear, refuse paths that touch something, a pose in front of the glass). Agree it with the user first.
+- **Step 3 (glass benchmark) is done on branch `glass-benchmark`**, which contains `empty-glass`. Results: `docs/BENCHMARK_RESULTS.md`.
+- **Step 3b (its consequences) is done on branch `touch-free-paths`**, which contains `glass-benchmark`: `PlanMotion` refuses paths that touch something, the can and the glass have fixed poses on the way (`ABOVE_CAN`, `IN_FRONT_OF_GLASS`, `ABOVE_GLASS_TRAY`, ...), and arm motions start with Range 0.05. See "Paths that touch nothing" in `docs/BT_ARCHITECTURE.md`.
+- Trap: the base yaw wraps, 0 equals 1. Interpolate it with `spaced_base_controls`, otherwise a check turns the long way round and reports contacts that do not happen.
 - Trap: Kautham leaks memory, about 7 GB after 120 planning queries. Restart the server in long experiments.
 - Trap: Kautham checks paths only every 0.027 of a joint's range, so a "solved" path can touch something in between.
 - **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.

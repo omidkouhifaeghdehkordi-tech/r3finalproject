@@ -1,0 +1,63 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+glass_1,approach,straight_line,,,,guided,0,checked,,,,,,,yes,226,0,,,
+glass_1,approach,straight_line,,,,all_joints,0,checked,,,,,,,no,138,108,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 27 (arm_5_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,1,unsolved,15.2867,2,,,,,,,,1798572669.691,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,0.1597,3,244,5.9929,rad,,yes,372,0,1798572685.555,171efef280,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.3410,3,600,5.8856,rad,,yes,650,0,1798572687.642,10685f9c42,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,0.8309,3,1496,5.8725,rad,,yes,1496,0,1798572691.427,fa0f9e48a0,
+glass_1,approach,prm,omplPRM,,15,guided,1,solved,0.0489,3,33,5.8251,rad,,yes,247,0,1798572700.361,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,1,unsolved,15.0333,1,,,,,,,,1798572701.502,,glass_1 approach planner failed
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,2,rejected,0.1421,1,42,4.0612,rad,,no,216,4,1798572716.579,4a4139c989,glass_1 approach leg 1/3 path touches something at state 149/249: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 31 (gripper_link) and 0 (base)
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,0.1393,3,236,5.9689,rad,,yes,366,0,1798572717.333,f9ed823bd8,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,0.3487,3,609,5.9321,rad,,yes,659,0,1798572719.317,25d560d571,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,0.8081,3,1491,5.8610,rad,,yes,1492,0,1798572723.313,1232fc0704,
+glass_1,approach,prm,omplPRM,,15,guided,2,solved,0.0270,3,33,5.8251,rad,,yes,247,0,1798572731.458,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,2,unsolved,15.1163,1,,,,,,,,1798572732.521,,glass_1 approach planner failed
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,3,unsolved,15.3325,2,,,,,,,,1798572747.683,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,0.1832,3,237,6.0356,rad,,yes,373,0,1798572763.731,1fb90b6717,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,0.3530,3,607,5.9280,rad,,yes,657,0,1798572765.976,011cb83337,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,3,solved,0.8207,3,1490,5.8580,rad,,yes,1490,0,1798572770.049,225ce7bfd9,
+glass_1,approach,prm,omplPRM,,15,guided,3,solved,0.0404,3,33,5.8251,rad,,yes,247,0,1798572780.289,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,3,rejected,4.8217,1,95,9.3459,rad,,no,476,9,1798572781.507,6c5b3e78b5,glass_1 approach path touches something at state 510/523: Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,4,unsolved,15.2170,2,,,,,,,,1798572787.727,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,0.1490,3,239,6.0138,rad,,yes,372,0,1798572803.350,c5bc1b0278,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,0.3777,3,607,5.9325,rad,,yes,656,0,1798572805.530,735eb9896d,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,4,solved,0.8219,3,1488,5.8503,rad,,yes,1488,0,1798572809.820,8e780b4906,
+glass_1,approach,prm,omplPRM,,15,guided,4,solved,0.0295,3,33,5.8251,rad,,yes,247,0,1798572819.454,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,4,unsolved,15.0580,1,,,,,,,,1798572821.039,,glass_1 approach planner failed
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,5,unsolved,15.2281,2,,,,,,,,1798572836.155,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,0.1511,3,242,6.0165,rad,,yes,372,0,1798572851.941,b4c24933b8,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,0.3547,3,603,5.8987,rad,,yes,653,0,1798572853.979,72e75cfdb0,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,5,solved,0.8169,3,1499,5.8871,rad,,yes,1499,0,1798572858.238,f5c02f88e9,
+glass_1,approach,prm,omplPRM,,15,guided,5,solved,0.0419,3,33,5.8251,rad,,yes,247,0,1798572868.135,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,4.5340,1,166,16.4143,rad,,no,840,13,1798572869.228,907d5d853a,glass_1 approach path touches something at state 188/936: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,6,unsolved,21.4331,2,,,,,,,,1798572876.021,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,6,solved,0.1454,3,243,6.0015,rad,,yes,369,0,1798572897.945,7942253835,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,0.3667,3,603,5.9117,rad,,yes,654,0,1798572900.040,f5addcca30,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,6,solved,0.8318,3,1499,5.8678,rad,,yes,1499,0,1798572904.239,dffda50c4d,
+glass_1,approach,prm,omplPRM,,15,guided,6,solved,0.0379,3,33,5.8251,rad,,yes,247,0,1798572912.794,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,6,unsolved,15.1006,1,,,,,,,,1798572914.024,,glass_1 approach planner failed
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,7,rejected,0.4602,1,45,4.3517,rad,,no,230,1,1798572929.169,e4a204ab5e,glass_1 approach leg 1/3 path touches something at state 102/252: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,0.1438,3,238,6.0518,rad,,yes,373,0,1798572930.311,61d3d7f8d2,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,7,solved,0.3328,3,609,5.9188,rad,,yes,659,0,1798572932.250,d046d65c48,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,7,solved,0.8049,3,1489,5.8617,rad,,yes,1490,0,1798572936.352,471e91343f,
+glass_1,approach,prm,omplPRM,,15,guided,7,solved,0.0290,3,33,5.8251,rad,,yes,247,0,1798572945.607,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,7,rejected,7.0140,1,111,10.9136,rad,,no,558,6,1798572947.027,f1699cf55b,glass_1 approach path touches something at state 279/624: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,8,unsolved,28.4937,3,,,,,,,,1798572955.765,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,8,solved,0.1664,3,244,6.0273,rad,,yes,373,0,1798572985.981,dc64d3735e,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,0.3322,3,603,5.9262,rad,,yes,654,0,1798572988.143,96171c8f4f,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,8,solved,0.8196,3,1496,5.8685,rad,,yes,1496,0,1798572991.555,369a653be8,
+glass_1,approach,prm,omplPRM,,15,guided,8,solved,0.0439,3,33,5.8251,rad,,yes,247,0,1798572999.254,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,8,rejected,9.7998,1,195,19.2930,rad,,no,973,2,1798573000.542,c52ae7c7bc,glass_1 approach path touches something at state 1081/1091: Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,9,unsolved,15.2179,2,,,,,,,,1798573015.093,,approximate solution only
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,0.1597,3,245,6.0721,rad,,yes,375,0,1798573030.949,7e69cab753,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,0.3524,3,609,5.9111,rad,,yes,658,0,1798573033.216,0fd9480a0c,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,0.8523,3,1498,5.8764,rad,,yes,1498,0,1798573037.343,42dd0c1184,
+glass_1,approach,prm,omplPRM,,15,guided,9,solved,0.0368,3,33,5.8251,rad,,yes,247,0,1798573046.493,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,9,rejected,12.1037,1,156,15.4552,rad,,no,812,2,1798573048.044,e996762970,glass_1 approach path touches something at state 881/897: Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+glass_1,approach,rrt_r010,omplRRT,0.10,15,guided,10,solved,15.8597,3,428,11.7947,rad,,yes,761,0,1798573063.979,e89437fdb1,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,guided,10,solved,0.1505,3,238,6.0023,rad,,yes,372,0,1798573083.889,38202da36d,
+glass_1,approach,connect_r005,omplRRTConnect,0.05,15,guided,10,solved,0.4002,3,605,5.9286,rad,,yes,655,0,1798573086.092,1f4e4c351b,
+glass_1,approach,connect_r002,omplRRTConnect,0.02,15,guided,10,solved,0.8752,3,1489,5.8559,rad,,yes,1489,0,1798573090.672,b37be5c3d5,
+glass_1,approach,prm,omplPRM,,15,guided,10,solved,0.0658,3,33,5.8251,rad,,yes,247,0,1798573100.249,b576941524,
+glass_1,approach,connect_r010,omplRRTConnect,0.10,15,all_joints,10,rejected,10.5949,1,153,15.1611,rad,,no,802,3,1798573101.346,5ab4e68e0d,glass_1 approach path touches something at state 905/913: Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)

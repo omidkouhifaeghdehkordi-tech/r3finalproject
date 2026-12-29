@@ -120,7 +120,9 @@ Times are medians over the solved runs. The full table with 95% intervals is `be
 
 **PRM is fast where the task is easy.** It first tries to join start and goal directly. For the lift, the drive and the pour that straight line is free, so all 20 runs returned the same path. For the approach the straight line touches the glass, and PRM returned it every time.
 
-## Consequences for the Behavior Tree, not applied yet
+## Consequences for the Behavior Tree
+
+Applied later the same day and measured in [the next section](#motions-next-to-the-objects-with-fixed-poses--2026-12-29).
 
 1. Start the placement with RRTConnect 0.05 and the retreat with RRTConnect 0.02.
 2. Refuse a planned path that touches something, as is already done for spilling, so that the Fallback tries the next setting.
@@ -131,7 +133,7 @@ Times are medians over the solved runs. The full table with 95% intervals is `be
 - One computer with 4 cores, on which three benchmark processes ran at the same time. Times are measured at the service call and are typically 0.007 s longer than Kautham's own, which matters only for the values near 0.01 s.
 - With 20 runs, a result of 20/20 means a success rate of at least 84% (95% interval).
 - **Kautham does not free the memory of its queries.** One server reached 7 GB after 119 trials and was stopped by the system. The interrupted rounds were dropped, and the missing ones were measured with new servers. Finished rounds show no slowdown. `run_glass_benchmark.sh` now uses a new server for each motion and at most 10 runs.
-- The can motions were not measured this way. They also use RRTConnect 0.10, so contacts between the checked states are likely there too.
+- The can motions were not measured this way. They also use RRTConnect 0.10, so contacts between the checked states are likely there too. The next section confirms this.
 
 ## Reproduction
 
@@ -143,4 +145,82 @@ The figures and the table above come from the archived trials:
 
 ```bash
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/glass_*_20261229_?.csv --folder benchmarking --name glass_motions
+```
+
+Bold in the figures is the setting used at that time. To repeat this experiment, or to redraw the figures with the same bold settings, use the project at commit `b298dc5`.
+
+# Motions next to the objects with fixed poses — 2026-12-29
+
+The section above ends with three consequences. This one describes how they were applied, and measures the result for the glass and, for the first time, for the can.
+
+## What changed
+
+- **Refusal.** `PlanMotion` checks each planned path in small steps and refuses one that touches something. The Behavior Tree then tries its next setting.
+- **Poses.** Every arm motion next to an object now passes one or more fixed poses, except lifting the full glass away, which was already usable in 20 of 20 runs. The poses were found by a search in Kautham for places with room on all sides, so that a straight line between neighbouring poses touches nothing. With an open hand the planner no longer moves the fingers.
+- **Range.** Arm motions start with RRTConnect 0.05 instead of 0.10. The base keeps 0.10, and the two motions with liquid keep 0.02.
+
+The can got its poses because refusal alone was not enough. Its single search with Range 0.10 often touched something, and the finer second choice then needed up to 22 s for one approach.
+
+## Method
+
+As above: 20 runs of every setting in the task state of Problem 2, 15 s per query, settings taking turns, three benchmark processes at a time. "Before" is the first setting the tree used until now. For the can it was measured in the same experiment as one search with Range 0.10 in which the planner also moves the fingers. For the glass it comes from the section above.
+
+A path refused by `PlanMotion` counts as touching. If one leg fails, the later legs are not planned, so the time of a refused run is the time until the refusal.
+
+## Results
+
+| Motion | Before: usable | Median time | Now: first setting | Usable | Median time | Longest |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Approach the glass | 11/20 | 3.71 s | RRTConnect 0.05 | 20/20 | 0.36 s | 0.42 s |
+| Place the glass | 5/20 | 0.20 s | RRTConnect 0.05 | 20/20 | 0.27 s | 0.30 s |
+| Retreat from the glass | 9/20 | 1.49 s | RRTConnect 0.05 | 20/20 | 0.69 s | 0.90 s |
+| Approach the can | 3/20 | 0.77 s | RRTConnect 0.05 | 20/20 | 0.33 s | 0.40 s |
+| Lift the can away | 7/20 | 2.07 s | RRTConnect 0.05 | 20/20 | 0.34 s | 0.50 s |
+| Place the can | 8/20 | 0.47 s | RRTConnect 0.05 | 20/20 | 0.29 s | 0.46 s |
+| Retreat from the can | 7/20 | 0.42 s | RRTConnect 0.05 | 20/20 | 0.12 s | 0.17 s |
+| **The seven arm motions** | **50/140** | | | **140/140** | | |
+| Drive with the can | not changed | | RRTConnect 0.10 | 19/20 | 0.09 s | 0.17 s |
+| Drive back empty | not changed | | RRTConnect 0.10 | 20/20 | 0.11 s | 0.18 s |
+
+![Usable paths with fixed poses](../benchmarking/poses_outcomes.png)
+
+![Planning times with fixed poses](../benchmarking/poses_times.png)
+
+The full table is `benchmarking/poses_summary.csv`. It covers 1,000 trials.
+
+## What the results show
+
+**The poses matter more than the planner.** With them, RRTConnect at Range 0.05 and 0.02 and PRM gave a usable path in every run of all seven arm motions. Without them, one search with Range 0.10 was usable in 28 of 140 runs of the same experiment. RRT stays unreliable even with the poses, from 1/20 to 18/20.
+
+**A smaller Range is still the safer choice.** With the poses, Range 0.10 is faster, but 5 of 20 retreats from the glass and 1 of 20 approaches to the can touched something. Range 0.05 costs 0.1 to 0.3 s more.
+
+**The arm takes a shorter way.** The typical travel of the arm joints falls from 12.5 to 5.6 rad for the approach to the can and from 14.1 to 5.9 rad for the approach to the glass, compared with one search.
+
+**PRM is the fastest here,** because the straight line between the poses is free and PRM tries it first. The tree keeps RRTConnect: the difference is below a second, and PRM drives the base on longer routes, 3.8 instead of 2.2 m with the can.
+
+**The Fallback is still needed.** One of 20 drives with the can touched something. In one full run of Problem 2 the first plan for leaving the glass was refused, although this motion had 20/20 here, and the second setting solved it.
+
+## Correction to the check of the base
+
+The base yaw wraps: 0 and 1 are the same direction. A first version of the finer check interpolated the long way round there and reported contacts on the empty drive back that do not happen. `spaced_base_controls` now turns the short way. The published result for driving with the glass is not affected: that check found no contact in any run.
+
+## Limits
+
+- One computer with 4 cores and three benchmark processes at a time. With 20 runs, 20/20 means a success rate of at least 84% (95% interval).
+- The poses belong to these object positions and base stations. Another position needs new poses, or a search without them.
+- The check is finer than Kautham's, but still in steps. An arm joint moves at most 0.005 of its range between two states, about 1 to 2 degrees.
+
+- After the measurement, a repeated lookup in the path check was removed and playback was changed to skip nearly identical states. Neither affects the measured planning.
+
+## Reproduction
+
+```bash
+./scripts/run_glass_benchmark.sh --runs 20 approach place clear
+./scripts/run_glass_benchmark.sh --can --runs 20
+```
+
+The figures and the table above come from the archived trials:
+
+```bash
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/poses_*_20261229_?.csv --folder benchmarking --name poses
 ```

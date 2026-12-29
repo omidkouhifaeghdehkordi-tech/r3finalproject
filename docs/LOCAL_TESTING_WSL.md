@@ -72,7 +72,7 @@ You can start it right after the server: it waits up to 30 s for Kautham. Expect
 - At the sink only the wrist turns. The glass tips over the right basin, holds, and turns back.
 - The glass ends upright in the blue tray and the can in the orange tray.
 
-Before a base movement the robot may rush along the route once, jump back, and then drive it at normal speed. The fast pass is the collision check of the planned route, not the execution.
+Before every movement the robot rushes along the route once, jumps back, and then moves at normal speed. The fast pass is the collision check of the planned route, not the execution. If it stops halfway, the route touches something, and the tree plans again with other settings.
 
 Before another visual run, close RViz, press Ctrl+C in terminal 1 and start the server again. The server may crash with code -11 after a visual run has finished. That is a known problem of the visualization and does not change the result.
 
@@ -111,7 +111,7 @@ The **x** buttons on the bold rows delete facts. If Protégé asks to save, choo
 
 The pictures from the laptop are in [`evidence/ontology/`](evidence/ontology/).
 
-## 7. Benchmark of the glass motions
+## 7. Benchmark of the motions near the objects
 
 One command in either terminal. It starts its own Kautham server in a separate ROS domain, so a server in the other terminal does not matter:
 
@@ -119,7 +119,9 @@ One command in either terminal. It starts its own Kautham server in a separate R
 ./scripts/run_glass_benchmark.sh --quick
 ```
 
-It sorts the can first, then plans three glass motions with six, four and six settings, two runs each. No window opens. The end should read `Table and figures: ...`, and every line above it that starts with `retreat`, `transport` or `tip` should show mostly `usable`. The numbers differ from run to run.
+It sorts the can first, then plans the three motions close to the glass with six settings, two runs each. It takes two to three minutes, and no window opens. The end should read `Table and figures: ...`. In the lines above it, `RRTConnect 0.05` is the setting of the Behavior Tree and should show `usable  2` almost everywhere. `RRT` and `fingers planned too` mostly fail, which is expected. The numbers differ from run to run.
+
+The same for the can: `./scripts/run_glass_benchmark.sh --can --quick`
 
 To see the two pictures, open the folder in the Windows Explorer. Do this in an Ubuntu window **outside** the container:
 
@@ -127,7 +129,7 @@ To see the two pictures, open the folder in the Windows Explorer. Do this in an 
 cd ~/r3finalproject/benchmarking/raw && explorer.exe .
 ```
 
-The full benchmark is optional. Ten runs of every motion should take roughly 40 minutes, and longer on a slower computer. A single motion is faster:
+The full benchmark is optional. Ten runs of every glass motion should take roughly 40 minutes, and longer on a slower computer. A single motion is faster:
 
 ```bash
 ./scripts/run_glass_benchmark.sh --runs 10 place

@@ -1,0 +1,1227 @@
+Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39; 4 logical CPUs; Namespace(object='glass_1', motions=['place'], configs=None, runs=10, limit=15.0, output=PosixPath('/work/camp/benchmarking/new/poses_glass_place_20261229_1.csv'))
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+BT stage InitializeScenario: PASS; action=0/10; phase=ready
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+BT stage ClassifyForSorting: PASS; action=1/10; phase=ready
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 477 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 477 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 80 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 110 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 110 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 626 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=1/10; phase=ready
+before approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+MOTION PLANNER cokecan_1 approach: 626 arm states; normalized joint step median=0.001044 max=0.008481 sum=0.883442
+MOTION REPLAY cokecan_1 approach: 626 states; normalized joint step median=0.001044 max=0.008481 sum=0.883442
+cokecan_1 approach: replay 1/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 101/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 201/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 301/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 401/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 501/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 601/626; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 626/626; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 approach: 626 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/cokecan_1_approach_20261229T191600Z_11610.csv
+MOTION TIMING cokecan_1 approach: elapsed=2.689s move interval median=0.0037s max=0.0167s
+after approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+cokecan_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+cokecan_1 lift: solved; 18 actual path states
+MOTION PLANNER cokecan_1 lift: 18 arm states; normalized joint step median=0.000840 max=0.001360 sum=0.014473
+MOTION REPLAY cokecan_1 lift: 18 states; normalized joint step median=0.000840 max=0.001360 sum=0.014473
+cokecan_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+cokecan_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/cokecan_1_lift_20261229T191603Z_11610.csv
+MOTION TIMING cokecan_1 lift: elapsed=0.101s move interval median=0.0042s max=0.0140s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS GRASP cokecan_1
+BT stage GraspObject: PASS; action=1/10; phase=grasped
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 1/3: solved; 16 actual path states
+cokecan_1 loaded retreat leg 1/3: touches nothing in 31 states
+cokecan_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 2/3: solved; 323 actual path states
+cokecan_1 loaded retreat leg 2/3: touches nothing in 323 states
+cokecan_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 3/3: solved; 61 actual path states
+cokecan_1 loaded retreat leg 3/3: touches nothing in 120 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS retreat: 398 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion retreat: PASS; action=1/10; phase=grasped
+before loaded retreat: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+MOTION PLANNER cokecan_1 loaded retreat: 398 arm states; normalized joint step median=0.000776 max=0.010937 sum=0.894900
+MOTION REPLAY cokecan_1 loaded retreat: 398 states; normalized joint step median=0.000776 max=0.010937 sum=0.894900
+cokecan_1 loaded retreat: replay 1/398; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 101/398; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded retreat: replay 201/398; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 301/398; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 398/398; local error 0.000001 m / 0.000001 rad
+PASS cokecan_1 loaded retreat: 398 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/cokecan_1_loaded_retreat_20261229T191605Z_11610.csv
+MOTION TIMING cokecan_1 loaded retreat: elapsed=2.066s move interval median=0.0046s max=0.0145s
+after loaded retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS RETREAT cokecan_1
+BT stage RetreatWithObject: PASS; action=2/10; phase=picked
+control mode: controls/tiago_only_mobile.cntr
+cokecan_1 loaded route start: collisionfree=True; Collision free
+cokecan_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded route: solved
+cokecan_1 loaded route: 919 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+cokecan_1 loaded route: touches nothing in 919 states
+PLAN PASS transport: 919 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=2/10; phase=picked
+loaded replay 1/919; cokecan_1 error 0.00000 m
+loaded replay 101/919; cokecan_1 error 0.00000 m
+loaded replay 201/919; cokecan_1 error 0.00000 m
+loaded replay 301/919; cokecan_1 error 0.00000 m
+loaded replay 401/919; cokecan_1 error 0.00000 m
+loaded replay 501/919; cokecan_1 error 0.00000 m
+loaded replay 601/919; cokecan_1 error 0.00000 m
+loaded replay 701/919; cokecan_1 error 0.00000 m
+loaded replay 801/919; cokecan_1 error 0.00000 m
+loaded replay 901/919; cokecan_1 error 0.00000 m
+loaded replay 919/919; cokecan_1 error 0.00000 m
+PASS MOVE replay: 919 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/loaded_path_20261229T191609Z_11610.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+PASS TRANSPORT cokecan_1
+BT stage TransportObject: PASS; action=3/10; phase=moved
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 1/2: solved; 640 actual path states
+cokecan_1 loaded placement leg 1/2: touches nothing in 640 states
+cokecan_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 2/2: solved; 15 actual path states
+cokecan_1 loaded placement leg 2/2: touches nothing in 31 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS place: 654 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=3/10; phase=moved
+MOTION PLANNER cokecan_1 loaded placement: 654 arm states; normalized joint step median=0.001148 max=0.012521 sum=0.873935
+MOTION REPLAY cokecan_1 loaded placement: 654 states; normalized joint step median=0.001148 max=0.012521 sum=0.873935
+cokecan_1 loaded placement: replay 1/654; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 101/654; local error 0.000000 m / 0.000001 rad
+cokecan_1 loaded placement: replay 201/654; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded placement: replay 301/654; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 401/654; local error 0.000001 m / 0.000000 rad
+cokecan_1 loaded placement: replay 501/654; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 601/654; local error 0.000001 m / 0.000001 rad
+cokecan_1 loaded placement: replay 654/654; local error 0.000000 m / 0.000001 rad
+PASS cokecan_1 loaded placement: 654 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/cokecan_1_loaded_placement_20261229T191617Z_11610.csv
+MOTION TIMING cokecan_1 loaded placement: elapsed=3.718s move interval median=0.0051s max=0.0173s
+before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS RELEASE cokecan_1
+BT stage RecycleCan: PASS; action=3/10; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 postrelease retreat leg 1/2 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 1/2: solved; 111 actual path states
+cokecan_1 postrelease retreat leg 1/2: touches nothing in 111 states
+cokecan_1 postrelease retreat leg 2/2 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 2/2: solved; 82 actual path states
+cokecan_1 postrelease retreat leg 2/2: touches nothing in 162 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS clear: 192 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=3/10; phase=released
+MOTION PLANNER cokecan_1 postrelease retreat: 192 arm states; normalized joint step median=0.001208 max=0.009255 sum=0.878878
+MOTION REPLAY cokecan_1 postrelease retreat: 192 states; normalized joint step median=0.001208 max=0.009255 sum=0.878878
+cokecan_1 postrelease retreat: replay 1/192; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 101/192; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 192/192; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 postrelease retreat: 192 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/camp/docs/evidence/kautham/milestone6b/cokecan_1_postrelease_retreat_20261229T191622Z_11610.csv
+MOTION TIMING cokecan_1 postrelease retreat: elapsed=0.883s move interval median=0.0038s max=0.0144s
+PASS CLEAR cokecan_1
+SORT COMPLETE: cokecan_1 -> recycling_area; pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); upright and detached
+BT stage ClearPlacement: PASS; action=4/10; phase=placed
+control mode: controls/tiago_only_mobile.cntr
+empty return start: collisionfree=True; Collision free
+empty return goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty return: solved
+empty return: 1260 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty return: touches nothing in 1260 states
+PLAN PASS return: 1260 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=4/10; phase=placed
+PASS EMPTY RETURN: 1260 states
+BT stage ReturnEmpty: PASS; action=5/10; phase=ready
+SORT ASSIGNED: glass_1 -> glass_storage (glass_storage_candidate)
+BT stage ClassifyForSorting: PASS; action=6/10; phase=ready
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+glass_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+glass_1 approach leg 1/3 start: collisionfree=True; Collision free
+glass_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 1/3: solved; 403 actual path states
+glass_1 approach leg 1/3: touches nothing in 403 states
+glass_1 approach leg 2/3 start: collisionfree=True; Collision free
+glass_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 2/3: solved; 51 actual path states
+glass_1 approach leg 2/3: touches nothing in 102 states
+glass_1 approach leg 3/3 start: collisionfree=True; Collision free
+glass_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 3/3: solved; 149 actual path states
+glass_1 approach leg 3/3: touches nothing in 149 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+PLAN PASS approach: 601 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=6/10; phase=ready
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+MOTION PLANNER glass_1 approach: 601 arm states; normalized joint step median=0.001498 max=0.012845 sum=1.144923
+MOTION REPLAY glass_1 approach: 601 states; normalized joint step median=0.001498 max=0.012845 sum=1.144923
+glass_1 approach: replay 1/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 101/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 201/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 301/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 401/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 501/601; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 601/601; local error 0.000000 m / 0.000000 rad
+PASS glass_1 approach: 601 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/glass_1_approach_20261229T191634Z_11610.csv
+MOTION TIMING glass_1 approach: elapsed=2.963s move interval median=0.0043s max=0.0184s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial finger closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 lift: solved; 18 actual path states
+glass_1 stays upright: largest tilt in lift plan 0.5 deg
+MOTION PLANNER glass_1 lift: 18 arm states; normalized joint step median=0.001526 max=0.001603 sum=0.016255
+MOTION REPLAY glass_1 lift: 18 states; normalized joint step median=0.001526 max=0.001603 sum=0.016255
+glass_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+glass_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS glass_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/glass_1_lift_20261229T191637Z_11610.csv
+MOTION TIMING glass_1 lift: elapsed=0.113s move interval median=0.0057s max=0.0104s
+after lift: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+PASS GRASP glass_1
+BT stage GraspObject: PASS; action=6/10; phase=grasped
+glass_1 loaded retreat start: collisionfree=True; Collision free
+glass_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 loaded retreat: solved; 29 actual path states
+glass_1 loaded retreat: touches nothing in 55 states
+glass_1 stays upright: largest tilt in loaded retreat plan 0.4 deg
+PLAN PASS retreat: 29 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion retreat: PASS; action=6/10; phase=grasped
+before loaded retreat: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+MOTION PLANNER glass_1 loaded retreat: 29 arm states; normalized joint step median=0.005390 max=0.005390 sum=0.148475
+MOTION REPLAY glass_1 loaded retreat: 29 states; normalized joint step median=0.005390 max=0.005390 sum=0.148475
+glass_1 loaded retreat: replay 1/29; local error 0.000000 m / 0.000000 rad
+glass_1 loaded retreat: replay 29/29; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded retreat: 29 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/glass_1_loaded_retreat_20261229T191637Z_11610.csv
+MOTION TIMING glass_1 loaded retreat: elapsed=0.177s move interval median=0.0053s max=0.0112s
+after loaded retreat: glass_1 position=(1.2679789066314697, 0.2588003873825073, 0.9449999928474426)
+PASS RETREAT glass_1
+BT stage RetreatWithObject: PASS; action=7/10; phase=picked
+control mode: controls/tiago_only_mobile_glass_upright.cntr
+glass_1 loaded route start: collisionfree=True; Collision free
+glass_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded route: solved
+glass_1 loaded route: 791 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass_1 loaded route: touches nothing in 791 states
+PLAN PASS transport: 791 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=7/10; phase=picked
+loaded replay 1/791; glass_1 error 0.00000 m
+loaded replay 101/791; glass_1 error 0.00000 m
+loaded replay 201/791; glass_1 error 0.00000 m
+loaded replay 301/791; glass_1 error 0.00000 m
+loaded replay 401/791; glass_1 error 0.00000 m
+loaded replay 501/791; glass_1 error 0.00000 m
+loaded replay 601/791; glass_1 error 0.00000 m
+loaded replay 701/791; glass_1 error 0.00000 m
+loaded replay 791/791; glass_1 error 0.00000 m
+PASS MOVE replay: 791 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/loaded_path_20261229T191640Z_11610.csv
+PASS TRANSPORT glass_1
+BT stage TransportObject: PASS; action=8/10; phase=moved
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 972 actual path states
+glass_1 tip over sink: touches nothing in 972 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 972 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion tip: PASS; action=8/10; phase=moved
+MOTION PLANNER glass_1 tip over sink: 972 arm states; normalized joint step median=0.000582 max=0.000582 sum=0.564582
+MOTION REPLAY glass_1 tip over sink: 972 states; normalized joint step median=0.000582 max=0.000582 sum=0.564582
+glass_1 tip over sink: replay 1/972; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 101/972; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 201/972; local error 0.000000 m / 0.000001 rad
+glass_1 tip over sink: replay 301/972; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 401/972; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 501/972; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 601/972; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 701/972; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 801/972; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 901/972; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 972/972; local error 0.000001 m / 0.000000 rad
+PASS glass_1 tip over sink: 972 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/glass_1_tip_over_sink_20261229T191649Z_11610.csv
+MOTION TIMING glass_1 tip over sink: elapsed=7.109s move interval median=0.0065s max=0.0226s
+POURED glass_1: tilt 125.0 deg, rim at (0.446, 1.234, 1.067) m over the basin
+MOTION PLANNER glass_1 turn back upright: 972 arm states; normalized joint step median=0.000582 max=0.000582 sum=0.564582
+MOTION REPLAY glass_1 turn back upright: 972 states; normalized joint step median=0.000582 max=0.000582 sum=0.564582
+glass_1 turn back upright: replay 1/972; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 101/972; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 201/972; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 301/972; local error 0.000001 m / 0.000001 rad
+glass_1 turn back upright: replay 401/972; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 501/972; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 601/972; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 701/972; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 801/972; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 901/972; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 972/972; local error 0.000000 m / 0.000000 rad
+PASS glass_1 turn back upright: 972 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/camp/docs/evidence/kautham/milestone8b/glass_1_turn_back_upright_20261229T191656Z_11610.csv
+MOTION TIMING glass_1 turn back upright: elapsed=6.679s move interval median=0.0060s max=0.0239s
+PASS EMPTY glass_1
+BT stage EmptyGlass: PASS; action=9/10; phase=moved
+STRAIGHT LINE place guided
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+STRAIGHT LINE place all_joints
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+TRIAL place guided rrt_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 25 actual path states
+TRIAL place guided connect_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 73 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 61 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 61 states
+PLAN PASS place: 79 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 278 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 278 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 15 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 29 states
+PLAN PASS place: 292 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 685 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 685 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 32 states
+PLAN PASS place: 716 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 1
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 100 actual path states
+TRIAL place guided rrt_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 21 actual path states
+TRIAL place guided connect_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 20 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 74 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 53 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 53 states
+PLAN PASS place: 72 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 275 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 275 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 28 states
+PLAN PASS place: 288 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 685 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 685 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 33 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 33 states
+PLAN PASS place: 717 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 2
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 74 actual path states
+TRIAL place guided rrt_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+TRIAL place guided connect_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 71 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 63 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 63 states
+PLAN PASS place: 81 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 275 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 275 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 27 states
+PLAN PASS place: 288 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 678 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 678 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 32 states
+PLAN PASS place: 709 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 3
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 23 actual path states
+glass_1 loaded placement: touches nothing in 100 states
+PLAN PASS place: 23 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided rrt_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 22 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 93 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 54 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 54 states
+PLAN PASS place: 75 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL place guided connect_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 73 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 58 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 58 states
+PLAN PASS place: 76 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 275 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 275 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 26 states
+PLAN PASS place: 288 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 677 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 677 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 33 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 33 states
+PLAN PASS place: 709 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 4
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 24 actual path states
+TRIAL place guided rrt_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 24 actual path states
+TRIAL place guided connect_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 75 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 55 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 55 states
+PLAN PASS place: 73 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 278 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 278 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 28 states
+PLAN PASS place: 291 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 681 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 681 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 32 states
+PLAN PASS place: 712 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 5
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 88 actual path states
+TRIAL place guided rrt_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 24 actual path states
+TRIAL place guided connect_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 73 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 60 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 60 states
+PLAN PASS place: 78 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 280 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 280 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 15 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 29 states
+PLAN PASS place: 294 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 683 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 683 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 33 states
+PLAN PASS place: 714 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 6
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 112 actual path states
+TRIAL place guided rrt_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 26 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 116 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 55 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 55 states
+PLAN PASS place: 80 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL place guided connect_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 74 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 62 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 62 states
+PLAN PASS place: 80 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 282 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 282 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 27 states
+PLAN PASS place: 295 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 677 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 677 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 33 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 33 states
+PLAN PASS place: 709 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 7
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 37 actual path states
+TRIAL place guided rrt_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 23 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 120 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 76 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 76 states
+PLAN PASS place: 98 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL place guided connect_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 71 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 53 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 53 states
+PLAN PASS place: 71 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 279 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 279 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 28 states
+PLAN PASS place: 292 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 676 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 676 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 33 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 33 states
+PLAN PASS place: 708 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 8
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 63 actual path states
+TRIAL place guided rrt_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 25 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 121 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 74 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 74 states
+PLAN PASS place: 98 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL place guided connect_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 20 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 76 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 56 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 56 states
+PLAN PASS place: 75 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 277 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 277 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 28 states
+PLAN PASS place: 290 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 683 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 683 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 32 states
+PLAN PASS place: 714 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 9
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 39 actual path states
+glass_1 loaded placement: touches nothing in 184 states
+PLAN PASS place: 39 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided rrt_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 28 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 123 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 51 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 51 states
+PLAN PASS place: 78 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL place guided connect_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 19 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 75 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 58 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 58 states
+PLAN PASS place: 76 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL place guided connect_r005 run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 279 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 279 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 14 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 27 states
+PLAN PASS place: 292 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL place guided connect_r002 run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 684 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 684 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 32 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 32 states
+PLAN PASS place: 715 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL place guided prm run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 10 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 82 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 4 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 19 states
+PLAN PASS place: 13 states; planner=omplPRM range= max_time=15s
+TRIAL place all_joints connect_r010 run 10
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement start: collisionfree=True; Collision free
+glass_1 loaded placement goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement: solved; 36 actual path states
+glass_1 detached
+after detach: glass_1 position=(0.5111997723579407, 1.2679791450500488, 0.945000171661377)
+problem closed

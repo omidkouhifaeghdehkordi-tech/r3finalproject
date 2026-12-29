@@ -31,7 +31,7 @@ The assignment constrains pickup, transport and placement. Verified placement co
 
 ## Motion planning and evidence
 
-Kautham uses OMPL to plan arm and mobile-base paths. The shared runtime checks collision validity, verifies the rigid gripper-to-object transform, and restores the verified robot state after planning queries. Glass placement uses bounded RRTConnect attempts at Range 0.10/30 s and 0.05/60 s, with a final pre-motion attempt at 0.10/90 s. Smooth playback paces visual updates and collision-checks interpolated arm waypoints before replay. A rejected interpolation falls back to the original checked path. Fast playback uses the original path directly and retains the collision, attachment and final goal checks.
+Kautham uses OMPL to plan arm and mobile-base paths. The shared runtime checks every planned path in small steps and refuses one that touches something, verifies the rigid gripper-to-object transform, and restores the verified robot state after planning queries. Near the can and the glass the arm passes fixed poses, and each leg is planned separately. Arm motions start with RRTConnect at Range 0.05/30 s, then 0.02/60 s, then 0.05/90 s. Smooth playback interpolates the checked path and paces the visual updates. Fast playback uses the planner's own states. Both skip nearly identical states and retain the collision, attachment and final goal checks.
 
 The archived benchmark contains **60 trials**, ten per planner setting on each of two queries with a 15 s cap. The arm query approaches the static can, and the base query has an empty gripper. Times are medians over exact solutions.
 
@@ -41,7 +41,7 @@ The archived benchmark contains **60 trials**, ten per planner setting on each o
 | RRTConnect, 0.10 | 10/10 / 4.99 s | 10/10 / 0.93 s |
 | RRTConnect, 0.05 | 10/10 / 7.44 s | 10/10 / 1.25 s |
 
-Range 0.10 is the starting setting used in the runtime. A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached. It also checks every path independently, and shows that a smaller Range gives cleaner paths for placing and leaving the glass. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
+A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached, and checks every path independently. It showed that many paths near the objects touched something. After fixed poses and Range 0.05 were introduced for the arm, a third benchmark with **1,000 trials** found usable paths in 140 of 140 runs of the seven arm motions near the objects, against 50 of 140 before. The base keeps Range 0.10. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
 
 ## Install and build
 

@@ -44,16 +44,23 @@ EmptyGlassTask
 | Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty` | Replays the stored path once with collision and grasp checks. |
 | Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene, record the assignment, check the goal. |
 
-`PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, RRTConnect with Range 0.10, then try Range 0.05, then Range 0.10 with more time. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
+`PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
 
 `PlanCarefulMotion` is a third Fallback, for motions where the path matters and not only its goal. A detour of RRTConnect grows with its Range, so it uses Range 0.02 and 0.01 to stay near the direct motion. The result is still checked before the robot moves, and a plan that would spill counts as a planner failure.
+
+## Paths that touch nothing
+
+Kautham can call a path solved although it touches something between two of its states, see [the benchmark](BENCHMARK_RESULTS.md#motions-next-to-the-objects-with-fixed-poses--2026-12-29). Three things deal with that:
+
+- **Refusal.** `PlanMotion` checks every planned path in steps of at most 0.005 of each joint's range, and 6 mm or 0.4° for the base. A path that touches something counts as a planner failure, so the Fallback tries its next setting. Playback uses only checked states and skips nearly identical ones, so a finely planned path does not look slow.
+- **Poses on the way.** Near an object the arm passes fixed poses, and each leg is planned separately with the settings from the BT. The pose next to the object leaves a straight way to it: 16 cm above the can at both stations, 15 cm in front of the glass against the direction of the fingers, 12 cm above its place in the tray, and 14 cm beside it after the release. The other poses lead around the counter. A straight line between neighbouring poses touches nothing.
+- **Open fingers.** With an open hand the fingers stay open through the control files `tiago_torso_arm_open_gripper_*.cntr`. A planner that may move them mostly samples fingers that touch the object. The can is also carried with open fingers, so its loaded motions use the same files.
 
 ## Emptying the glass
 
 Kautham has no liquid. `ContainsLiquid` and `IsEmpty` start from the PDDL initial facts, and a verified pour changes them. What is checked is the geometry of the glass:
 
 - **Carrying.** While the glass holds liquid it may tilt at most 5°. The planned lift and retreat are checked state by state before moving, and every replayed state is measured again. The previous carry pose, arm home, tilted the glass by 44°.
-- **Reaching and leaving with an empty hand.** Next to the glass the fingers are kept open by `tiago_torso_arm_open_gripper_glass_pickup.cntr` and `..._storage.cntr`, because a planner that may move them mostly samples fingers that touch the glass. The arm passes fixed poses around the counter, and each leg is planned separately with the settings from the BT.
 - **Driving.** A base control file also fixes the arm, so the glass has its own, `tiago_only_mobile_glass_upright.cntr`. Planning stops if a switch of controls moves the held object.
 - **Pouring.** `tiago_wrist_glass_sink.cntr` leaves only arm joints 5 to 7 free, so the pour is a 3-DOF query. The glass turns to 125°. Whenever it is tilted more than 60°, the lowest point of its rim must be over the right basin, 1.07 m high at the end and above a basin floor at 0.70 m.
 
