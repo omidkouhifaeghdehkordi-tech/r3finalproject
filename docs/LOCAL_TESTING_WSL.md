@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b base-cleanup https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b ontology-reasoning https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -94,22 +94,32 @@ Stop the server with Ctrl+C first, then in either terminal:
 
 The pictures from the laptop are in [`evidence/kautham/arm_approach_gui/`](evidence/kautham/arm_approach_gui/).
 
-## 6. Protégé screenshots for the report
+## 6. Ontology and Protégé
 
-This does not need the server:
+This does not need the server. First the reasoning tests, about ten seconds:
+
+```bash
+python3 scripts/validate_ontology.py --reason --negative-test
+```
+
+The last line should read `HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent`.
+
+Then the same in Protégé:
 
 ```bash
 /opt/protege/run.sh /work/ontologies/problem_02_initial.owl
 ```
 
-1. Choose **Reasoner > HermiT**, then **Reasoner > Start reasoner**.
-2. Open **Entities > Individuals** and click `:glass_1`. Bold types are written in the file; types on a yellow background were inferred.
-3. `NeedsEmptying` must be inferred. Click the **?** next to it to see why. `GlassStorageCandidate` is also true, but Protégé leaves it out here because `NeedsEmptying` already implies it.
-4. Close Protégé and repeat with `/work/ontologies/problem_03_initial.owl`. There `glass_1` is already empty, so `GlassStorageCandidate` is inferred and `NeedsEmptying` must **not** appear.
+1. Open **Entities > Individuals** and click `:cokecan_1`. Before reasoning there is no destination, only what the file states: a can, made of aluminium.
+2. Choose **Reasoner > HermiT**, then **Reasoner > Start reasoner**.
+3. Click `:cokecan_1` again. Lines on a yellow background were inferred: `RecyclingCandidate` and `valid_destination :recycling_area`.
+4. Click the **?** next to `valid_destination` to see why.
+5. Click `:glass_1`: `NeedsEmptying` and `valid_destination :glass_storage`. Its other class, `GlassStorageCandidate`, is also true, but Protégé leaves it out because `NeedsEmptying` already implies it.
+6. Click `:glass_storage`: `SinkLocation`, because it is in front of the sink.
 
 The **x** buttons on the bold rows delete facts. If Protégé asks to save, choose **No**.
 
-The pictures from the laptop are in [`evidence/ontology/`](evidence/ontology/).
+Pictures of each step are in the [reasoning tests](ONTOLOGY_REASONING_TESTS.md).
 
 ## 7. Benchmark of the motions near the objects
 

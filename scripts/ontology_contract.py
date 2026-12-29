@@ -1,11 +1,14 @@
 """Shared source paths and explicit PDDL-to-OWL signature contract."""
 
+import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PDDL = ROOT / "scenarios/kitchen_sorting/pddl"
 SCENE = ROOT / "scenarios/kitchen_sorting/kitchen_sorting_kautham_problem.xml"
 OUT = ROOT / "ontologies"
+INFERRED = "inferred_facts.json"  # in OUT, written by build_ontology.py
 BASE = "https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/"
 PROBLEMS = {
     "problem_01_initial.owl": "problem_01_single_can.pddl",
@@ -33,12 +36,13 @@ EXPECTED_SIGNATURES = {
 SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1",
              "recycling_tray", "glass_storage_tray"}
 LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
-
-# Candidate facts are materialized from verified ontology knowledge, not inferred at runtime.
-SORTING_ROUTES = {
-    "cokecan_1": ("recycling_area", "recycling_candidate", "recycling_station"),
-    "glass_1": ("glass_storage", "glass_storage_candidate", "glass_storage_station"),
-}
+# Scene knowledge that the PDDL does not have.
+MADE_OF = {"cokecan_1": "aluminium", "glass_1": "ordinary_glass"}
+KITCHEN_PARTS = {"fridge": "Fridge", "oven": "Oven", "hob": "Hob", "sink": "Sink"}
+RULES = (
+    "RecyclingCandidate(?o), RecyclingLocation(?l) -> valid_destination(?o, ?l)",
+    "GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)",
+)
 UNARY_CLASSES = {
     "hand_empty": "HandEmptyRobot",
     "recycling_station": "RecyclingLocation",
@@ -46,9 +50,39 @@ UNARY_CLASSES = {
     "awaiting_classification": "AwaitingClassification",
     "contains_liquid": "ContainsLiquid",
     "is_empty": "EmptyGlass",
-    "sink_station": "SinkLocation",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",
     "glass_storage_candidate": "glass_storage_station",
 }
+# PDDL facts that the OWL files leave out, because HermiT has to infer them.
+INFERRED_CLASSES = {
+    "recycling_candidate": "RecyclingCandidate",
+    "glass_storage_candidate": "GlassStorageCandidate",
+    "sink_station": "SinkLocation",
+}
+INFERRED_PREDICATES = {"valid_destination", *INFERRED_CLASSES}
+
+
+def fingerprint(path):
+    """Changes with the content of an OWL file, but not with its line endings."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def inferred_facts(filename, folder=None):
+    """Saved HermiT results for one OWL file, refused if that file changed since."""
+    folder = folder or OUT
+    saved = json.loads((folder / INFERRED).read_text())["files"].get(filename)
+    if saved is None or saved["sha256"] != fingerprint(folder / filename):
+        raise ValueError(f"{INFERRED} is out of date for {filename}; run scripts/build_ontology.py")
+    return {tuple(fact.split()) for fact in saved["facts"]}
+
+
+def sorting_routes():
+    """{object: (destination, candidate fact, station fact)}, as inferred by HermiT."""
+    facts = inferred_facts("kitchen_sorting.owl")
+    destinations = [fact[1:] for fact in facts if fact[0] == "valid_destination"]
+    if len(destinations) != len({obj for obj, _ in destinations}):
+        raise ValueError(f"an object has more than one destination: {sorted(destinations)}")
+    return {obj: (place, candidate, station) for obj, place in destinations
+            for candidate, station in CANDIDATE_STATIONS.items() if (candidate, obj) in facts}

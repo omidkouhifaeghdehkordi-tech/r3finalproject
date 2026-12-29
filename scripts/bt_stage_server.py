@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from kautham_ros_interfaces.srv import ObsPos
 
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
-from ontology_contract import SORTING_ROUTES
+from ontology_contract import sorting_routes
 from sorting_motions import ARM_HOME, OBJECTS, STATIONS, SortingMotions
 from tamp_config import available, load
 from test_can1_attachment import Client, distance, require
@@ -43,6 +43,7 @@ class StageSession:
                      validate(config.domain, config.problem, config.plan)]
         data = sections(read_expr(config.problem))
         self.permissions = {tuple(fact) for fact in data[":init"]}
+        self.routes = sorting_routes()  # found by HermiT from material and use
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
         require(all(fact[0] == "sorted_at" for fact in goal_atoms),
@@ -146,7 +147,7 @@ class StageSession:
         self.action_index += 1
 
     def classify(self, robot, obj, source, destination):
-        route = SORTING_ROUTES.get(obj)
+        route = self.routes.get(obj)
         require(route is not None and destination == route[0],
                 f"invalid sorting assignment: {obj} -> {destination}")
         _, candidate, station = route

@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Generate standalone OWL 2 snapshots from the project's exact PDDL initial states.
 
-Requires owlready2==0.51 only when regenerating the committed OWL files.
+The files state what things are: material, use, position. Where an object belongs is
+left to the reasoner, so facts that follow from the definitions are not written. HermiT
+then runs on each file, and its results are saved for the Behavior Tree server.
+
+Requires owlready2 0.51 and Java, only when regenerating the committed files.
 Each file is complete and has no external imports, so Protégé can open it alone.
 """
 
 from xml.etree import ElementTree as ET
 
-from owlready2 import (AllDifferent, DataProperty, FunctionalProperty,
-                       ObjectProperty, Thing, Not, get_ontology)
+from owlready2 import (AllDifferent, AllDisjoint, DataProperty, FunctionalProperty,
+                       Imp, ObjectProperty, Thing, Not, World)
 
-from ontology_contract import (BASE, EXPECTED_SIGNATURES, LOCATIONS, OUT,
-                               PDDL, PROBLEMS, ROOT, SCENE, SCENE_IDS, UNARY_CLASSES)
+from ontology_contract import (BASE, EXPECTED_SIGNATURES, INFERRED_PREDICATES, KITCHEN_PARTS,
+                               LOCATIONS, MADE_OF, OUT, PDDL, PROBLEMS, ROOT, RULES, SCENE,
+                               SCENE_IDS, UNARY_CLASSES)
+from ontology_reasoning import save_inferences
 from validate_pddl_plan import atom, domain_data, read_expr, sections, typed
 
 
@@ -52,18 +58,29 @@ def scene_models():
 
 
 def create_ontology(filename, models, problem=None):
-    onto = get_ontology(BASE + filename + "#")
+    # Own world per file: rule variables are otherwise only declared in the first one.
+    onto = World().get_ontology(BASE + filename + "#")
     with onto:
         class Robot(Thing): pass
         class MovableObject(Thing): pass
-        class Can(MovableObject): pass
-        class DrinkingGlass(MovableObject): pass
+        class SingleUseItem(MovableObject): pass
+        class ReusableItem(MovableObject): pass
+        class Can(SingleUseItem): pass
+        class DrinkingGlass(ReusableItem): pass
+        class Material(Thing): pass
+        class RecyclableMaterial(Material): pass
+        class Metal(RecyclableMaterial): pass
+        class GlassMaterial(RecyclableMaterial): pass
         class Location(Thing): pass
         class PickupLocation(Location): pass
         class RecyclingLocation(Location): pass
         class GlassStorageLocation(Location): pass
-        class SinkLocation(Location): pass
         class KitchenFixture(Thing): pass
+        class Appliance(KitchenFixture): pass
+        class Fridge(Appliance): pass
+        class Oven(Appliance): pass
+        class Hob(Appliance): pass
+        class Sink(KitchenFixture): pass
 
         class robot_at(ObjectProperty, FunctionalProperty):
             domain = [Robot]
@@ -100,6 +117,18 @@ def create_ontology(filename, models, problem=None):
             domain = [Thing]
             range = [str]
 
+        class made_of(ObjectProperty, FunctionalProperty):
+            domain = [MovableObject]
+            range = [Material]
+
+        class part_of(ObjectProperty):
+            domain = [KitchenFixture]
+            range = [KitchenFixture]
+
+        class in_front_of(ObjectProperty):
+            domain = [Location]
+            range = [KitchenFixture]
+
         class marksLocation(ObjectProperty):
             domain = [KitchenFixture]
             range = [Location]
@@ -107,11 +136,15 @@ def create_ontology(filename, models, problem=None):
         class HandEmptyRobot(Robot):
             equivalent_to = [Robot & Not(holding.some(MovableObject))]
 
+        # Both materials are recyclable. The use decides: a drinking glass is kept.
         class RecyclingCandidate(MovableObject):
-            equivalent_to = [MovableObject & valid_destination.some(RecyclingLocation)]
+            equivalent_to = [SingleUseItem & made_of.some(RecyclableMaterial)]
 
         class GlassStorageCandidate(MovableObject):
-            equivalent_to = [MovableObject & valid_destination.some(GlassStorageLocation)]
+            equivalent_to = [ReusableItem & made_of.some(GlassMaterial)]
+
+        class SinkLocation(Location):
+            equivalent_to = [Location & in_front_of.some(Sink)]
 
         class ContainsLiquid(MovableObject):
             pass
@@ -123,6 +156,9 @@ def create_ontology(filename, models, problem=None):
         class NeedsEmptying(MovableObject):
             equivalent_to = [GlassStorageCandidate & ContainsLiquid]
 
+        for rule in RULES:
+            Imp().set_as_rule(rule)
+        AllDisjoint([SingleUseItem, ReusableItem])
         Can.is_a.append(Not(DrinkingGlass))
         EmptyGlass.is_a.append(Not(ContainsLiquid))
         # PDDL uses distinct names; OWL does not assume this without an axiom.
@@ -137,9 +173,17 @@ def create_ontology(filename, models, problem=None):
             "glass_pickup_area": PickupLocation("glass_pickup_area"),
             "recycling_area": RecyclingLocation("recycling_area"),
             "glass_storage": GlassStorageLocation("glass_storage"),
+            "aluminium": Metal("aluminium"),
+            "ordinary_glass": GlassMaterial("ordinary_glass"),
         }
-        individuals["glass_storage"].is_a.append(SinkLocation)  # in front of the right basin
+        # Visible in the kitchen mesh. Only the sink matters for the task.
+        for name, kind in KITCHEN_PARTS.items():
+            individuals[name] = onto[kind](name)
+            individuals[name].part_of.append(individuals["kitchen"])
         AllDifferent(list(individuals.values()))
+        for name, material in MADE_OF.items():
+            individuals[name].made_of = individuals[material]
+        individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
         for name, path in models.items():
             individuals[name].modelPath = path
         individuals["recycling_tray"].marksLocation.append(individuals["recycling_area"])
@@ -153,14 +197,14 @@ def create_ontology(filename, models, problem=None):
             if {name for name, kind in objects.items() if kind == "location"} != LOCATIONS:
                 raise ValueError("location IDs changed; review ontology classes")
             for predicate, *args in sorted(facts):
-                if predicate.endswith("_candidate"):
-                    continue  # HermiT infers candidate classes from the permission and station.
+                if predicate in INFERRED_PREDICATES:
+                    continue  # HermiT has to find these; validate_ontology.py compares them.
                 if predicate in UNARY_CLASSES:
                     kind = onto[UNARY_CLASSES[predicate]]
                     if kind not in individuals[args[0]].is_a:
                         individuals[args[0]].is_a.append(kind)
-                elif predicate in {"connected", "valid_destination"}:
-                    getattr(individuals[args[0]], predicate).append(individuals[args[1]])
+                elif predicate == "connected":
+                    individuals[args[0]].connected.append(individuals[args[1]])
                 else:
                     setattr(individuals[args[0]], predicate, individuals[args[1]])
     onto.save(file=str(OUT / filename), format="rdfxml")
@@ -173,6 +217,7 @@ def main():
     for filename, problem in data.items():
         create_ontology(filename, models, problem)
     print("Generated schema and three standalone initial-state OWL snapshots")
+    save_inferences()
 
 
 if __name__ == "__main__":

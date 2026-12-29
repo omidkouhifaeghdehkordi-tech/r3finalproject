@@ -12,14 +12,14 @@ Status on 29 December 2026.
 | 5 Benchmark | Challenging query, comparable planner runs, logs and interpretation | Tested: arm and base in Kautham, then all motions of Problem 2 in the task scene with 20 runs per setting. GUI pictures of the base query are missing |
 | 6 Modular BTs | One SubTree per action, executed individually | Tested: one SubTree for each of the seven PDDL actions. Pick, Move and Place also run alone |
 | 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for Problems 1 and 2. Problem 3 has no tree yet |
-| 8 Ontology | OWL model, actual inference and Protégé evidence | HermiT inference tested. Protégé pictures of the glass captured; class hierarchy, view before reasoning and the can are missing |
+| 8 Ontology | OWL model, actual inference and Protégé evidence | Tested: destinations inferred from material and use, and used by the robot. Protégé pictures before and after reasoning, class list and explanation |
 | 9 Optional enhancement | One scoped improvement after required workflow | Tested: `empty_glass`, planner recovery in the trees, extra benchmarks |
 | 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; report, presentation and GitLab project are missing |
 
 ## Next steps
 
 1. **Tidy up:** one main scene for GUI and trees, a settings file per problem, the main benchmark under its official name, correct texts. Done, see `VALIDATION_LOG.md`.
-2. **Ontology:** infer the destination from the material, add the fridge, oven, hob and sink, Protégé pictures before and after reasoning.
+2. **Ontology:** infer the destination from the material, add the fridge, oven, hob and sink, Protégé pictures before and after reasoning. Done, see `ONTOLOGY_DESIGN.md`.
 3. **PDDL:** links in both directions and driving costs, so that the planner chooses the order; compare search settings.
 4. **Behavior Trees:** a tree for Problem 3, and all three problems with the new plans.
 5. **Motion planning:** measure new drives, explain the controlled joints of each action, picture the base query in the GUI.

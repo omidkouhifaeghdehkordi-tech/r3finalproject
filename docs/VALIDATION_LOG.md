@@ -524,3 +524,28 @@ Tests in the course environment:
 | Unit tests | 20/20 passed, two of them new for the settings files |
 
 Not tested: this change on the Windows laptop.
+
+## Destination from material and use — 2026-12-29
+
+Branch `ontology-reasoning`. No PDDL file, tree or motion changed. What changed:
+
+- The OWL files state material, use and position. HermiT infers the destinations, both candidate classes and the sink station. Before, the files stated the destination.
+- Fridge, oven, hob, sink and two materials are added.
+- The Behavior Tree server reads the destinations from `ontologies/inferred_facts.json` instead of a table written by hand.
+
+| Test | Result |
+| --- | --- |
+| `validate_ontology.py --reason --negative-test` with Owlready2 0.46 as a normal user in the course image, and with 0.51 | Passed: four consistent files, unknown material without destination, four contradictions found |
+| Stated and inferred facts against the PDDL | Exactly the 11, 17 and 16 initial facts |
+| Second method: deny each possible destination | Only the correct two lead to a contradiction, in all four files |
+| Building the files twice | Identical files |
+| Protégé on a virtual display | Same inferences for Problem 2, with an explanation of the can's destination |
+| Problem 1 and Problem 2, headless, fast | BT SUCCESS, one run each |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup: `invalid sorting assignment: cokecan_1 -> glass_storage` |
+| OWL file changed without new reasoning | The server stops before anything moves and names `build_ontology.py` |
+| Unit tests | 22/22 passed |
+| Static validator | 0 issues |
+
+What did not work at first: the rules had no effect in the three problem files. The cause and the check against it are in [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md).
+
+Not tested: this change on the Windows laptop.

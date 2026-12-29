@@ -1,40 +1,44 @@
 #!/usr/bin/env python3
 """Check OWL syntax/PDDL coverage; optionally run genuine HermiT reasoning.
 
-Static checks use only the Python standard library. --reason requires the
-separately installed owlready2==0.51 and Java; it does not fake inference.
+Static checks use only the Python standard library. They compare the facts stated in
+each OWL file, and the saved HermiT results, with the PDDL problem. --reason runs HermiT
+again and needs owlready2 and Java, which the course image has.
 """
 
 import argparse
 from pathlib import Path
 import sys
 from xml.etree import ElementTree as ET
-from zipfile import ZipFile
 
-from ontology_contract import (BASE, EXPECTED_SIGNATURES, LOCATIONS, OUT,
-                               PROBLEMS, ROOT, SCENE, SCENE_IDS, UNARY_CLASSES, CANDIDATE_STATIONS, SORTING_ROUTES)
+from ontology_contract import (BASE, EXPECTED_SIGNATURES, INFERRED_CLASSES, INFERRED_PREDICATES,
+                               KITCHEN_PARTS, LOCATIONS, MADE_OF, OUT, PROBLEMS, ROOT, RULES,
+                               SCENE, SCENE_IDS, UNARY_CLASSES, inferred_facts, sorting_routes)
 from validate_pddl_plan import atom, domain_data, invariants, read_expr, sections, typed
 
 RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 OWL = "http://www.w3.org/2002/07/owl#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
-CLASSES = {"Robot", "MovableObject", "Can", "DrinkingGlass", "Location",
-           "PickupLocation", "RecyclingLocation", "GlassStorageLocation",
-    "KitchenFixture", "HandEmptyRobot", "RecyclingCandidate",
-           "GlassStorageCandidate", "AwaitingClassification",
-           "SinkLocation", "ContainsLiquid", "EmptyGlass", "NeedsEmptying"}
-PROPERTIES = set(EXPECTED_SIGNATURES) - UNARY_CLASSES.keys() - CANDIDATE_STATIONS.keys()
+SWRL = "http://www.w3.org/2003/11/swrl#"
+SUBCLASS = {"SingleUseItem": "MovableObject", "ReusableItem": "MovableObject",
+            "Can": "SingleUseItem", "DrinkingGlass": "ReusableItem",
+            "RecyclableMaterial": "Material", "Metal": "RecyclableMaterial",
+            "GlassMaterial": "RecyclableMaterial",
+            "PickupLocation": "Location", "RecyclingLocation": "Location",
+            "GlassStorageLocation": "Location", "SinkLocation": "Location",
+            "Appliance": "KitchenFixture", "Fridge": "Appliance", "Oven": "Appliance",
+            "Hob": "Appliance", "Sink": "KitchenFixture", "HandEmptyRobot": "Robot",
+            "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject",
+            "GlassStorageCandidate": "MovableObject", "ContainsLiquid": "MovableObject",
+            "EmptyGlass": "DrinkingGlass", "NeedsEmptying": "MovableObject"}
+CLASSES = SUBCLASS.keys() | {"Robot", "MovableObject", "Location", "KitchenFixture", "Material"}
+PROPERTIES = set(EXPECTED_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
 ROLE = {"tiago": "Robot", "cokecan_1": "Can", "glass_1": "DrinkingGlass",
         "kitchen": "KitchenFixture", "recycling_tray": "KitchenFixture",
         "glass_storage_tray": "KitchenFixture", "pickup_area": "PickupLocation",
         "glass_pickup_area": "PickupLocation",
-        "recycling_area": "RecyclingLocation", "glass_storage": "GlassStorageLocation"}
-SUBCLASS = {"Can": "MovableObject", "DrinkingGlass": "MovableObject",
-            "PickupLocation": "Location", "RecyclingLocation": "Location",
-            "GlassStorageLocation": "Location", "HandEmptyRobot": "Robot",
-            "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject", "GlassStorageCandidate": "MovableObject",
-            "SinkLocation": "Location", "ContainsLiquid": "MovableObject",
-            "EmptyGlass": "DrinkingGlass", "NeedsEmptying": "MovableObject"}
+        "recycling_area": "RecyclingLocation", "glass_storage": "GlassStorageLocation",
+        "aluminium": "Metal", "ordinary_glass": "GlassMaterial", **KITCHEN_PARTS}
 OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
                   "holding": ("Robot", "MovableObject"),
@@ -42,18 +46,24 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "valid_destination": ("MovableObject", "Location"),
                   "assigned_destination": ("MovableObject", "Location"),
                   "sorted_at": ("MovableObject", "Location"),
+                  "made_of": ("MovableObject", "Material"),
+                  "part_of": ("KitchenFixture", "KitchenFixture"),
+                  "in_front_of": ("Location", "KitchenFixture"),
                   "marksLocation": ("KitchenFixture", "Location")}
-# Never asserted in the files; HermiT has to find them.
-INFERRED = ("RecyclingCandidate", "GlassStorageCandidate", "NeedsEmptying")
-EXPECTED_REASONING = {
-    "kitchen_sorting.owl": set(),
-    "problem_01_initial.owl": {("cokecan_1", "RecyclingCandidate")},
-    "problem_02_initial.owl": {("cokecan_1", "RecyclingCandidate"),
-                               ("glass_1", "GlassStorageCandidate"),
-                               ("glass_1", "NeedsEmptying")},
-    "problem_03_initial.owl": {("cokecan_1", "RecyclingCandidate"),
-                               ("glass_1", "GlassStorageCandidate")},
-}
+FUNCTIONAL = {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at", "made_of"}
+# Scene knowledge without a PDDL counterpart, the same in every file.
+SCENE_FACTS = ({("made_of", obj, material) for obj, material in MADE_OF.items()} |
+               {("part_of", part, "kitchen") for part in KITCHEN_PARTS} |
+               {("in_front_of", "glass_storage", "sink"),
+                ("marksLocation", "recycling_tray", "recycling_area"),
+                ("marksLocation", "glass_storage_tray", "glass_storage")})
+SCENE_PROPERTIES = {fact[0] for fact in SCENE_FACTS}
+# class: (kind of thing, property, kind of value) in its definition
+DEFINITIONS = {"RecyclingCandidate": ("SingleUseItem", "made_of", "RecyclableMaterial"),
+               "GlassStorageCandidate": ("ReusableItem", "made_of", "GlassMaterial"),
+               "SinkLocation": ("Location", "in_front_of", "Sink")}
+# Never stated in the files; HermiT has to find them.
+INFERRED = {*INFERRED_CLASSES.values(), "NeedsEmptying"}
 
 
 def local_ref(element, attribute):
@@ -61,7 +71,27 @@ def local_ref(element, attribute):
     return value.rsplit("#", 1)[-1] if value else ""
 
 
+def check_rules(root, filename):
+    """Both rules are complete, and their variables are declared as variables."""
+    found = set()
+    for rule in root.findall("{" + SWRL + "}Imp"):
+        body, head = rule.find("{" + SWRL + "}body"), rule.find("{" + SWRL + "}head")
+        atoms = [f"{local_ref(atom.find('{' + SWRL + '}classPredicate'), 'resource')}"
+                 f"(?{local_ref(atom.find('{' + SWRL + '}argument1'), 'resource')})"
+                 for atom in body.iter("{" + SWRL + "}ClassAtom")]
+        result = head.find(".//{" + SWRL + "}IndividualPropertyAtom")
+        name, first, second = (local_ref(result.find("{" + SWRL + "}" + part), "resource")
+                               for part in ("propertyPredicate", "argument1", "argument2"))
+        found.add(f"{', '.join(atoms)} -> {name}(?{first}, ?{second})")
+    if found != set(RULES):
+        raise ValueError(f"{filename}: rules differ from the contract: {sorted(found)}")
+    variables = {local_ref(e, "about") for e in root.iter("{" + SWRL + "}Variable")}
+    if variables != {"o", "l"}:  # undeclared ones are read as individuals, and no rule fires
+        raise ValueError(f"{filename}: rule variables are not declared")
+
+
 def parse_owl(path):
+    """Check one file and return the PDDL facts that it states."""
     root = ET.parse(path).getroot()
     if root.tag != "{" + RDF + "}RDF":
         raise ValueError(f"{path.name}: expected RDF/XML root")
@@ -73,7 +103,7 @@ def parse_owl(path):
     classes = {local_ref(e, "about"): e for e in root.findall("{" + OWL + "}Class")}
     obj_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}ObjectProperty")}
     data_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}DatatypeProperty")}
-    if set(classes) != CLASSES or obj_props != PROPERTIES | {"marksLocation"} or data_props != {"modelPath"}:
+    if set(classes) != CLASSES or obj_props != PROPERTIES | SCENE_PROPERTIES or data_props != {"modelPath"}:
         raise ValueError(f"{path.name}: missing or unexpected classes/properties")
     for name, parent in SUBCLASS.items():
         parents = {local_ref(e, "resource") for e in classes[name].findall("{" + RDFS + "}subClassOf")}
@@ -86,7 +116,7 @@ def parse_owl(path):
         if domain != {OWL_SIGNATURES[name][0]} or range_ != {OWL_SIGNATURES[name][1]}:
             raise ValueError(f"{path.name}: {name} OWL domain/range differs from PDDL")
         property_types = {local_ref(e, "resource") for e in property_node.findall("{" + RDF + "}type")}
-        if ("FunctionalProperty" in property_types) != (name in {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at"}):
+        if ("FunctionalProperty" in property_types) != (name in FUNCTIONAL):
             raise ValueError(f"{path.name}: {name} functionality differs from task model")
         if name == "connected" and "SymmetricProperty" in property_types:
             raise ValueError(f"{path.name}: directed PDDL connection became symmetric")
@@ -97,18 +127,15 @@ def parse_owl(path):
             or {local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}someValuesFrom")} != {"MovableObject"}
             or empty_axiom.find(".//{" + OWL + "}complementOf") is None):
         raise ValueError(f"{path.name}: hand_empty class no longer means no held object")
-    for candidate, destination in (("RecyclingCandidate", "RecyclingLocation"),
-                                   ("GlassStorageCandidate", "GlassStorageLocation")):
-        equivalent = classes[candidate].find("{" + OWL + "}equivalentClass")
-        if equivalent is None:
-            raise ValueError(f"{path.name}: {candidate} has no equivalent-class axiom")
-        props = {local_ref(e, "resource") for e in equivalent.iter("{" + OWL + "}onProperty")}
-        values = {local_ref(e, "resource") for e in equivalent.iter("{" + OWL + "}someValuesFrom")}
-        if props != {"valid_destination"} or values != {destination}:
-            raise ValueError(f"{path.name}: {candidate} axiom does not match destination role")
-        if not any(local_ref(e, "about") == "MovableObject"
-                   for e in equivalent.iter("{" + RDF + "}Description")):
-            raise ValueError(f"{path.name}: {candidate} axiom omits MovableObject")
+    for name, (kind, prop, value) in DEFINITIONS.items():
+        definition = classes[name].find("{" + OWL + "}equivalentClass")
+        found = () if definition is None else (
+            {local_ref(e, "about") for e in definition.iter("{" + RDF + "}Description")},
+            {local_ref(e, "resource") for e in definition.iter("{" + OWL + "}onProperty")},
+            {local_ref(e, "resource") for e in definition.iter("{" + OWL + "}someValuesFrom")})
+        if found != ({kind}, {prop}, {value}):
+            raise ValueError(f"{path.name}: {name} is no longer defined as {kind} with {prop} some {value}")
+    check_rules(root, path.name)
     needs = classes["NeedsEmptying"].find("{" + OWL + "}equivalentClass")
     parts = set() if needs is None else {local_ref(e, "about")
                                          for e in needs.iter("{" + RDF + "}Description")}
@@ -116,7 +143,7 @@ def parse_owl(path):
         raise ValueError(f"{path.name}: NeedsEmptying no longer means a storable glass with liquid")
     individuals = {}
     facts = set()
-    markers = {}
+    scene_facts = set()
     for node in root.findall("{" + OWL + "}NamedIndividual"):
         name = local_ref(node, "about")
         if name in individuals:
@@ -125,30 +152,31 @@ def parse_owl(path):
         types = {local_ref(child, "resource") for child in node.findall("{" + RDF + "}type")}
         if ROLE.get(name) not in types:
             raise ValueError(f"{path.name}: {name} lacks expected direct type")
-        if types & set(INFERRED):
-            raise ValueError(f"{path.name}: inferred candidate was explicitly asserted")
+        if types & INFERRED:
+            raise ValueError(f"{path.name}: {name} states an inferred class: {sorted(types & INFERRED)}")
         for predicate, cls in UNARY_CLASSES.items():
             if cls in types and (path.name != "kitchen_sorting.owl" or
-                                 predicate not in {"recycling_station", "glass_storage_station", "sink_station"}):
+                                 predicate not in {"recycling_station", "glass_storage_station"}):
                 facts.add((predicate, name))
         for child in node:
             predicate = child.tag.rsplit("}", 1)[-1]
+            if predicate == "valid_destination":
+                raise ValueError(f"{path.name}: the destination of {name} is stated, not inferred")
             if predicate in PROPERTIES:
                 target = local_ref(child, "resource")
                 if not target:
                     raise ValueError(f"{path.name}: empty {predicate} target")
                 facts.add((predicate, name, target))
-            elif predicate == "marksLocation":
-                markers.setdefault(name, set()).add(local_ref(child, "resource"))
+            elif predicate in SCENE_PROPERTIES:
+                scene_facts.add((predicate, name, local_ref(child, "resource")))
             elif predicate == "modelPath":
                 model = child.text or ""
                 if not model.startswith("models/") or not (ROOT / model).is_file():
                     raise ValueError(f"{path.name}: invalid local model path {model}")
     if set(individuals) != set(ROLE):
         raise ValueError(f"{path.name}: scene/PDDL individual coverage differs")
-    if markers != {"recycling_tray": {"recycling_area"},
-                   "glass_storage_tray": {"glass_storage"}}:
-        raise ValueError(f"{path.name}: tray-to-PDDL location mapping differs")
+    if scene_facts != SCENE_FACTS:
+        raise ValueError(f"{path.name}: scene facts differ: {sorted(scene_facts ^ SCENE_FACTS)}")
     all_different = root.find("{" + OWL + "}AllDifferent")
     if all_different is None:
         raise ValueError(f"{path.name}: missing distinct-name axiom")
@@ -164,11 +192,6 @@ def parse_owl(path):
         expected_model = "models" + scene_node.attrib[scene_node.tag.lower()]
         if paths[0].text != expected_model:
             raise ValueError(f"{path.name}: {name} modelPath differs from scene")
-    permissions = [(fact[1], fact[2]) for fact in facts if fact[0] == "valid_destination"]
-    facts.update((candidate, obj)
-                 for obj, destination in permissions
-                 for candidate, station in CANDIDATE_STATIONS.items()
-                 if (station, destination) in facts)
     return facts
 
 
@@ -193,85 +216,64 @@ def static_check():
         if {x for x, t in objects.items() if t == "location"} != LOCATIONS:
             raise ValueError(f"{source}: location set changed")
         expected = {atom(f, {}, objects, signatures) for f in data[":init"]}
-        actual = parse_owl(OUT / filename)
-        for permission in (fact for fact in expected if fact[0] == "valid_destination"):
-            _, obj, destination = permission
-            expected_destination, candidate, station = SORTING_ROUTES[obj]
-            if destination != expected_destination or not {(candidate, obj),
-                                                           (station, destination)} <= expected:
-                raise ValueError(f"{filename}: runtime semantic route disagrees with {permission}")
+        stated, inferred = parse_owl(OUT / filename), inferred_facts(filename, OUT)
+        # The scene can hold more objects than the problem, so compare what the problem uses.
+        found = {fact for fact in inferred if fact[0] in INFERRED_PREDICATES and fact[1] in objects}
+        actual = stated | found
         if actual != expected:
             raise ValueError(f"{filename}: PDDL initial facts differ; missing={expected-actual}, extra={actual-expected}")
+        liquid = {fact[1] for fact in expected if fact[0] == "contains_liquid"}
+        if {fact[1] for fact in inferred if fact[0] == "needs_emptying"} != liquid:
+            raise ValueError(f"{filename}: NeedsEmptying differs from the glasses with liquid: {liquid}")
         invariants(actual, objects)
-        print(f"STATIC PASS {filename}: {len(actual)} exact PDDL initial facts")
-    print("STATIC PASS schema, RDF/XML, scene models, mappings and snapshot separation")
+        print(f"STATIC PASS {filename}: PDDL initial facts match, {len(stated)} stated and "
+              f"{len(found)} inferred by HermiT")
+    for obj, (destination, *_) in sorted(sorting_routes().items()):
+        print(f"STATIC PASS destination used by the robot: {obj} -> {destination}")
+    print("STATIC PASS schema, definitions, rules, scene models, mappings and snapshot separation")
 
 
 def reasoning_check(negative_test=False):
     try:
-        from owlready2 import World, sync_reasoner, OwlReadyInconsistentOntologyError
-        import owlready2
+        from owlready2 import OwlReadyInconsistentOntologyError
+        from ontology_reasoning import FILES, infer, reasoner_name
     except ImportError as error:
-        raise RuntimeError("--reason requires owlready2==0.51 (set PYTHONPATH to local install)") from error
-    if owlready2.VERSION != "0.51":
-        raise RuntimeError(f"reasoning validated with owlready2 0.51, found {owlready2.VERSION}")
-    hermit_jar = Path(owlready2.__file__).parent / "hermit/HermiT.jar"
-    with ZipFile(hermit_jar) as archive:
-        manifest = archive.read("META-INF/MANIFEST.MF").decode("utf-8", errors="replace")
-    version_line = next((line for line in manifest.splitlines()
-                         if line.startswith("Implementation-Version:")), "")
-    if not version_line:
-        raise RuntimeError("bundled HermiT version not available")
-    print(f"REASONER Owlready2 {owlready2.VERSION}; HermiT {version_line.split(':', 1)[1].strip()}")
-    for filename, expected in EXPECTED_REASONING.items():
-        world = World()
-        onto = world.get_ontology((OUT / filename).resolve().as_uri()).load()
-        for name, candidate in expected:
-            if onto[candidate] in onto[name].is_a:
-                raise ValueError(f"{filename}: {candidate} was already asserted on {name}")
-        sync_reasoner([onto], debug=0)
-        actual = {(name, candidate)
-                  for name in ("cokecan_1", "glass_1")
-                  for candidate in INFERRED
-                  if onto[candidate] in onto[name].INDIRECT_is_a}
-        if actual != expected:
-            raise ValueError(f"{filename}: HermiT inferred {actual}, expected {expected}")
-        print(f"HERMIT PASS {filename}: consistent; newly inferred {sorted(actual)}")
-    if negative_test:
-        world = World()
-        onto = world.get_ontology((OUT / "problem_02_initial.owl").resolve().as_uri()).load()
-        onto.cokecan_1.is_a.append(onto.DrinkingGlass)
+        raise RuntimeError("--reason needs owlready2 (set PYTHONPATH to a local install)") from error
+    print(f"REASONER {reasoner_name()}")
+    for filename in FILES:
+        actual = infer(OUT / filename)
+        if actual != inferred_facts(filename, OUT):
+            raise ValueError(f"{filename}: HermiT inferred {sorted(actual)}, which differs from the saved result")
+        print(f"HERMIT PASS {filename}: consistent; newly inferred "
+              f"{', '.join(' '.join(fact) for fact in sorted(actual))}")
+    if not negative_test:
+        return
+
+    problem = OUT / "problem_02_initial.owl"
+    without = infer(problem, lambda onto: setattr(onto.cokecan_1, "made_of", None))
+    if any("cokecan_1" in fact for fact in without) or ("valid_destination", "glass_1", "glass_storage") not in without:
+        raise ValueError(f"a can of unknown material should get no destination: {sorted(without)}")
+    print("HERMIT PASS can of unknown material: no destination; the glass keeps its own")
+    contradictions = {
+        "Can + DrinkingGlass": lambda onto: onto.cokecan_1.is_a.append(onto.DrinkingGlass),
+        "single-use + reusable glass": lambda onto: onto.glass_1.is_a.append(onto.SingleUseItem),
+        "hand_empty + holding": lambda onto: setattr(onto.tiago, "holding", onto.cokecan_1),
+        "EmptyGlass + ContainsLiquid": lambda onto: onto.glass_1.is_a.append(onto.EmptyGlass),
+    }
+    for label, change in contradictions.items():
         try:
-            sync_reasoner([onto], debug=0)
+            infer(problem, change)
         except OwlReadyInconsistentOntologyError:
-            print("HERMIT PASS temporary contradiction: Can + DrinkingGlass detected inconsistent")
+            print(f"HERMIT PASS temporary contradiction: {label} detected inconsistent")
         else:
-            raise ValueError("HermiT missed intentional Can/DrinkingGlass contradiction")
-        world = World()
-        onto = world.get_ontology((OUT / "problem_02_initial.owl").resolve().as_uri()).load()
-        onto.tiago.holding = onto.cokecan_1
-        try:
-            sync_reasoner([onto], debug=0)
-        except OwlReadyInconsistentOntologyError:
-            print("HERMIT PASS temporary contradiction: hand_empty + holding detected inconsistent")
-        else:
-            raise ValueError("HermiT missed intentional hand_empty/holding contradiction")
-        world = World()
-        onto = world.get_ontology((OUT / "problem_02_initial.owl").resolve().as_uri()).load()
-        onto.glass_1.is_a.append(onto.EmptyGlass)
-        try:
-            sync_reasoner([onto], debug=0)
-        except OwlReadyInconsistentOntologyError:
-            print("HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent")
-        else:
-            raise ValueError("HermiT missed intentional empty/liquid contradiction")
+            raise ValueError(f"HermiT missed the intentional contradiction {label}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reason", action="store_true", help="run real HermiT classification")
     parser.add_argument("--negative-test", action="store_true",
-                        help="also reject a temporary contradictory individual")
+                        help="also test an unknown material and temporary contradictions")
     args = parser.parse_args()
     if args.negative_test and not args.reason:
         parser.error("--negative-test requires --reason")

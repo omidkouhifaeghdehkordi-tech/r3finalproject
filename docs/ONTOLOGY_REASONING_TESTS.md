@@ -1,5 +1,58 @@
 # Ontology reasoning tests and Protégé evidence
 
+## Destination from material and use — 2026-12-29
+
+HermiT finds the destination of each object from its material and its use. The files no longer state it. See [the design](ONTOLOGY_DESIGN.md) for the definitions and rules.
+
+### Before and after reasoning
+
+`problem_02_initial.owl` in Protégé 5 with HermiT 1.4.3.456, from the course image. Bold lines are stated in the file. Lines on yellow were inferred.
+
+| | Before | After |
+| --- | --- | --- |
+| Can | [picture](evidence/ontology/protege_can_before_reasoning_20261229.png) | [picture](evidence/ontology/protege_can_after_reasoning_20261229.png): `RecyclingCandidate`, `valid_destination recycling_area` |
+| Glass | [picture](evidence/ontology/protege_glass_before_reasoning_20261229.png) | [picture](evidence/ontology/protege_glass_after_reasoning_20261229.png): `NeedsEmptying`, `valid_destination glass_storage` |
+| Glass storage place | `GlassStorageLocation`, `in_front_of sink` | [picture](evidence/ontology/protege_glass_storage_after_reasoning_20261229.png): `SinkLocation` |
+
+The class list, with the definition of `RecyclingCandidate` on the right:
+
+![Class list in Protégé](evidence/ontology/protege_classes_20261229.png)
+
+The can after reasoning:
+
+![The can after reasoning](evidence/ontology/protege_can_after_reasoning_20261229.png)
+
+Why the can goes to the recycling area, as explained by Protégé:
+
+![Explanation of the destination of the can](evidence/ontology/protege_can_explanation_20261229.png)
+
+Protégé lists only the most specific class. `GlassStorageCandidate` also holds for the glass in Problem 2, because `NeedsEmptying` includes it.
+
+### Tests from the command line
+
+| Test | Result |
+| --- | --- |
+| Reasoning on all four files | Consistent. The destinations of can and glass, both candidate classes and the sink station are inferred in all four, and `NeedsEmptying` only in Problem 2 |
+| Comparison with the PDDL | Stated and inferred facts together are exactly the 11, 17 and 16 initial facts |
+| Can of unknown material | No destination. The glass keeps its own |
+| Glass marked as single-use | Contradiction found |
+| `Can` that is also a `DrinkingGlass`, empty hand that holds something, empty glass with liquid | Contradiction found in each |
+| Second method: deny each possible destination and look for a contradiction | Only the two correct destinations cannot be denied, in all four files |
+
+Output: [materials_reasoning_20261229.txt](evidence/ontology/materials_reasoning_20261229.txt). It was run in the course image with Owlready2 0.46. Version 0.51 gives the same results.
+
+To repeat it inside the course container:
+
+```bash
+python3 scripts/validate_ontology.py --reason --negative-test
+```
+
+**A mistake on the way.** At first no destination appeared in the three problem files, neither here nor in Protégé, although the shared file was correct. All files had been built in one Owlready2 world. Only the first one then declared `?o` and `?l` as variables, so in the others the rules were about two unknown individuals named `o` and `l`. Each file now has its own world, and a check rejects rules with undeclared variables.
+
+## Earlier versions
+
+The sections below are kept as a record. They describe files that stated `valid_destination` and inferred only the candidate classes from it.
+
 ## Real programmatic reasoning — 2026-11-26
 
 `scripts/validate_ontology.py --reason --negative-test` ran **HermiT 1.3.8.1099** bundled with temporary, locally installed Owlready2 **0.51** on **OpenJDK 21.0.13.1**. It classified each complete RDF/XML file; all four were consistent. This was actual OWL 2 reasoning, not a Python rule or RDF query. The script checks that no candidate type is directly asserted before reasoning and checks the complete set of inferred candidate types afterward. Raw output is in `docs/evidence/ontology/milestone7_reasoning_20261126.txt`.

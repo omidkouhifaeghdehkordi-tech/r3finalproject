@@ -4,7 +4,7 @@ Both problem trees include `sorting_subtrees.xml` and use the same ROS stage ses
 
 | Saved action | BT entry | Runtime checks |
 | --- | --- | --- |
-| `classify_for_sorting` | `ClassifyTask` | Check the known ontology-derived route, PDDL permissions and station roles, pending status, empty gripper and observed pickup poses. Record the assignment in the scene session. |
+| `classify_for_sorting` | `ClassifyTask` | Check the destination that HermiT inferred (`ontologies/inferred_facts.json`), PDDL permissions and station roles, pending status, empty gripper and observed pickup poses. Record the assignment in the scene session. |
 | `pick_for_sorting` | `PickForSortingTask` | Require the recorded assignment and pick at the object-specific station. Plan the approach from arm home. Verify grasp attachment through lift and retreat. |
 | `transport_object` | `TransportObjectTask` | Check the assignment against the transport destination and verify the actual payload and rigid grasp. Replay the loaded route. |
 | `return_empty` | `ReturnEmptyTask` | Require a released can and empty gripper. Plan from the actual post-placement robot state and keep checking the can on the return to glass pickup. |

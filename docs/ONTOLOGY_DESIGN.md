@@ -2,67 +2,135 @@
 
 ## Purpose and files
 
-The OWL 2 ontology records the task symbols and identifiable Kautham scene entities. It supports reasoning about where an object is **permitted** to be sorted. It does not execute Tiago or replace the PDDL planner.
+The ontology states what the things in the kitchen **are**: their material, their use and their position. A reasoner then finds where each object **belongs**. The robot uses that result as its sorting table. The ontology does not move Tiago and does not replace the PDDL planner.
 
-The project-specific IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`. Each committed `.owl` file has its own ontology IRI with that prefix and filename. `ontologies/kitchen_sorting.owl` contains shared classes, properties and scene individuals without PDDL state facts. `problem_01_initial.owl`, `problem_02_initial.owl` and `problem_03_initial.owl` are complete standalone snapshots, each with the same schema and the initial PDDL facts and candidate entailments for that problem. Repeating the small schema avoids fragile file/online imports in Protégé. `scripts/build_ontology.py` derives the snapshots from the current PDDL files; `scripts/validate_ontology.py` compares their RDF/XML assertions and candidate mapping back against PDDL.
+| File in `ontologies/` | Contents |
+| --- | --- |
+| `kitchen_sorting.owl` | Classes, properties, rules and scene, without any task state |
+| `problem_01_initial.owl`, `problem_02_initial.owl`, `problem_03_initial.owl` | The same, plus the initial state of one PDDL problem. Each file is complete and can be opened alone in Protégé |
+| `inferred_facts.json` | What HermiT inferred from each file |
+
+`scripts/build_ontology.py` writes all five files from the PDDL problems and the Kautham scene. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
+
+## From material to destination
+
+Two steps lead to the destination. The first uses definitions, the second uses rules:
+
+```text
+RecyclingCandidate    ≡ SingleUseItem and (made_of some RecyclableMaterial)
+GlassStorageCandidate ≡ ReusableItem  and (made_of some GlassMaterial)
+
+RecyclingCandidate(?o),    RecyclingLocation(?l)    -> valid_destination(?o, ?l)
+GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)
+```
+
+| | Can | Glass |
+| --- | --- | --- |
+| Stated | `Can(cokecan_1)`, `made_of aluminium` | `DrinkingGlass(glass_1)`, `made_of ordinary_glass` |
+| From the class list | a can is a single-use item, aluminium is a metal, metals are recyclable | a drinking glass is reusable, its material is glass |
+| Inferred class | `RecyclingCandidate` | `GlassStorageCandidate` |
+| Inferred destination | `recycling_area` | `glass_storage` |
+
+**Why material alone is not enough:** glass is recyclable too. With the material as the only criterion, the drinking glass would be thrown away. The use decides: something reusable is kept. A drinking glass marked as single-use is therefore a contradiction, and HermiT reports it.
+
+Two more classes are inferred:
+
+```text
+SinkLocation  ≡ Location and (in_front_of some Sink)
+NeedsEmptying ≡ GlassStorageCandidate and ContainsLiquid
+```
+
+- `glass_storage` is stated to be in front of the sink, so it is a place where a glass can be emptied. This is the PDDL fact `sink_station`.
+- `NeedsEmptying` builds on another inferred class. It holds for the full glass in Problem 2, and not for the empty glass in Problem 3. This matches the precondition of the PDDL action `empty_glass`.
+
+These inferences combine three methods from the course: the class hierarchy, equivalent classes with property restrictions, and SWRL rules. Rules are used for the last step because a definition can only put an object into a class. It cannot link the object to whichever location has the matching role.
 
 ## Classes, properties and individuals
 
 ```text
 owl:Thing
 ├── Robot
-│   └── HandEmptyRobot
+│   └── HandEmptyRobot *
 ├── MovableObject
+│   ├── SingleUseItem
+│   │   └── Can
+│   ├── ReusableItem
+│   │   └── DrinkingGlass
+│   │       └── EmptyGlass
 │   ├── AwaitingClassification
-│   ├── Can
 │   ├── ContainsLiquid
-│   ├── DrinkingGlass
-│   │   └── EmptyGlass
-│   ├── RecyclingCandidate
-│   ├── GlassStorageCandidate
-│   └── NeedsEmptying
+│   ├── RecyclingCandidate *
+│   ├── GlassStorageCandidate *
+│   └── NeedsEmptying *
+├── Material
+│   └── RecyclableMaterial
+│       ├── Metal
+│       └── GlassMaterial
 ├── Location
 │   ├── PickupLocation
 │   ├── RecyclingLocation
 │   ├── GlassStorageLocation
-│   └── SinkLocation
+│   └── SinkLocation *
 └── KitchenFixture
+    ├── Appliance
+    │   ├── Fridge
+    │   ├── Oven
+    │   └── Hob
+    └── Sink
+
+* defined by a condition
 ```
 
-`Can` and `DrinkingGlass` are disjoint, and so are `EmptyGlass` and `ContainsLiquid`. The direct individual types are `Robot(tiago)`, `Can(cokecan_1)`, `DrinkingGlass(glass_1)`, `KitchenFixture(kitchen)`, `KitchenFixture(recycling_tray)`, `KitchenFixture(glass_storage_tray)`, `PickupLocation(pickup_area)`, `PickupLocation(glass_pickup_area)`, `RecyclingLocation(recycling_area)`, and `GlassStorageLocation(glass_storage)`. The `kitchen` individual points to the **one composite** `kitchen.urdf`/`kitchen_simple.dae` obstacle in the active custom scene. The two tray individuals point to the added URDF obstacles. The scene does not identify separate sink, countertop or cabinet objects, so none is invented. The commented-out `kitchenfloor` and removed second can/glass are not active scene individuals.
+Disjoint: `SingleUseItem` and `ReusableItem`, `Can` and `DrinkingGlass`, `EmptyGlass` and `ContainsLiquid`.
 
-Object properties mirror the binary PDDL predicates. In addition, `marksLocation` links each physical tray fixture to its existing symbolic destination. `robot_at`, `object_at`, `holding`, `assigned_destination` and `sorted_at` are functional, reflecting the project's single-location/one-held-object state invariants. `connected` is **directed**, with no symmetry axiom. The data property `modelPath` stores paths relative to the project root for the kitchen, can, glass and two trays; it is not a PDDL predicate. An `AllDifferent` axiom records PDDL's distinct object names because OWL otherwise has no unique-name assumption.
-
-| PDDL declaration | OWL representation | Direction / scope |
+| Individuals | Class | Used by the planner |
 | --- | --- | --- |
-| `robot` | `Robot` | `tiago` is an instance. |
-| `movable_object` | `MovableObject`; `Can` and `DrinkingGlass` subclasses | Both simulated objects are movable objects. |
-| `location` | `Location`; three role subclasses | Same IDs as the PDDL files. |
-| `robot_at(robot,location)` | `robot_at` object property | Robot → location; initial-state snapshot only. |
-| `object_at(movable_object,location)` | `object_at` object property | Object → location; absent while held. |
-| `hand_empty(robot)` | `HandEmptyRobot(robot)` class assertion | Asserted exactly when PDDL says so. `HandEmptyRobot ≡ Robot ⊓ ¬(holding some MovableObject)` makes it inconsistent to assert both empty hand and a held object. Absence alone never proves an empty hand. |
-| `holding(robot,movable_object)` | `holding` object property | Robot → object; none of the three initial states contains this fact. |
-| `connected(from,to)` | `connected` object property | From → to; each reverse edge appears only where PDDL asserts it. |
-| `valid_destination(movable_object,location)` | `valid_destination` object property | Object → allowed location, not a current object pose. |
-| `awaiting_classification` | `AwaitingClassification` | Asserted for each pending object. |
-| `recycling_station`, `glass_storage_station` | `RecyclingLocation`, `GlassStorageLocation` | Static station roles. |
-| `recycling_candidate`, `glass_storage_candidate` | Inferred `RecyclingCandidate`, `GlassStorageCandidate` | Materialized as static PDDL facts and checked against the snapshots. |
-| `contains_liquid`, `is_empty` | `ContainsLiquid`, `EmptyGlass` | Asserted from the initial state. Disjoint, so a glass cannot be both. |
-| `sink_station` | `SinkLocation` | Static role of `glass_storage`, in addition to `GlassStorageLocation`. |
-| `assigned_destination`, `sorted_at` | Functional object properties | Active assignment and completed sorting destination. |
+| `tiago` | `Robot` | yes |
+| `cokecan_1`, `glass_1` | `Can`, `DrinkingGlass` | yes |
+| `pickup_area`, `glass_pickup_area`, `recycling_area`, `glass_storage` | the matching location classes | yes |
+| `aluminium`, `ordinary_glass` | `Metal`, `GlassMaterial` | no, only through the inferred destinations |
+| `sink` | `Sink` | no, only through the inferred `sink_station` |
+| `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
+| `kitchen`, `recycling_tray`, `glass_storage_tray` | `KitchenFixture` | no |
 
-Problem 1 has 11 initial facts and a pending can. Problem 2 has 17, with both objects pending at separate pickup stations. Problem 3 has 16, with a pending can and `sorted_at(glass_1,glass_storage)` already present. The alternative initial state is symbolic. The BT uses a checked semantic route table and PDDL permissions. HermiT runs offline for validation.
+The fridge, oven, hob and sink are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen. The kitchen, trays, objects and robot have a `modelPath` to their model file.
 
-## Reasoning and semantic limits
+`AllDifferent` states that different names mean different things, because OWL does not assume it.
 
-The two sorting classifications and the emptying need are equivalent-class axioms:
+## PDDL and OWL
 
-```text
-RecyclingCandidate ≡ MovableObject and (valid_destination some RecyclingLocation)
-GlassStorageCandidate ≡ MovableObject and (valid_destination some GlassStorageLocation)
-NeedsEmptying ≡ GlassStorageCandidate and ContainsLiquid
-```
+| PDDL | OWL | In the files |
+| --- | --- | --- |
+| Types `robot`, `movable_object`, `location` | `Robot`, `MovableObject`, `Location` | stated through subclasses |
+| `robot_at`, `object_at`, `holding`, `assigned_destination`, `sorted_at` | Object properties with the same names, at most one value each | stated |
+| `connected(from,to)` | `connected`, directed: the way back is a separate fact | stated |
+| `hand_empty` | `HandEmptyRobot` ≡ `Robot` and not (`holding` some `MovableObject`) | stated. Holding something as well is a contradiction |
+| `awaiting_classification`, `contains_liquid`, `is_empty` | `AwaitingClassification`, `ContainsLiquid`, `EmptyGlass` | stated |
+| `recycling_station`, `glass_storage_station` | `RecyclingLocation`, `GlassStorageLocation` | stated |
+| `sink_station` | `SinkLocation` | **inferred** |
+| `recycling_candidate`, `glass_storage_candidate` | `RecyclingCandidate`, `GlassStorageCandidate` | **inferred** |
+| `valid_destination` | `valid_destination` | **inferred** |
 
-`NeedsEmptying` builds on an inferred class, so HermiT needs two steps: first `GlassStorageCandidate(glass_1)` from the destination, then `NeedsEmptying(glass_1)`. It holds in Problem 2 and not in Problem 3, where the glass is already empty. It matches the PDDL condition for `empty_glass`.
+`marksLocation` (tray to location), `made_of`, `part_of` and `in_front_of` have no PDDL counterpart.
 
-OWL reasoning infers candidate types from allowed-destination edges and location roles without directly asserting those types. A permission does **not** imply that the object is currently at the destination. PDDL uses a closed-world planning state and action add/delete effects. OWL uses open-world, monotonic reasoning: an omitted fact does not mean its negation, and the four OWL files do not encode a temporal action history. Their initial-state facts remain isolated. In particular, failure to infer `GlassStorageCandidate(glass_1)` in Problem 1 is not a proof that glass storage is forbidden there; Problem 1 simply does not state a glass permission.
+`scripts/validate_ontology.py` checks that stated and inferred facts together are exactly the initial state of each PDDL problem:
+
+| Problem | Initial facts | Stated in OWL | Inferred |
+| --- | ---: | ---: | ---: |
+| 1 | 11 | 8 | 3 |
+| 2 | 17 | 12 | 5 |
+| 3 | 16 | 11 | 5 |
+
+Problem 1 does not mention the glass. The ontology still knows its destination, because the glass stands in the scene. The check compares only the objects that the problem uses.
+
+## Use by the robot
+
+The Behavior Tree server reads the destinations from `inferred_facts.json`. Nobody writes a sorting table by hand. The file keeps a fingerprint of each OWL file, so if an OWL file changes without new reasoning, the server stops before anything moves.
+
+HermiT runs when the files are built, not while the robot moves: the material of an object does not change during the task. What does change, such as positions, is checked in the Kautham scene.
+
+## Limits
+
+- **Open world:** a missing fact in OWL is unknown, not false. A can of unknown material gets no destination, but this does not prove that it must not be recycled. PDDL treats a missing fact as false.
+- The files describe initial states. They do not follow the task step by step.
+- Material and use are stated by us. No camera recognises them.

@@ -18,6 +18,8 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - **Step 3 (glass benchmark) is done on branch `glass-benchmark`**, which contains `empty-glass`. Results: `docs/BENCHMARK_RESULTS.md`.
 - **Step 3b (its consequences) is done on branch `touch-free-paths`**, which contains `glass-benchmark`: `PlanMotion` refuses paths that touch something, the can and the glass have fixed poses on the way (`ABOVE_CAN`, `IN_FRONT_OF_GLASS`, `ABOVE_GLASS_TRAY`, ...), and arm motions start with Range 0.05. See "Paths that touch nothing" in `docs/BT_ARCHITECTURE.md`.
 - **The base clean-up is done on branch `base-cleanup`**, which contains `touch-free-paths`: main scene for the trees, `config/problem_NN_tampconfig.xml` read by `scripts/tamp_config.py`, main benchmark in `kitchen_sorting_benchmarking.xml`. The agreed next steps are in `docs/PROJECT_PLAN.md`.
+- **The ontology work is done on branch `ontology-reasoning`**, which contains `base-cleanup`. HermiT infers the destinations from material and use; `scripts/build_ontology.py` (needs owlready2 0.51, run it after any PDDL or scene change) writes the OWL files and `ontologies/inferred_facts.json`, which the BT server reads.
+- Trap: build each OWL file in its own Owlready2 `World`, otherwise the SWRL variables are only declared in the first file and the rules never fire.
 - Trap: the base yaw wraps, 0 equals 1. Interpolate it with `spaced_base_controls`, otherwise a check turns the long way round and reports contacts that do not happen.
 - Trap: Kautham leaks memory, about 7 GB after 120 planning queries. Restart the server in long experiments.
 - Trap: Kautham checks paths only every 0.027 of a joint's range, so a "solved" path can touch something in between.
@@ -82,9 +84,9 @@ Key numbers (metres, yaw in degrees; arm vectors are normalised 0-1 in the scrip
 - Kautham's `CheckCollision` and `Solve` can leave the robot (and an attached object) at the queried or sampled pose. Always restore the last verified state afterwards, as the existing code does.
 - One Kautham server and one client at a time per `ROS_DOMAIN_ID`. Restart the server before each visual (RViz) run; it may exit with -11 after a successful visual run.
 - Kautham services become visible one by one after the server starts. The run scripts wait up to 30 s for them; a client started without those scripts must wait itself.
-- **Changing the PDDL breaks hard-coded checks.** Update together: `validate_pddl_plan.py` (`invariants`), `ontology_contract.py` (`EXPECTED_SIGNATURES`, `SCENE_IDS`, `LOCATIONS`, `SORTING_ROUTES`), `build_ontology.py`, `validate_ontology.py` (`CLASSES`, `ROLE`, axiom checks), the tests, the plans in `solutions/`, the node list in `main.cpp`, and `bt_stage_server.py`.
+- **Changing the PDDL breaks hard-coded checks.** Update together: `validate_pddl_plan.py` (`invariants`), `ontology_contract.py` (`EXPECTED_SIGNATURES`, `SCENE_IDS`, `LOCATIONS`, `MADE_OF`), `build_ontology.py`, `validate_ontology.py` (`CLASSES`, `ROLE`, axiom checks), the tests, the plans in `solutions/`, the node list in `main.cpp`, and `bt_stage_server.py`.
 - `validate_pddl_plan.py` accepts only `:strips :typing :equality`. Action costs or other features need validator support first.
-- `validate_ontology.py --reason` insists on `owlready2==0.51`; the course image ships 0.46.
+- `validate_ontology.py --reason` works with owlready2 0.46 (course image) and 0.51.
 - BT runs write logs and CSVs into `docs/evidence/`. Run tests on a copy.
 - `robot_joint_limits` differs from the web tutorial but **matches this project's URDF** (single-arm Tiago). Leave it.
 
@@ -109,7 +111,7 @@ Not tested: smooth or RViz playback, rerunning the benchmarks, Problem 3 in Kaut
 2. **The can pick has no approach.** `InitializeScenario` sets the robot straight to the grasp pose (`c.move(PICKUP, "initial pickup configuration")`), and `pick_and_retreat` starts there. The arm benchmark measures exactly that missing approach (home to grasp). The glass pick does plan its approach.
 3. **The hardest motion is not benchmarked.** Glass placement, from the project's own logs: Range 0.10 / 30 s solved 8 of 14, 0.05 / 60 s solved 2 of 6, 0.10 / 90 s solved 2 of 2. It caused the one failed Problem 2 run. In the 5 runs whose planner logs were checked it solved first time every time, so it varies by machine and luck. Existing benchmarks: RRT 0.10, RRTConnect 0.10 and 0.05, 10 runs each, on the can approach and the empty base, in scenes **without the trays**.
 4. **PDDL is nearly forced.** Only 7, 28 and 8 reachable states. Problem 2's links are one-way, so there is no choice of order. `pick_for_sorting` needing `connected` is an odd precondition.
-5. **Ontology reasoning is circular.** `valid_destination` is asserted, then the candidate class is inferred from it. The runtime uses the hard-coded `SORTING_ROUTES`. Fridge, oven, hob and sink are visible in the kitchen mesh but not modelled.
+5. **Ontology reasoning is circular (fixed on branch `ontology-reasoning`).** `valid_destination` is asserted, then the candidate class is inferred from it. The runtime uses the hard-coded `SORTING_ROUTES`. Fridge, oven, hob and sink are visible in the kitchen mesh but not modelled.
 6. **Oriol's feedback is only partly met.** `return_empty` is a move, `recycle_can` / `store_glass` are places, `classify_for_sorting` has no motion.
 7. **Missing deliverables:** Kautham query/path screenshots, Protégé screenshots, a complete report (README mostly links elsewhere), the GitLab project.
 8. **Leftovers (fixed on branch `base-cleanup`):** `scenarios/kitchen_sorting/README.md` calls PDDL and BTs future work; the tray colour comment in `kitchen_sorting_kautham_problem.xml` is wrong (should be orange recycling, blue glass); `kitchen_sorting_benchmarking.xml` is an old configuration rather than the reported benchmark; `config/` is empty; display names in the RViz file are stale (`COKECAN_2`, `CUBE_1`).
