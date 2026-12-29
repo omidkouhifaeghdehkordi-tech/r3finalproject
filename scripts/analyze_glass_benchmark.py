@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Summarize the trials of benchmark_glass_motions.py as a CSV table and two figures.
+
+A run is usable only if Kautham solved it, the independent check found no collision
+and the project's own checks accepted it. Times are those of all solved runs.
+"""
+
+import argparse
+import csv
+import math
+from pathlib import Path
+import statistics
+
+MOTIONS = {"approach": "Approach the glass", "retreat": "Lift away, glass full",
+           "transport": "Drive with the glass", "tip": "Tip over the sink",
+           "place": "Place the glass", "clear": "Retreat from the glass"}
+PLANNERS = {"omplRRT": "RRT", "omplRRTConnect": "RRTConnect", "omplPRM": "PRM"}
+MODES = {"open_fingers": ", no poses on the way", "all_joints": ", fingers planned too"}
+# First setting used by the Behavior Tree for each motion.
+IN_USE = {motion: ("connect_r002" if motion in ("retreat", "tip") else "connect_r010",
+                   "guided" if motion in ("approach", "clear") else "") for motion in MOTIONS}
+OUTCOMES = {"usable": ("Usable", "#257de0"), "touches": ("Path touches something", "#f47230"),
+            "spills": ("Refused: would spill", "#00b894"), "unsolved": ("No path in time", "#d5d5d5")}
+INK, SOFT, GRID = "#191919", "#666666", "#e7e7e7"
+
+
+def outcome(row):
+    if row["outcome"] == "unsolved":
+        return "unsolved"
+    if row["collision_free"] == "no":
+        return "touches"
+    return "usable" if row["outcome"] == "solved" else "spills"
+
+
+def label(row):
+    return (f"{PLANNERS[row['planner']]} {row['range']}".strip() + MODES.get(row["control_mode"], ""))
+
+
+def wilson(successes, total, z=1.96):
+    """95% confidence interval of a success rate."""
+    p, spread = successes / total, z * z / total
+    half = z * math.sqrt(p * (1 - p) / total + spread / (4 * total))
+    return tuple(max(0., min(1., (p + spread / 2 + sign * half) / (1 + spread))) for sign in (-1, 1))
+
+
+def read(files):
+    groups, straight = {}, []
+    for file in files:
+        with file.open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["config"] == "straight_line":
+                    straight.append(row)
+                else:
+                    groups.setdefault((row["motion"], row["config"], row["control_mode"]), []).append(row)
+    order = list(MOTIONS)
+    return dict(sorted(groups.items(), key=lambda item: order.index(item[0][0]))), straight
+
+
+def summarize(groups, target):
+    def middle(values, digits=3):
+        return f"{statistics.median(values):.{digits}f}" if values else ""
+
+    with target.open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["motion", "config", "control_mode", "planner", "range", "limit_s", "used_by_bt",
+                         "runs", *OUTCOMES, "usable_rate_low95", "usable_rate_high95",
+                         "solved_time_median_s", "solved_time_min_s", "solved_time_max_s",
+                         "travel_median", "travel_unit", "largest_tilt_deg", "distinct_paths"])
+        for (motion, config, mode), rows in groups.items():
+            count = {name: sum(outcome(row) == name for row in rows) for name in OUTCOMES}
+            solved = [row for row in rows if outcome(row) != "unsolved"]
+            times = [float(row["time_s"]) for row in solved]
+            low, high = wilson(count["usable"], len(rows))
+            tilts = [float(row["max_tilt_deg"]) for row in solved if row["max_tilt_deg"]]
+            writer.writerow([motion, config, mode, rows[0]["planner"], rows[0]["range"], rows[0]["limit_s"],
+                             "yes" if IN_USE[motion] == (config, mode) else "", len(rows), *count.values(),
+                             f"{low:.2f}", f"{high:.2f}", middle(times),
+                             f"{min(times):.3f}" if times else "", f"{max(times):.3f}" if times else "",
+                             middle([float(row["travel"]) for row in solved]),
+                             solved[0]["travel_unit"] if solved else "",
+                             f"{max(tilts):.1f}" if tilts else "",
+                             len({row["path_id"] for row in solved})])
+            print(f"{motion:10}{label(rows[0]):40}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
+                  (f"  median {statistics.median(times):6.2f} s, max {max(times):6.2f} s" if times else ""))
+
+
+def figures(groups, folder, name):
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": SOFT,
+                         "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": GRID,
+                         "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlelocation": "left"})
+    motions = [m for m in MOTIONS if any(key[0] == m for key in groups)]
+
+    def panels(title, subtitle, legend):
+        columns = min(2, len(motions))
+        lines = math.ceil(len(motions) / columns)
+        fig, axes = plt.subplots(lines, columns, figsize=(6.6 * columns, 2.75 * lines + 1.2), squeeze=False)
+        for ax in axes.flat[len(motions):]:
+            ax.axis("off")
+        for ax, motion in zip(axes.flat, motions):
+            rows = [(key, group) for key, group in groups.items() if key[0] == motion]
+            ax.set_title(MOTIONS[motion])
+            ax.set_yticks(range(len(rows)), [label(group[0]) for _, group in rows])
+            for tick, (key, _) in zip(ax.get_yticklabels(), rows):
+                if IN_USE[motion] == key[1:]:
+                    tick.set_fontweight("bold")
+            ax.set_ylim(len(rows) - .45, -.55)
+            ax.tick_params(length=0)
+            for side in ("top", "right", "left"):
+                ax.spines[side].set_visible(False)
+            yield ax, rows
+        height = fig.get_figheight()
+        fig.text(.01, 1 - .12 / height, title, fontsize=13, fontweight="bold", va="top")
+        fig.text(.01, 1 - .40 / height, subtitle, color=SOFT, va="top")
+        fig.legend(handles=legend, loc="upper left", bbox_to_anchor=(.002, 1 - .58 / height),
+                   ncol=4, frameon=False, labelcolor=SOFT)
+        fig.tight_layout(rect=(0, 0, 1, 1 - .95 / height), h_pad=1.6, w_pad=2.5)
+        figure_list.append(fig)
+
+    figure_list, runs = [], max(map(len, groups.values()))
+    present = {outcome(row) for rows in groups.values() for row in rows}
+    used = "Bold: first setting used by the Behavior Tree."
+    for ax, rows in panels(f"How often is the planned path usable? ({runs} runs per setting)", used,
+                           [Patch(color=color, label=text) for key, (text, color) in OUTCOMES.items()
+                            if key in present]):
+        for y, (_, group) in enumerate(rows):
+            left = 0
+            for key, (_, color) in OUTCOMES.items():
+                share = sum(outcome(row) == key for row in group) / len(group)
+                if share:
+                    ax.barh(y, share, left=left, height=.62, color=color, edgecolor="white", linewidth=1.5)
+                    left += share
+            usable = sum(outcome(row) == "usable" for row in group)
+            ax.text(1.015, y, f"{usable}/{len(group)}", va="center", color=INK)
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, .5, 1], ["0%", "50%", "100%"])
+    figure_list[-1].savefig(folder / f"{name}_outcomes.png", dpi=160, facecolor="white")
+
+    kinds = [k for k in ("usable", "touches", "spills") if k in present]
+    limits = {float(row["limit_s"]) for rows in groups.values() for row in rows}
+    for ax, rows in panels("How long does planning take?",
+                           f"Every solved run; vertical mark: median. {used}",
+                           [Line2D([], [], marker="o", linestyle="", markersize=7, color=OUTCOMES[k][1],
+                                   label=OUTCOMES[k][0]) for k in kinds]):
+        ax.set_xscale("log")
+        ax.set_xlim(.005, max(limits) * 4)
+        ax.grid(axis="x", color=GRID, linewidth=.8)
+        ax.set_axisbelow(True)
+        ax.set_xticks([.01, .1, 1, 10], ["0.01 s", "0.1 s", "1 s", "10 s"])
+        ax.minorticks_off()
+        for y, (_, group) in enumerate(rows):
+            solved = [row for row in group if outcome(row) != "unsolved"]
+            if not solved:
+                ax.text(.006, y, "never solved", va="center", color=SOFT)
+                continue
+            for index, row in enumerate(solved):
+                offset = ((index * 7) % 5 - 2) * .1  # keeps equal times apart
+                ax.plot(float(row["time_s"]), y + offset, "o", markersize=6.5, color=OUTCOMES[outcome(row)][1],
+                        markeredgecolor="white", markeredgewidth=.8)
+            ax.plot([statistics.median(float(row["time_s"]) for row in solved)] * 2, [y - .36, y + .36],
+                    color=INK, linewidth=2)
+    figure_list[-1].savefig(folder / f"{name}_times.png", dpi=160, facecolor="white")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("trials", nargs="+", type=Path)
+    parser.add_argument("--folder", type=Path, help="default: next to the first trial file")
+    parser.add_argument("--name", help="default: name of the first trial file")
+    args = parser.parse_args()
+    folder, name = args.folder or args.trials[0].parent, args.name or args.trials[0].stem
+    groups, straight = read(args.trials)
+    summarize(groups, folder / f"{name}_summary.csv")
+    for row in straight:
+        print(f"straight line {row['motion']} {row['control_mode']}: collision free {row['collision_free']}")
+    figures(groups, folder, name)
+    print(f"Table and figures: {folder / name}_summary.csv, _outcomes.png, _times.png")
+
+
+if __name__ == "__main__":
+    main()

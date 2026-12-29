@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 from geometry_msgs.msg import Pose
 from kautham_ros_interfaces.srv import (AttachObstacle2RobotLink, CheckCollision,
-                                        DetachObstacle, SetPlannerByName)
+                                        DetachObstacle, SetControlQuery, SetPlannerByName)
 
 import can_transfer_runtime as can
 import run_glass_transfer as glass
@@ -154,9 +154,16 @@ class SortingMotions:
 
     # --- planning -----------------------------------------------------------
 
-    def configure_planner(self, planner, planner_range, max_time):
+    def configure_planner(self, planner, planner_range, max_time, query=None):
         require(planner and max_time, "the BT must name a planner and a time limit")
         if planner != self.planner:
+            if query:
+                # Kautham crashes if the planner changes while the query still belongs
+                # to the previous control file.
+                names, start, goal = query
+                response = self.c.call("SetQueryByControlName", SetControlQuery,
+                                       SetControlQuery.Request(control_names=names, init=start, goal=goal))
+                require(response.response, "Kautham rejected the query for the new planner")
             response = self.c.call("SetPlannerByName", SetPlannerByName,
                                    SetPlannerByName.Request(name=planner))
             require(response.response, f"Kautham rejected planner {planner}")
@@ -190,7 +197,7 @@ class SortingMotions:
         for controls, name in ((start, "start"), *also_check, (goal, "goal")):
             c.collisionfree(controls, f"{label} {name}")
         self._restore(start, f"restore {label} start before planning")
-        self.configure_planner(*settings)
+        self.configure_planner(*settings, query=(names, start, goal))
         try:
             return arm_path(c, start, goal, label, names)
         finally:
@@ -296,7 +303,7 @@ class SortingMotions:
         # A base control file also fixes the arm. A wrong one would move the object.
         require(distance(pose_position(c.obstacle_pose()), pose_position(before)) < .002,
                 f"{label}: switching to {controls} moved {c.object_id}")
-        self.configure_planner(*settings)
+        self.configure_planner(*settings, query=(BASE_NAMES, start, goal))
         try:
             states = c.plan(BASE_NAMES, start, goal, label, get_path=True,
                             expected_base_start=STATIONS[start_station][:2],
