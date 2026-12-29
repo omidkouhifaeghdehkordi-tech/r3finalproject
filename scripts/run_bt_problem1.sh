@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-tree_id="KitchenSortingProblem1"
+tree_id=""  # empty: the tree named in the settings file of the problem
 problem="1"
 visualize=0
 inject_plan_failure=0
@@ -15,24 +15,13 @@ while [[ "$#" -gt 0 ]]; do
     --inject-place-plan-failure-once) inject_plan_failure=1; shift ;;
     --delay) delay="${2:?missing delay}"; shift 2 ;;
     --playback) playback="${2:?missing playback mode}"; shift 2 ;;
-    *) echo "usage: $0 [--problem 1|2] [--tree TREE_ID] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--problem NUMBER] [--tree TREE_ID] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
   esac
 done
 [[ "$playback" == fast || "$playback" == smooth ]] || { echo "unknown playback mode: $playback" >&2; exit 2; }
-if [[ "$problem" == 1 ]]; then
-  case "$tree_id" in
-    TestPick|TestMove|TestPlace|TestInvalidAssignment|KitchenSortingProblem1) ;;
-    *) echo "unknown tree ID: $tree_id" >&2; exit 2 ;;
-  esac
-  problem_file="problem_01_single_can.pddl"
-  plan_file="problem_01_plan.txt"
-  tree_file="problem_01_can_transfer.xml"
-else
-  [[ "$problem" == 2 && "$tree_id" == KitchenSortingProblem2 ]] || { echo "unknown Problem 2 tree" >&2; exit 2; }
-  problem_file="problem_02_mixed_sorting.pddl"
-  plan_file="problem_02_plan.txt"
-  tree_file="problem_02_multi_object_sorting.xml"
-fi
+# The settings file in scenarios/kitchen_sorting/config/ names the plan and the tree.
+settings="$(python3 "$project_root/scripts/tamp_config.py" "$problem" --tree "$tree_id")" || exit 2
+{ read -r domain_file; read -r problem_file; read -r plan_file; read -r tree_file; read -r tree_id; } <<< "$settings"
 "$project_root/scripts/check_bt_runtime.sh"
 tamp_ws="${TAMP_WS:-$(cd "$project_root/.." && pwd)/ros_tamp_dependency_ws}"
 ros_setup="${ROS_SETUP:-/opt/ros/jazzy/setup.bash}"
@@ -40,10 +29,7 @@ set +u
 source "$ros_setup"
 source "$tamp_ws/install/setup.bash"
 set -u
-python3 "$project_root/scripts/validate_pddl_plan.py" \
-  "$project_root/scenarios/kitchen_sorting/pddl/domain.pddl" \
-  "$project_root/scenarios/kitchen_sorting/pddl/$problem_file" \
-  "$project_root/scenarios/kitchen_sorting/pddl/solutions/$plan_file"
+python3 "$project_root/scripts/validate_pddl_plan.py" "$domain_file" "$problem_file" "$plan_file"
 run_id="$(date -u +%Y%m%dT%H%M%SZ)_${BASHPID}"
 if [[ "$problem" == 1 ]]; then
   evidence="$project_root/docs/evidence/behavior_trees/milestone6b"
@@ -85,7 +71,7 @@ done
 [[ -S "$stage_socket" ]] || { echo "BT stage server did not start; see $server_log" >&2; exit 1; }
 set +e
 "$project_root/build/bt_runtime/rob3_bt_problem1" \
-  "$project_root/scenarios/kitchen_sorting/BTs/$tree_file" \
+  "$tree_file" \
   "$stage_socket" "$tree_id" 2>&1 | tee "$trace_log"
 result="${PIPESTATUS[0]}"
 set -e

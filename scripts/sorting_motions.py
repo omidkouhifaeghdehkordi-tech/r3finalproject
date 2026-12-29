@@ -25,7 +25,7 @@ from arm_path_runtime import MotionPacer, replay_arm_path, spaced_arm_controls, 
 from can_transfer_runtime import (PlannerUnsolved, arm_path, can_upright_error,
                                   check_gripper_transform, path_controls,
                                   pose_position, pose_quaternion, replay_loaded_path)
-from test_can1_attachment import ARM_NAMES, ROOT, SCENE, distance, require
+from test_can1_attachment import ARM_NAMES, ROOT, distance, require
 from tiago_gripper_fk import pose_matrix
 
 ARM_HOME = can.ARM_HOME
@@ -174,7 +174,7 @@ class SortingMotions:
         self.released = None
         self.liquid = set()  # objects that must stay upright until emptied
         self.planner = "omplRRTConnect"  # set by the opened Kautham problem
-        root = ET.parse(SCENE / "problem_01_can1_west_gripper_partial_close.xml").getroot()
+        root = ET.parse(can.SCENE_FILE).getroot()
         self.limits = {e.get("name"): (float(e.get("min")), float(e.get("max")))
                        for e in root.findall("./Robot/Limits")}
 

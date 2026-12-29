@@ -2,6 +2,8 @@
 
 The two problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
 
+Both trees run in the main scene, `kitchen_sorting_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its PDDL problem, saved plan and tree.
+
 ## Task structure
 
 Every PDDL action is one SubTree in `sorting_subtrees.xml` with the same shape. The tree shown is the can placement:

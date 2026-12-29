@@ -13,12 +13,12 @@ from types import SimpleNamespace
 from kautham_ros_interfaces.srv import ObsPos
 
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
-from ontology_contract import PDDL, PROBLEMS, SORTING_ROUTES
+from ontology_contract import SORTING_ROUTES
 from sorting_motions import ARM_HOME, OBJECTS, STATIONS, SortingMotions
+from tamp_config import available, load
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, sections, validate
 
-PROBLEM_FILES = tuple(PROBLEMS.values())
 # motion: (session phase in which it may be planned, PDDL action it belongs to)
 MOTIONS = {
     "approach": ("ready", "pick_for_sorting"),
@@ -38,11 +38,10 @@ class StageSession:
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
                  inject_plan_failure_once=False):
-        problem_path = PDDL / PROBLEM_FILES[problem - 1]
-        plan_path = PDDL / "solutions" / f"problem_{problem:02}_plan.txt"
+        config = load(problem)
         self.plan = [tuple(step[1:-1].split()) for step in
-                     validate(PDDL / "domain.pddl", problem_path, plan_path)]
-        data = sections(read_expr(problem_path))
+                     validate(config.domain, config.problem, config.plan)]
+        data = sections(read_expr(config.problem))
         self.permissions = {tuple(fact) for fact in data[":init"]}
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
@@ -276,11 +275,11 @@ def main():
     parser.add_argument("--playback", choices=("fast", "smooth"), default="smooth")
     parser.add_argument("--inject-place-plan-failure-once", action="store_true",
                         help="controlled BT retry test; fails before planning or movement")
-    parser.add_argument("--problem", choices=("1", "2"), default="1")
+    parser.add_argument("--problem", type=int, choices=available(), default=1)
     args = parser.parse_args()
     if args.delay < 0:
         parser.error("--delay must be nonnegative")
-    session = StageSession(problem=int(args.problem), visualize=args.visualize,
+    session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once)
 

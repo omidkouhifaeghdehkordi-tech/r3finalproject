@@ -2,12 +2,15 @@
 
 from pathlib import Path
 import re
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import tamp_config
+
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
-PLANS = ROOT / "scenarios/kitchen_sorting/pddl/solutions"
 CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
               "ContainsLiquid", "IsEmpty"}
@@ -68,13 +71,12 @@ class BehaviorTreeStructureTest(unittest.TestCase):
                 self.assertFalse(children & MOTION_STAGES, tree.get("ID"))
 
     def test_main_trees_follow_the_saved_plans(self):
-        for number, name, main in ((1, "problem_01_can_transfer.xml", "KitchenSortingProblem1"),
-                                   (2, "problem_02_multi_object_sorting.xml", "KitchenSortingProblem2")):
-            plan = re.findall(r"(?m)^\((\w+) ([^)]*)\)",
-                              (PLANS / f"problem_{number:02}_plan.txt").read_text())
+        for number in tamp_config.available():
+            config = tamp_config.load(number)
+            plan = re.findall(r"(?m)^\((\w+) ([^)]*)\)", config.plan.read_text())
             expected = [(SUBTREE_OF_ACTION[action], tuple(words.split())) for action, words in plan]
             actual = []
-            for node in trees(name)[main].find("Sequence").findall("SubTree"):
+            for node in trees(config.tree_file.name)[config.tree_id].find("Sequence").findall("SubTree"):
                 ports = [node.get(key) for key in ("robot", "object_id", "source", "destination")]
                 actual.append((node.get("ID"), tuple(p for p in ports if p)))
             self.assertEqual(actual, expected)

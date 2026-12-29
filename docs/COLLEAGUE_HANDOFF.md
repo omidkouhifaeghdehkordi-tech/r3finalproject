@@ -1,5 +1,7 @@
 # Colleague handoff — 24 November 2026
 
+> **Old note, kept as a record.** It describes the project on 24 November 2026. The branch names and open tasks below are out of date. For the current state, see the [README](../README.md), the [project plan](PROJECT_PLAN.md) and the [requirements](REQUIREMENTS_MATRIX.md).
+
 Continue from branch `feature/milestone-5b-benchmarking`. This branch contains Milestones 0–5B, including the custom Tiago scene, three solved PDDL problems, ROS can-attachment test, and the completed arm/base planner benchmarks. `main` remains an earlier reviewed baseline; do not start new work from `main` without bringing in the feature branch.
 
 ## Read first

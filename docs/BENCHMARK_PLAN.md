@@ -1,5 +1,7 @@
 # Controlled arm-planner comparison
 
+> **Older plan, kept as a record.** Since 2026-12-29 the two benchmark files described below are named `kitchen_sorting_reference_arm_benchmarking.xml` and `kitchen_sorting_reference_arm_benchmarking_smoke.xml`. The name `kitchen_sorting_benchmarking.xml` now belongs to the benchmark reported in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md).
+
 **Milestone 5B update:** The older reference-arm plan below records the preparation and one-run smoke tests from Milestone 5A. The current controlled task-aligned experiments use the can-1 west arm approach and the empty-hand pickup-to-recycling base route, each with RRT Range 0.10 and RRTConnect Range 0.10/0.05. See [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) for the current configuration, ten-run results, and limitations. Regenerate the comparison XML with `./scripts/run_all_benchmarks.sh --check`.
 
 **Query:** reference-derived Tiago torso/arm motion in the custom two-object kitchen scene, `problem_01_reference_arm_approach.xml`. Its endpoints and a real RRTConnect path were checked in Kautham. It approaches the upstream raised endpoint near the former `cokecan_2` site; it is not yet a valid `cokecan_1` pickup query. A measured can pickup should replace it for the final rubric benchmark when available.

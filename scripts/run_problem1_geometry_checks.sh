@@ -34,10 +34,10 @@ if [[ "$#" -eq 2 && "$1" == --run ]]; then
   selected="$(query_file "$2")"
 elif [[ "$#" -eq 1 && "$1" == --smoke ]]; then
   mode=benchmark
-  selected="$scenario/kitchen_sorting_benchmarking_smoke.xml"
+  selected="$scenario/kitchen_sorting_reference_arm_benchmarking_smoke.xml"
 elif [[ "$#" -eq 1 && "$1" == --benchmark ]]; then
   mode=benchmark
-  selected="$scenario/kitchen_sorting_benchmarking.xml"
+  selected="$scenario/kitchen_sorting_reference_arm_benchmarking.xml"
 else
   usage
   exit 2

@@ -9,8 +9,8 @@ SCENE = ROOT / 'scenarios/kitchen_sorting'
 ARM = SCENE / 'problem_01_reference_arm_approach.xml'
 RRT = SCENE / 'problem_01_reference_arm_approach_rrt.xml'
 BASE = SCENE / 'problem_01_reference_base_route.xml'
-BENCHES = [SCENE / 'kitchen_sorting_benchmarking_smoke.xml',
-           SCENE / 'kitchen_sorting_benchmarking.xml']
+BENCHES = [SCENE / 'kitchen_sorting_reference_arm_benchmarking_smoke.xml',
+           SCENE / 'kitchen_sorting_reference_arm_benchmarking.xml']
 
 
 def verify() -> list[str]:

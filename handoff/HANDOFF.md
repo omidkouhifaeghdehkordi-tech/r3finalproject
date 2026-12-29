@@ -17,6 +17,7 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
 - **Step 3 (glass benchmark) is done on branch `glass-benchmark`**, which contains `empty-glass`. Results: `docs/BENCHMARK_RESULTS.md`.
 - **Step 3b (its consequences) is done on branch `touch-free-paths`**, which contains `glass-benchmark`: `PlanMotion` refuses paths that touch something, the can and the glass have fixed poses on the way (`ABOVE_CAN`, `IN_FRONT_OF_GLASS`, `ABOVE_GLASS_TRAY`, ...), and arm motions start with Range 0.05. See "Paths that touch nothing" in `docs/BT_ARCHITECTURE.md`.
+- **The base clean-up is done on branch `base-cleanup`**, which contains `touch-free-paths`: main scene for the trees, `config/problem_NN_tampconfig.xml` read by `scripts/tamp_config.py`, main benchmark in `kitchen_sorting_benchmarking.xml`. The agreed next steps are in `docs/PROJECT_PLAN.md`.
 - Trap: the base yaw wraps, 0 equals 1. Interpolate it with `spaced_base_controls`, otherwise a check turns the long way round and reports contacts that do not happen.
 - Trap: Kautham leaks memory, about 7 GB after 120 planning queries. Restart the server in long experiments.
 - Trap: Kautham checks paths only every 0.027 of a joint's range, so a "solved" path can touch something in between.
@@ -77,7 +78,7 @@ Key numbers (metres, yaw in degrees; arm vectors are normalised 0-1 in the scrip
 | Sink basins (project's estimate) | roughly x 0 to 0.5, y 1.0 to 1.4, just west of the blue tray |
 
 ### Things that will trip you up
-- The BTs load `problem_01_can1_west_gripper_partial_close.xml`, **not** `kitchen_sorting_kautham_problem.xml`. Both contain the trays; the benchmark scenes do not.
+- The BTs load `kitchen_sorting_kautham_problem.xml` since branch `base-cleanup` (before: `problem_01_can1_west_gripper_partial_close.xml`, same objects). The benchmark scenes `benchmark_*.xml` do not contain the trays.
 - Kautham's `CheckCollision` and `Solve` can leave the robot (and an attached object) at the queried or sampled pose. Always restore the last verified state afterwards, as the existing code does.
 - One Kautham server and one client at a time per `ROS_DOMAIN_ID`. Restart the server before each visual (RViz) run; it may exit with -11 after a successful visual run.
 - Kautham services become visible one by one after the server starts. The run scripts wait up to 30 s for them; a client started without those scripts must wait itself.
@@ -111,7 +112,7 @@ Not tested: smooth or RViz playback, rerunning the benchmarks, Problem 3 in Kaut
 5. **Ontology reasoning is circular.** `valid_destination` is asserted, then the candidate class is inferred from it. The runtime uses the hard-coded `SORTING_ROUTES`. Fridge, oven, hob and sink are visible in the kitchen mesh but not modelled.
 6. **Oriol's feedback is only partly met.** `return_empty` is a move, `recycle_can` / `store_glass` are places, `classify_for_sorting` has no motion.
 7. **Missing deliverables:** Kautham query/path screenshots, Protégé screenshots, a complete report (README mostly links elsewhere), the GitLab project.
-8. **Leftovers:** `scenarios/kitchen_sorting/README.md` calls PDDL and BTs future work; the tray colour comment in `kitchen_sorting_kautham_problem.xml` is wrong (should be orange recycling, blue glass); `kitchen_sorting_benchmarking.xml` is an old configuration rather than the reported benchmark; `config/` is empty; display names in the RViz file are stale (`COKECAN_2`, `CUBE_1`).
+8. **Leftovers (fixed on branch `base-cleanup`):** `scenarios/kitchen_sorting/README.md` calls PDDL and BTs future work; the tray colour comment in `kitchen_sorting_kautham_problem.xml` is wrong (should be orange recycling, blue glass); `kitchen_sorting_benchmarking.xml` is an old configuration rather than the reported benchmark; `config/` is empty; display names in the RViz file are stale (`COKECAN_2`, `CUBE_1`).
 
 ## 6. Proposed work, in order
 

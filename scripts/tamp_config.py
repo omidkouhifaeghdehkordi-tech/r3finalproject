@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Read the settings files in scenarios/kitchen_sorting/config/.
+
+Each file names the PDDL problem, the saved plan and the Behavior Tree of one task
+problem. Adding a problem needs a new file there, not a change in the start script.
+"""
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+SCENE = Path(__file__).resolve().parents[1] / "scenarios/kitchen_sorting"
+CONFIG = SCENE / "config"
+
+
+@dataclass(frozen=True)
+class TampConfig:
+    domain: Path
+    problem: Path
+    plan: Path
+    tree_file: Path
+    tree_id: str
+
+    def tree_ids(self):
+        """Every tree of the file: the full task and any single-action tests."""
+        return [tree.get("ID") for tree in ET.parse(self.tree_file).getroot().iter("BehaviorTree")]
+
+
+def available():
+    return sorted(int(path.name.split("_")[1]) for path in CONFIG.glob("problem_*_tampconfig.xml"))
+
+
+def load(number):
+    path = CONFIG / f"problem_{number:02}_tampconfig.xml"
+    if not path.is_file():
+        raise ValueError(f"no settings file for Problem {number}; available: {available()}")
+    root = ET.parse(path).getroot()
+
+    def file_of(tag):
+        node = root.find(tag)
+        if node is None or not node.get("file"):
+            raise ValueError(f"{path.name}: missing <{tag} file=...>")
+        target = SCENE / node.get("file")
+        if not target.is_file():
+            raise ValueError(f"{path.name}: file not found: {node.get('file')}")
+        return target
+
+    config = TampConfig(file_of("Domain"), file_of("Problem"), file_of("Plan"),
+                        file_of("BehaviorTree"), root.find("BehaviorTree").get("id"))
+    if config.tree_id not in config.tree_ids():
+        raise ValueError(f"{path.name}: tree {config.tree_id} is not in {config.tree_file.name}")
+    return config
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("problem", type=int)
+    parser.add_argument("--tree", default="", help="another tree of the same file")
+    args = parser.parse_args()
+    try:
+        config = load(args.problem)
+        if args.tree and args.tree not in config.tree_ids():
+            raise ValueError(f"unknown tree ID: {args.tree}; available: {', '.join(config.tree_ids())}")
+    except ValueError as error:
+        parser.exit(2, f"{error}\n")
+    # One value per line, in this order, for run_bt_problem1.sh.
+    print(config.domain, config.problem, config.plan, config.tree_file,
+          args.tree or config.tree_id, sep="\n")
+
+
+if __name__ == "__main__":
+    main()

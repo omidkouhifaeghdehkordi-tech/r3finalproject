@@ -23,6 +23,7 @@ from arm_path_runtime import MotionPacer, replay_arm_path
 from test_can1_attachment import ARM_NAMES, Client, GRASP, HOME, ROOT, SCENE, distance, require
 from tiago_gripper_fk import TiagoGripperFK, relative_error
 
+SCENE_FILE = SCENE / "kitchen_sorting_kautham_problem.xml"
 CAN = "cokecan_1"
 ARM_HOME = HOME + [1.0]
 PICKUP = GRASP + [1.0]
@@ -117,10 +118,9 @@ def arm_path(c, start, goal, label, names=ARM_NAMES):
 
 
 def prepare(c, args):
-    problem = SCENE / "problem_01_can1_west_gripper_partial_close.xml"
     response = c.call("OpenProblem", OpenProblem,
-                      OpenProblem.Request(problem=str(problem), dir=[str(ROOT / "models")]))
-    require(response.response, "OpenProblem rejected can-1 scene")
+                      OpenProblem.Request(problem=str(SCENE_FILE), dir=[str(ROOT / "models")]))
+    require(response.response, "OpenProblem rejected the kitchen scene")
     c.opened = True
     c.visualize = args.visualize
     c.playback_mode = getattr(args, "playback", "smooth")
@@ -204,7 +204,7 @@ def replay_loaded_path(c, states, args, start_controls=BASE_START,
     require(names[:7] == ["x", "y", "z", "qx", "qy", "qz", "qw"],
             "unexpected path base DOF ordering")
     require(all(len(state.v) == len(names) for state in states), "path state width mismatch")
-    root = ET.parse(SCENE / "problem_01_can1_west_gripper_partial_close.xml").getroot()
+    root = ET.parse(SCENE_FILE).getroot()
     limits = {item.get("name"): (float(item.get("min")), float(item.get("max")))
               for item in root.findall("./Robot/Limits")}
     require("X" in limits and "Y" in limits, "base bounds missing from scene")
@@ -299,7 +299,7 @@ def navigate(c, args, replay):
     c.collisionfree(BASE_GOAL, "loaded mobile goal")
     c.move(BASE_START, "restore loaded mobile start")
     names = ["tiago_x", "tiago_y", "tiago_rz"]
-    root = ET.parse(SCENE / "problem_01_can1_west_gripper_partial_close.xml").getroot()
+    root = ET.parse(SCENE_FILE).getroot()
     limits = {item.get("name"): (float(item.get("min")), float(item.get("max")))
               for item in root.findall("./Robot/Limits")}
     for attempt in (1, 2, 3):

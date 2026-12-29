@@ -166,8 +166,8 @@ def main():
     gui = scene_obstacles(SCENE / "kitchen_sorting_kautham_problem.xml")
     runtime = scene_obstacles(SCENE / "problem_01_can1_west_gripper_partial_close.xml")
     require(set(gui) == set(runtime) == {"kitchen", "glass_1", "cokecan_1", *SITES},
-            "GUI and BT active scene obstacle IDs differ")
-    require(gui == runtime, "GUI and BT active scene obstacle models/poses differ")
+            "main scene and gripper test scene obstacle IDs differ")
+    require(gui == runtime, "main scene and gripper test scene obstacle models/poses differ")
     require(gui["cokecan_1"][1] == (1.1, 0., .905) and
             gui["glass_1"][1] == (1.3, .4, .9), "original object starts changed")
     all_boxes = {}

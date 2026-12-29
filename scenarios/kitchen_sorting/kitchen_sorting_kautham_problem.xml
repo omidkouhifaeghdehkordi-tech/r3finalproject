@@ -38,8 +38,8 @@
         <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.9038" Y="1.2" X="0.75" />
     </Obstacle>
 
-    <!-- The blue recycling tray surrounds the verified can target. The amber
-         glass tray marks only a symbolic destination; no glass pose is verified. -->
+    <!-- The orange recycling tray surrounds the can target. The blue glass
+         storage tray beside the sink surrounds the glass target. -->
     <Controls robot="/controls/tiago_torso_arm.cntr" />
 
     <Planner>

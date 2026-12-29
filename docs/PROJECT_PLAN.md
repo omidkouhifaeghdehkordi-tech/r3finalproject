@@ -1,20 +1,38 @@
 # Project plan
 
+Status on 29 December 2026.
+
 | Milestone | Exit evidence | Status |
 | --- | --- | --- |
-| 0 Audit | Source and environment inventory, access blockers | Implemented; source runtime still unverified |
-| 1 Scaffold | Standalone Git repository, matrix, docs, static checks | Tested static checks; runtime pending milestone 2 |
-| 2 Reproduce Tiago example | GUI loaded scene and successful original query | User-verified GUI path and full animation; screenshot evidence pending |
-| 3 Customized scene | Named authored Kautham XML, feasible objects/destinations, real path | User-verified custom GUI path and animation; destination placement clearance and screenshots pending |
-| 4 PDDL | Three different problems and real planner solutions | Tested: three Fast Downward plans and action-state replay; future BT/geometry mapping pending |
-| 5 Benchmark | Challenging query, comparable planner runs, logs and interpretation | Tested: can-1 arm and empty-hand base, 10 runs × 3 configs each, raw logs/DB/CSV/charts; GUI screenshots and loaded-object benchmark remain pending |
-| 6 Modular BTs | Move/Pick/Place action SubTrees executed individually | Tested for Problem 1; only can-1 geometry mapped |
-| 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for Problem 1 in Kautham ROS; screenshots pending |
-| 8 Ontology | OWL model, actual inference and Protégé evidence | OWL model and HermiT inference tested; Protégé screenshots of the glass captured, class hierarchy and can pending. Called Milestone 7 in the current work request. |
-| 9 Optional enhancement | One scoped improvement after required workflow | Optional, not started |
-| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Not started |
+| 0 Audit | Source and environment inventory, access blockers | Done |
+| 1 Scaffold | Standalone Git repository, matrix, docs, static checks | Tested |
+| 2 Reproduce Tiago example | GUI loaded scene and successful original query | User-verified GUI path and full animation |
+| 3 Customized scene | Named authored Kautham XML, feasible objects/destinations, real path | Tested: both objects reach their trays in the main scene |
+| 4 PDDL | Three different problems and real planner solutions | Tested: Fast Downward plans of 4, 10 and 6 steps, replayed by the validator |
+| 5 Benchmark | Challenging query, comparable planner runs, logs and interpretation | Tested: arm and base in Kautham, then all motions of Problem 2 in the task scene with 20 runs per setting. GUI pictures of the base query are missing |
+| 6 Modular BTs | One SubTree per action, executed individually | Tested: one SubTree for each of the seven PDDL actions. Pick, Move and Place also run alone |
+| 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for Problems 1 and 2. Problem 3 has no tree yet |
+| 8 Ontology | OWL model, actual inference and Protégé evidence | HermiT inference tested. Protégé pictures of the glass captured; class hierarchy, view before reasoning and the can are missing |
+| 9 Optional enhancement | One scoped improvement after required workflow | Tested: `empty_glass`, planner recovery in the trees, extra benchmarks |
+| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; report, presentation and GitLab project are missing |
 
-The current extension milestone **8B (2026-11-26)** moves the orange can tray to the exposed island corner and the blue glass tray beside the sink. A fresh full Problem 1 BT returned `SUCCESS` at the new can target. The standalone `glass_1` task replayed real pickup, loaded arm/base travel, placement and postrelease retreat to the blue tray. A seeded post-can empty-hand return probe passed. The complete seven-action Problem 2 BT and continuous state handoff are the next integration milestone. See `SCENE_ENHANCEMENTS.md` and `VALIDATION_LOG.md`. The visual-run Kautham server has exited after closing a successful problem, so restart it between visual runs if services disappear.
+## Next steps
+
+1. **Tidy up:** one main scene for GUI and trees, a settings file per problem, the main benchmark under its official name, correct texts. Done, see `VALIDATION_LOG.md`.
+2. **Ontology:** infer the destination from the material, add the fridge, oven, hob and sink, Protégé pictures before and after reasoning.
+3. **PDDL:** links in both directions and driving costs, so that the planner chooses the order; compare search settings.
+4. **Behavior Trees:** a tree for Problem 3, and all three problems with the new plans.
+5. **Motion planning:** measure new drives, explain the controlled joints of each action, picture the base query in the GUI.
+6. **Report:** one complete text with the six parts that the course requires.
+7. **Final check** on the target laptop, review by both, merge into `main`, GitLab project.
+
+More ambitious extensions come after these steps.
+
+## Milestone history
+
+These notes were written during each milestone and are kept as a record. Many of their open points are solved since; the table above is current.
+
+Milestone 8B (2026-11-26) moves the orange can tray to the exposed island corner and the blue glass tray beside the sink. A fresh full Problem 1 BT returned `SUCCESS` at the new can target. The standalone `glass_1` task replayed real pickup, loaded arm/base travel, placement and postrelease retreat to the blue tray. A seeded post-can empty-hand return probe passed. The complete seven-action Problem 2 BT and continuous state handoff are the next integration milestone. See `SCENE_ENHANCEMENTS.md` and `VALIDATION_LOG.md`. The visual-run Kautham server has exited after closing a successful problem, so restart it between visual runs if services disappear.
 
 During preparation for Problem 2, a real glass pose/TF probe found that the installed Kautham `CheckCollision` service temporarily applies its queried robot configuration while RViz publishes the resulting attached-object pose. The local server launcher now removes orphaned `/kthm/` model publishers from earlier closed runs; the glass runner restores the last verified robot configuration after arm-planner queries. A full visual regression of these changes is recorded in `VALIDATION_LOG.md`. Build the continuous seven-action Problem 2 BT next; defer arm trajectory smoothing to Milestone 9A.
 

@@ -124,12 +124,12 @@ With Java installed, the second command runs HermiT. In Protégé Desktop, open 
 
 | Path | Contents |
 | --- | --- |
-| [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, reference problems, motion controls, RViz settings, PDDL plans and BT XML. |
+| [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, benchmark problems, motion controls, settings per problem, RViz layout, PDDL plans and BT XML. Its [README](scenarios/kitchen_sorting/README.md) explains each file. |
 | [models/](models/) | Robot and obstacles, with [source attribution](docs/SOURCE_INVENTORY.md). |
 | [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. |
 | [ontologies/](ontologies/) | OWL schema and three initial state snapshots. |
 | [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
-| [tests/](tests/) | Ten unit tests. |
+| [tests/](tests/) | Unit tests for the plans, trees, settings, ontology and file checks. |
 | [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md) and [evidence](docs/evidence/). |
 
 ## Limits of the demonstration

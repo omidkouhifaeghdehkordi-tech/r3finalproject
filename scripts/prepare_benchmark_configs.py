@@ -14,6 +14,7 @@ EXPERIMENTS = {
     "arm": "problem_01_can1_west_arm_approach.xml",
     "base_empty": "problem_01_pickup_west_to_recycling_base_empty.xml",
 }
+SCENARIO_BENCHMARK = "kitchen_sorting_benchmarking"
 
 
 def write(tree, path):
@@ -36,15 +37,19 @@ def main():
             target = SCENE / f"benchmark_{experiment}_{alias}.xml"
             write(ET.ElementTree(root), target)
             problem_files.append((alias, target.name))
-        for kind, count in (("smoke", 1), ("10runs", 10)):
-            benchmark = ET.Element("Benchmark", Name=f"kitchen_sorting_{experiment}_{kind}")
+        outputs = [(f"kitchen_sorting_{experiment}_{kind}", f"benchmark_{experiment}_{kind}", count)
+                   for kind, count in (("smoke", 1), ("10runs", 10))]
+        if experiment == "arm":  # also under the file name that the course asks for
+            outputs.append((SCENARIO_BENCHMARK, SCENARIO_BENCHMARK, 10))
+        for benchmark_name, stem, count in outputs:
+            benchmark = ET.Element("Benchmark", Name=benchmark_name)
             for alias, filename in problem_files:
                 ET.SubElement(benchmark, "Problem", File=filename, PlannerAlias=alias)
             for name, value in (("maxTime", "15.0"), ("maxMem", "8000.0"),
                                 ("runCount", str(count)), ("displayProgress", "false"),
-                                ("filename", f"benchmark_{experiment}_{kind}.log")):
+                                ("filename", f"{stem}.log")):
                 ET.SubElement(benchmark, "Parameter", Name=name, Value=value)
-            write(ET.ElementTree(benchmark), SCENE / f"benchmark_{experiment}_{kind}.xml")
+            write(ET.ElementTree(benchmark), SCENE / f"{stem}.xml")
 
 
 if __name__ == "__main__":
