@@ -13,6 +13,7 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - Findings 1 (hidden BT logic) and 2 (no can approach) below describe `main` and are fixed on that branch. New layout: decisions in `BTs/sorting_subtrees.xml`, conditions and plan cursor in `scripts/bt_stage_server.py`, geometry plus plan/execute steps in `scripts/sorting_motions.py`, structure test in `tests/test_bt_structure.py`.
 - **Step 2 (`empty_glass`) is done on branch `empty-glass`**, which contains `core-fixes`. Problem 2 has ten actions. The glass is carried upright (`GLASS_CARRY`), driven with its own base control file and poured with a wrist-only control file. Details: "Emptying the glass" in `docs/BT_ARCHITECTURE.md`.
 - The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL: `docs/LOCAL_TESTING_WSL.md`.
+- Trap: Kautham seems to reseed its planners from the clock in whole seconds, so runs started together repeat each other. Stagger repeated trials.
 - Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
 - Next proposed step: benchmark the glass motions in the real scene (step 3 below). The new carry pose already made glass placement fast. Agree it with the user first.
 - **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.

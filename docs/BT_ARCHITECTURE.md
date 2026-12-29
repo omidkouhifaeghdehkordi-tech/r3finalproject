@@ -53,6 +53,7 @@ EmptyGlassTask
 Kautham has no liquid. `ContainsLiquid` and `IsEmpty` start from the PDDL initial facts, and a verified pour changes them. What is checked is the geometry of the glass:
 
 - **Carrying.** While the glass holds liquid it may tilt at most 5°. The planned lift and retreat are checked state by state before moving, and every replayed state is measured again. The previous carry pose, arm home, tilted the glass by 44°.
+- **Reaching and leaving with an empty hand.** Next to the glass the fingers are kept open by `tiago_torso_arm_open_gripper_glass_pickup.cntr` and `..._storage.cntr`, because a planner that may move them mostly samples fingers that touch the glass. The arm passes fixed poses around the counter, and each leg is planned separately with the settings from the BT.
 - **Driving.** A base control file also fixes the arm, so the glass has its own, `tiago_only_mobile_glass_upright.cntr`. Planning stops if a switch of controls moves the held object.
 - **Pouring.** `tiago_wrist_glass_sink.cntr` leaves only arm joints 5 to 7 free, so the pour is a 3-DOF query. The glass turns to 125°. Whenever it is tilted more than 60°, the lowest point of its rim must be over the right basin, 1.07 m high at the end and above a basin floor at 0.70 m.
 

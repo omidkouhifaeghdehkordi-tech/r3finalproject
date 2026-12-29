@@ -381,3 +381,32 @@ Runs that failed during development, both caught by the new tilt check before an
 - The 5 mm lift after the grasp was planned with Range 0.10 and tilted the glass by 5.8° (1 run). It now uses Range 0.01 and is checked before moving.
 
 Placing the glass from the new carry pose solved in 0.1 to 1.3 s in all 30 test queries over the ten poses compared, where the old carry pose often needed 30 s or more. The RViz layout opened its window outside most screens (x = 3063) and listed objects that are not in the scene; both are fixed. Not tested: Windows with WSL, and the pour with real liquid, which Kautham cannot simulate.
+
+## Faster planning next to the glass — 2026-12-28
+
+First test on the target laptop (Windows, Docker Desktop with Ubuntu 24.04 in WSL): Problem 1 fast, without graphics, gave BT SUCCESS. Problem 2 in RViz sorted the can, then spent its time planning the glass approach. The attempts at 0.10/30 s and 0.05/60 s failed; the third found a path after 42.6 s, while the run was being stopped by hand. The approach had already taken 5 to 46 s in the earlier runs here.
+
+Two causes were found with straight-line and planner tests at both stations:
+
+- The gripper was one of the planned joints. Next to the glass, almost every sampled finger position closes the fingers onto it.
+- Between arm home and the counter the arm has little room, and one search had to find that way and the grasp together.
+
+Both empty-handed glass motions now use control files that keep the fingers open, and pass fixed arm poses: one on the approach, three on the way home from the sink. Every leg is still planned by RRTConnect with the settings from the BT.
+
+| Planning time in full Problem 2 runs | Before | After (6 runs) |
+| --- | --- | --- |
+| Glass approach | 5 to 28 s, and once 76 s with a second attempt | 0.2 to 2.8 s |
+| Retreat after placing the glass | 14 to 26 s | 0.3 to 2.7 s |
+
+| Test | Result |
+| --- | --- |
+| Problem 2, headless | BT SUCCESS in 4 of 4 runs with staggered starts (3 fast, 1 smooth), 47 to 55 s |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, 162 s, on a virtual display with software rendering |
+| Problem 2 with `--inject-place-plan-failure-once` | BT SUCCESS after the second planner setting |
+| Problem 1, fast | BT SUCCESS |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| Unit tests and static validator | 18/18 passed, 0 issues |
+
+**Repeated runs are not always independent.** Queries sent within the same second grew identical trees, also in separate Kautham processes. This fits a planner seeded from the clock in whole seconds. Several earlier runs that were started together, including some of the 8 headless runs in the previous section, are therefore repeats, and that section overstates the evidence. Start repeated trials in different seconds.
+
+Not tested: this change on the Windows laptop. The can motions still plan the gripper joint and took up to 10.6 s there.

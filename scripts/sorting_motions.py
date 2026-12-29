@@ -44,6 +44,13 @@ WRIST_POUR = [0.136703, 0.357541, 0.503061]
 WRIST = slice(5, 8)  # arm_5 to arm_7 in ARM_NAMES
 WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
 
+# Arm poses that lead around the counter, between arm home and the glass. A single
+# search from home took up to 46 s, because the way past the counter is narrow.
+UNFOLD_AT_COUNTER = [.792, .1087, .9391, .7743, .472, .4441, .3821, .6214]
+FOLD_AT_SINK = [GLASS_CARRY[:8],
+                [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
+                [0.454, 0.5, 0.121, 0.533, 0.739, 0.283, 0.835, 0.641]]
+
 # Measured on glass.stl and on the right basin of kitchen_simple.dae, in metres.
 RIM_HEIGHT, RIM_RADIUS = .2559, .048
 BASIN_X, BASIN_Y = (.20, .48), (1.07, 1.25)
@@ -92,6 +99,12 @@ class SortingObject:
     place_open: list      # finger state after release
     evidence: Path
     carried_to: tuple = None
+    # Empty-handed motions of an object with narrow surroundings: control files that keep
+    # the fingers open, and the poses to pass on the way.
+    approach_controls: str = None
+    approach_via: tuple = ()
+    clear_controls: str = None
+    clear_via: tuple = ()
 
 
 OBJECTS = {
@@ -119,7 +132,11 @@ OBJECTS = {
         grasp_attached=glass.GLASS_CLOSED,
         lift=glass.GLASS_LIFT, carry=GLASS_CARRY,
         place=glass.GLASS_PLACE, place_open=glass.GLASS_PLACE_OPEN,
-        evidence=glass.EVIDENCE),
+        evidence=glass.EVIDENCE,
+        approach_controls="controls/tiago_torso_arm_open_gripper_glass_pickup.cntr",
+        approach_via=(UNFOLD_AT_COUNTER,),
+        clear_controls="controls/tiago_torso_arm_open_gripper_glass_storage.cntr",
+        clear_via=tuple(FOLD_AT_SINK)),
 }
 
 
@@ -180,6 +197,25 @@ class SortingMotions:
             # A Kautham query can leave the robot at its last sampled state.
             self._restore(start, f"restore {label} start after planning")
 
+    def _plan_open_handed(self, start, goal, via, label, settings, controls, full_controls):
+        """Plan an empty-handed motion leg by leg, with the fingers kept open.
+
+        If the planner may also move the fingers, nearly every sample next to the glass
+        closes them onto it and is rejected.
+        """
+        poses = [start[:-1], *via, goal[:-1]]
+        path = []
+        self.c.switch(controls)
+        try:
+            for leg, (a, b) in enumerate(zip(poses, poses[1:]), 1):
+                states = self._plan_arm(list(a), list(b), f"{label} leg {leg}/{len(poses) - 1}",
+                                        settings, names=ARM_NAMES[:-1])
+                path += states[1:] if path else states
+        finally:
+            self.c.switch(full_controls)
+            self._restore(start, f"restore {label} start after planning")
+        return path
+
     def _restore(self, controls, label):
         state = self.c.move(controls, label, quiet=True)
         if self.c.attached:
@@ -188,6 +224,11 @@ class SortingMotions:
 
     def _plan_approach(self, o, settings):
         self.c.switch(o.pickup_controls)
+        if o.approach_controls:
+            self.c.collisionfree(o.finger_check, f"{o.name} approach finger closure")
+            return self._plan_open_handed(ARM_HOME, o.grasp_open, o.approach_via,
+                                          f"{o.name} approach", settings,
+                                          o.approach_controls, o.pickup_controls)
         return self._plan_arm(ARM_HOME, o.grasp_open, f"{o.name} approach", settings,
                               also_check=((o.finger_check, "finger closure"),))
 
@@ -238,6 +279,10 @@ class SortingMotions:
         return self._plan_arm(o.carry, o.place, f"{o.name} loaded placement", settings)
 
     def _plan_clear(self, o, settings):
+        if o.clear_controls:
+            return self._plan_open_handed(o.place_open, ARM_HOME, o.clear_via,
+                                          f"{o.name} postrelease retreat", settings,
+                                          o.clear_controls, o.place_controls)
         return self._plan_arm(o.place_open, ARM_HOME, f"{o.name} postrelease retreat", settings)
 
     def _plan_base(self, start, goal, start_station, goal_station, label, settings,
