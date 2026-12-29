@@ -15,7 +15,9 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
 - The course image runs RViz here with Xvfb and `LIBGL_ALWAYS_SOFTWARE=1`; `import` takes screenshots. The user tests on a Windows laptop with WSL and Docker Desktop: `docs/LOCAL_TESTING_WSL.md`. All tests there passed on 29 December, see the last entry of `docs/VALIDATION_LOG.md`.
 - Trap: Kautham seems to reseed its planners from the clock in whole seconds, so runs started together repeat each other. Stagger repeated trials.
 - Trap: every control file fixes the joints it does not control. Changing files can move the arm and a held object.
-- Next proposed step: benchmark the glass motions in the real scene (step 3 below). The new carry pose already made glass placement fast. Agree it with the user first.
+- **Step 3 (glass benchmark) is done on branch `glass-benchmark`**, which contains `empty-glass`. Results: `docs/BENCHMARK_RESULTS.md`. Next proposed step: apply its three consequences for the BT (smaller Ranges for place and clear, refuse paths that touch something, a pose in front of the glass). Agree it with the user first.
+- Trap: Kautham leaks memory, about 7 GB after 120 planning queries. Restart the server in long experiments.
+- Trap: Kautham checks paths only every 0.027 of a joint's range, so a "solved" path can touch something in between.
 - **Work only in `omidkouhifaeghdehkordi-tech/r3finalproject`. The user said it is crucial that none of their other repositories is changed**, including the original project repository. Do not attach, push to or edit any other one.
 - `main` starts with an unmodified import of the 19 December project. Make changes on a separate branch.
 - The repository was public on 28 December. The user was told that and chose to include this file.

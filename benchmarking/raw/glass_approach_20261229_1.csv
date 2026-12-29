@@ -1,0 +1,123 @@
+motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+approach,straight_line,,,,guided,0,checked,,,,,,,no,176,4,,,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,straight_line,,,,open_fingers,0,checked,,,,,,,no,138,108,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 27 (arm_5_link) and 0 (base)
+approach,straight_line,,,,all_joints,0,checked,,,,,,,no,138,108,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 27 (arm_5_link) and 0 (base)
+approach,rrt_r010,omplRRT,0.10,15,guided,1,unsolved,15.6313,2,,,,,,,,1798559023.107,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,3.1779,2,938,13.9036,rad,,yes,1050,0,1798559038.815,85e515c827,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,1.1219,2,454,4.8292,rad,,no,503,1,1798559045.666,289ecfb021,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,1,unsolved,15.6509,2,,,,,,,,1798559048.666,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,1,solved,0.0515,2,25,4.4900,rad,,no,192,4,1798559064.389,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,1,solved,9.9995,1,172,17.0708,rad,,no,815,1,1798559065.042,1a820b0fae,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,1,unsolved,15.1361,1,,,,,,,,1798559077.183,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,16.1156,2,,,,,,,,1798559092.379,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,2,unsolved,15.1385,2,,,,,,,,1798559108.570,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,2.8300,2,648,14.6867,rad,,no,965,1,1798559123.745,a7caef1abd,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,14.1765,2,1481,12.0121,rad,,no,1535,1,1798559129.161,1fac339c58,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,prm,omplPRM,,15,guided,2,solved,0.0572,2,25,4.4900,rad,,no,192,4,1798559149.101,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,2,solved,12.4267,1,196,19.4549,rad,,no,900,2,1798559150.036,cef646ca27,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,2,unsolved,15.1306,1,,,,,,,,1798559164.166,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,3,unsolved,15.2513,2,,,,,,,,1798559179.336,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,1.7075,2,783,11.9505,rad,,yes,883,0,1798559194.651,a9878183d3,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,1.2441,2,579,11.2064,rad,,no,806,1,1798559198.721,d85d6db5d4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,3,unsolved,15.6578,2,,,,,,,,1798559202.360,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,3,solved,0.0646,2,25,4.4900,rad,,no,192,4,1798559218.118,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,3,solved,5.0424,1,103,10.1162,rad,,no,469,8,1798559219.032,15fa1c7264,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 31 (gripper_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,3,unsolved,15.0600,1,,,,,,,,1798559225.146,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,4,unsolved,15.2557,2,,,,,,,,1798559240.255,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,4,unsolved,15.1159,2,,,,,,,,1798559255.573,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,1.6264,2,606,12.5827,rad,,no,883,2,1798559270.720,86e926387e,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,4,unsolved,15.6485,2,,,,,,,,1798559274.797,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,4,solved,0.0247,2,25,4.4900,rad,,no,192,4,1798559290.533,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,4,solved,5.1741,1,122,12.0236,rad,,no,574,2,1798559291.029,d4d9d4642c,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,4,unsolved,15.0488,1,,,,,,,,1798559297.302,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,5,unsolved,15.2454,2,,,,,,,,1798559312.396,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,5,unsolved,15.1444,2,,,,,,,,1798559327.693,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,2.3114,2,638,14.1402,rad,,no,971,1,1798559342.874,a1b905a932,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,5,unsolved,15.6996,2,,,,,,,,1798559347.980,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,5,solved,0.0453,2,25,4.4900,rad,,no,192,4,1798559363.766,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,5,unsolved,15.0367,1,,,,,,,,1798559364.279,,glass_1 approach leg 1/1 planner failed
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,5,unsolved,15.1080,1,,,,,,,,1798559379.337,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,6,unsolved,15.2071,2,,,,,,,,1798559394.505,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,6,unsolved,15.0787,2,,,,,,,,1798559409.771,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,1.4540,2,577,11.1373,rad,,no,802,1,1798559424.892,6392171971,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,6,unsolved,15.6526,2,,,,,,,,1798559428.730,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,6,solved,0.0503,2,25,4.4900,rad,,no,192,4,1798559444.476,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,6,unsolved,15.0842,1,,,,,,,,1798559445.034,,glass_1 approach leg 1/1 planner failed
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,6,unsolved,15.0997,1,,,,,,,,1798559460.143,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,7,unsolved,15.3104,2,,,,,,,,1798559475.290,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,2.0939,2,852,12.8148,rad,,yes,951,0,1798559490.667,579d64bad9,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,7,solved,2.3782,2,647,14.4401,rad,,no,977,1,1798559495.500,94e5577066,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,7,unsolved,15.6454,2,,,,,,,,1798559500.405,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,7,solved,0.0284,2,25,4.4900,rad,,no,192,4,1798559516.148,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,7,unsolved,15.0612,1,,,,,,,,1798559517.036,,glass_1 approach leg 1/1 planner failed
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,7,unsolved,15.0641,1,,,,,,,,1798559532.130,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,8,unsolved,15.3125,2,,,,,,,,1798559547.241,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,8,unsolved,15.0788,2,,,,,,,,1798559562.616,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,2.1728,2,650,14.7606,rad,,no,988,2,1798559577.734,1494b08883,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,8,unsolved,15.5848,2,,,,,,,,1798559582.553,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,8,solved,0.0338,2,25,4.4900,rad,,no,192,4,1798559598.227,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,8,solved,8.1129,1,146,14.4354,rad,,no,689,1,1798559599.034,6fc0882755,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,8,unsolved,15.0542,1,,,,,,,,1798559608.656,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,9,unsolved,15.1945,2,,,,,,,,1798559623.771,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,3.7060,2,752,11.5501,rad,,yes,860,0,1798559639.034,38a47d4841,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,1.9563,2,602,12.2802,rad,,no,873,2,1798559645.466,68c6f63a0b,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,5.0344,2,1528,13.0713,rad,,yes,1576,0,1798559649.479,538e7dc93e,
+approach,prm,omplPRM,,15,guided,9,solved,0.0233,2,25,4.4900,rad,,no,192,4,1798559658.824,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,9,solved,5.7907,1,118,11.6392,rad,,no,533,2,1798559659.294,e3aa4d94b7,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,9,unsolved,15.1055,1,,,,,,,,1798559666.092,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,10,unsolved,15.2707,2,,,,,,,,1798559681.230,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,10,unsolved,15.1376,2,,,,,,,,1798559696.557,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,10,solved,3.2453,2,688,16.6687,rad,,no,1080,4,1798559711.723,a68ff0dc1a,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,10,unsolved,15.6435,2,,,,,,,,1798559717.409,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,10,solved,0.0312,2,25,4.4900,rad,,no,192,4,1798559733.143,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,10,solved,2.0407,1,105,10.3639,rad,,no,501,4,1798559734.021,ad21954368,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,10,unsolved,15.1040,1,,,,,,,,1798559737.207,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,11,unsolved,15.3695,2,,,,,,,,1798559752.352,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,11,solved,5.0086,2,880,13.2200,rad,,yes,992,0,1798559767.779,800a695841,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,11,solved,0.6685,2,451,4.8421,rad,,no,503,1,1798559775.857,bbd6b4bb66,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,11,unsolved,15.6382,2,,,,,,,,1798559778.006,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,11,solved,0.0232,2,25,4.4900,rad,,no,192,4,1798559793.735,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,11,solved,7.1642,1,139,13.7780,rad,,no,663,7,1798559794.256,0db608587f,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,11,unsolved,15.0680,1,,,,,,,,1798559802.904,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,12,unsolved,15.1848,2,,,,,,,,1798559818.018,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,12,solved,5.8530,2,797,12.1319,rad,,yes,897,0,1798559833.259,5bc359a472,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,12,solved,1.7310,2,610,12.7905,rad,,no,895,1,1798559842.255,2a27abd6a5,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,12,unsolved,15.6556,2,,,,,,,,1798559846.997,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,12,solved,0.0261,2,25,4.4900,rad,,no,192,4,1798559862.742,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,12,solved,10.0627,1,145,14.3244,rad,,no,688,3,1798559863.233,1ffb1e389d,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,12,unsolved,15.0411,1,,,,,,,,1798559874.857,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,13,unsolved,15.3596,2,,,,,,,,1798559889.954,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,13,solved,6.0994,2,772,11.8204,rad,,yes,882,0,1798559905.369,e8b7ae223c,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,13,solved,2.9659,2,631,13.7227,rad,,no,952,1,1798559914.504,2a2dddbcef,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,13,unsolved,15.6839,2,,,,,,,,1798559919.701,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,13,solved,0.0273,2,25,4.4900,rad,,no,192,4,1798559935.492,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,13,solved,14.4815,1,153,15.1772,rad,,no,693,2,1798559936.038,512c060d54,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,13,unsolved,15.1001,1,,,,,,,,1798559951.998,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,14,unsolved,15.4704,2,,,,,,,,1798559967.150,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,14,unsolved,15.0700,2,,,,,,,,1798559982.675,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,14,solved,1.3524,2,621,13.2848,rad,,no,913,2,1798559997.778,2d4663e544,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,14,unsolved,15.5917,2,,,,,,,,1798560001.368,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,14,solved,0.0235,2,25,4.4900,rad,,no,192,4,1798560017.054,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,14,solved,8.5716,1,133,13.1324,rad,,no,607,5,1798560018.037,439b1ebc5e,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,14,solved,15.0172,1,1511,18.8460,rad,,yes,1535,0,1798560027.946,908091f3c1,
+approach,rrt_r010,omplRRT,0.10,15,guided,15,unsolved,15.2044,2,,,,,,,,1798560047.189,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,15,unsolved,15.1432,2,,,,,,,,1798560062.444,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,15,solved,2.3800,2,686,16.3361,rad,,no,1056,2,1798560077.630,6ae235e6d6,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,15,unsolved,15.6081,2,,,,,,,,1798560082.872,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,15,solved,0.0220,2,25,4.4900,rad,,no,192,4,1798560098.560,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,15,solved,4.3515,1,121,11.9477,rad,,no,567,8,1798560099.038,c3fd42aabd,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 31 (gripper_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,15,unsolved,15.0877,1,,,,,,,,1798560104.511,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,16,unsolved,15.2028,2,,,,,,,,1798560119.644,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,16,unsolved,15.0889,2,,,,,,,,1798560134.905,,glass_1 approach leg 2/2 planner failed
+approach,connect_r005,omplRRTConnect,0.05,15,guided,16,solved,0.3538,2,450,4.7333,rad,,no,499,1,1798560150.025,f9efce3118,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,16,unsolved,15.6225,2,,,,,,,,1798560151.589,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,16,solved,0.0350,2,25,4.4900,rad,,no,192,4,1798560167.294,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,16,solved,6.5702,1,105,10.3297,rad,,no,479,5,1798560168.027,197f749585,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,16,unsolved,15.0819,1,,,,,,,,1798560175.513,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,17,unsolved,15.3902,2,,,,,,,,1798560190.633,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,17,solved,2.4962,2,965,14.2027,rad,,yes,1066,0,1798560206.085,4602acc306,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,17,solved,0.4742,2,451,4.7635,rad,,no,503,3,1798560211.693,05762d7ed3,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 31 (gripper_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,17,unsolved,15.6660,2,,,,,,,,1798560213.397,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,17,solved,0.0255,2,25,4.4900,rad,,no,192,4,1798560229.153,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,17,solved,3.8290,1,126,12.4079,rad,,no,592,7,1798560230.039,19f711617a,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,17,unsolved,15.0377,1,,,,,,,,1798560235.022,,glass_1 approach planner failed

@@ -1,0 +1,18 @@
+motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+clear,straight_line,,,,guided,0,checked,,,,,,,no,385,22,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 26 (arm_4_link) and 0 (base)
+clear,straight_line,,,,open_fingers,0,checked,,,,,,,no,172,128,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 26 (arm_4_link) and 0 (base)
+clear,straight_line,,,,all_joints,0,checked,,,,,,,no,172,128,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 26 (arm_4_link) and 0 (base)
+clear,rrt_r010,omplRRT,0.10,15,guided,1,solved,9.8228,4,1025,20.6087,rad,,yes,1318,0,1798561721.024,bde14fca19,
+clear,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,1.3015,4,636,11.7407,rad,,yes,770,0,1798561734.331,b228800b28,
+clear,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,1.0669,4,851,12.6869,rad,,yes,1152,0,1798561737.675,d82fbe63c5,
+clear,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,2.5460,4,2075,12.0578,rad,,yes,2179,0,1798561741.325,a34b644a84,
+clear,prm,omplPRM,,15,guided,1,solved,0.1408,4,78,14.6808,rad,,yes,524,0,1798561749.714,31e40742b6,
+clear,connect_r010,omplRRTConnect,0.10,15,open_fingers,1,solved,12.8048,1,276,27.4378,rad,,no,1275,16,1798561750.887,526cd2347d,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+clear,connect_r010,omplRRTConnect,0.10,15,all_joints,1,unsolved,15.1155,1,,,,,,,,1798561766.278,,glass_1 postrelease retreat planner failed
+clear,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,15.2363,2,,,,,,,,1798561781.442,,approximate solution only
+clear,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,3.6537,4,984,16.0095,rad,,no,1110,5,1798561796.719,17136a8985,Robot 0 (tiago) is in collision with obstacle 2 (glass_storage_tray) Collision between links 33 (gripper_left_finger_link) and 4 (rim_west)
+clear,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,0.6608,4,838,10.7567,rad,,yes,1077,0,1798561803.387,58f441796e,
+clear,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,1.6750,4,2040,11.4630,rad,,yes,2047,0,1798561806.708,23e79318ca,
+clear,prm,omplPRM,,15,guided,2,solved,0.1064,4,82,15.4926,rad,,yes,621,0,1798561814.340,d4cefb0037,
+clear,connect_r010,omplRRTConnect,0.10,15,open_fingers,2,solved,13.2769,1,259,25.7109,rad,,no,1195,6,1798561815.633,1605fcaa58,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+clear,connect_r010,omplRRTConnect,0.10,15,all_joints,2,unsolved,15.0594,1,,,,,,,,1798561831.566,,glass_1 postrelease retreat planner failed

@@ -41,7 +41,7 @@ The archived benchmark contains **60 trials**, ten per planner setting on each o
 | RRTConnect, 0.10 | 10/10 / 4.99 s | 10/10 / 0.93 s |
 | RRTConnect, 0.05 | 10/10 / 7.44 s | 10/10 / 1.25 s |
 
-Range 0.10 is the starting setting used in the runtime. Loaded routes and glass placement were validated by executions outside this benchmark. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
+Range 0.10 is the starting setting used in the runtime. A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached. It also checks every path independently, and shows that a smaller Range gives cleaner paths for placing and leaving the glass. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
 
 ## Install and build
 

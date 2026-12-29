@@ -3,6 +3,10 @@
 Milestone 5B contains two completed real Kautham experiments: ten runs each for three planner configurations on the can-1 west arm approach and the task-aligned **empty-hand** base route. `raw/` preserves uniquely named OMPL and console logs; the two `.db` files are produced by the official OMPL converter, while `benchmark_trials.csv`, `benchmark_summary.csv`, and eight PNG figures are recreated by `scripts/analyze_benchmarks.py`. See `../docs/BENCHMARK_RESULTS.md` for full results and exact commands. The upstream `Tiago_BT/benchmarking.xml` refers to a missing `tiago_kitchen_scenario_rrt_connect.xml`, so it was not used unchanged.
 
 
+## Glass motions in the task scene
+
+`glass_motions_summary.csv`, `glass_motions_outcomes.png` and `glass_motions_times.png` summarize 700 trials with the glass, measured through the ROS services. The trials are `raw/glass_*_20261229_?.csv`; the `.log` files of the same name hold the console output. `scripts/run_glass_benchmark.sh` repeats the experiment and writes new files to `raw/`.
+
 ## Milestone 5A raw experiments
 
 `raw/` also retains the earlier one-run reference-arm smoke test. That older query is distinct from the Milestone 5B can-1 arm query and is excluded from its statistics. `./scripts/run_problem1_geometry_checks.sh` wrote those earlier logs with unique names; `./scripts/run_all_benchmarks.sh` writes the Milestone 5B logs without replacing them.

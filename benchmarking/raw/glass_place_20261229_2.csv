@@ -1,0 +1,62 @@
+motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+place,straight_line,,,,,0,checked,,,,,,,no,53,39,,,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,1,unsolved,15.1224,1,,,,,,,,1798561723.975,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,1,solved,0.0501,1,23,2.1264,rad,,no,82,1,1798561739.170,043724b2d8,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r005,omplRRTConnect,0.05,15,,1,solved,1.3159,1,455,2.8325,rad,,yes,455,0,1798561740.024,c46c8e4dfb,
+place,connect_r002,omplRRTConnect,0.02,15,,1,solved,11.4689,1,1794,4.4773,rad,,yes,1794,0,1798561742.685,44a344f53e,
+place,prm,omplPRM,,15,,1,solved,0.0814,1,51,9.9893,rad,,yes,345,0,1798561759.723,481c808416,
+place,rrt_r010,omplRRT,0.10,15,,2,unsolved,15.0436,1,,,,,,,,1798561760.514,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,2,solved,0.3646,1,33,3.1203,rad,,yes,134,0,1798561775.611,fb7a2561bc,
+place,connect_r005,omplRRTConnect,0.05,15,,2,solved,2.7818,1,813,5.0719,rad,,yes,813,0,1798561776.350,025909f641,
+place,connect_r002,omplRRTConnect,0.02,15,,2,solved,2.9305,1,1410,3.5167,rad,,yes,1410,0,1798561781.784,8da7079612,
+place,prm,omplPRM,,15,,2,solved,0.1761,1,23,4.4120,rad,,no,241,2,1798561789.178,6ead6657ea,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,3,unsolved,15.1166,1,,,,,,,,1798561790.032,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,3,solved,0.4690,1,59,5.7412,rad,,yes,230,0,1798561805.213,6acf1b0f9c,
+place,connect_r005,omplRRTConnect,0.05,15,,3,solved,0.9425,1,470,2.9263,rad,,yes,470,0,1798561806.227,b3b9e5ab62,
+place,connect_r002,omplRRTConnect,0.02,15,,3,solved,2.8367,1,1272,3.1738,rad,,yes,1272,0,1798561808.744,a1bc996388,
+place,prm,omplPRM,,15,,3,solved,0.1175,1,68,13.4173,rad,,no,470,5,1798561815.539,92bafc81e2,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,4,solved,4.9487,1,30,2.8054,rad,,yes,167,0,1798561816.587,70ac98f88e,
+place,connect_r010,omplRRTConnect,0.10,15,,4,solved,0.1864,1,33,3.1022,rad,,no,135,1,1798561821.986,b96d1edb28,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,connect_r005,omplRRTConnect,0.05,15,,4,solved,0.5431,1,421,2.6195,rad,,yes,421,0,1798561822.527,ec823c0605,
+place,connect_r002,omplRRTConnect,0.02,15,,4,solved,3.1175,1,1230,3.0709,rad,,yes,1230,0,1798561824.460,330042e8a9,
+place,prm,omplPRM,,15,,4,solved,0.1504,1,35,6.6235,rad,,no,289,3,1798561831.750,9c0c9d9ed4,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,5,unsolved,15.1350,1,,,,,,,,1798561832.501,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,5,solved,0.9939,1,100,9.8273,rad,,no,442,5,1798561847.683,fb7f25b5d9,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,connect_r005,omplRRTConnect,0.05,15,,5,solved,1.4864,1,541,3.3714,rad,,yes,541,0,1798561849.440,c3238d27b7,
+place,connect_r002,omplRRTConnect,0.02,15,,5,solved,3.5596,1,1435,3.5817,rad,,yes,1435,0,1798561852.255,2ff90da90f,
+place,prm,omplPRM,,15,,5,solved,0.0473,1,29,5.4704,rad,,yes,205,0,1798561858.996,4baf04ddfd,
+place,rrt_r010,omplRRT,0.10,15,,6,unsolved,15.1205,1,,,,,,,,1798561859.367,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,6,solved,0.0720,1,26,2.4308,rad,,no,102,3,1798561874.536,52161d0fe3,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+place,connect_r005,omplRRTConnect,0.05,15,,6,solved,0.5399,1,378,2.3513,rad,,yes,378,0,1798561875.012,ebc7c9fc49,
+place,connect_r002,omplRRTConnect,0.02,15,,6,solved,2.1571,1,1115,2.7817,rad,,yes,1115,0,1798561876.382,bf87385c81,
+place,prm,omplPRM,,15,,6,solved,0.0504,1,59,11.5394,rad,,no,491,4,1798561881.055,a29e50f008,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,7,solved,3.4849,1,37,3.5862,rad,,no,177,3,1798561882.017,acfc46a92e,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r010,omplRRTConnect,0.10,15,,7,solved,0.3395,1,29,2.7369,rad,,no,114,2,1798561885.818,621477bc94,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r005,omplRRTConnect,0.05,15,,7,solved,3.4200,1,663,4.1326,rad,,yes,663,0,1798561886.374,bd54ecff7d,
+place,connect_r002,omplRRTConnect,0.02,15,,7,solved,6.7105,1,1546,3.8581,rad,,yes,1546,0,1798561891.414,64746eba65,
+place,prm,omplPRM,,15,,7,solved,0.0547,1,34,6.6036,rad,,yes,249,0,1798561901.930,0c3d51f4a6,
+place,rrt_r010,omplRRT,0.10,15,,8,unsolved,15.1466,1,,,,,,,,1798561902.473,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,8,solved,0.0609,1,23,2.1065,rad,,no,80,2,1798561917.673,3a8824e0aa,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r005,omplRRTConnect,0.05,15,,8,solved,9.3650,1,1939,12.0998,rad,,yes,1939,0,1798561918.021,c2d70030d3,
+place,connect_r002,omplRRTConnect,0.02,15,,8,solved,2.1111,1,1117,2.7875,rad,,yes,1117,0,1798561931.622,146fe0611d,
+place,prm,omplPRM,,15,,8,solved,0.1952,1,40,7.6357,rad,,yes,363,0,1798561936.480,41390ec89e,
+place,rrt_r010,omplRRT,0.10,15,,9,unsolved,15.0886,1,,,,,,,,1798561937.315,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,9,solved,0.1109,1,27,2.5108,rad,,no,103,2,1798561952.452,d80e4395c3,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r005,omplRRTConnect,0.05,15,,9,solved,0.5159,1,403,2.5074,rad,,yes,403,0,1798561953.026,80b3e6fe6c,
+place,connect_r002,omplRRTConnect,0.02,15,,9,solved,4.8788,1,1201,2.9977,rad,,yes,1201,0,1798561954.549,e95e73dbb5,
+place,prm,omplPRM,,15,,9,solved,0.0357,1,40,7.6633,rad,,no,254,1,1798561962.312,042533cabe,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,rrt_r010,omplRRT,0.10,15,,10,unsolved,15.1251,1,,,,,,,,1798561963.018,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,10,solved,0.2463,1,28,2.6629,rad,,yes,118,0,1798561978.189,446c3c8f9e,
+place,connect_r005,omplRRTConnect,0.05,15,,10,solved,0.7036,1,341,2.1215,rad,,yes,341,0,1798561979.019,cafc1c99f3,
+place,connect_r002,omplRRTConnect,0.02,15,,10,solved,3.4133,1,1526,3.8090,rad,,yes,1526,0,1798561980.511,32de5d07f5,
+place,prm,omplPRM,,15,,10,solved,0.0475,1,50,9.7091,rad,,no,407,1,1798561987.246,3984e9d4ff,Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+place,rrt_r010,omplRRT,0.10,15,,11,unsolved,15.0845,1,,,,,,,,1798561988.033,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,11,solved,0.1105,1,28,2.6635,rad,,yes,120,0,1798562003.164,7b095682e6,
+place,connect_r005,omplRRTConnect,0.05,15,,11,solved,1.0343,1,550,3.4233,rad,,yes,550,0,1798562004.021,b89b41a80e,
+place,connect_r002,omplRRTConnect,0.02,15,,11,solved,10.5578,1,2156,5.3818,rad,,yes,2156,0,1798562006.141,857fe60761,
+place,prm,omplPRM,,15,,11,solved,0.1407,1,63,12.1821,rad,,yes,553,0,1798562021.460,02206ca1f5,
+place,rrt_r010,omplRRT,0.10,15,,12,unsolved,15.0511,1,,,,,,,,1798562022.431,,approximate solution only
+place,connect_r010,omplRRTConnect,0.10,15,,12,solved,0.9424,1,82,8.0501,rad,,no,358,4,1798562037.526,392e425373,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+place,connect_r005,omplRRTConnect,0.05,15,,12,solved,0.8226,1,440,2.7383,rad,,yes,440,0,1798562039.077,335bd5d3a0,
+place,connect_r002,omplRRTConnect,0.02,15,,12,solved,3.1046,1,1230,3.0694,rad,,yes,1230,0,1798562040.907,f44b273e86,
+place,prm,omplPRM,,15,,12,solved,0.1012,1,29,5.6675,rad,,yes,265,0,1798562046.862,8a933c999b,

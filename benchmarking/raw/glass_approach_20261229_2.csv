@@ -1,0 +1,25 @@
+motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+approach,straight_line,,,,guided,0,checked,,,,,,,no,176,4,,,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,straight_line,,,,open_fingers,0,checked,,,,,,,no,138,108,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 27 (arm_5_link) and 0 (base)
+approach,straight_line,,,,all_joints,0,checked,,,,,,,no,138,108,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 27 (arm_5_link) and 0 (base)
+approach,rrt_r010,omplRRT,0.10,15,guided,1,unsolved,15.1959,2,,,,,,,,1798561698.859,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,4.6657,2,676,10.6096,rad,,yes,776,0,1798561714.114,261718de41,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.2938,2,449,4.6468,rad,,no,492,1,1798561721.082,7d66ccc5ae,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,1,unsolved,15.5962,2,,,,,,,,1798561722.826,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,1,solved,0.0338,2,25,4.4900,rad,,no,192,4,1798561738.514,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,1,solved,11.4693,1,186,18.4301,rad,,yes,869,0,1798561739.040,2379a4b5a7,
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,1,solved,14.5003,1,1437,17.9326,rad,,yes,1477,0,1798561752.148,86f88d48ba,
+approach,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,15.1729,2,,,,,,,,1798561770.578,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,8.9731,2,793,12.0991,rad,,yes,901,0,1798561785.798,a081c760fd,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,2.5837,2,587,11.5229,rad,,no,845,1,1798561797.089,3252f2855f,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,2,unsolved,15.6391,2,,,,,,,,1798561801.927,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,2,solved,0.0306,2,25,4.4900,rad,,no,192,4,1798561817.650,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,2,solved,7.8098,1,105,10.3224,rad,,no,499,4,1798561818.115,2592c8d26d,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,2,unsolved,15.0262,1,,,,,,,,1798561826.886,,glass_1 approach planner failed
+approach,rrt_r010,omplRRT,0.10,15,guided,3,unsolved,15.3322,2,,,,,,,,1798561841.961,,approximate solution only
+approach,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,2.9951,2,918,13.6228,rad,,yes,1019,0,1798561857.347,dec0a0781a,
+approach,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,2.8851,2,604,12.2259,rad,,no,875,1,1798561862.384,2e2beeeea4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+approach,connect_r002,omplRRTConnect,0.02,15,guided,3,unsolved,15.6559,2,,,,,,,,1798561866.797,,glass_1 approach leg 2/2 planner failed
+approach,prm,omplPRM,,15,guided,3,solved,0.0351,2,25,4.4900,rad,,no,192,4,1798561882.521,c1d09491b4,Robot 0 (tiago) is in collision with obstacle 1 (glass_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+approach,connect_r010,omplRRTConnect,0.10,15,open_fingers,3,unsolved,15.1151,1,,,,,,,,1798561883.020,,glass_1 approach leg 1/1 planner failed
+approach,connect_r010,omplRRTConnect,0.10,15,all_joints,3,unsolved,15.0581,1,,,,,,,,1798561898.160,,glass_1 approach planner failed

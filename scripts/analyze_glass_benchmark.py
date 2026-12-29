@@ -44,14 +44,25 @@ def wilson(successes, total, z=1.96):
 
 
 def read(files):
-    groups, straight = {}, []
+    groups, straight = {}, {}
     for file in files:
+        rounds = {}
         with file.open(newline="") as handle:
             for row in csv.DictReader(handle):
                 if row["config"] == "straight_line":
-                    straight.append(row)
+                    straight[row["motion"], row["control_mode"]] = row["collision_free"]
                 else:
-                    groups.setdefault((row["motion"], row["config"], row["control_mode"]), []).append(row)
+                    rounds.setdefault(row["motion"], {}).setdefault(row["run"], []).append(row)
+        # An interrupted benchmark ends within a round. Counting that round would give
+        # some settings more runs than others.
+        for motion, runs in rounds.items():
+            full = max(map(len, runs.values()))
+            for run, rows in runs.items():
+                if len(rows) < full:
+                    print(f"{file.name}: incomplete round {run} of {motion} not counted ({len(rows)}/{full})")
+                    continue
+                for row in rows:
+                    groups.setdefault((motion, row["config"], row["control_mode"]), []).append(row)
     order = list(MOTIONS)
     return dict(sorted(groups.items(), key=lambda item: order.index(item[0][0]))), straight
 
@@ -175,8 +186,8 @@ def main():
     folder, name = args.folder or args.trials[0].parent, args.name or args.trials[0].stem
     groups, straight = read(args.trials)
     summarize(groups, folder / f"{name}_summary.csv")
-    for row in straight:
-        print(f"straight line {row['motion']} {row['control_mode']}: collision free {row['collision_free']}")
+    for (motion, mode), free in straight.items():
+        print(f"straight line {motion} {mode}: collision free {free}")
     figures(groups, folder, name)
     print(f"Table and figures: {folder / name}_summary.csv, _outcomes.png, _times.png")
 

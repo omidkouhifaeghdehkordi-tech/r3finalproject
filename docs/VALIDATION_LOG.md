@@ -440,3 +440,23 @@ The missing service on the first start came from ROS discovery: services become 
 | `TestInvalidAssignment` | Not run | Expected BT FAILURE before pickup |
 
 Unit tests 18/18, static validator 0 issues.
+
+## Benchmark of the glass motions — 2026-12-29
+
+Method, results and limits: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md). Raw trials: `benchmarking/raw/glass_*_20261229_?.csv`, with logs of the same name.
+
+| Test, in the course environment | Result |
+| --- | --- |
+| 35 settings of six glass motions, 20 runs each | 700 complete trials. The first pass stopped early because Kautham used up the memory; 2 incomplete rounds dropped, 17 rounds measured again with new servers |
+| Measured time against Kautham's own, 60 queries | 0.002 to 0.042 s longer, median 0.007 s |
+| `run_glass_benchmark.sh --quick` as a normal user | Completed in 134 s with other processes running |
+| `run_glass_benchmark.sh --runs 11 transport` as a normal user | Completed with two servers one after the other, 10 and 1 runs |
+| Problem 2, fast, after the planner fix below | BT SUCCESS |
+| Problem 2, fast, with PRM as first planner for the base in a test copy | BT SUCCESS |
+| Unit tests and static validator | 18/18 passed, 0 issues |
+
+**Kautham crashed when the planner changed right after a new control file was loaded.** The BT uses only RRTConnect, so this never happened in a task, but another planner in the XML would have stopped it. `configure_planner` now sets the new query first.
+
+**Correction:** "Faster planning next to the glass" reports 0.2 to 2.8 s for the glass approach, from six runs. In 20 runs with a 15 s limit the same setting took up to 9.0 s and found no path in 9 of them. The BT then continues with its other settings.
+
+Not tested: the benchmark on the Windows laptop.

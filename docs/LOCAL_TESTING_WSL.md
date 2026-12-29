@@ -111,6 +111,30 @@ The **x** buttons on the bold rows delete facts. If Protégé asks to save, choo
 
 The pictures from the laptop are in [`evidence/ontology/`](evidence/ontology/).
 
+## 7. Benchmark of the glass motions
+
+One command in either terminal. It starts its own Kautham server in a separate ROS domain, so a server in the other terminal does not matter:
+
+```bash
+./scripts/run_glass_benchmark.sh --quick
+```
+
+It sorts the can first, then plans three glass motions with six, four and six settings, two runs each. No window opens. The end should read `Table and figures: ...`, and every line above it that starts with `retreat`, `transport` or `tip` should show mostly `usable`. The numbers differ from run to run.
+
+To see the two pictures, open the folder in the Windows Explorer. Do this in an Ubuntu window **outside** the container:
+
+```bash
+cd ~/r3finalproject/benchmarking/raw && explorer.exe .
+```
+
+The full benchmark is optional. Ten runs of every motion should take roughly 40 minutes, and longer on a slower computer. A single motion is faster:
+
+```bash
+./scripts/run_glass_benchmark.sh --runs 10 place
+```
+
+The results used in the report are in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md).
+
 ## If something fails
 
 | Problem | Try |
