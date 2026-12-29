@@ -492,4 +492,35 @@ Branch `glass-benchmark`, run by hand. Results are from the two figures and the 
 
 **What did not work at first.** Refusing touching paths without new poses for the can made Problem 2 slow, 131 s in one run, because the can approach needed 22 s of planning with the second setting. The first version of the finer check also reported contacts of the driving base that do not exist, because it turned the long way round at yaw 0. Both are fixed. Kautham returns paths with many more states at a small Range, 623 instead of about 120 for the can approach, which first made the visible motion slower. Playback now skips nearly identical states.
 
+### On the target laptop, with this change
+
+Branch `touch-free-paths`, run by hand on 2026-12-29: Problem 2 in RViz gave BT SUCCESS, one run, and the movement looked right. The quick benchmark was also started; its result was not recorded. Smooth playback and an injected planning failure were not tested there.
+
+## One scene, settings per problem — 2026-12-29
+
+Branch `base-cleanup`. No motion, PDDL, ontology or tree changed. What changed:
+
+- Both trees open the main scene `kitchen_sorting_kautham_problem.xml`. Before, they opened `problem_01_can1_west_gripper_partial_close.xml`, which has the same robot limits, obstacles and planner and differs only in its control file and query. The trees set both themselves.
+- `scenarios/kitchen_sorting/config/` holds a settings file for Problem 1 and Problem 2: domain, problem, plan and tree. `scripts/tamp_config.py` reads it for the start script and the stage server.
+- `kitchen_sorting_benchmarking.xml` is now the reported can approach benchmark. The first benchmark, on an arm query of the course example, is kept as `kitchen_sorting_reference_arm_benchmarking.xml`.
+- Outdated texts are corrected, and early notes are marked as records.
+
+Tests in the course environment:
+
+| Test | Result |
+| --- | --- |
+| Scene opened by the trees | The Kautham server log names `kitchen_sorting_kautham_problem.xml` for both problems |
+| Problem 1, fast and smooth | BT SUCCESS, one run each |
+| Problem 2, headless, fast and smooth | BT SUCCESS, one run each |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, one run. The can ends in the orange tray and the glass in the blue one |
+| Problem 2 as a normal user, with `run_kautham_ros_server.sh` | BT SUCCESS, one run |
+| Problem 2 with `--inject-place-plan-failure-once` | BT SUCCESS after the second planner setting |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| `--problem 3`, and an unknown tree for Problem 2 | Refused before anything starts, with the available names |
+| Main scene in `kautham-console` | Its own arm query is solved |
+| `kitchen_sorting_benchmarking.xml` in `kautham-console` | Completed, 30 plans in 738 s, with other tests running at the same time for part of it. RRT 0.10 solved 0 of 10, RRTConnect 0.10 solved 10 of 10 (median 4.64 s) and RRTConnect 0.05 solved 10 of 10 (median 6.29 s). Same order as in November. Raw log: `benchmarking/raw/kitchen_sorting_benchmarking_20261229.log` |
+| `run_problem1_geometry_checks.sh --smoke`, `run_all_benchmarks.sh --smoke arm` | Completed with the renamed files |
+| `check_sorting_containers.py`, static validator, ontology checks, two plan replays | Passed |
+| Unit tests | 20/20 passed, two of them new for the settings files |
+
 Not tested: this change on the Windows laptop.
