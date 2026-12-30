@@ -1,0 +1,602 @@
+Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39; 4 logical CPUs; Namespace(object='glass_1', motions=['tip'], configs=None, runs=5, limit=15.0, output=PosixPath('/work/out/full/glass_first_glass_tip_20261230_2.csv'))
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+start at pickup_area: collisionfree=True; Collision free
+start at pickup_area: endpoint set
+BT stage InitializeScenario: PASS; action=0/11; phase=ready
+control mode: controls/tiago_only_mobile.cntr
+empty drive from pickup_area to glass_pickup_area start: collisionfree=True; Collision free
+empty drive from pickup_area to glass_pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from pickup_area to glass_pickup_area: solved
+empty drive from pickup_area to glass_pickup_area: 12 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from pickup_area to glass_pickup_area: touches nothing in 77 states
+PLAN PASS return: 12 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=0/11; phase=ready
+PASS EMPTY RETURN: 12 states
+BT stage ReturnEmpty: PASS; action=1/11; phase=ready
+SORT ASSIGNED: glass_1 -> glass_storage (glass_storage_candidate)
+BT stage ClassifyForSorting: PASS; action=2/11; phase=ready
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+glass_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+glass_1 approach leg 1/3 start: collisionfree=True; Collision free
+glass_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 1/3: solved; 404 actual path states
+glass_1 approach leg 1/3: touches nothing in 404 states
+glass_1 approach leg 2/3 start: collisionfree=True; Collision free
+glass_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 2/3: solved; 51 actual path states
+glass_1 approach leg 2/3: touches nothing in 100 states
+glass_1 approach leg 3/3 start: collisionfree=True; Collision free
+glass_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 3/3: solved; 157 actual path states
+glass_1 approach leg 3/3: touches nothing in 157 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+PLAN PASS approach: 610 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=2/11; phase=ready
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+MOTION PLANNER glass_1 approach: 610 arm states; normalized joint step median=0.001505 max=0.007834 sum=1.139413
+MOTION REPLAY glass_1 approach: 118 states; normalized joint step median=0.010536 max=0.011726 sum=1.113049
+glass_1 approach: replay 1/118; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 101/118; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 118/118; local error 0.000000 m / 0.000000 rad
+PASS glass_1 approach: 118 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap1/docs/evidence/kautham/milestone8b/glass_1_approach_20261230T014036Z_20674.csv
+MOTION TIMING glass_1 approach: elapsed=0.495s move interval median=0.0033s max=0.0174s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial finger closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 lift: solved; 18 actual path states
+glass_1 stays upright: largest tilt in lift plan 0.2 deg
+MOTION PLANNER glass_1 lift: 18 arm states; normalized joint step median=0.001661 max=0.001719 sum=0.016738
+MOTION REPLAY glass_1 lift: 18 states; normalized joint step median=0.001661 max=0.001719 sum=0.016738
+glass_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+glass_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS glass_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap1/docs/evidence/kautham/milestone8b/glass_1_lift_20261230T014037Z_20674.csv
+MOTION TIMING glass_1 lift: elapsed=0.069s move interval median=0.0033s max=0.0064s
+after lift: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+PASS GRASP glass_1
+BT stage GraspObject: PASS; action=2/11; phase=grasped
+glass_1 loaded retreat start: collisionfree=True; Collision free
+glass_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 loaded retreat: solved; 29 actual path states
+glass_1 loaded retreat: touches nothing in 55 states
+glass_1 stays upright: largest tilt in loaded retreat plan 0.3 deg
+PLAN PASS retreat: 29 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion retreat: PASS; action=2/11; phase=grasped
+before loaded retreat: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+MOTION PLANNER glass_1 loaded retreat: 29 arm states; normalized joint step median=0.005551 max=0.005551 sum=0.149455
+MOTION REPLAY glass_1 loaded retreat: 15 states; normalized joint step median=0.011102 max=0.011102 sum=0.147369
+glass_1 loaded retreat: replay 1/15; local error 0.000000 m / 0.000000 rad
+glass_1 loaded retreat: replay 15/15; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded retreat: 15 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap1/docs/evidence/kautham/milestone8b/glass_1_loaded_retreat_20261230T014037Z_20674.csv
+MOTION TIMING glass_1 loaded retreat: elapsed=0.072s move interval median=0.0044s max=0.0116s
+after loaded retreat: glass_1 position=(1.2679789066314697, 0.2588003873825073, 0.9449999928474426)
+PASS RETREAT glass_1
+BT stage RetreatWithObject: PASS; action=3/11; phase=picked
+control mode: controls/tiago_only_mobile_glass_upright.cntr
+glass_1 loaded route start: collisionfree=True; Collision free
+glass_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded route: solved
+glass_1 loaded route: 773 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass_1 loaded route: touches nothing in 773 states
+PLAN PASS transport: 773 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=3/11; phase=picked
+loaded replay 1/773; glass_1 error 0.00000 m
+loaded replay 101/773; glass_1 error 0.00000 m
+loaded replay 201/773; glass_1 error 0.00000 m
+loaded replay 301/773; glass_1 error 0.00000 m
+loaded replay 401/773; glass_1 error 0.00000 m
+loaded replay 501/773; glass_1 error 0.00000 m
+loaded replay 601/773; glass_1 error 0.00000 m
+loaded replay 701/773; glass_1 error 0.00000 m
+loaded replay 773/773; glass_1 error 0.00000 m
+PASS MOVE replay: 773 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap1/docs/evidence/kautham/milestone8b/loaded_path_20261230T014039Z_20674.csv
+PASS TRANSPORT glass_1
+BT stage TransportObject: PASS; action=4/11; phase=moved
+STRAIGHT LINE tip 
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+STRAIGHT LINE tip all_joints
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+TRIAL tip  rrt_r002 run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1241 actual path states
+glass_1 tip over sink: touches nothing in 1241 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1241 states; planner=omplRRT range=0.02 max_time=15s
+TRIAL tip  connect_r010 run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 26 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 26 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL tip  connect_r005 run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 389 actual path states
+glass_1 tip over sink: touches nothing in 389 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 389 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL tip  connect_r002 run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 974 actual path states
+glass_1 tip over sink: touches nothing in 974 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 974 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL tip  connect_r001 run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1940 actual path states
+glass_1 tip over sink: touches nothing in 1940 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1940 states; planner=omplRRTConnect range=0.01 max_time=15s
+TRIAL tip  prm run 1
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 13 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 13 states; planner=omplPRM range= max_time=15s
+TRIAL tip all_joints connect_r010 run 1
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 26 actual path states
+glass_1 tip with all joints: touches nothing in 147 states
+TRIAL tip all_joints connect_r005 run 1
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 1375 actual path states
+glass_1 tip with all joints: touches nothing in 1375 states
+TRIAL tip all_joints connect_r002 run 1
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 3252 actual path states
+glass_1 tip with all joints: touches nothing in 3252 states
+TRIAL tip all_joints prm run 1
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 13 actual path states
+glass_1 tip with all joints: touches nothing in 145 states
+TRIAL tip  rrt_r002 run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1394 actual path states
+glass_1 tip over sink: touches nothing in 1394 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1394 states; planner=omplRRT range=0.02 max_time=15s
+TRIAL tip  connect_r010 run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 26 actual path states
+glass_1 tip over sink: touches nothing in 146 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 26 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL tip  connect_r005 run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 390 actual path states
+glass_1 tip over sink: touches nothing in 390 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 390 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL tip  connect_r002 run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 970 actual path states
+glass_1 tip over sink: touches nothing in 970 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 970 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL tip  connect_r001 run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1948 actual path states
+glass_1 tip over sink: touches nothing in 1948 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1948 states; planner=omplRRTConnect range=0.01 max_time=15s
+TRIAL tip  prm run 2
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 13 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 13 states; planner=omplPRM range= max_time=15s
+TRIAL tip all_joints connect_r010 run 2
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 28 actual path states
+TRIAL tip all_joints connect_r005 run 2
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 1477 actual path states
+glass_1 tip with all joints: touches nothing in 1477 states
+TRIAL tip all_joints connect_r002 run 2
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 2986 actual path states
+glass_1 tip with all joints: touches nothing in 2986 states
+TRIAL tip all_joints prm run 2
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 13 actual path states
+glass_1 tip with all joints: touches nothing in 145 states
+TRIAL tip  rrt_r002 run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1354 actual path states
+glass_1 tip over sink: touches nothing in 1354 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1354 states; planner=omplRRT range=0.02 max_time=15s
+TRIAL tip  connect_r010 run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 27 actual path states
+glass_1 tip over sink: touches nothing in 155 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 27 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL tip  connect_r005 run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 400 actual path states
+glass_1 tip over sink: touches nothing in 400 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 400 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL tip  connect_r002 run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 970 actual path states
+glass_1 tip over sink: touches nothing in 970 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 970 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL tip  connect_r001 run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1936 actual path states
+glass_1 tip over sink: touches nothing in 1936 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1936 states; planner=omplRRTConnect range=0.01 max_time=15s
+TRIAL tip  prm run 3
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 13 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 13 states; planner=omplPRM range= max_time=15s
+TRIAL tip all_joints connect_r010 run 3
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 28 actual path states
+TRIAL tip all_joints connect_r005 run 3
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 1032 actual path states
+glass_1 tip with all joints: touches nothing in 1032 states
+TRIAL tip all_joints connect_r002 run 3
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 979 actual path states
+glass_1 tip with all joints: touches nothing in 979 states
+TRIAL tip all_joints prm run 3
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 13 actual path states
+glass_1 tip with all joints: touches nothing in 145 states
+TRIAL tip  rrt_r002 run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1311 actual path states
+glass_1 tip over sink: touches nothing in 1311 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1311 states; planner=omplRRT range=0.02 max_time=15s
+TRIAL tip  connect_r010 run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 27 actual path states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+TRIAL tip  connect_r005 run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 389 actual path states
+glass_1 tip over sink: touches nothing in 389 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 389 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL tip  connect_r002 run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 969 actual path states
+glass_1 tip over sink: touches nothing in 969 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 969 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL tip  connect_r001 run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1938 actual path states
+glass_1 tip over sink: touches nothing in 1938 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1938 states; planner=omplRRTConnect range=0.01 max_time=15s
+TRIAL tip  prm run 4
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 13 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 13 states; planner=omplPRM range= max_time=15s
+TRIAL tip all_joints connect_r010 run 4
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 27 actual path states
+TRIAL tip all_joints connect_r005 run 4
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 1104 actual path states
+glass_1 tip with all joints: touches nothing in 1104 states
+TRIAL tip all_joints connect_r002 run 4
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 2894 actual path states
+glass_1 tip with all joints: touches nothing in 2894 states
+TRIAL tip all_joints prm run 4
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 13 actual path states
+glass_1 tip with all joints: touches nothing in 145 states
+TRIAL tip  rrt_r002 run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1289 actual path states
+glass_1 tip over sink: touches nothing in 1289 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1289 states; planner=omplRRT range=0.02 max_time=15s
+TRIAL tip  connect_r010 run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 27 actual path states
+glass_1 tip over sink: touches nothing in 150 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 27 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL tip  connect_r005 run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 390 actual path states
+glass_1 tip over sink: touches nothing in 390 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 390 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL tip  connect_r002 run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 977 actual path states
+glass_1 tip over sink: touches nothing in 977 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 977 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL tip  connect_r001 run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 1946 actual path states
+glass_1 tip over sink: touches nothing in 1946 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 1946 states; planner=omplRRTConnect range=0.01 max_time=15s
+TRIAL tip  prm run 5
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 13 actual path states
+glass_1 tip over sink: touches nothing in 145 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 13 states; planner=omplPRM range= max_time=15s
+TRIAL tip all_joints connect_r010 run 5
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 27 actual path states
+glass_1 tip with all joints: touches nothing in 151 states
+TRIAL tip all_joints connect_r005 run 5
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 397 actual path states
+glass_1 tip with all joints: touches nothing in 397 states
+TRIAL tip all_joints connect_r002 run 5
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 972 actual path states
+glass_1 tip with all joints: touches nothing in 972 states
+TRIAL tip all_joints prm run 5
+glass_1 tip with all joints start: collisionfree=True; Collision free
+glass_1 tip with all joints goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+glass_1 tip with all joints: solved; 13 actual path states
+glass_1 tip with all joints: touches nothing in 145 states
+glass_1 detached
+after detach: glass_1 position=(0.5111997723579407, 1.2679791450500488, 0.945000171661377)
+problem closed

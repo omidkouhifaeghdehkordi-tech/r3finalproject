@@ -1,14 +1,15 @@
 <?xml version="1.0"?>
 <!-- The first motion of Problem 3 as a query for the Kautham GUI: Tiago drives with an
      empty hand from the recycling station to the pickup station of the can. The glass
-     is already in the blue tray. The planner setting is the one of the Behavior Tree. -->
+     is already in the blue tray. The planner setting is the first one of the Behavior
+     Tree. Kautham draws the way of the base in red. -->
 <Problem name="problem_03_recycling_to_pickup_base_empty">
     <Robot robot="/robots/robot_instances/tiago_robot/tiago.urdf.xacro" scale="1.0">
         <KauthamName name="tiago" />
         <Limits name="X" min="-3.0" max="3.0" />
         <Limits name="Y" min="-3.0" max="3.0" />
         <Limits name="Z" min="0.001" max="0.010" />
-        <ViewLink name="arm_7_link" />
+        <ViewLink name="base_link" />
     </Robot>
     <Obstacle obstacle="/obstacles/3D-environments/kitchen/kitchen.urdf" scale="1">
         <KauthamName name="kitchen" />
@@ -36,7 +37,7 @@
             <Name>omplRRTConnect</Name>
             <Parameter name="_Max Planning Time">15</Parameter>
             <Parameter name="Range">0.1</Parameter>
-            <Parameter name="_Path Drawn (0/1)">0</Parameter>
+            <Parameter name="_Path Drawn (0/1)">1</Parameter>
             <Parameter name="_Simplify Solution">0</Parameter>
             <Parameter name="_Incremental (0/1)">0</Parameter>
             <Parameter name="_Speed Factor">5</Parameter>

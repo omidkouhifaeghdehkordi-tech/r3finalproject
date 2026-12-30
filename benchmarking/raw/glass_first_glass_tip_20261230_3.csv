@@ -1,0 +1,53 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+glass_1,tip,straight_line,,,,,0,checked,,,,,,,yes,114,0,,,
+glass_1,tip,straight_line,,,,all_joints,0,checked,,,,,,,yes,114,0,,,
+glass_1,tip,rrt_r002,omplRRT,0.02,15,,1,solved,3.9616,1,1428,3.5667,rad,,yes,1428,0,1798595273.180,999cddbeb5,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,,1,solved,0.0453,1,28,2.6231,rad,,yes,134,0,1798595283.468,d5a53ae209,
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,,1,solved,0.2765,1,390,2.4292,rad,,yes,390,0,1798595284.205,97ac6f5b8f,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,,1,solved,0.6565,1,976,2.4383,rad,,yes,976,0,1798595286.149,963555cad3,
+glass_1,tip,connect_r001,omplRRTConnect,0.01,15,,1,solved,1.2436,1,1941,2.4242,rad,,yes,1941,0,1798595290.840,a413aa5c82,
+glass_1,tip,prm,omplPRM,,15,,1,solved,0.0119,1,13,2.4173,rad,,yes,121,0,1798595299.689,e681a02829,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,all_joints,1,rejected,0.0370,1,28,2.6145,rad,,no,129,4,1798595300.136,b0b6da292a,glass_1 tip with all joints path touches something at state 40/154: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,all_joints,1,solved,0.2797,1,392,2.4444,rad,,yes,392,0,1798595301.027,77cbc502af,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,all_joints,1,solved,1.1123,1,976,2.4376,rad,,yes,976,0,1798595302.993,2d7bcf9aeb,
+glass_1,tip,prm,omplPRM,,15,all_joints,1,solved,0.0187,1,13,2.4173,rad,,yes,121,0,1798595307.903,e681a02829,
+glass_1,tip,rrt_r002,omplRRT,0.02,15,,2,solved,5.0853,1,1237,3.0906,rad,,yes,1237,0,1798595308.400,bb67d6c1f8,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,,2,solved,0.0371,1,26,2.4662,rad,,yes,123,0,1798595318.482,03805cafc4,
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,,2,solved,0.2595,1,389,2.4234,rad,,yes,389,0,1798595319.029,466d946df1,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,,2,solved,0.6106,1,971,2.4229,rad,,yes,971,0,1798595320.715,3db54ed10b,
+glass_1,tip,connect_r001,omplRRTConnect,0.01,15,,2,solved,1.1785,1,1939,2.4214,rad,,yes,1939,0,1798595325.138,c1a6e637e4,
+glass_1,tip,prm,omplPRM,,15,,2,solved,0.0168,1,13,2.4173,rad,,yes,121,0,1798595333.185,e681a02829,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,all_joints,2,solved,0.0335,1,26,2.4428,rad,,yes,122,0,1798595334.045,a2c96e3c02,
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,all_joints,2,solved,0.2700,1,390,2.4298,rad,,yes,390,0,1798595335.033,acae892b89,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,all_joints,2,unsolved,15.1042,1,,,,,,,,1798595336.819,,glass_1 tip with all joints planner failed
+glass_1,tip,prm,omplPRM,,15,all_joints,2,solved,0.0161,1,13,2.4173,rad,,yes,121,0,1798595351.949,e681a02829,
+glass_1,tip,rrt_r002,omplRRT,0.02,15,,3,solved,3.0419,1,1331,3.3252,rad,,yes,1331,0,1798595352.512,ded4d201ec,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,,3,solved,0.0354,1,27,2.5145,rad,,yes,127,0,1798595360.672,70f3fbec7a,
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,,3,solved,0.4796,1,410,2.5525,rad,,yes,410,0,1798595361.196,2193669bf3,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,,3,solved,0.6906,1,970,2.4220,rad,,yes,970,0,1798595363.300,dade5307a3,
+glass_1,tip,connect_r001,omplRRTConnect,0.01,15,,3,solved,1.2414,1,1936,2.4189,rad,,yes,1936,0,1798595367.521,35e1ccc41d,
+glass_1,tip,prm,omplPRM,,15,,3,solved,0.0227,1,13,2.4173,rad,,yes,121,0,1798595376.460,e681a02829,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,all_joints,3,rejected,0.0629,1,27,2.5877,rad,,no,130,4,1798595377.030,7e5995421a,glass_1 tip with all joints path touches something at state 40/153: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,all_joints,3,rejected,2.2075,1,1013,6.3131,rad,,yes,1013,0,1798595378.017,d1495ceeec,"glass tilted 60 deg with its rim at (0.193, 1.301), outside the basin"
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,all_joints,3,solved,0.6973,1,974,2.4310,rad,,yes,974,0,1798595383.899,dc992d0551,
+glass_1,tip,prm,omplPRM,,15,all_joints,3,solved,0.0123,1,13,2.4173,rad,,yes,121,0,1798595388.219,e681a02829,
+glass_1,tip,rrt_r002,omplRRT,0.02,15,,4,solved,4.3228,1,1326,3.3110,rad,,yes,1326,0,1798595389.033,27c6f55258,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,,4,rejected,0.0422,1,28,2.6150,rad,,no,136,3,1798595398.536,fd91e90e05,glass_1 tip over sink path touches something at state 12/164: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,,4,solved,0.3047,1,404,2.5169,rad,,yes,404,0,1798595399.020,a1556e5d8c,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,,4,solved,0.5900,1,968,2.4184,rad,,yes,968,0,1798595400.970,9639454fe9,
+glass_1,tip,connect_r001,omplRRTConnect,0.01,15,,4,solved,1.1865,1,1946,2.4312,rad,,yes,1946,0,1798595405.311,53c363fa7f,
+glass_1,tip,prm,omplPRM,,15,,4,solved,0.0155,1,13,2.4173,rad,,yes,121,0,1798595413.761,e681a02829,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,all_joints,4,rejected,0.0675,1,31,2.9598,rad,,no,153,6,1798595414.149,5efa97f659,glass_1 tip with all joints path touches something at state 29/177: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,all_joints,4,solved,1.4541,1,573,3.5737,rad,,yes,573,0,1798595415.012,48a3e5a1cc,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,all_joints,4,rejected,11.0091,1,2774,6.9250,rad,,yes,2774,0,1798595418.247,73d1c8c8a4,"glass tilted 60 deg with its rim at (0.121, 1.283), outside the basin"
+glass_1,tip,prm,omplPRM,,15,all_joints,4,solved,0.0169,1,13,2.4173,rad,,yes,121,0,1798595439.586,e681a02829,
+glass_1,tip,rrt_r002,omplRRT,0.02,15,,5,solved,4.7115,1,1345,3.3594,rad,,yes,1345,0,1798595440.119,2c2a568dcb,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,,5,solved,0.0348,1,26,2.4890,rad,,yes,126,0,1798595450.094,0cc217e749,
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,,5,solved,0.2525,1,394,2.4527,rad,,yes,394,0,1798595451.029,30b5347426,
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,,5,solved,0.6136,1,970,2.4217,rad,,yes,970,0,1798595452.933,eaae6d764e,
+glass_1,tip,connect_r001,omplRRTConnect,0.01,15,,5,solved,1.2423,1,1936,2.4188,rad,,yes,1936,0,1798595457.315,4848a0b873,
+glass_1,tip,prm,omplPRM,,15,,5,solved,0.0206,1,13,2.4173,rad,,yes,121,0,1798595466.344,e681a02829,
+glass_1,tip,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,0.0503,1,28,2.6773,rad,,no,132,3,1798595467.025,fcb122e889,glass_1 tip with all joints path touches something at state 43/155: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,tip,connect_r005,omplRRTConnect,0.05,15,all_joints,5,rejected,3.4379,1,999,6.2317,rad,,yes,999,0,1798595468.019,f8dec06400,"glass tilted 60 deg with its rim at (0.213, 1.292), outside the basin"
+glass_1,tip,connect_r002,omplRRTConnect,0.02,15,all_joints,5,rejected,11.0119,1,2773,6.9213,rad,,yes,2773,0,1798595475.379,8145546218,"glass tilted 60 deg with its rim at (0.171, 1.280), outside the basin"
+glass_1,tip,prm,omplPRM,,15,all_joints,5,solved,0.0242,1,13,2.4173,rad,,yes,121,0,1798595496.902,e681a02829,

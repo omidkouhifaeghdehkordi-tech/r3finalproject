@@ -1,0 +1,435 @@
+Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39; 4 logical CPUs; Namespace(object='empty_hand', motions=['back_to_can'], configs=None, runs=10, limit=15.0, output=PosixPath('/work/out/full/glass_first_drives_back_to_can_20261230_1.csv'))
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+start at recycling_area: collisionfree=True; Collision free
+start at recycling_area: endpoint set
+BT stage InitializeScenario: PASS; action=0/6; phase=ready
+STRAIGHT LINE back_to_can 
+control mode: controls/tiago_only_mobile.cntr
+TRIAL back_to_can  rrt_r010 run 1
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 91 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 545 states
+PLAN PASS return: 91 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 1
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 78 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 356 states
+PLAN PASS return: 78 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 1
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1748 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1748 states
+PLAN PASS return: 1748 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 1
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 117 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 581 states
+PLAN PASS return: 117 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 2
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 133 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 749 states
+PLAN PASS return: 133 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 2
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 89 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 394 states
+PLAN PASS return: 89 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 2
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1905 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1905 states
+PLAN PASS return: 1905 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 2
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 242 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1206 states
+PLAN PASS return: 242 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 3
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 115 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 669 states
+PLAN PASS return: 115 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 3
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 97 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 411 states
+PLAN PASS return: 97 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 3
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1635 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1635 states
+PLAN PASS return: 1635 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 3
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 152 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 890 states
+PLAN PASS return: 152 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 4
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 106 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 671 states
+PLAN PASS return: 106 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 4
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 81 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 386 states
+PLAN PASS return: 81 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 4
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1966 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1966 states
+PLAN PASS return: 1966 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 4
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 137 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1065 states
+PLAN PASS return: 137 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 5
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 95 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 544 states
+PLAN PASS return: 95 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 5
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 75 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 352 states
+PLAN PASS return: 75 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 5
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1862 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1862 states
+PLAN PASS return: 1862 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 5
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 101 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1173 states
+PLAN PASS return: 101 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 6
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 100 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 555 states
+PLAN PASS return: 100 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 6
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 60 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+TRIAL back_to_can  connect_r005 run 6
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1717 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1717 states
+PLAN PASS return: 1717 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 6
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 52 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+TRIAL back_to_can  rrt_r010 run 7
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 170 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 923 states
+PLAN PASS return: 170 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 7
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 72 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 405 states
+PLAN PASS return: 72 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 7
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1563 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1563 states
+PLAN PASS return: 1563 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 7
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 109 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 541 states
+PLAN PASS return: 109 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 8
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 82 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 466 states
+PLAN PASS return: 82 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 8
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 97 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 518 states
+PLAN PASS return: 97 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 8
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1786 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1786 states
+PLAN PASS return: 1786 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 8
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 152 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 756 states
+PLAN PASS return: 152 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 9
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 153 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 823 states
+PLAN PASS return: 153 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 9
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 79 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+TRIAL back_to_can  connect_r005 run 9
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 2262 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 2262 states
+PLAN PASS return: 2262 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 9
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 152 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 756 states
+PLAN PASS return: 152 states; planner=omplPRM range= max_time=15s
+TRIAL back_to_can  rrt_r010 run 10
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 78 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 453 states
+PLAN PASS return: 78 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL back_to_can  connect_r010 run 10
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 59 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 316 states
+PLAN PASS return: 59 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL back_to_can  connect_r005 run 10
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 1696 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 1696 states
+PLAN PASS return: 1696 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL back_to_can  prm run 10
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to pickup_area start: collisionfree=True; Collision free
+empty drive from recycling_area to pickup_area goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to pickup_area: solved
+empty drive from recycling_area to pickup_area: 66 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to pickup_area: touches nothing in 851 states
+PLAN PASS return: 66 states; planner=omplPRM range= max_time=15s
+problem closed

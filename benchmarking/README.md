@@ -9,6 +9,8 @@ Milestone 5B contains two completed real Kautham experiments: ten runs each for 
 
 `poses_summary.csv`, `poses_outcomes.png` and `poses_times.png` summarize 1,000 trials of the glass and can motions with the fixed poses that were introduced afterwards. The trials are `raw/poses_*_20261229_?.csv`.
 
+`glass_first_arm_*` and `glass_first_drives_*` summarize 1,560 trials in the order of the present plan, glass first. They also cover the empty drives and the pour with all joints. The trials are `raw/glass_first_*_20261230_?.csv`.
+
 ## Drives and search methods for the PDDL
 
 `drive_lengths.csv` holds 120 planned base paths between the four stations. Their medians are the driving distances in the PDDL problems (`scripts/measure_drives.py`). `planner_comparison.csv` compares five search methods of Fast Downward (`scripts/plan_tasks.py --compare --save`). Both are explained in [PDDL_DESIGN.md](../docs/PDDL_DESIGN.md).

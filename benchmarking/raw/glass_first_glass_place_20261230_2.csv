@@ -1,0 +1,63 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+glass_1,place,straight_line,,,,guided,0,checked,,,,,,,yes,81,0,,,
+glass_1,place,straight_line,,,,all_joints,0,checked,,,,,,,no,53,39,,,Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 0 (base)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,1,rejected,7.0066,1,44,4.2561,rad,,no,248,3,1798595285.029,60b95a16fb,glass_1 loaded placement leg 1/2 path touches something at state 14/282: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,0.0771,2,73,2.3797,rad,,yes,136,0,1798595292.611,e7e2345e83,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.2394,2,287,2.3429,rad,,yes,300,0,1798595293.242,7dd2a347d9,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,0.5699,2,711,2.3073,rad,,yes,712,0,1798595295.025,6414d83ca9,
+glass_1,place,prm,omplPRM,,15,guided,1,solved,0.0246,2,14,2.2766,rad,,yes,83,0,1798595298.446,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,1,rejected,0.1185,1,24,2.2129,rad,,no,86,1,1798595299.047,18253dbca4,glass_1 loaded placement path touches something at state 23/94: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,2,solved,0.4519,2,86,3.3391,rad,,yes,187,0,1798595300.038,3cc8a11385,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,0.0968,2,74,2.4682,rad,,yes,127,0,1798595301.279,024e7ee3e0,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,0.2521,2,296,2.4060,rad,,yes,309,0,1798595302.037,5f2ac1b9d7,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,0.5979,2,716,2.3301,rad,,yes,716,0,1798595303.497,888d8a652d,
+glass_1,place,prm,omplPRM,,15,guided,2,solved,0.0315,2,14,2.2766,rad,,yes,83,0,1798595306.941,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,2,rejected,0.0836,1,23,2.1416,rad,,no,93,2,1798595308.035,3837dddc9d,glass_1 loaded placement path touches something at state 25/95: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 4 (rim_west)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,3,solved,0.3609,2,91,3.5094,rad,,yes,201,0,1798595309.027,894f49510b,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,0.0826,2,78,2.4546,rad,,yes,132,0,1798595310.334,10a9e66c39,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,0.2599,2,289,2.3630,rad,,yes,303,0,1798595311.019,b1a2eefb3f,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,3,solved,0.5774,2,716,2.3316,rad,,yes,717,0,1798595312.517,52764362f9,
+glass_1,place,prm,omplPRM,,15,guided,3,solved,0.0471,2,14,2.2766,rad,,yes,83,0,1798595316.070,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,3,rejected,0.2650,1,35,3.3380,rad,,no,155,9,1798595317.036,b7ab8c6b2d,glass_1 loaded placement path touches something at state 8/172: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,4,rejected,0.2539,1,27,2.5181,rad,,no,118,2,1798595318.026,ed07fc7c6e,glass_1 loaded placement leg 1/2 path touches something at state 8/125: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,0.0845,2,73,2.3805,rad,,yes,125,0,1798595319.026,5c32e04590,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,0.2195,2,289,2.3501,rad,,yes,302,0,1798595320.030,e215640a88,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,4,solved,0.5437,2,710,2.3124,rad,,yes,710,0,1798595321.452,fd3f4e591b,
+glass_1,place,prm,omplPRM,,15,guided,4,solved,0.0197,2,14,2.2766,rad,,yes,83,0,1798595324.730,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,4,solved,0.0589,1,25,2.3903,rad,,yes,98,0,1798595325.147,01bb2c3723,
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,5,unsolved,15.0761,1,,,,,,,,1798595326.032,,approximate solution only
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,0.0690,2,74,2.4516,rad,,yes,128,0,1798595341.162,415d4112e4,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,0.2367,2,291,2.3451,rad,,yes,304,0,1798595342.020,7fe282e7e2,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,5,solved,0.5506,2,712,2.3220,rad,,yes,712,0,1798595343.411,73b9713e3b,
+glass_1,place,prm,omplPRM,,15,guided,5,solved,0.0175,2,14,2.2766,rad,,yes,83,0,1798595346.726,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,0.0914,1,25,2.3098,rad,,no,95,1,1798595347.131,323c486400,glass_1 loaded placement path touches something at state 77/107: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,6,solved,0.5051,2,86,2.8615,rad,,yes,154,0,1798595348.035,e41954be8c,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,6,solved,0.0746,2,78,2.5312,rad,,yes,134,0,1798595349.213,b032a8217e,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,0.2496,2,291,2.3865,rad,,yes,305,0,1798595350.020,97faea2228,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,6,solved,0.5604,2,710,2.3080,rad,,yes,710,0,1798595351.550,6f829317db,
+glass_1,place,prm,omplPRM,,15,guided,6,solved,0.0299,2,14,2.2766,rad,,yes,83,0,1798595354.876,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,6,rejected,0.5217,1,27,2.5203,rad,,no,103,1,1798595356.042,47e1e967f3,glass_1 loaded placement path touches something at state 98/108: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,7,solved,0.3564,2,90,3.1024,rad,,yes,172,0,1798595357.028,bb57575df5,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,0.0730,2,71,2.3303,rad,,yes,124,0,1798595358.126,65a63560cc,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,7,solved,0.2354,2,285,2.3020,rad,,yes,299,0,1798595359.040,5066868b62,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,7,solved,0.5370,2,711,2.3028,rad,,yes,711,0,1798595360.514,35972a0c50,
+glass_1,place,prm,omplPRM,,15,guided,7,solved,0.0337,2,14,2.2766,rad,,yes,83,0,1798595363.734,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,7,rejected,0.2089,1,28,2.6821,rad,,no,122,2,1798595364.208,f3ce20de3b,glass_1 loaded placement path touches something at state 21/136: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,8,rejected,0.1686,1,26,2.4240,rad,,no,108,3,1798595365.051,22c48a8ab7,glass_1 loaded placement leg 1/2 path touches something at state 84/115: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,8,rejected,0.0249,1,19,1.7199,rad,,no,70,3,1798595366.041,f099aeff25,glass_1 loaded placement leg 1/2 path touches something at state 34/70: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,0.2572,2,295,2.4069,rad,,yes,308,0,1798595367.033,03b53ae6a9,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,8,solved,0.5605,2,712,2.3229,rad,,yes,712,0,1798595368.481,d3ef5f1bc9,
+glass_1,place,prm,omplPRM,,15,guided,8,solved,0.0395,2,14,2.2766,rad,,yes,83,0,1798595371.916,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,8,rejected,0.9705,1,112,10.9934,rad,,no,504,9,1798595373.032,025395726d,glass_1 loaded placement path touches something at state 9/550: Attached object glass_1 is in collision with obstacle 3 (kitchen) Collision between links 0 (base) and 0 (base)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,9,unsolved,15.1110,1,,,,,,,,1798595375.001,,approximate solution only
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,0.0769,2,81,2.5056,rad,,yes,133,0,1798595390.158,76d09226e3,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,0.2279,2,290,2.3890,rad,,yes,303,0,1798595391.023,ecedf41f82,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,0.5440,2,716,2.3256,rad,,yes,717,0,1798595392.365,970c93d1d2,
+glass_1,place,prm,omplPRM,,15,guided,9,solved,0.0192,2,14,2.2766,rad,,yes,83,0,1798595395.805,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,9,rejected,0.1763,1,27,2.5354,rad,,no,111,8,1798595396.222,1d61f090f4,glass_1 loaded placement path touches something at state 38/126: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)
+glass_1,place,rrt_r010,omplRRT,0.10,15,guided,10,solved,8.1785,2,78,3.0679,rad,,yes,169,0,1798595397.040,f04c0a7b7a,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,guided,10,solved,0.1053,2,74,2.4604,rad,,yes,128,0,1798595406.037,6e64ae1111,
+glass_1,place,connect_r005,omplRRTConnect,0.05,15,guided,10,solved,0.2395,2,292,2.3658,rad,,yes,305,0,1798595407.019,bfc9cbc140,
+glass_1,place,connect_r002,omplRRTConnect,0.02,15,guided,10,solved,0.5365,2,711,2.3130,rad,,yes,711,0,1798595408.500,eab4d73ba3,
+glass_1,place,prm,omplPRM,,15,guided,10,solved,0.0453,2,14,2.2766,rad,,yes,83,0,1798595411.779,ca8802ab18,
+glass_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,10,rejected,0.0794,1,28,2.6838,rad,,no,103,2,1798595412.210,22f79fda8e,glass_1 loaded placement path touches something at state 41/117: Attached object glass_1 is in collision with obstacle 2 (glass_storage_tray) Collision between links 0 (base) and 2 (rim_north)

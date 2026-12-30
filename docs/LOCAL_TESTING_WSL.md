@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b plan-trees https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b motion-planning https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -94,6 +94,15 @@ Stop the server with Ctrl+C first, then in either terminal:
 
 The pictures from the laptop are in [`evidence/kautham/arm_approach_gui/`](evidence/kautham/arm_approach_gui/).
 
+**A drive in Kautham.** Open `/work/scenarios/kitchen_sorting/problem_03_recycling_to_pickup_base_empty.xml` in the same way. It is the first drive of Problem 3.
+
+1. In the **WSpace** tab the kitchen is seen from above, which is a good view for a drive. With the **hand** icon, scroll down to zoom in.
+2. Click **Get Path** in the planner tab. Tiago jumps to its start beside the orange tray, and a red line shows the way of the base.
+3. Click **Start Move**. Tiago follows the line with folded arm.
+4. The **CSpace** tab shows the same red line with the two search trees of RRTConnect. Scroll up there to see all of it.
+
+Every new path is a little different. The pictures are in [`evidence/kautham/base_drive_gui/`](evidence/kautham/base_drive_gui/).
+
 ## 6. Ontology and Protégé
 
 This does not need the server. First the reasoning tests, about ten seconds:
@@ -134,6 +143,14 @@ One command in either terminal. It starts its own Kautham server in a separate R
 It plans the three motions close to the glass with six settings, two runs each. It takes two to three minutes, and no window opens. The end should read `Table and figures: ...`. In the lines above it, `RRTConnect 0.05` is the setting of the Behavior Tree and should show `usable  2` almost everywhere. `RRT` and `fingers planned too` mostly fail, which is expected. The numbers differ from run to run.
 
 The same for the can: `./scripts/run_glass_benchmark.sh --can --quick`
+
+And for two drives with an empty hand, in about a minute:
+
+```bash
+./scripts/run_glass_benchmark.sh --drives --quick
+```
+
+`RRTConnect 0.10` is the setting of the Behavior Tree here. A path that touches something can occur in the drive from the recycling station; the tree refuses it and plans again.
 
 To see the two pictures, open the folder in the Windows Explorer. Do this in an Ubuntu window **outside** the container:
 

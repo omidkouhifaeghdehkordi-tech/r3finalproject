@@ -75,7 +75,7 @@ Each invocation writes uniquely named raw logs under `benchmarking/raw/`; use th
 
 # Glass motions in the task scene — 2026-12-29
 
-The experiment above uses static objects and a scene without the trays. This one measures the six motions that handle the glass in Problem 2, in the state where the Behavior Tree plans them: the can is already sorted, both trays are present, and the glass is attached whenever the robot carries it. Since 30 December the plan sorts the glass first, so a new run of the script measures the glass motions with the can still on the counter. The numbers here and in the next section belong to the earlier order.
+The experiment above uses static objects and a scene without the trays. This one measures the six motions that handle the glass in Problem 2, in the state where the Behavior Tree plans them: the can is already sorted, both trays are present, and the glass is attached whenever the robot carries it. Since 30 December the plan sorts the glass first, so a new run of the script measures the glass motions with the can still on the counter. The numbers here and in the next section belong to the earlier order. The [last section](#all-motions-in-the-order-of-the-plan--2026-12-30) repeats the measurement in the new one.
 
 ## Method
 
@@ -225,4 +225,94 @@ The figures and the table above come from the archived trials:
 
 ```bash
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/poses_*_20261229_?.csv --folder benchmarking --name poses
+```
+
+# All motions in the order of the plan — 2026-12-30
+
+Since 30 December the planner decides the order of Problem 2 and starts with the glass. The two sections above were measured with the can first. This one repeats them in the new order and adds two things that were never measured: the empty drives, and the pour with all nine joints.
+
+## Method
+
+As above: 20 runs of every setting in the task state, 15 s per query, settings taking turns, three benchmark processes at a time. In total 1,560 trials.
+
+- **State of the scene.** The glass motions are planned with the can still on the counter, the can motions with the glass already in its tray.
+- **Empty drives.** Can pickup to glass pickup and glass storage to can pickup are the two empty drives of Problem 2. Recycling to can pickup is the empty drive of Problem 3, measured in the initial state of that problem.
+- **Pour.** The same start and goal, planned once with the three wrist joints, as in the project, and once with torso, arm and fingers.
+
+## Arm motions
+
+![Usable paths of the arm motions](../benchmarking/glass_first_arm_outcomes.png)
+
+![Planning times of the arm motions](../benchmarking/glass_first_arm_times.png)
+
+First setting of the Behavior Tree, compared with the earlier order:
+
+| Motion | Setting | Usable, can first | Usable, glass first | Median time, can first | Median time, glass first |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Approach the glass | RRTConnect 0.05 | 20/20 | 20/20 | 0.36 s | 0.32 s |
+| Lift away, glass full | RRTConnect 0.02 | 20/20 | 20/20 | 0.17 s | 0.16 s |
+| Tip over the sink | RRTConnect 0.02 | 20/20 | 20/20 | 0.71 s | 0.64 s |
+| Place the glass | RRTConnect 0.05 | 20/20 | 20/20 | 0.27 s | 0.25 s |
+| Retreat from the glass | RRTConnect 0.05 | 20/20 | 18/20 | 0.69 s | 0.61 s |
+| Approach the can | RRTConnect 0.05 | 20/20 | 20/20 | 0.33 s | 0.30 s |
+| Lift the can away | RRTConnect 0.05 | 20/20 | 20/20 | 0.34 s | 0.30 s |
+| Place the can | RRTConnect 0.05 | 20/20 | 20/20 | 0.29 s | 0.25 s |
+| Retreat from the can | RRTConnect 0.05 | 20/20 | 20/20 | 0.12 s | 0.10 s |
+
+**The order does not matter for the arm.** No path planned with the settings of the tree touched the other object. In the whole experiment one path did: an approach to the glass in one search with planned fingers touched the can. The two refused retreats from the glass touched the kitchen with the third arm link on the last leg. All times are slightly shorter than on 29 December, which points to the computer and not to the order.
+
+## Pour with the wrist or with all joints
+
+| Setting | Wrist, 3 joints | All 9 joints |
+| --- | ---: | ---: |
+| RRTConnect 0.10 | 13/20 | 5/20 |
+| RRTConnect 0.05 | 20/20 | 9/20 |
+| RRTConnect 0.02 (used) | 20/20 | 11/20 |
+| PRM | 20/20 | 20/20 |
+
+With all joints, 19 of the 60 RRTConnect paths tilt the glass beside the basin and 14 touch something. PRM joins start and goal with a straight line, which is free here, so it never moves the other joints. [CONTROL_MODES.md](CONTROL_MODES.md) discusses what this means for the choice of joints.
+
+## Drives
+
+![Length of the drives](../benchmarking/glass_first_drives_lengths.png)
+
+![Usable paths of the drives](../benchmarking/glass_first_drives_outcomes.png)
+
+| Drive | RRTConnect 0.10 (used) | RRTConnect 0.05 | PRM | RRT 0.10 |
+| --- | --- | --- | --- | --- |
+| With the glass, pickup to storage | 20/20, 0.24 m, 0.05 s | 20/20, 0.20 m, 0.90 s | 20/20, 0.16 m, 0.04 s | 20/20, 0.43 m, 0.18 s |
+| With the can, pickup to recycling | 18/20, 2.17 m, 0.07 s | 20/20, 2.18 m, 1.37 s | 20/20, 5.03 m, 0.11 s | 18/20, 2.40 m, 0.21 s |
+| Empty, can pickup to glass pickup | 20/20, 0.52 m, 0.01 s | 20/20, 0.48 m, 0.09 s | 20/20, 0.45 m, 0.01 s | 20/20, 0.61 m, 0.07 s |
+| Empty, glass storage to can pickup | 20/20, 0.63 m, 0.04 s | 20/20, 0.56 m, 0.64 s | 20/20, 0.54 m, 0.03 s | 20/20, 0.93 m, 0.13 s |
+| Empty, recycling to can pickup | 16/20, 2.15 m, 0.07 s | 20/20, 2.13 m, 1.30 s | 19/20, 3.16 m, 0.11 s | 20/20, 2.76 m, 0.19 s |
+
+Usable runs, median length and median planning time. The times are also in `glass_first_drives_times.png`.
+
+**PRM is best where the way is free and worst where it is not.** On the three short drives it returns the straight line. The two long drives lead around the corner of the counter, and there its paths are up to 8.9 m long.
+
+**The long drives pass the corner closely.** Range 0.10 was usable in 34 of 40 long drives, Range 0.05 in 40 of 40. The refused paths touched the kitchen with the base or the torso.
+
+## Consequences for the Behavior Tree
+
+**No setting was changed.** Range 0.05 is more reliable for the long drives, but it plans for 1.3 to 1.4 s instead of 0.07 s. The tree already contains both: it starts with 0.10, refuses a path that touches something, and then tries 0.05. That costs the longer time in about one of seven long drives instead of in all of them. The retreat from the glass works the same way, with 0.02 as its second setting.
+
+**The distances in the PDDL stay.** The medians of the five drives differ by at most 14 cm from the values in the problem files, and glass first remains 1.8 m shorter than can first.
+
+## Limits
+
+The limits of the sections above also apply here. In addition, the pour with all joints was measured with one start and one goal only.
+
+## Reproduction
+
+```bash
+./scripts/run_glass_benchmark.sh --runs 20
+./scripts/run_glass_benchmark.sh --can --runs 20
+./scripts/run_glass_benchmark.sh --drives --runs 20
+```
+
+The figures and tables above come from the archived trials:
+
+```bash
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/glass_first_*_{approach,retreat,tip,place,clear}_*.csv --folder benchmarking --name glass_first_arm
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/glass_first_*{transport,to_glass,to_can}_*.csv --folder benchmarking --name glass_first_drives
 ```

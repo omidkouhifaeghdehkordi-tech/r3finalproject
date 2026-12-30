@@ -123,7 +123,7 @@ def summarize(groups, target):
                              solved[0]["travel_unit"] if solved else "",
                              f"{max(tilts):.1f}" if tilts else "",
                              len({row["path_id"] for row in solved})])
-            print(f"{MOTIONS[motion]:24}{label(rows[0]):40}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
+            print(f"{MOTIONS[motion]:40}{label(rows[0]):36}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
                   (f"  median {statistics.median(times):6.2f} s, max {max(times):6.2f} s" if times else ""))
 
 
@@ -189,9 +189,9 @@ def figures(groups, folder, name):
         for index, row in enumerate(rows):
             offset = ((index * 7) % 5 - 2) * .1  # keeps equal values apart
             ax.plot(float(row[value]), y + offset, "o", markersize=6.5, color=OUTCOMES[outcome(row)][1],
-                    markeredgecolor="white", markeredgewidth=.8)
+                    markeredgecolor="white", markeredgewidth=.8, zorder=2 if outcome(row) == "usable" else 3)
         ax.plot([statistics.median(float(row[value]) for row in rows)] * 2, [y - .36, y + .36],
-                color=INK, linewidth=2)
+                color=INK, linewidth=2, zorder=4)
 
     kinds = [k for k in ("usable", "touches", "spills") if k in present]
     dots = [Line2D([], [], marker="o", linestyle="", markersize=7, color=OUTCOMES[k][1],

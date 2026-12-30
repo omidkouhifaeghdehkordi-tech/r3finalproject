@@ -1,0 +1,63 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note
+cokecan_1,clear,straight_line,,,,guided,0,checked,,,,,,,yes,173,0,,,
+cokecan_1,clear,straight_line,,,,all_joints,0,checked,,,,,,,no,171,41,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 31 (gripper_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,1,solved,1.4223,2,607,8.2437,rad,,yes,636,0,1798595874.804,5878583f75,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,1,rejected,0.0090,1,9,0.7788,rad,,no,40,2,1798595878.053,bd97ff9db9,cokecan_1 postrelease retreat leg 1/2 path touches something at state 17/45: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.0960,2,191,4.6891,rad,,yes,271,0,1798595879.030,0cef3cf90c,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,0.2139,2,463,4.6337,rad,,yes,463,0,1798595880.073,3388ea83f5,
+cokecan_1,clear,prm,omplPRM,,15,guided,1,solved,0.0153,2,26,4.6000,rad,,yes,190,0,1798595881.694,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,1,rejected,0.2149,1,80,7.8832,rad,,no,379,13,1798595882.288,a5058169a2,cokecan_1 postrelease retreat path touches something at state 44/431: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 31 (gripper_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,2,solved,1.8951,2,593,7.9802,rad,,yes,625,0,1798595883.023,276de6fcae,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,0.1135,2,332,4.7739,rad,,yes,355,0,1798595886.833,1fe1a64fc8,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,0.1021,2,198,4.7480,rad,,yes,281,0,1798595888.072,783e0c350d,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,0.2013,2,469,4.6590,rad,,yes,470,0,1798595889.062,fe7ae6ab8a,
+cokecan_1,clear,prm,omplPRM,,15,guided,2,solved,0.0205,2,26,4.6000,rad,,yes,190,0,1798595890.707,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,2,solved,0.6460,1,138,13.6286,rad,,yes,638,0,1798595891.342,154e14947b,
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,3,solved,3.1397,2,590,8.0279,rad,,yes,624,0,1798595894.086,da5e23cd5c,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,0.1154,2,336,4.7832,rad,,yes,363,0,1798595899.118,a295c35a5f,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,0.1029,2,194,4.6937,rad,,yes,274,0,1798595900.333,5047f7499d,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,3,solved,0.2198,2,465,4.6406,rad,,yes,465,0,1798595901.193,d38236ed40,
+cokecan_1,clear,prm,omplPRM,,15,guided,3,solved,0.0172,2,26,4.6000,rad,,yes,190,0,1798595902.840,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,3,rejected,0.5540,1,126,12.4311,rad,,no,595,7,1798595903.467,0cb315b72b,cokecan_1 postrelease retreat path touches something at state 34/657: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,4,rejected,0.0243,1,9,0.7281,rad,,no,36,1,1798595904.886,3026525991,cokecan_1 postrelease retreat leg 1/2 path touches something at state 10/37: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,0.1179,2,331,4.7392,rad,,yes,361,0,1798595905.030,4761adc7ec,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,0.1086,2,193,4.6852,rad,,yes,274,0,1798595906.357,6ca99d45c7,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,4,solved,0.2303,2,465,4.6374,rad,,yes,465,0,1798595907.342,0c218a755e,
+cokecan_1,clear,prm,omplPRM,,15,guided,4,solved,0.0246,2,26,4.6000,rad,,yes,190,0,1798595909.070,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,4,rejected,0.5715,1,79,7.6975,rad,,no,393,6,1798595910.019,135f661b0e,cokecan_1 postrelease retreat path touches something at state 40/452: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 31 (gripper_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,5,solved,2.2625,2,609,8.3969,rad,,yes,648,0,1798595911.196,2503cd1b35,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,0.1393,2,336,5.3099,rad,,yes,384,0,1798595915.496,eb3cbda27a,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,0.0988,2,190,4.6711,rad,,yes,270,0,1798595916.921,143800f5fe,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,5,solved,0.2147,2,461,4.6380,rad,,yes,461,0,1798595918.029,9f3ceb3e13,
+cokecan_1,clear,prm,omplPRM,,15,guided,5,solved,0.0230,2,26,4.6000,rad,,yes,190,0,1798595919.666,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,0.4188,1,110,10.8275,rad,,no,500,4,1798595920.315,00a3d66a1b,cokecan_1 postrelease retreat path touches something at state 25/566: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,6,solved,1.3165,2,551,7.7160,rad,,yes,588,0,1798595921.573,86a2c1ebed,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,6,solved,0.1288,2,333,4.7546,rad,,yes,354,0,1798595924.732,adb6312ab5,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,0.1012,2,195,4.6840,rad,,yes,275,0,1798595926.020,bd4d06cb87,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,6,solved,0.2234,2,456,4.6118,rad,,yes,456,0,1798595927.022,c8b82185d6,
+cokecan_1,clear,prm,omplPRM,,15,guided,6,solved,0.0392,2,26,4.6000,rad,,yes,190,0,1798595928.575,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,6,rejected,0.1381,1,55,5.3512,rad,,no,268,4,1798595929.219,d2da17ab52,cokecan_1 postrelease retreat path touches something at state 70/305: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,7,solved,2.2838,2,593,8.0767,rad,,yes,617,0,1798595930.026,b036bcc21a,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,0.1199,2,338,5.2295,rad,,yes,381,0,1798595934.197,18e4823acd,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,7,solved,0.0923,2,193,4.6942,rad,,yes,274,0,1798595935.474,4efdfe1eb2,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,7,solved,0.2221,2,465,4.6366,rad,,yes,465,0,1798595936.341,9abb060a4e,
+cokecan_1,clear,prm,omplPRM,,15,guided,7,solved,0.0306,2,26,4.6000,rad,,yes,190,0,1798595938.037,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,7,rejected,0.8402,1,119,11.7168,rad,,no,572,1,1798595939.027,10f5ff80b2,cokecan_1 postrelease retreat path touches something at state 9/621: Robot 0 (tiago) is in collision with obstacle 0 (cokecan_1) Collision between links 33 (gripper_left_finger_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,8,solved,1.4108,2,507,7.6701,rad,,yes,564,0,1798595940.793,21690b5675,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,8,solved,0.1327,2,335,4.8296,rad,,yes,367,0,1798595944.094,b5e1b3776b,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,0.0975,2,196,4.7130,rad,,yes,276,0,1798595945.383,a54a7a2e4e,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,8,solved,0.2494,2,463,4.6319,rad,,yes,463,0,1798595946.359,9eb3d36e97,
+cokecan_1,clear,prm,omplPRM,,15,guided,8,solved,0.0247,2,26,4.6000,rad,,yes,190,0,1798595948.017,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,8,solved,0.2210,1,56,5.4308,rad,,yes,265,0,1798595949.024,5493d8749a,
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,9,solved,5.0589,2,618,8.3827,rad,,yes,649,0,1798595950.160,2494de1c50,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,0.1252,2,331,4.9257,rad,,yes,361,0,1798595957.215,62b779eb6b,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,0.0926,2,195,4.7000,rad,,yes,275,0,1798595958.495,e2240c62a4,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,0.2640,2,462,4.6313,rad,,yes,462,0,1798595959.475,adf71b6b86,
+cokecan_1,clear,prm,omplPRM,,15,guided,9,solved,0.0275,2,26,4.6000,rad,,yes,190,0,1798595961.290,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,9,rejected,0.2799,1,66,6.4341,rad,,no,334,1,1798595962.084,e8c7f73641,cokecan_1 postrelease retreat path touches something at state 91/378: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base)
+cokecan_1,clear,rrt_r010,omplRRT,0.10,15,guided,10,solved,1.8164,2,557,7.7720,rad,,yes,590,0,1798595963.113,00dbbf0245,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,guided,10,solved,0.1345,2,333,4.7746,rad,,yes,358,0,1798595967.090,b203422edf,
+cokecan_1,clear,connect_r005,omplRRTConnect,0.05,15,guided,10,solved,0.1285,2,191,4.6810,rad,,yes,272,0,1798595968.375,9ceb518d4a,
+cokecan_1,clear,connect_r002,omplRRTConnect,0.02,15,guided,10,solved,0.2080,2,464,4.6385,rad,,yes,464,0,1798595969.225,132ba325d9,
+cokecan_1,clear,prm,omplPRM,,15,guided,10,solved,0.0305,2,26,4.6000,rad,,yes,190,0,1798595970.759,74a43c8904,
+cokecan_1,clear,connect_r010,omplRRTConnect,0.10,15,all_joints,10,solved,0.2908,1,68,6.6352,rad,,yes,331,0,1798595971.318,5d68576f32,

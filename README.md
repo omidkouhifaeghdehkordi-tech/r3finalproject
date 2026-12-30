@@ -41,7 +41,13 @@ The archived benchmark contains **60 trials**, ten per planner setting on each o
 | RRTConnect, 0.10 | 10/10 / 4.99 s | 10/10 / 0.93 s |
 | RRTConnect, 0.05 | 10/10 / 7.44 s | 10/10 / 1.25 s |
 
-A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached, and checks every path independently. It showed that many paths near the objects touched something. After fixed poses and Range 0.05 were introduced for the arm, a third benchmark with **1,000 trials** found usable paths in 140 of 140 runs of the seven arm motions near the objects, against 50 of 140 before. The base keeps Range 0.10. See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
+A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached, and checks every path independently. It showed that many paths near the objects touched something. After fixed poses and Range 0.05 were introduced for the arm, a third benchmark with **1,000 trials** found usable paths in 140 of 140 runs of the seven arm motions near the objects, against 50 of 140 before. The base keeps Range 0.10. A fourth one with **1,560 trials** repeats this in the order of the present plan and adds the empty drives.
+
+Each motion plans only the joints it needs: three for a drive, eight or nine for the arm, and the three wrist joints for the pour. [Control modes](docs/CONTROL_MODES.md) explains the choice and its effect. With the wrist the pour gave a usable path in 20 of 20 runs, with all nine joints in 11 of 20.
+
+![First drive of Problem 3 in the Kautham GUI](docs/evidence/kautham/base_drive_gui/sequence.png)
+
+See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
 
 ## Install and build
 

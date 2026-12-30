@@ -591,7 +591,7 @@ No arm pose, arm planner setting, scene file or tree of Problem 1 changed.
 | Unit tests | 25/25 passed |
 | Static validator | 0 issues |
 
-Not tested at that time: this change on the Windows laptop, and the plan of Problem 3 on the robot. Both followed on the same day, see below. The full benchmarks were not repeated with the new order.
+Not tested at that time: this change on the Windows laptop, and the plan of Problem 3 on the robot. Both followed on the same day, see below. The full benchmarks were repeated with the new order later that day, see [Joints, drives and the new order](#joints-drives-and-the-new-order--2026-12-30).
 
 ## Tests on the target laptop, driving costs — 2026-12-30
 
