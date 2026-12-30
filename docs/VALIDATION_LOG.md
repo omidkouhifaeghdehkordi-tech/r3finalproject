@@ -820,3 +820,23 @@ Windows laptop with WSL2 and the course image, branch `extra-report`. Run by han
 | Problem 4, messy kitchen | Works |
 
 The motion benchmarks of the messy kitchen and the comparison with Tiago Dual ran only in the course environment, not on the laptop.
+
+## Gaps in the report closed — 2026-12-30
+
+Branch `extra-report`. The project was compared with the course page and with Oriol's feedback, see [PROJECT_PLAN.md](PROJECT_PLAN.md#comparison-with-the-assignment-and-the-feedback-30-december). Only documents, pictures and one Kautham query were added. The program, the PDDL, the trees and the ontology did not change.
+
+| Test | Result |
+| --- | --- |
+| Plans in the report | All six are the same as the saved plans. The new plan of Problem 5 is the one from the [log of the run](evidence/behavior_trees/problem_05/KitchenSortingProblem5_20261230T045110Z_4083.server.txt). `report.pdf` has all 94 steps |
+| Protégé with HermiT, `problem_06_initial.owl` | `BlockedItem` and `NeedsEmptying` inferred for the glass, `RecyclingCandidate` for the bottle, nothing for the sponge ([pictures](ONTOLOGY_REASONING_TESTS.md#the-messy-kitchen-in-protégé--2026-12-30)) |
+| `problem_04_bottle_arm_approach.xml` in the Kautham window | Path found after 13.6 s and shown with **Start Move** ([pictures](evidence/kautham/messy_bottle_approach_gui/sequence.png)). In the console 1.8, 2.8 and 6.4 s |
+| From the folded arm in one search, Range 0.05 | No path in 15 s, neither to the bottle nor to the pose in front of the glass, one attempt each. So the query starts beside the counter, and the trees go there first |
+| All six problems, fast, fresh clones as a normal user in the course image | BT SUCCESS for all six. The first start of Problems 4 and 5 was refused, because three problems were tested side by side and the start script allows only one Kautham server on a computer. Repeated one after the other |
+| Plans of all six problems solved again | The same as the saved plans |
+| Reasoning in the course image | All eight files consistent, ten negative tests as expected |
+| Unit tests in the course image | 48/48 passed |
+| Static validator, scene checks, links in all documents | 0 issues |
+
+Not tested: the new query in the Kautham window of the Windows laptop.
+
+This state has the tag `complete-a-to-e`. It is the version to submit if later parts are not ready.
