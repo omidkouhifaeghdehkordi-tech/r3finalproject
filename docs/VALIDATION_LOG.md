@@ -634,4 +634,13 @@ No SubTree, arm pose, motion planner setting, scene file, PDDL file, saved plan 
 | Unit tests | 28/28 passed, three of them new |
 | Static validator | 0 issues |
 
-Not tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. Both runs followed on the same day, see below.
+
+## Trees built from the plans on the target laptop — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `plan-trees`. Run by hand; the results are from the user's report, and both runs were filmed.
+
+| Test | Result |
+| --- | --- |
+| Problem 3 in RViz, fast | BT SUCCESS, one run. Only the can is transported, to the orange tray |
+| Problem 2 with a clean glass, planned and executed with `--replan --problem-file`, in RViz, fast | BT SUCCESS, one run. The glass goes to the blue tray without being emptied, then the can to the orange tray |
