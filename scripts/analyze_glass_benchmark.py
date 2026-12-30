@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the trials of benchmark_glass_motions.py as a CSV table and two figures.
+"""Summarize the trials of benchmark_glass_motions.py as a CSV table and figures.
 
 Bold settings are the first ones that the Behavior Tree file uses for that motion.
 
@@ -15,13 +15,19 @@ import statistics
 import xml.etree.ElementTree as ET
 
 BT_XML = Path(__file__).resolve().parents[1] / "scenarios/kitchen_sorting/BTs/sorting_subtrees.xml"
-GLASS, CAN = "glass_1", "cokecan_1"
+GLASS, CAN, HAND = "glass_1", "cokecan_1", "empty_hand"
+# The drives without an object that occur in the plans of Problems 1 to 3.
+DRIVES = {"to_glass": ("pickup_area", "glass_pickup_area"), "to_can": ("glass_storage", "pickup_area"),
+          "back_to_can": ("recycling_area", "pickup_area")}
 MOTIONS = {(GLASS, "approach"): "Approach the glass", (GLASS, "retreat"): "Lift away, glass full",
            (GLASS, "transport"): "Drive with the glass", (GLASS, "tip"): "Tip over the sink",
            (GLASS, "place"): "Place the glass", (GLASS, "clear"): "Retreat from the glass",
            (CAN, "approach"): "Approach the can", (CAN, "retreat"): "Lift the can away",
            (CAN, "transport"): "Drive with the can", (CAN, "place"): "Place the can",
-           (CAN, "clear"): "Retreat from the can", (CAN, "return"): "Drive back empty"}
+           (CAN, "clear"): "Retreat from the can", (CAN, "return"): "Drive back empty",
+           (HAND, "to_glass"): "Empty drive: can pickup to glass pickup",
+           (HAND, "to_can"): "Empty drive: glass storage to can pickup",
+           (HAND, "back_to_can"): "Empty drive: recycling to can pickup"}
 PLANNERS = {"omplRRT": "RRT", "omplRRTConnect": "RRTConnect", "omplPRM": "PRM"}
 MODES = {"open_fingers": ", no poses on the way", "all_joints": ", fingers planned too"}
 OUTCOMES = {"usable": ("Usable", "#257de0"), "touches": ("Path touches something", "#f47230"),
@@ -40,8 +46,9 @@ def outcome(row):
 def bt_settings(motion, obj):
     """Planner, Range and time limit of the Behavior Tree, in the order it tries them."""
     trees = {tree.get("ID"): tree for tree in ET.parse(BT_XML).getroot().iter("BehaviorTree")}
+    name = "return" if motion in DRIVES else motion
     names = {node.get("ID") for tree in trees.values() for node in tree.iter("SubTree")
-             if node.get("motion") == motion}
+             if node.get("motion") == name}
     if len(names) == 2:  # the retreat is planned with more care if there is liquid
         names = {"PlanCarefulMotion"} if obj == GLASS else names - {"PlanCarefulMotion"}
     return [(node.get("planner"), node.get("range"), node.get("max_time"))
@@ -54,7 +61,10 @@ def in_use(key, row):
 
 
 def label(row):
-    return (f"{PLANNERS[row['planner']]} {row['range']}".strip() + MODES.get(row["control_mode"], ""))
+    mode = MODES.get(row["control_mode"], "")
+    if mode and row["motion"] == "tip":
+        mode = ", all 9 joints"
+    return f"{PLANNERS[row['planner']]} {row['range']}".strip() + mode
 
 
 def wilson(successes, total, z=1.96):
@@ -126,9 +136,10 @@ def figures(groups, folder, name):
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": SOFT,
                          "xtick.color": SOFT, "ytick.color": INK, "axes.edgecolor": GRID,
                          "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlelocation": "left"})
-    motions = [m for m in MOTIONS if any(key[0] == m for key in groups)]
+    measured = [m for m in MOTIONS if any(key[0] == m for key in groups)]
+    drives = [m for m in measured if m[1] in ("transport", "return", *DRIVES)]
 
-    def panels(title, subtitle, legend):
+    def panels(title, subtitle, legend, motions=measured):
         columns = min(2, len(motions))
         lines = math.ceil(len(motions) / columns)
         fig, axes = plt.subplots(lines, columns, figsize=(6.6 * columns, 2.75 * lines + 1.2), squeeze=False)
@@ -173,12 +184,21 @@ def figures(groups, folder, name):
         ax.set_xticks([0, .5, 1], ["0%", "50%", "100%"])
     figure_list[-1].savefig(folder / f"{name}_outcomes.png", dpi=160, facecolor="white")
 
+    def draw_runs(ax, y, rows, value):
+        """One dot for every solved run, and a mark at their median."""
+        for index, row in enumerate(rows):
+            offset = ((index * 7) % 5 - 2) * .1  # keeps equal values apart
+            ax.plot(float(row[value]), y + offset, "o", markersize=6.5, color=OUTCOMES[outcome(row)][1],
+                    markeredgecolor="white", markeredgewidth=.8)
+        ax.plot([statistics.median(float(row[value]) for row in rows)] * 2, [y - .36, y + .36],
+                color=INK, linewidth=2)
+
     kinds = [k for k in ("usable", "touches", "spills") if k in present]
+    dots = [Line2D([], [], marker="o", linestyle="", markersize=7, color=OUTCOMES[k][1],
+                   label=OUTCOMES[k][0]) for k in kinds]
     limits = {float(row["limit_s"]) for rows in groups.values() for row in rows}
     for ax, rows in panels("How long does planning take?",
-                           f"Every solved run; vertical mark: median. {used}",
-                           [Line2D([], [], marker="o", linestyle="", markersize=7, color=OUTCOMES[k][1],
-                                   label=OUTCOMES[k][0]) for k in kinds]):
+                           f"Every solved run; vertical mark: median. {used}", dots):
         ax.set_xscale("log")
         ax.set_xlim(.005, max(limits) * 4)
         ax.grid(axis="x", color=GRID, linewidth=.8)
@@ -190,13 +210,20 @@ def figures(groups, folder, name):
             if not solved:
                 ax.text(.006, y, "never solved", va="center", color=SOFT)
                 continue
-            for index, row in enumerate(solved):
-                offset = ((index * 7) % 5 - 2) * .1  # keeps equal times apart
-                ax.plot(float(row["time_s"]), y + offset, "o", markersize=6.5, color=OUTCOMES[outcome(row)][1],
-                        markeredgecolor="white", markeredgewidth=.8)
-            ax.plot([statistics.median(float(row["time_s"]) for row in solved)] * 2, [y - .36, y + .36],
-                    color=INK, linewidth=2)
+            draw_runs(ax, y, solved, "time_s")
     figure_list[-1].savefig(folder / f"{name}_times.png", dpi=160, facecolor="white")
+
+    if not drives:
+        return
+    for ax, rows in panels("How far does the robot drive?",
+                           f"Every solved run; vertical mark: median. {used}", dots, drives):
+        ax.set_xlim(0, 1.05 * max(float(row["travel"] or 0) for _, group in rows for row in group))
+        ax.grid(axis="x", color=GRID, linewidth=.8)
+        ax.set_axisbelow(True)
+        ax.xaxis.set_major_formatter("{x:g} m")
+        for y, (_, group) in enumerate(rows):
+            draw_runs(ax, y, [row for row in group if outcome(row) != "unsolved"], "travel")
+    figure_list[-1].savefig(folder / f"{name}_lengths.png", dpi=160, facecolor="white")
 
 
 def main():
@@ -211,7 +238,7 @@ def main():
     for (motion, mode), free in straight.items():
         print(f"straight line {MOTIONS[motion]} {mode}: collision free {free}")
     figures(groups, folder, name)
-    print(f"Table and figures: {folder / name}_summary.csv, _outcomes.png, _times.png")
+    print(f"Table and figures: {folder / name}_summary.csv, _outcomes.png, _times.png; for drives also _lengths.png")
 
 
 if __name__ == "__main__":

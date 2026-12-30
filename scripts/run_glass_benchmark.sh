@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Benchmark the glass or can motions of Problem 2 with private Kautham servers.
-#   run_glass_benchmark.sh [--can] --quick                  approach, place, clear: two to three minutes
-#   run_glass_benchmark.sh [--can] [--runs N] [MOTION...]   default: 10 runs of every motion
+# Benchmark the glass, can or empty-handed motions with private Kautham servers.
+#   run_glass_benchmark.sh [--can|--drives] --quick                  a few motions, one to three minutes
+#   run_glass_benchmark.sh [--can|--drives] [--runs N] [MOTION...]   default: 10 runs of every motion
 # Glass motions: approach retreat transport tip place clear
-# Can motions:   approach retreat transport place clear return
+# Can motions:   approach retreat transport place clear
+# Empty drives:  to_glass to_can back_to_can
 set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 tamp_ws="${TAMP_WS:-$(cd "$project_root/.." && pwd)/ros_tamp_dependency_ws}"
@@ -16,20 +17,20 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --quick) quick=1; shift ;;
     --can) object=can; shift ;;
+    --drives) object=drives; shift ;;
     --runs) runs="${2:?missing number of runs}"; shift 2 ;;
-    approach|retreat|transport|tip|place|clear|return) motions+=("$1"); shift ;;
-    *) sed -n '2,6p' "$0" >&2; exit 2 ;;
+    approach|retreat|transport|tip|place|clear|to_glass|to_can|back_to_can) motions+=("$1"); shift ;;
+    *) sed -n '2,7p' "$0" >&2; exit 2 ;;
   esac
 done
 [[ "$runs" =~ ^[1-9][0-9]*$ ]] || { echo "--runs needs a positive number" >&2; exit 2; }
-if [[ "${#motions[@]}" -eq 0 ]]; then
-  motions=(approach retreat transport tip place clear)
-  [[ "$object" == glass ]] || motions=(approach retreat transport place clear return)
-fi
+declare -A object_ids=([glass]=glass_1 [can]=cokecan_1 [drives]=empty_hand)
+declare -A available=([glass]="approach retreat transport tip place clear" [can]="approach retreat transport place clear"
+                      [drives]="to_glass to_can back_to_can")
+object_id="${object_ids[$object]}"
+[[ "${#motions[@]}" -gt 0 ]] || read -ra motions <<< "${available[$object]}"
 for motion in "${motions[@]}"; do
-  case "$object $motion" in
-    "can tip"|"glass return") echo "the $object has no motion $motion" >&2; exit 2 ;;
-  esac
+  [[ " ${available[$object]} " == *" $motion "* ]] || { echo "$object has no motion $motion" >&2; exit 2; }
 done
 # Another ROS domain, so that a server in another terminal is not disturbed.
 export ROS_DOMAIN_ID="${GLASS_BENCHMARK_DOMAIN:-77}"
@@ -61,16 +62,21 @@ measure() {  # LABEL, then options of benchmark_glass_motions.py
   outputs+=("$output")
 }
 
-object_id=glass_1
-[[ "$object" == glass ]] || object_id=cokecan_1
-if [[ "$quick" == 1 ]]; then
+if [[ "$quick" == 1 && "$object" == drives ]]; then
+  for motion in to_glass back_to_can; do
+    measure "quick_$motion" --object "$object_id" --motions "$motion" --runs 2 --limit 5
+  done
+elif [[ "$quick" == 1 ]]; then
   measure quick --object "$object_id" --motions approach place clear --runs 2 --limit 5
 else
   # Kautham keeps the memory of every query: about 7 GB after 120 of them. A new
-  # server for each motion and for at most 10 runs keeps this small.
+  # server for each motion and for at most 10 runs keeps this small. The pour has more
+  # settings than the others.
   for motion in "${motions[@]}"; do
-    for ((left = runs, part = 1; left > 0; left -= 10, part++)); do
-      measure "${motion}_part$part" --object "$object_id" --motions "$motion" --runs "$((left < 10 ? left : 10))"
+    most=10
+    [[ "$motion" != tip ]] || most=5
+    for ((left = runs, part = 1; left > 0; left -= most, part++)); do
+      measure "${motion}_part$part" --object "$object_id" --motions "$motion" --runs "$((left < most ? left : most))"
     done
   done
 fi
