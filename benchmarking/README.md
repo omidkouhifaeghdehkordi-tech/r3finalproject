@@ -13,6 +13,8 @@ Milestone 5B contains two completed real Kautham experiments: ten runs each for 
 
 `kitchens_*` summarize 1,520 trials of the can in the simple and in the messy kitchen, and of the bottle. The trials are `raw/{simple_can,messy_can,bottle}_*_20261230_?.csv`. `kitchens_new_pose_*` summarize 600 trials after one more arm pose was added for the can and one for the bottle, from `raw/new_pose_*_20261230_?.csv`. In the tables `cokecan_1@messy` is the can in the messy kitchen.
 
+`robot_comparison.csv` holds 240 empty drives of Tiago and of Tiago Dual (`scripts/compare_robots.py`).
+
 ## Drives and search methods for the PDDL
 
 `drive_lengths.csv` holds 120 planned base paths between the four stations, `drive_lengths_bottle.csv` 80 paths from and to the station of the bottle, and `drive_lengths_sponge.csv` 100 paths from and to the sponge. Their medians are the driving distances in the PDDL problems (`scripts/measure_drives.py`). `planner_comparison.csv` compares five search methods of Fast Downward (`scripts/plan_tasks.py --compare --save`). Both are explained in [PDDL_DESIGN.md](../docs/PDDL_DESIGN.md).

@@ -401,3 +401,45 @@ The figures and tables come from the archived trials, before and after the addit
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/{simple_can,messy_can,bottle}_*_20261230_*.csv --folder benchmarking --name kitchens
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/new_pose_*.csv --folder benchmarking --name kitchens_new_pose
 ```
+
+# Tiago and Tiago Dual — 2026-12-30
+
+Does our choice of the base settings also hold for another robot? Tiago Dual is in the course examples. It has the same mobile base and two arms instead of one.
+
+## Method
+
+- Both robots drive the three empty drives of Problems 2 and 3 in the main scene, with all arms folded. The base positions are the same.
+- The first two base settings of the Behavior Trees, 20 runs each, 15 s per query: 240 trials.
+- Every path is checked in small steps, as during the task. The time contains this check.
+- Both robots were measured at the same time in two separate Kautham servers. Other simulations ran beside them, so the times compare the robots with each other, not with the earlier tables.
+
+Tiago Dual only drives here. The sorting tasks need arm poses that were found for Tiago.
+
+## Results
+
+Usable paths, median length and median time:
+
+| Drive | Range | Tiago | Tiago Dual |
+| --- | --- | ---: | ---: |
+| Can pickup → glass pickup | 0.10 | 20/20, 0.52 m, 0.21 s | 20/20, 0.52 m, 0.22 s |
+| Can pickup → glass pickup | 0.05 | 20/20, 0.48 m, 0.52 s | 20/20, 0.48 m, 0.58 s |
+| Glass storage → can pickup | 0.10 | 20/20, 0.60 m, 0.65 s | 20/20, 0.56 m, 0.63 s |
+| Glass storage → can pickup | 0.05 | 20/20, 0.56 m, 3.61 s | 20/20, 0.55 m, 4.26 s |
+| Recycling → can pickup | 0.10 | 18/20, 2.34 m, 0.89 s | 13/20, 2.30 m, 0.98 s |
+| Recycling → can pickup | 0.05 | 20/20, 2.18 m, 4.93 s | 20/20, 2.15 m, 5.71 s |
+
+- **The settings work for both robots.** With Range 0.05 every path of both robots was usable.
+- **The lengths are the same**, within 4 cm. The base decides the way, and it is the same base.
+- **Tiago Dual needs up to 18% more time** with Range 0.05. Its second arm adds links to every collision check.
+- **The long drive with Range 0.10 touched the counter more often**, in 7 of 20 paths against 2 of 20. This can be chance: with 20 runs each, such a difference appears in about one of eight comparisons of equal robots. In all nine cases the base or the torso touched, never an arm. The tree refuses such paths and tries Range 0.05.
+
+## Reproduction
+
+With a running Kautham server, and a new server for the second robot:
+
+```bash
+python3 scripts/compare_robots.py tiago --output tiago.csv
+python3 scripts/compare_robots.py tiago_dual --output tiago_dual.csv
+```
+
+`python3 scripts/compare_robots.py --show` prints the saved results, `benchmarking/robot_comparison.csv`.

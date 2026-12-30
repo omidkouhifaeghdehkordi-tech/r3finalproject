@@ -36,7 +36,7 @@ Step 7 waits until the extra parts are done.
 | B | Messy kitchen: a bottle blocks the glass; second domain, second scene, comparison of both | Done, see `PDDL_DESIGN.md` and `BENCHMARK_RESULTS.md` |
 | C | Tiago notices during the task that the way is blocked, plans again and continues | Done, see `BT_ARCHITECTURE.md` |
 | D | Wipe the counter after sorting | Done, see `PDDL_DESIGN.md` and `BT_ARCHITECTURE.md` |
-| E | Update the report. If time remains: a second robot, then objects in any position | Planned |
+| E | Update the report, and a second robot in the benchmark | Done, see `REPORT.md`. Not included: objects in any position |
 
 ## Milestone history
 

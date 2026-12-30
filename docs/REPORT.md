@@ -4,7 +4,7 @@
 
 This is the short text about the whole project, for our own reference. It follows the six parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
-**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. The three problems run from start to end in one Kautham scene.
+**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again. Six problems run from start to end, in two versions of the kitchen.
 
 | Part | Tool |
 | --- | --- |
@@ -26,7 +26,21 @@ The scene is the Tiago kitchen of the course examples. We removed the second can
 
 The four stations are the places where Tiago stands: can pickup, glass pickup, recycling, and glass storage. From glass storage Tiago reaches both the sink and the blue tray.
 
-One file holds the whole scene, `scenarios/kitchen_sorting/kitchen_sorting_kautham_problem.xml`. The Kautham window and all three Behavior Trees use it.
+One file holds the whole scene, `scenarios/kitchen_sorting/kitchen_sorting_kautham_problem.xml`. The Kautham window and the Behavior Trees of Problems 1 to 3 use it.
+
+**The messy kitchen** is a second scene, `kitchen_sorting_messy_kautham_problem.xml`, for Problems 4 to 6. Everything else is the same:
+
+| Thing | Where | Role |
+| --- | --- | --- |
+| Plastic bottle | 12 cm in front of the glass | In the way: the hand cannot reach the glass. Belongs into the recycling tray |
+| Longer orange tray | Same corner | Can and bottle stand side by side |
+| Sponge | Beside the can | Tiago wipes the counter with it |
+
+Bottle, sponge and trays are simple shapes of our own, because the course has no models of them. The bottle and the sponge have a station each.
+
+![The messy kitchen](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
+
+Details: [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md).
 
 ## 2. Tasks, actions and goals
 
@@ -35,8 +49,11 @@ One file holds the whole scene, `scenarios/kitchen_sorting/kitchen_sorting_kauth
 | 1 · Single can | Tiago at the can | The can is in the recycling tray |
 | 2 · Mixed sorting | Tiago at the can. The glass holds liquid | Can and glass are in their trays. The glass must be emptied before |
 | 3 · Alternative start | Tiago at the recycling station. The glass is already stored | The can is in the recycling tray, and Tiago is back at the can pickup |
+| 4 · Messy kitchen | As Problem 2, with a bottle in front of the glass | All three objects are in their trays |
+| 5 · Wrong belief | The same kitchen, but Tiago believes that the way to the glass is free | As Problem 4 |
+| 6 · Wipe the counter | As Problem 4. The places of the can and the glass are dirty | As Problem 4. Both places are clean, and the sponge is back |
 
-Tiago has seven actions:
+Problems 1 to 3 need seven actions:
 
 | Action | What Tiago does |
 | --- | --- |
@@ -48,18 +65,30 @@ Tiago has seven actions:
 | `recycle_can` | Places the can in the orange tray |
 | `store_glass` | Places the empty glass upright in the blue tray |
 
-The task goes further than Move, Pick and Place. Sorting is a decision of its own and visible in the plan, a full glass needs an extra action, and the two placements have different conditions.
+The messy kitchen adds one, and wiping adds four. There `recycle_can` is called `recycle_item`, because it also places the bottle.
+
+| Action | What Tiago does |
+| --- | --- |
+| `pick_blocking_object` | Picks an object, and so frees the one behind it |
+| `take_sponge` | Picks the sponge |
+| `carry_sponge` | Drives with it |
+| `wipe_place` | Wipes the place of an object that is gone, in two strokes |
+| `put_back_sponge` | Puts the sponge back |
+
+The task goes further than Move, Pick and Place. Sorting is a decision of its own and visible in the plan, a full glass needs an extra action, and the two placements have different conditions. One object can block another, and wiping uses a tool.
 
 ## 3. Task planning
 
 Details: [PDDL_DESIGN.md](PDDL_DESIGN.md). Files: `scenarios/kitchen_sorting/pddl/`.
 
-**Domain.** It uses STRIPS, types, equality and action costs. The predicates fall into four groups:
+**Domains.** There are three. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, and `domain_cleaning.pddl` adds the sponge to that. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
 
 - where things are: `robot_at`, `object_at`, `holding`, `hand_empty`, `connected`
 - what things are: `recycling_candidate`, `glass_storage_candidate`, `valid_destination`, `recycling_station`, `glass_storage_station`, `sink_station`
 - how far the sorting is: `awaiting_classification`, `assigned_destination`, `sorted_at`
 - what is in the glass: `contains_liquid`, `is_empty`
+
+The messy kitchen needs two more, `blocks` and `reachable`. Wiping needs a new type `tool` and predicates for the sponge and for dirty, clean and empty places.
 
 **Costs.** Only driving costs something. Each distance is the median of up to 20 paths planned in Kautham, so the planner compares real detours and not straight lines.
 
@@ -101,6 +130,16 @@ Problem 3, 6 steps, 6.87 m:
 (return_empty tiago recycling_area pickup_area)
 ```
 
+**Plans in the messy kitchen.** The full plans are in `pddl/solutions/`.
+
+| Problem | Steps | Driving | Order |
+| --- | ---: | ---: | --- |
+| 4 | 17 | 9.36 m | Bottle, glass, can |
+| 5 | 16 planned, 18 done | 8.54 m planned, 9.64 m done | Glass first. There Tiago finds the bottle: bottle, glass, can |
+| 6 | 25 | 12.62 m | Bottle, glass, can, then the sponge |
+
+If nothing blocks the glass, the same three objects take 16 steps and 8.54 m, and the glass comes first. So the bottle changes the order, not only the length.
+
 **The planner chooses the order.** In Problem 2 the glass comes first, although the can is right in front of Tiago. This needs one step more than can first, but saves 33% of the driving: 3.67 m against 5.46 m.
 
 **Comparison of searches.** Three A\* searches always found the shortest drive. Two greedy searches were faster on a problem with ten objects, but drove 49% further in Problem 2.
@@ -138,8 +177,10 @@ The approach to the can:
 | Glass motions in the task | 700 | Kautham also calls paths solved that touch something. Every path is now checked again in small steps |
 | Glass and can motions with fixed poses | 1,000 | The seven arm motions near the objects: 140 of 140 paths usable, 50 of 140 before |
 | All motions in the order of the present plan, with the empty drives | 1,560 | Arm: 178 of 180 paths usable. Drives: 94 of 100 |
+| Can in the simple and in the messy kitchen, and the bottle | 2,120 | Can beside the bottle: placing 16 of 20 paths usable, leaving 12 of 20. With one more arm pose 20 of 20 each |
+| Drives of Tiago and Tiago Dual | 240 | With Range 0.05 every path of both robots is usable |
 
-A path is usable if it touches nothing and spills nothing. The last two rows count the first setting that the Behavior Trees use.
+A path is usable if it touches nothing and spills nothing. Rows 3 to 5 count the first setting that the Behavior Trees use.
 
 What we learned:
 
@@ -147,6 +188,8 @@ What we learned:
 - **A small step (Range) is safer and slower.** The arm uses 0.05, motions with liquid 0.02, and the base 0.10.
 - **How the motion is described matters more than the planner.** With RRTConnect 0.10 the seven motions near the objects gave 127 of 140 usable paths with fixed poses, and 37 of 140 as one search in which the fingers also move.
 - **Fewer joints can be better.** For the pour, the wrist gave a usable path in 20 of 20 runs, and all nine joints in 11 of 20.
+- **One obstacle can make an easy motion hard.** Beside the bottle, placing the can took 10.55 s instead of 0.26 s, and 4 of 20 searches failed. One more arm pose on the way solved it: 20 of 20, in 0.23 s.
+- **The base settings also work for another robot.** Tiago Dual has the same base and a second arm. Its drives are as long as those of Tiago. Planning them takes up to 18% longer, because there are more links to check.
 
 ![Usable paths of the arm motions](../benchmarking/glass_first_arm_outcomes.png)
 
@@ -184,6 +227,8 @@ EmptyGlassTask
         └── EmptyGlass                   tip, turn back, mark it empty
 ```
 
+**The same SubTrees in both kitchens.** Problem 4 needs a new main tree, which is built from its plan, and no new SubTree. Problem 6 adds three SubTrees for the sponge and uses all others.
+
 **Reactions.** The results of the benchmarks are ports in the XML. If a path is not found or touches something, a Fallback tries the next setting. For the base:
 
 ```xml
@@ -193,6 +238,25 @@ EmptyGlassTask
   <PlanMotion name="more_time"        planner="omplRRTConnect" range="0.10" max_time="60" .../>
 </Fallback>
 ```
+
+**Tiago changes its plan.** Before every pick the tree asks Kautham whether the hand can reach the object. In Problem 5 the answer is no, because the bottle is there:
+
+```text
+Fallback
+├── first plan ... CanReach fails at the glass
+└── Sequence
+    ├── WayIsBlocked       only this failure leads to a new plan
+    ├── PlanAgain          correct the facts, call Fast Downward, build a new tree
+    └── RunNewPlan         tick the new tree inside the running one
+```
+
+Tiago plans from where it stands. The three steps that are done are not repeated, and Kautham stays open. Tiago has no camera here: the collision check of Kautham tells what is in the way.
+
+![Tiago finds the bottle and plans again](evidence/behavior_trees/problem_05/rviz_plan_again.png)
+
+**Wiping.** The arm follows two strokes of 20 cm across the place where the object stood. A stroke is refused if the sponge would leave the counter by more than 1 cm.
+
+![Tiago wipes the counter](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
 
 **Design choices:**
 
@@ -213,7 +277,7 @@ The pour, seen closer:
 
 ![Problem 3 in RViz](evidence/behavior_trees/problem_03/rviz_alternative_start.png)
 
-**Results.** All three problems end with SUCCESS in the course environment. Problems 2 and 3 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
+**Results.** All six problems end with SUCCESS in the course environment. Problems 4, 5 and 6 have not run on the laptop yet. Problems 2 and 3 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
 
 ## 6. Ontology
 
@@ -243,7 +307,9 @@ Material alone is not enough, because glass can be recycled too. The use decides
 
 ![Tiago explains where the glass and the can belong](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)
 
-**More objects than the planner knows.** A file of its own has three objects that Tiago does not move, with two more definitions and rules. Two drinking glasses of the same material end in different places, because one is broken:
+**What stands in the way.** In the messy kitchen the file states only that the bottle blocks the glass. HermiT finds from the definition `BlockedItem ≡ MovableObject and (inverse(blocks) some MovableObject)` that the glass is blocked. A glass that is blocked and reachable is a contradiction.
+
+**More objects than the planner knows.** A file of its own also has a mug and a broken glass, which Tiago does not move, with two more definitions and rules. Two drinking glasses of the same material end in different places, because one is broken:
 
 | Object | Stated | Inferred destination |
 | --- | --- | --- |
@@ -261,12 +327,13 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 
 | Test | Result |
 | --- | --- |
-| Reasoning on all five files | Consistent, with the expected destinations |
+| Reasoning on all eight files | Consistent, with the expected destinations |
 | Comparison with the PDDL | Stated and inferred facts together are exactly the initial facts of each problem |
 | Can of unknown material, or glass of unknown condition | No destination |
 | Glass that is intact and broken | Contradiction found |
 | Glass marked as single-use | Contradiction found |
 | Empty glass that holds liquid | Contradiction found |
+| Glass that is blocked and reachable, place that is dirty and clean | Contradiction found |
 | Can that is also a glass, empty hand that holds something | Contradiction found |
 
 The can in Protégé after reasoning. The lines on yellow were inferred:
@@ -281,7 +348,8 @@ Why the can goes to the recycling area:
 
 - **Kautham checks geometry only.** There is no gravity, grip force or real liquid. An object is attached to the gripper, and emptying means the right angle at the right place.
 - **Positions are known.** Tiago has no camera here. An object in another place would need a new station and new arm poses.
-- **The plan is made before Tiago moves.** If every setting of a motion fails, the run stops. It does not make a new plan on the way.
+- **One kind of surprise.** Tiago makes a new plan if an object is in the way of another one. If every setting of a motion fails for another reason, the run stops.
+- **Dirt is only a fact in the PDDL.** Kautham knows no dirt, and the sponge stays a few millimetres above the counter, because real contact would count as a collision.
 - **The base can also move sideways** in Kautham. A real Tiago with two driven wheels cannot.
 - **One robot carries one object at a time.**
 
@@ -290,7 +358,12 @@ Why the can goes to the recycling area:
 For the supplementary part, the project already has:
 
 - benchmarks for all motions, for different control modes, and for base and arm
-- recoveries inside the trees, and SubTrees that are shared by three main trees
+- recoveries inside the trees, and SubTrees that are shared by six main trees
+- a second kitchen in which one object blocks another, with its own domain and a longer plan
+- the same Behavior Trees in both kitchens, and a benchmark of both
+- a new plan during the run, when the facts turn out to be wrong
+- a new task with a tool, wiping the counter
+- a benchmark with a second robot, Tiago Dual
 - trees built from the plan, also for a changed problem
 - driving costs measured in Kautham, and a comparison of five search methods
 - an extra action, `empty_glass`, with conditions of its own

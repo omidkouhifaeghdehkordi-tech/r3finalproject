@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b explain-sorting https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b extra-report https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -223,6 +223,34 @@ Close RViz, restart the server in terminal 1, then in terminal 2:
 
 It prints the new plan with 10 steps and no `empty_glass`. Tiago puts the glass into the blue tray without tipping it over the sink. The new tree is in `build/plan_and_go/tree.xml`.
 
+## 10. Messy kitchen, new plan and wiping
+
+Three problems in the second scene. Each needs a fresh server in terminal 1 and no old RViz window, as in step 4. They take longer than Problem 2: with `--playback fast` expect about five minutes each.
+
+Problem 4, the bottle in the way:
+
+```bash
+./scripts/run_bt_problem4.sh --visualize --delay 0.02 --playback fast
+```
+
+Check by eye: Tiago takes the green bottle first and puts it into the long orange tray. Then the glass is emptied and stored, and the can goes beside the bottle.
+
+Problem 5, Tiago is wrong about the kitchen:
+
+```bash
+./scripts/run_bt_problem5.sh --visualize --delay 0.02 --playback fast
+```
+
+Check by eye: Tiago drives to the glass first. There it says that the bottle is in the way, and a few seconds later that it has a new plan. Then it continues with the bottle. Terminal 2 shows both sentences, and `NEW TREE: NewPlan1`.
+
+Problem 6, wiping:
+
+```bash
+./scripts/run_bt_problem6.sh --visualize --delay 0.02 --playback fast
+```
+
+Check by eye: two brown spots show the dirty places. After sorting, Tiago takes the yellow sponge, wipes both places with two strokes each, and puts the sponge back. Each spot disappears after its place was wiped.
+
 ## If something fails
 
 | Problem | Try |
@@ -230,7 +258,7 @@ It prints the new plan with 10 steps and no `empty_glass`. Tiago puts the glass 
 | `cannot connect to X server` or no window | Run `wsl --update` in PowerShell, then `wsl --shutdown`, and reopen Ubuntu. `echo $DISPLAY` in Ubuntu should print `:0`. |
 | `Missing service: /kautham_node/...` | Kautham was not reachable within 30 s. Check that the server in terminal 1 is still running, start it again if needed, and repeat the command. |
 | `docker: command not found` or no answer from Docker | Start Docker Desktop, check **WSL integration** as in step 1, and open a new Ubuntu window. |
-| `Kautham ROS server is already running` | Use Ctrl+C in the terminal that runs it. |
+| `Kautham ROS server is already running` | Use Ctrl+C in the terminal that runs it. If you have just stopped it, wait ten seconds and start it again. |
 | CMake complains about a different source folder | `rm -rf build` in the project, then run again. |
 | `BT RESULT: FAILURE` | Keep the two files whose paths are printed at the end. The `.server.txt` file says which step failed and why. |
 

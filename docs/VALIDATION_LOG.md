@@ -790,3 +790,21 @@ Branch `wipe-counter`. What changed:
 | Static validator and scene checks | 0 issues |
 
 Not tested yet: this change on the Windows laptop.
+
+## Second robot and report — 2026-12-30
+
+Branch `extra-report`. What changed:
+
+- Tiago Dual drives the three empty drives of Problems 2 and 3, for a comparison with Tiago. The tasks do not use it.
+- The report, the README, the requirements list and the laptop guide describe all six problems.
+
+| Test | Result |
+| --- | --- |
+| Drives of Tiago and Tiago Dual | 240 trials. Tiago 118 of 120 paths usable, Tiago Dual 113 of 120. All with Range 0.05 were usable ([results](BENCHMARK_RESULTS.md#tiago-and-tiago-dual--2026-12-30)) |
+| All six problems, fast, from one fresh clone as a normal user in the course image | BT SUCCESS for all six. For Problem 4 the server was started a second time: right after stopping another one, the start script still saw the old server and did not start |
+| Plans of all six problems solved again in the course image | The same as the saved plans |
+| Reasoning in the course image | All eight files consistent, ten negative tests as expected |
+| Unit tests | 48/48 passed, also in the course image |
+| Static validator and scene checks | 0 issues |
+
+Not tested yet: Problems 4, 5 and 6 on the Windows laptop.

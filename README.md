@@ -5,6 +5,10 @@ Robotics III · UPC Master in Automatic Control and Robotics
 
 Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. The planner starts with the glass: Tiago picks it up, empties it over the sink and stores it. Then it drives back empty from its actual robot configuration, picks up the can and recycles it. The goal check verifies the sorting records and independently queries both object poses.
 
+A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago takes the bottle away first (Problem 4), notices the bottle itself and plans again if its facts were wrong (Problem 5), and wipes the counter at the end (Problem 6).
+
+![The messy kitchen](docs/evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
+
 **Start here:** the [project report](docs/REPORT.md) explains the whole project in one text.
 
 ## Task planning and Behavior Trees
@@ -20,6 +24,11 @@ Fast Downward solves the typed STRIPS domain with action costs, using `astar(lmc
 | `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
 | `empty_glass` | `EmptyGlassTask` tips a glass that holds liquid over the sink with the wrist joints only, then turns it upright. An empty glass skips this step. |
 | `store_glass` | `StoreGlassTask` requires an empty glass, uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
+| `pick_blocking_object`, `recycle_item` | The same work as `pick_for_sorting` and `recycle_can`, for the bottle in the messy kitchen. |
+| `take_sponge`, `carry_sponge`, `put_back_sponge` | Like picking, driving and placing, for a tool that is not sorted. |
+| `wipe_place` | `WipePlaceTask` checks that the place is empty, plans three arm motions and then follows two strokes on the counter. |
+
+Before every pick the tree asks Kautham whether the hand can reach the object. In Problem 5 the answer is no. Then the server corrects the PDDL facts, runs Fast Downward from the present state and builds a new tree, which continues in the same session.
 
 Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
 
@@ -30,6 +39,9 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | 1 · Single can | 4 actions | Independent PDDL replay and live BT SUCCESS. Can upright and detached at `(1.470000267, -0.579999924, 0.909999669)` m. |
 | 2 · Mixed sorting | 11 actions, glass first | Independent PDDL replay and continuous BT SUCCESS. The glass holds liquid, is carried upright and emptied at the sink. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
 | 3 · Alternative start | 6 actions | Independent PDDL replay and continuous BT SUCCESS. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
+| 4 · Messy kitchen | 17 actions, bottle first | Independent PDDL replay and live BT SUCCESS |
+| 5 · Wrong belief | 16 actions, glass first | The glass turns out to be blocked after 3 actions. New plan of 15 actions, live BT SUCCESS |
+| 6 · Wipe the counter | 25 actions, wiping at the end | Independent PDDL replay and live BT SUCCESS |
 
 ## Motion planning and evidence
 
@@ -43,7 +55,7 @@ The archived benchmark contains **60 trials**, ten per planner setting on each o
 | RRTConnect, 0.10 | 10/10 / 4.99 s | 10/10 / 0.93 s |
 | RRTConnect, 0.05 | 10/10 / 7.44 s | 10/10 / 1.25 s |
 
-A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached, and checks every path independently. It showed that many paths near the objects touched something. After fixed poses and Range 0.05 were introduced for the arm, a third benchmark with **1,000 trials** found usable paths in 140 of 140 runs of the seven arm motions near the objects, against 50 of 140 before. The base keeps Range 0.10. A fourth one with **1,560 trials** repeats this in the order of the present plan and adds the empty drives.
+A second benchmark plans the six glass motions **700 times** in the task scene, with the glass attached, and checks every path independently. It showed that many paths near the objects touched something. After fixed poses and Range 0.05 were introduced for the arm, a third benchmark with **1,000 trials** found usable paths in 140 of 140 runs of the seven arm motions near the objects, against 50 of 140 before. The base keeps Range 0.10. A fourth one with **1,560 trials** repeats this in the order of the present plan and adds the empty drives. A fifth one with **2,120 trials** compares the simple with the messy kitchen, and a sixth compares the drives of Tiago with those of Tiago Dual, a robot with two arms.
 
 Each motion plans only the joints it needs: three for a drive, eight or nine for the arm, and the three wrist joints for the pour. [Control modes](docs/CONTROL_MODES.md) explains the choice and its effect. With the wrist the pour gave a usable path in 20 of 20 runs, with all nine joints in 11 of 20.
 
@@ -94,6 +106,9 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem1.sh --playback fast
 ./scripts/run_bt_problem2.sh --playback fast
 ./scripts/run_bt_problem3.sh --playback fast
+./scripts/run_bt_problem4.sh --playback fast
+./scripts/run_bt_problem5.sh --playback fast
+./scripts/run_bt_problem6.sh --playback fast
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup
 
 # Plan now, build the tree from the new plan and run it
@@ -113,12 +128,8 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/validate_ontology.py
 
 pddl=scenarios/kitchen_sorting/pddl
-for problem in "$pddl"/problem_*.pddl; do
-  name=${problem##*/}
-  number=${name:8:2}
-  python3 scripts/validate_pddl_plan.py "$pddl/domain.pddl" "$problem" \
-    "$pddl/solutions/problem_${number}_plan.txt"
-done
+python3 scripts/validate_pddl_plan.py "$pddl/domain_messy.pddl" \
+  "$pddl/problem_04_messy_kitchen.pddl" "$pddl/solutions/problem_04_plan.txt"
 ```
 
 ## OWL and Protégé
@@ -148,13 +159,13 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 | [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, benchmark problems, motion controls, settings per problem, RViz layout, PDDL plans and BT XML. Its [README](scenarios/kitchen_sorting/README.md) explains each file. |
 | [models/](models/) | Robot and obstacles, with [source attribution](docs/SOURCE_INVENTORY.md). |
 | [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. |
-| [ontologies/](ontologies/) | OWL schema, more objects, three initial state snapshots and the saved HermiT results. |
+| [ontologies/](ontologies/) | OWL schema, more objects, the initial state of every problem and the saved HermiT results. |
 | [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
 | [tests/](tests/) | Unit tests for the plans, trees, settings, ontology and file checks. |
 | [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md) and [evidence](docs/evidence/). |
 
 ## Limits of the demonstration
 
-Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all three problems have been executed in simulation.
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all six problems have been executed in simulation.
 
 Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.
