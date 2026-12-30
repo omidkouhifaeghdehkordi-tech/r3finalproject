@@ -51,7 +51,7 @@ Still open: the presentation, the GitLab project, and the review by both.
 
 ### The safe version
 
-The tag **`complete-a-to-e`** marks the project with parts A to E, all tests passed and the report finished. **It can be submitted as it is.** Work after it is done on a new branch, and `extra-report` and the tag are not changed by it. If a new part is not ready and tested on **9 January**, it is left out and the final check starts from the tag.
+The branch **`complete-a-to-e`** is the project with parts A to E, all tests passed and the report finished. **It can be submitted as it is.** Nobody commits to this branch any more. Later work is done on a new branch. If a new part is not ready and tested on **9 January**, it is left out and the final check starts from `complete-a-to-e`.
 
 ### Proposal: part F, Tiago finds out by itself
 

@@ -839,4 +839,4 @@ Branch `extra-report`. The project was compared with the course page and with Or
 
 Not tested: the new query in the Kautham window of the Windows laptop.
 
-This state has the tag `complete-a-to-e`. It is the version to submit if later parts are not ready.
+This state is kept on the branch `complete-a-to-e`. It is the version to submit if later parts are not ready.
