@@ -670,4 +670,13 @@ No Behavior Tree, planner setting, arm pose, main scene, PDDL or OWL file change
 | Unit tests | 28/28 passed |
 | Static validator | 0 issues |
 
-Not tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there on the same day, see below.
+
+## Joints and drives on the target laptop — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `motion-planning`. Run by hand; the results are from the user's report and the terminal output.
+
+| Test | Result |
+| --- | --- |
+| `problem_03_recycling_to_pickup_base_empty.xml` in the Kautham GUI | The drive works |
+| `run_glass_benchmark.sh --drives --quick` | Completed. All 16 paths usable. Median of RRTConnect 0.10: 0.02 s for can pickup to glass pickup and 0.08 s for recycling to can pickup |

@@ -14,7 +14,7 @@ Status on 30 December 2026.
 | 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for all three problems, with trees built from the plans |
 | 8 Ontology | OWL model, actual inference and Protégé evidence | Tested: destinations inferred from material and use, and used by the robot. Protégé pictures before and after reasoning, class list and explanation |
 | 9 Optional enhancement | One scoped improvement after required workflow | Tested: `empty_glass`, planner recovery in the trees, extra benchmarks |
-| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; report, presentation and GitLab project are missing |
+| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; working version of the report in `REPORT.md`; presentation and GitLab project are missing |
 
 ## Next steps
 
@@ -23,7 +23,7 @@ Status on 30 December 2026.
 3. **PDDL:** links in both directions and driving costs, so that the planner chooses the order; compare search settings. Done, see `PDDL_DESIGN.md`.
 4. **Behavior Trees:** a tree for Problem 3, and trees built from the plans, so that a new plan needs no new tree. Done, see `BT_ARCHITECTURE.md`.
 5. **Motion planning:** measure new drives, explain the controlled joints of each action, picture the base query in the GUI. Done, see `CONTROL_MODES.md` and `BENCHMARK_RESULTS.md`.
-6. **Report:** one complete text with the six parts that the course requires.
+6. **Report:** one complete text with the six parts that the course requires. Working version done, see `REPORT.md`. To be updated when the project changes.
 7. **Final check** on the target laptop, review by both, merge into `main`, GitLab project.
 
 More ambitious extensions come after these steps.

@@ -3,7 +3,9 @@
 **Costin Boiciuc and Omid Kouhifaeghdehkordi**
 Robotics III · UPC Master in Automatic Control and Robotics
 
-Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. After releasing the can, Tiago returns empty from its actual robot configuration, picks up the glass and completes the second delivery. The goal check verifies the sorting records and independently queries both object poses.
+Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. The planner starts with the glass: Tiago picks it up, empties it over the sink and stores it. Then it drives back empty from its actual robot configuration, picks up the can and recycles it. The goal check verifies the sorting records and independently queries both object poses.
+
+**Start here:** the [project report](docs/REPORT.md) explains the whole project in one text.
 
 ## Task planning and Behavior Trees
 
