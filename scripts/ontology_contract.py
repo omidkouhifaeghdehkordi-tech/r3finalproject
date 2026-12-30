@@ -33,6 +33,9 @@ EXPECTED_SIGNATURES = {
     "is_empty": ["movable_object"],
     "sink_station": ["location"],
 }
+# The distances become individuals of the class Drive: OWL properties join two things,
+# but a distance belongs to a start, an end and a number.
+EXPECTED_FUNCTIONS = {"distance": ["location", "location"], "total-cost": []}
 SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1",
              "recycling_tray", "glass_storage_tray"}
 LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
@@ -62,6 +65,10 @@ INFERRED_CLASSES = {
     "sink_station": "SinkLocation",
 }
 INFERRED_PREDICATES = {"valid_destination", *INFERRED_CLASSES}
+
+
+def drive_name(start, goal):
+    return f"drive_{start}_to_{goal}"
 
 
 def fingerprint(path):

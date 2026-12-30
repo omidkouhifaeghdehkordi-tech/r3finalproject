@@ -78,7 +78,7 @@ Both pickups now follow a planned approach from arm home. Earlier versions place
 
 The classification node commits a destination to the session. Pick, loaded transport and placement require the same assignment. `RecycleCanTask` and `StoreGlassTask` share placement checks and pre-motion planning, then invoke separate manipulation stages. Both consume their assignment only after a successful release and pose check. `VerifyGoal` checks the resulting completed assignments against the PDDL goals and re-queries the objects.
 
-Problem 2 uses one ROS client and one Kautham scene. Its empty return begins from the actual can postrelease state. The can is checked throughout the return, after loaded glass navigation, after glass placement and at the final goal.
+Problem 2 uses one ROS client and one Kautham scene. It starts with an empty drive to the glass, and a second one leads from the stored glass to the can. Every object that is already sorted is checked during each later empty drive, after each loaded drive and placement, and at the final goal.
 
 Existing arm and base replay retain collision checks, rigid-transform verification and restoration after planning queries. `--inject-place-plan-failure-once` fails the first placement plan on purpose, which shows the Fallback moving to its second planner setting.
 

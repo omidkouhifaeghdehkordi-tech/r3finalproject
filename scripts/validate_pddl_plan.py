@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Replay a classical STRIPS plan against the PDDL used in this project.
 
-This intentionally supports :typing, :equality, and, not, and positive atoms.
-Unsupported constructs fail explicitly instead of being silently ignored.
+This intentionally supports :typing, :equality, and, not, positive atoms, and
+:action-costs with fixed non-negative costs from the problem file. Unsupported
+constructs fail explicitly instead of being silently ignored.
 """
 
 import argparse
@@ -65,7 +66,7 @@ def domain_data(expr):
         raise ValueError("expected domain file")
     data = sections(expr)
     requirements = set(data.get(":requirements", []))
-    if not requirements <= {":strips", ":typing", ":equality"}:
+    if not requirements <= {":strips", ":typing", ":equality", ":action-costs"}:
         raise ValueError(f"unsupported requirements: {requirements}")
     types = set(data[":types"])
     signatures = {}
@@ -80,6 +81,33 @@ def domain_data(expr):
     if not actions:
         raise ValueError("domain has no actions")
     return expr[1][1], types, signatures, actions
+
+
+def function_data(expr):
+    """Return function -> argument types. (total-cost) has none."""
+    items = sections(expr).get(":functions", [])
+    functions = {form[0]: list(typed(form[1:]).values()) for form in items[::3]}
+    if items != [part for form in items[::3] for part in (form, "-", "number")]:
+        raise ValueError("every function must be a number")
+    if functions and functions.get("total-cost") != []:
+        raise ValueError("action costs need (total-cost)")
+    return functions
+
+
+def initial_state(problem, objects, signatures, functions):
+    """Split :init into its facts and the values of its functions."""
+    facts, values = set(), {}
+    for form in problem[":init"]:
+        if form[0] != "=":
+            facts.add(atom(form, {}, objects, signatures))
+            continue
+        term, number = atom(form[1], {}, objects, functions), form[2]
+        if term in values or not number.isdigit():
+            raise ValueError(f"expected one non-negative whole number: {form}")
+        values[term] = int(number)
+    if functions and values.get(("total-cost",)) != 0:
+        raise ValueError("(total-cost) must start at 0")
+    return facts, values
 
 
 def atom(form, env, objects, signatures):
@@ -108,10 +136,26 @@ def effect(form, env, objects, signatures, add, delete):
     if form[0] == "and":
         for part in form[1:]:
             effect(part, env, objects, signatures, add, delete)
+    elif form[0] == "increase":
+        pass  # action_cost reads these
     elif form[0] == "not":
         delete.add(atom(form[1], env, objects, signatures))
     else:
         add.add(atom(form, env, objects, signatures))
+
+
+def action_cost(form, env, objects, functions, values):
+    """Sum of the (increase (total-cost) ...) effects of one action."""
+    if form[0] == "and":
+        return sum(action_cost(part, env, objects, functions, values) for part in form[1:])
+    if form[0] != "increase":
+        return 0
+    if form[1] != ["total-cost"] or not isinstance(form[2], list):
+        raise ValueError(f"unsupported cost effect: {form}")
+    term = atom(form[2], env, objects, functions)
+    if term not in values:
+        raise ValueError(f"the problem gives no value for {term}")
+    return values[term]
 
 
 def invariants(state, objects):
@@ -154,8 +198,11 @@ def invariants(state, objects):
             raise ValueError(f"sorted object is not at its verified destination: {obj}")
 
 
-def validate(domain_path: Path, problem_path: Path, plan_path: Path):
-    domain_name, types, signatures, actions = domain_data(read_expr(domain_path))
+def replay(domain_path: Path, problem_path: Path, plan_path: Path):
+    """Return the steps of a valid plan and its cost: the distance, or the number of steps."""
+    domain = read_expr(domain_path)
+    domain_name, types, signatures, actions = domain_data(domain)
+    functions = function_data(domain)
     problem = read_expr(problem_path)
     if problem[1][0] != "problem":
         raise ValueError("expected problem file")
@@ -165,9 +212,11 @@ def validate(domain_path: Path, problem_path: Path, plan_path: Path):
     objects = typed(data[":objects"])
     if not set(objects.values()) <= types:
         raise ValueError("problem uses an undefined type")
-    state = {atom(fact, {}, objects, signatures) for fact in data[":init"]}
+    if functions and data.get(":metric") != ["minimize", ["total-cost"]]:
+        raise ValueError("expected (:metric minimize (total-cost))")
+    state, values = initial_state(data, objects, signatures, functions)
     invariants(state, objects)
-    steps = []
+    steps, cost = [], 0
     for line in plan_path.read_text().splitlines():
         line = line.split(";", 1)[0].strip().lower()
         if not line:
@@ -190,10 +239,19 @@ def validate(domain_path: Path, problem_path: Path, plan_path: Path):
         effect(effects, env, objects, signatures, add, delete)
         state = (state - delete) | add
         invariants(state, objects)
+        cost += action_cost(effects, env, objects, functions, values) if functions else 1
         steps.append(line)
     if not holds(data[":goal"][0], state, {}, objects, signatures):
         raise ValueError("final state does not satisfy goal")
-    return steps
+    # Fast Downward writes the cost under the plan.
+    written = re.search(r"^; cost = (\d+)", plan_path.read_text(), re.M)
+    if written and int(written.group(1)) != cost:
+        raise ValueError(f"the plan file says cost {written.group(1)}, the replay gives {cost}")
+    return steps, cost
+
+
+def validate(domain_path: Path, problem_path: Path, plan_path: Path):
+    return replay(domain_path, problem_path, plan_path)[0]
 
 
 if __name__ == "__main__":
@@ -203,7 +261,7 @@ if __name__ == "__main__":
     parser.add_argument("plan", type=Path)
     args = parser.parse_args()
     try:
-        steps = validate(args.domain, args.problem, args.plan)
+        steps, cost = replay(args.domain, args.problem, args.plan)
     except (ValueError, KeyError, IndexError) as exc:
         parser.exit(1, f"INVALID: {exc}\n")
-    print(f"VALID: {len(steps)} applicable actions; goal and invariants satisfied")
+    print(f"VALID: {len(steps)} applicable actions, cost {cost}; goal and invariants satisfied")

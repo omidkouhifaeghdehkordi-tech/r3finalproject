@@ -7,14 +7,14 @@ Tiago clears a kitchen counter and sorts a can into the **orange recycling tray*
 
 ## Task planning and Behavior Trees
 
-Fast Downward 26.6 solved the typed STRIPS domain with `astar(lmcut())`. The ROS stage server matches each BT action against the saved plan and advances it after the runtime checks pass.
+Fast Downward solves the typed STRIPS domain with action costs, using `astar(lmcut())`. The cost is the driving distance between the stations, measured in Kautham, so the planner chooses the order: in Problem 2 it sorts the glass first, which needs one step more than the other order but 33% less driving. The [PDDL design](docs/PDDL_DESIGN.md) explains the choices and compares five search methods. The ROS stage server matches each BT action against the saved plan and advances it after the runtime checks pass.
 
 | PDDL action | Behavior and BT entry |
 | --- | --- |
 | `classify_for_sorting` | `ClassifyTask` checks the object and destination against known semantic permissions and records an assignment. |
 | `pick_for_sorting` | `PickForSortingTask` requires the assignment, source poses and an empty gripper, follows a planned approach, then verifies attachment. |
 | `transport_object` | `TransportObjectTask` follows a loaded path to the recorded destination while checking the grasp. |
-| `return_empty` | `ReturnEmptyTask` checks that the can is released and plans the return from the actual robot state. |
+| `return_empty` | `ReturnEmptyTask` checks that the hand is empty and plans the drive from the actual robot state. |
 | `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
 | `empty_glass` | `EmptyGlassTask` tips a glass that holds liquid over the sink with the wrist joints only, then turns it upright. An empty glass skips this step. |
 | `store_glass` | `StoreGlassTask` requires an empty glass, uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |
@@ -26,7 +26,7 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | Problem | Saved plan | Validation |
 | --- | ---: | --- |
 | 1 · Single can | 4 actions | Independent PDDL replay and live BT SUCCESS. Can upright and detached at `(1.470000267, -0.579999924, 0.909999669)` m. |
-| 2 · Mixed sorting | 10 actions | Independent PDDL replay and continuous BT SUCCESS. The glass holds liquid, is carried upright and emptied at the sink. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
+| 2 · Mixed sorting | 11 actions, glass first | Independent PDDL replay and continuous BT SUCCESS. The glass holds liquid, is carried upright and emptied at the sink. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
 | 3 · Alternative start | 6 actions | Symbolic validation only. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
 
 ## Motion planning and evidence

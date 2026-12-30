@@ -11,10 +11,12 @@ from pathlib import Path
 import sys
 from xml.etree import ElementTree as ET
 
-from ontology_contract import (BASE, EXPECTED_SIGNATURES, INFERRED_CLASSES, INFERRED_PREDICATES,
-                               KITCHEN_PARTS, LOCATIONS, MADE_OF, OUT, PROBLEMS, ROOT, RULES,
-                               SCENE, SCENE_IDS, UNARY_CLASSES, inferred_facts, sorting_routes)
-from validate_pddl_plan import atom, domain_data, invariants, read_expr, sections, typed
+from ontology_contract import (BASE, EXPECTED_FUNCTIONS, EXPECTED_SIGNATURES, INFERRED_CLASSES,
+                               INFERRED_PREDICATES, KITCHEN_PARTS, LOCATIONS, MADE_OF, OUT,
+                               PROBLEMS, ROOT, RULES, SCENE, SCENE_IDS, UNARY_CLASSES, drive_name,
+                               inferred_facts, sorting_routes)
+from validate_pddl_plan import (domain_data, function_data, initial_state, invariants, read_expr,
+                                sections, typed)
 
 RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 OWL = "http://www.w3.org/2002/07/owl#"
@@ -31,7 +33,8 @@ SUBCLASS = {"SingleUseItem": "MovableObject", "ReusableItem": "MovableObject",
             "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject",
             "GlassStorageCandidate": "MovableObject", "ContainsLiquid": "MovableObject",
             "EmptyGlass": "DrinkingGlass", "NeedsEmptying": "MovableObject"}
-CLASSES = SUBCLASS.keys() | {"Robot", "MovableObject", "Location", "KitchenFixture", "Material"}
+CLASSES = SUBCLASS.keys() | {"Robot", "MovableObject", "Location", "KitchenFixture", "Material",
+                             "Drive"}
 PROPERTIES = set(EXPECTED_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
 ROLE = {"tiago": "Robot", "cokecan_1": "Can", "glass_1": "DrinkingGlass",
         "kitchen": "KitchenFixture", "recycling_tray": "KitchenFixture",
@@ -43,6 +46,8 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
                   "holding": ("Robot", "MovableObject"),
                   "connected": ("Location", "Location"),
+                  "drive_from": ("Drive", "Location"),
+                  "drive_to": ("Drive", "Location"),
                   "valid_destination": ("MovableObject", "Location"),
                   "assigned_destination": ("MovableObject", "Location"),
                   "sorted_at": ("MovableObject", "Location"),
@@ -50,7 +55,9 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "part_of": ("KitchenFixture", "KitchenFixture"),
                   "in_front_of": ("Location", "KitchenFixture"),
                   "marksLocation": ("KitchenFixture", "Location")}
-FUNCTIONAL = {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at", "made_of"}
+FUNCTIONAL = {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at", "made_of",
+              "drive_from", "drive_to"}
+DRIVE_PROPERTIES = {"drive_from", "drive_to"}
 # Scene knowledge without a PDDL counterpart, the same in every file.
 SCENE_FACTS = ({("made_of", obj, material) for obj, material in MADE_OF.items()} |
                {("part_of", part, "kitchen") for part in KITCHEN_PARTS} |
@@ -90,8 +97,22 @@ def check_rules(root, filename):
         raise ValueError(f"{filename}: rule variables are not declared")
 
 
+def parse_drives(nodes, filename):
+    """Return {("distance", from, to): cm} and check that every drive is complete."""
+    distances = {}
+    for name, node in nodes.items():
+        parts = [(child.tag.rsplit("}", 1)[-1], child) for child in node]
+        found = {tag: child.text if tag == "distance" else local_ref(child, "resource")
+                 for tag, child in parts if tag != "type"}
+        if (len(parts) != 4 or found.keys() != DRIVE_PROPERTIES | {"distance"} or
+                name != drive_name(found["drive_from"], found["drive_to"])):
+            raise ValueError(f"{filename}: {name} needs one start, one end and one distance")
+        distances[("distance", found["drive_from"], found["drive_to"])] = int(found["distance"])
+    return distances
+
+
 def parse_owl(path):
-    """Check one file and return the PDDL facts that it states."""
+    """Check one file and return the PDDL facts and distances that it states."""
     root = ET.parse(path).getroot()
     if root.tag != "{" + RDF + "}RDF":
         raise ValueError(f"{path.name}: expected RDF/XML root")
@@ -103,7 +124,8 @@ def parse_owl(path):
     classes = {local_ref(e, "about"): e for e in root.findall("{" + OWL + "}Class")}
     obj_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}ObjectProperty")}
     data_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}DatatypeProperty")}
-    if set(classes) != CLASSES or obj_props != PROPERTIES | SCENE_PROPERTIES or data_props != {"modelPath"}:
+    if (set(classes) != CLASSES or obj_props != PROPERTIES | SCENE_PROPERTIES | DRIVE_PROPERTIES
+            or data_props != {"modelPath", "distance"}):
         raise ValueError(f"{path.name}: missing or unexpected classes/properties")
     for name, parent in SUBCLASS.items():
         parents = {local_ref(e, "resource") for e in classes[name].findall("{" + RDFS + "}subClassOf")}
@@ -119,6 +141,7 @@ def parse_owl(path):
         if ("FunctionalProperty" in property_types) != (name in FUNCTIONAL):
             raise ValueError(f"{path.name}: {name} functionality differs from task model")
         if name == "connected" and "SymmetricProperty" in property_types:
+            # Both ways are open now, but the PDDL still states each way as its own fact.
             raise ValueError(f"{path.name}: directed PDDL connection became symmetric")
     empty_axiom = classes["HandEmptyRobot"].find("{" + OWL + "}equivalentClass")
     if empty_axiom is None:
@@ -141,15 +164,18 @@ def parse_owl(path):
                                          for e in needs.iter("{" + RDF + "}Description")}
     if parts != {"GlassStorageCandidate", "ContainsLiquid"}:
         raise ValueError(f"{path.name}: NeedsEmptying no longer means a storable glass with liquid")
-    individuals = {}
+    individuals, drives = {}, {}
     facts = set()
     scene_facts = set()
     for node in root.findall("{" + OWL + "}NamedIndividual"):
         name = local_ref(node, "about")
-        if name in individuals:
+        if name in individuals or name in drives:
             raise ValueError(f"{path.name}: duplicate individual {name}")
-        individuals[name] = node
         types = {local_ref(child, "resource") for child in node.findall("{" + RDF + "}type")}
+        if "Drive" in types:
+            drives[name] = node
+            continue
+        individuals[name] = node
         if ROLE.get(name) not in types:
             raise ValueError(f"{path.name}: {name} lacks expected direct type")
         if types & INFERRED:
@@ -181,7 +207,7 @@ def parse_owl(path):
     if all_different is None:
         raise ValueError(f"{path.name}: missing distinct-name axiom")
     distinct = {local_ref(e, "about") for e in all_different.iter("{" + RDF + "}Description")}
-    if distinct != set(ROLE):
+    if distinct != set(ROLE) | set(drives):
         raise ValueError(f"{path.name}: PDDL individuals are not all distinct")
     for name in SCENE_IDS:
         paths = [e for e in individuals[name] if e.tag.rsplit("}", 1)[-1] == "modelPath"]
@@ -192,31 +218,34 @@ def parse_owl(path):
         expected_model = "models" + scene_node.attrib[scene_node.tag.lower()]
         if paths[0].text != expected_model:
             raise ValueError(f"{path.name}: {name} modelPath differs from scene")
-    return facts
+    return facts, parse_drives(drives, path.name)
 
 
 def static_check():
-    domain_name, types, signatures, _ = domain_data(read_expr(
-        ROOT / "scenarios/kitchen_sorting/pddl/domain.pddl"))
+    domain = read_expr(ROOT / "scenarios/kitchen_sorting/pddl/domain.pddl")
+    domain_name, types, signatures, _ = domain_data(domain)
     if domain_name != "kitchen_sorting" or types != {"robot", "movable_object", "location"}:
         raise ValueError("PDDL types/name changed")
-    if signatures != EXPECTED_SIGNATURES:
-        raise ValueError("PDDL predicate signature changed")
+    if signatures != EXPECTED_SIGNATURES or function_data(domain) != EXPECTED_FUNCTIONS:
+        raise ValueError("PDDL predicate or function signature changed")
     scene = ET.parse(SCENE)
     scene_names = {e.find("KauthamName").attrib["name"]
                    for tag in ("Robot", "Obstacle") for e in scene.iter(tag)}
     if scene_names != SCENE_IDS:
         raise ValueError("custom scene object IDs changed")
-    shared = parse_owl(OUT / "kitchen_sorting.owl")
-    if shared:
+    if any(parse_owl(OUT / "kitchen_sorting.owl")):
         raise ValueError("shared ontology contains a dynamic PDDL state fact")
     for filename, source in PROBLEMS.items():
         data = sections(read_expr(ROOT / "scenarios/kitchen_sorting/pddl" / source))
         objects = typed(data[":objects"])
         if {x for x, t in objects.items() if t == "location"} != LOCATIONS:
             raise ValueError(f"{source}: location set changed")
-        expected = {atom(f, {}, objects, signatures) for f in data[":init"]}
-        stated, inferred = parse_owl(OUT / filename), inferred_facts(filename, OUT)
+        expected, values = initial_state(data, objects, signatures, EXPECTED_FUNCTIONS)
+        del values[("total-cost",)]  # a counter of the planner, not knowledge about the kitchen
+        (stated, distances), inferred = parse_owl(OUT / filename), inferred_facts(filename, OUT)
+        if distances != values:
+            raise ValueError(f"{filename}: distances differ from the PDDL: "
+                             f"{sorted(distances.items() ^ values.items())}")
         # The scene can hold more objects than the problem, so compare what the problem uses.
         found = {fact for fact in inferred if fact[0] in INFERRED_PREDICATES and fact[1] in objects}
         actual = stated | found
@@ -227,7 +256,7 @@ def static_check():
             raise ValueError(f"{filename}: NeedsEmptying differs from the glasses with liquid: {liquid}")
         invariants(actual, objects)
         print(f"STATIC PASS {filename}: PDDL initial facts match, {len(stated)} stated and "
-              f"{len(found)} inferred by HermiT")
+              f"{len(found)} inferred by HermiT; {len(distances)} distances match")
     for obj, (destination, *_) in sorted(sorting_routes().items()):
         print(f"STATIC PASS destination used by the robot: {obj} -> {destination}")
     print("STATIC PASS schema, definitions, rules, scene models, mappings and snapshot separation")

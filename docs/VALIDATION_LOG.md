@@ -523,7 +523,7 @@ Tests in the course environment:
 | `check_sorting_containers.py`, static validator, ontology checks, two plan replays | Passed |
 | Unit tests | 20/20 passed, two of them new for the settings files |
 
-Not tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there on 30 December, see below.
 
 ## Destination from material and use — 2026-12-29
 
@@ -548,4 +548,47 @@ Branch `ontology-reasoning`. No PDDL file, tree or motion changed. What changed:
 
 What did not work at first: the rules had no effect in the three problem files. The cause and the check against it are in [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md).
 
-Not tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there on 30 December, see below.
+
+## Tests on the target laptop — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `ontology-reasoning`, which also contains "One scene, settings per problem". Run by hand; the results are from the terminal output, three Protégé pictures and the user's report.
+
+| Test | Result |
+| --- | --- |
+| `validate_ontology.py --reason --negative-test` | All lines PASS, with Owlready2 0.46 |
+| Protégé: the can in Problem 2 before and after reasoning, and the explanation of its destination | Same as the pictures from the test machine |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, one run |
+
+## Driving costs and the order of Problem 2 — 2026-12-30
+
+Branch `pddl-costs`. What changed:
+
+- All four stations are linked in both directions, and driving costs the distance measured in Kautham.
+- Picking and classifying do not need a link any more.
+- Problem 2 sorts the glass first. Its tree has the new order, and the stage server accepts an empty drive between any two stations if it is the next step of the saved plan.
+- The replay script checks the cost of a plan, and the ontology contains the distances.
+
+No arm pose, arm planner setting, scene file or tree of Problem 1 changed.
+
+| Test | Result |
+| --- | --- |
+| Trial before the change: glass first, with the can still on the counter | 2 of 2 complete runs |
+| 120 base paths, ten per drive and direction | 118 usable, two refused because they touched the kitchen |
+| All three problems with Fast Downward 24.06.1 (course image) and 26.6 | The same plans: 4, 11 and 6 steps with 2.29, 3.67 and 6.87 m |
+| Problem 2 with the fewest steps | 10 steps, can first, 5.46 m |
+| Problem 2 with a clean glass | The same plan without `empty_glass`, 10 steps |
+| Five search methods on three problems | See [PDDL_DESIGN.md](PDDL_DESIGN.md) |
+| Problem 2, headless | BT SUCCESS in 5 of 5 runs, four fast and one smooth |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, one run of 92 s. The glass is stored while the can still stands on the counter |
+| Problem 2 with `--inject-place-plan-failure-once` | BT SUCCESS after the second planner setting |
+| Problem 1, headless, fast | BT SUCCESS, one run |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| `run_glass_benchmark.sh --quick`, `--can --quick`, `--can --runs 1 return` | Completed with the new plan |
+| `validate_ontology.py --reason --negative-test` with Owlready2 0.46 and 0.51 | Passed: 21, 26 and 26 initial facts, and 12 distances per problem |
+| Fresh clone as a normal user in the course image: Problem 2 with `run_kautham_ros_server.sh`, `plan_tasks.py`, `plan_tasks.py --compare`, reasoning tests, unit tests, `measure_drives.py --runs 1` | BT SUCCESS, all passed |
+| Refusal in a full task | In that run the first plan for the drive back to the can touched the kitchen and was refused. The next setting solved it |
+| Unit tests | 25/25 passed |
+| Static validator | 0 issues |
+
+Not tested: this change on the Windows laptop, and the real plan of Problem 3 on the robot, which has no tree yet. The full benchmarks were not repeated with the new order.

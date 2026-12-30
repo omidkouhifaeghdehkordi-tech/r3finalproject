@@ -7,7 +7,7 @@ One Tiago robot sorts a can and a glass in a kitchen. The project [README](../..
 | `kitchen_sorting_kautham_problem.xml` | **Main scene**: robot, kitchen, can, glass and both trays. The Behavior Trees and the Kautham GUI open this file. Its own query is an arm retract, for a quick look in the GUI. |
 | `kitchen_sorting_benchmarking.xml` | **Main benchmark**: the can approach with RRT and two RRTConnect settings, 10 runs each. The results are in [BENCHMARK_RESULTS.md](../../docs/BENCHMARK_RESULTS.md). |
 | `config/` | One settings file per task problem. It names the PDDL problem, the saved plan and the Behavior Tree. `scripts/tamp_config.py` reads it for the start scripts. |
-| `pddl/` | Domain, three problems and the plans found by Fast Downward. |
+| `pddl/` | Domain, three problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
 | `BTs/` | One main tree per executed problem and the shared subtrees, one for each PDDL action. |
 | `controls/` | Control modes: which joints each motion plans, and where the others stay. |
 | `rviz/`, `initial_robot_config/`, `robot_joint_limits/` | RViz layout and robot settings. |

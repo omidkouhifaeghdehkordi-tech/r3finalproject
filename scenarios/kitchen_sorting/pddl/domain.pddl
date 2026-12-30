@@ -1,6 +1,6 @@
 ; Symbolic sorting lifecycle. Kautham verifies motion and placement geometry.
 (define (domain kitchen_sorting)
-  (:requirements :strips :typing :equality)
+  (:requirements :strips :typing :equality :action-costs)
   (:types robot movable_object location)
   (:predicates
     (robot_at ?r - robot ?l - location)
@@ -21,18 +21,22 @@
     (is_empty ?o - movable_object)
     (sink_station ?l - location)
   )
+  ; Driving distance in cm, measured in Kautham. Only driving has a cost.
+  (:functions
+    (distance ?from ?to - location) - number
+    (total-cost) - number
+  )
 
   (:action classify_for_sorting
     :parameters (?r - robot ?o - movable_object ?from ?to - location)
     :precondition (and (robot_at ?r ?from) (hand_empty ?r) (object_at ?o ?from)
-                       (awaiting_classification ?o) (valid_destination ?o ?to)
-                       (connected ?from ?to))
+                       (awaiting_classification ?o) (valid_destination ?o ?to))
     :effect (and (assigned_destination ?o ?to) (not (awaiting_classification ?o))))
 
   (:action pick_for_sorting
     :parameters (?r - robot ?o - movable_object ?from ?to - location)
     :precondition (and (robot_at ?r ?from) (object_at ?o ?from) (hand_empty ?r)
-                       (assigned_destination ?o ?to) (connected ?from ?to))
+                       (assigned_destination ?o ?to))
     :effect (and (holding ?r ?o) (not (object_at ?o ?from)) (not (hand_empty ?r))))
 
   (:action transport_object
@@ -40,13 +44,15 @@
     :precondition (and (robot_at ?r ?from) (holding ?r ?o)
                        (assigned_destination ?o ?to) (connected ?from ?to)
                        (not (= ?from ?to)))
-    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))))
+    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))
+                 (increase (total-cost) (distance ?from ?to))))
 
   (:action return_empty
     :parameters (?r - robot ?from ?to - location)
     :precondition (and (robot_at ?r ?from) (hand_empty ?r) (connected ?from ?to)
                        (not (= ?from ?to)))
-    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))))
+    :effect (and (robot_at ?r ?to) (not (robot_at ?r ?from))
+                 (increase (total-cost) (distance ?from ?to))))
 
   (:action recycle_can
     :parameters (?r - robot ?o - movable_object ?to - location)

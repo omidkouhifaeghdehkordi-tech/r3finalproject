@@ -14,7 +14,7 @@ HermiT finds the destination of each object from its material and its use. The f
 | Glass | [picture](evidence/ontology/protege_glass_before_reasoning_20261229.png) | [picture](evidence/ontology/protege_glass_after_reasoning_20261229.png): `NeedsEmptying`, `valid_destination glass_storage` |
 | Glass storage place | `GlassStorageLocation`, `in_front_of sink` | [picture](evidence/ontology/protege_glass_storage_after_reasoning_20261229.png): `SinkLocation` |
 
-The class list, with the definition of `RecyclingCandidate` on the right:
+The class list, with the definition of `RecyclingCandidate` on the right. The pictures are from 29 December. The class `Drive` for the driving distances came a day later and does not change any inference:
 
 ![Class list in Protégé](evidence/ontology/protege_classes_20261229.png)
 

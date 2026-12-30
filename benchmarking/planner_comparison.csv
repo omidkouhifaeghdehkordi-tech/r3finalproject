@@ -1,0 +1,16 @@
+problem,search,fast_downward,guarantees_shortest_drive,steps,distance_cm,expanded_states,median_search_s,runs
+problem 02,"A*, no estimate (blind)",astar(blind()),yes,11,367,39,0.000,5
+problem 02,"A*, hmax",astar(hmax()),yes,11,367,25,0.000,5
+problem 02,"A*, landmark-cut",astar(lmcut()),yes,11,367,19,0.000,5
+problem 02,"Greedy, FF",eager_greedy([ff()]),no,10,546,27,0.000,5
+problem 02,"Lazy greedy, FF",lazy_greedy([ff()]),no,10,546,33,0.000,5
+four objects,"A*, no estimate (blind)",astar(blind()),yes,22,881,549,0.000,5
+four objects,"A*, hmax",astar(hmax()),yes,22,881,491,0.000,5
+four objects,"A*, landmark-cut",astar(lmcut()),yes,22,881,475,0.004,5
+four objects,"Greedy, FF",eager_greedy([ff()]),no,21,1060,209,0.000,5
+four objects,"Lazy greedy, FF",lazy_greedy([ff()]),no,22,1171,256,0.000,5
+ten objects,"A*, no estimate (blind)",astar(blind()),yes,55,2423,726983,1.008,5
+ten objects,"A*, hmax",astar(hmax()),yes,55,2423,725088,2.192,5
+ten objects,"A*, landmark-cut",astar(lmcut()),yes,55,2423,724988,6.248,5
+ten objects,"Greedy, FF",eager_greedy([ff()]),no,54,2602,58585,0.352,5
+ten objects,"Lazy greedy, FF",lazy_greedy([ff()]),no,58,3046,78431,0.376,5

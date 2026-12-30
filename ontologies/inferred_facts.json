@@ -3,7 +3,7 @@
   "reasoner": "HermiT 1.3.8.1099, called through Owlready2 0.51",
   "files": {
     "kitchen_sorting.owl": {
-      "sha256": "d8eb2eb38c4c2bbe78f14f3a6f9e498fa2978b87b9f20111639a2d4ff308d378",
+      "sha256": "721a565b36d74a974873c60199583960ab393c09aec2bc02934b48f73db8e9c5",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",
@@ -13,7 +13,7 @@
       ]
     },
     "problem_01_initial.owl": {
-      "sha256": "cf7fa9f562ea79f80906fd6a2a8d91178e7012c273649bec87d3e6a1f500310c",
+      "sha256": "d03339c534c3964c87413a0bd3652b3748b8972352ba3d3c870cd46519933ca4",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",
@@ -23,7 +23,7 @@
       ]
     },
     "problem_02_initial.owl": {
-      "sha256": "06543c9497fa3994c84110e05b00f04b6670c4d2ffec7fb11036a8f09e8a801d",
+      "sha256": "1e243a3800ecaac03a0b500f858fa00c9092f5b9513cad68dd2c9b0f2625baaa",
       "facts": [
         "glass_storage_candidate glass_1",
         "needs_emptying glass_1",
@@ -34,7 +34,7 @@
       ]
     },
     "problem_03_initial.owl": {
-      "sha256": "0aa889ad824a8fda4a5e5ee8360812d2b0f18b34921b79461a7aff675c566d9c",
+      "sha256": "c4f862835c61547c9d3f2242f91699931f42e954626d7c0147cfb8df6809f696",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",

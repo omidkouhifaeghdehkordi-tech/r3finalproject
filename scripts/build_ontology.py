@@ -14,19 +14,21 @@ from xml.etree import ElementTree as ET
 from owlready2 import (AllDifferent, AllDisjoint, DataProperty, FunctionalProperty,
                        Imp, ObjectProperty, Thing, Not, World)
 
-from ontology_contract import (BASE, EXPECTED_SIGNATURES, INFERRED_PREDICATES, KITCHEN_PARTS,
-                               LOCATIONS, MADE_OF, OUT, PDDL, PROBLEMS, ROOT, RULES, SCENE,
-                               SCENE_IDS, UNARY_CLASSES)
+from ontology_contract import (BASE, EXPECTED_FUNCTIONS, EXPECTED_SIGNATURES, INFERRED_PREDICATES,
+                               KITCHEN_PARTS, LOCATIONS, MADE_OF, OUT, PDDL, PROBLEMS, ROOT, RULES,
+                               SCENE, SCENE_IDS, UNARY_CLASSES, drive_name)
 from ontology_reasoning import save_inferences
-from validate_pddl_plan import atom, domain_data, read_expr, sections, typed
+from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
+                                typed)
 
 
 def pddl_data():
-    name, types, signatures, _ = domain_data(read_expr(PDDL / "domain.pddl"))
+    domain = read_expr(PDDL / "domain.pddl")
+    name, types, signatures, _ = domain_data(domain)
     if name != "kitchen_sorting" or types != {"robot", "movable_object", "location"}:
         raise ValueError("PDDL domain types/name changed; review ontology mapping")
-    if signatures != EXPECTED_SIGNATURES:
-        raise ValueError("PDDL predicate signature changed; review ontology mapping")
+    if signatures != EXPECTED_SIGNATURES or function_data(domain) != EXPECTED_FUNCTIONS:
+        raise ValueError("PDDL predicate or function signature changed; review ontology mapping")
     result = {}
     for owl_name, pddl_name in PROBLEMS.items():
         expr = read_expr(PDDL / pddl_name)
@@ -34,8 +36,7 @@ def pddl_data():
         if data[":domain"] != [name]:
             raise ValueError(f"wrong domain in {pddl_name}")
         objects = typed(data[":objects"])
-        facts = {atom(f, {}, objects, signatures) for f in data[":init"]}
-        result[owl_name] = (objects, facts)
+        result[owl_name] = (objects, *initial_state(data, objects, signatures, EXPECTED_FUNCTIONS))
     return result
 
 
@@ -75,6 +76,7 @@ def create_ontology(filename, models, problem=None):
         class PickupLocation(Location): pass
         class RecyclingLocation(Location): pass
         class GlassStorageLocation(Location): pass
+        class Drive(Thing): pass
         class KitchenFixture(Thing): pass
         class Appliance(KitchenFixture): pass
         class Fridge(Appliance): pass
@@ -97,6 +99,19 @@ def create_ontology(filename, models, problem=None):
         class connected(ObjectProperty):
             domain = [Location]
             range = [Location]
+
+        class drive_from(ObjectProperty, FunctionalProperty):
+            domain = [Drive]
+            range = [Location]
+
+        class drive_to(ObjectProperty, FunctionalProperty):
+            domain = [Drive]
+            range = [Location]
+
+        class distance(DataProperty, FunctionalProperty):
+            domain = [Drive]
+            range = [int]
+            comment = ["Driving distance in centimetres, measured in Kautham"]
 
         class valid_destination(ObjectProperty):
             domain = [MovableObject]
@@ -180,7 +195,14 @@ def create_ontology(filename, models, problem=None):
         for name, kind in KITCHEN_PARTS.items():
             individuals[name] = onto[kind](name)
             individuals[name].part_of.append(individuals["kitchen"])
-        AllDifferent(list(individuals.values()))
+        objects, facts, values = problem or ({}, (), {})
+        drives = []
+        for (function, *stations), number in sorted(values.items()):
+            if function == "distance":
+                start, goal = (individuals[station] for station in stations)
+                drives.append(Drive(drive_name(*stations), drive_from=start, drive_to=goal,
+                                    distance=number))
+        AllDifferent([*individuals.values(), *drives])
         for name, material in MADE_OF.items():
             individuals[name].made_of = individuals[material]
         individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
@@ -189,7 +211,6 @@ def create_ontology(filename, models, problem=None):
         individuals["recycling_tray"].marksLocation.append(individuals["recycling_area"])
         individuals["glass_storage_tray"].marksLocation.append(individuals["glass_storage"])
         if problem is not None:
-            objects, facts = problem
             if not set(objects) <= set(individuals) or set(objects.values()) - {
                 "robot", "movable_object", "location"
             }:

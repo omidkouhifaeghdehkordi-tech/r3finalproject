@@ -20,6 +20,7 @@ from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, sections, validate
 
 # motion: (session phase in which it may be planned, PDDL action it belongs to)
+# "ready" means an empty hand and no unfinished object.
 MOTIONS = {
     "approach": ("ready", "pick_for_sorting"),
     "retreat": ("grasped", "pick_for_sorting"),
@@ -27,7 +28,7 @@ MOTIONS = {
     "tip": ("moved", "empty_glass"),
     "place": ("moved", "placement"),
     "clear": ("released", "placement"),
-    "return": ("placed", "return_empty"),
+    "return": ("ready", "return_empty"),
 }
 PLACEMENTS = {"cokecan_1": ("RecycleCan", "recycle_can"),
               "glass_1": ("StoreGlass", "store_glass")}
@@ -42,7 +43,7 @@ class StageSession:
         self.plan = [tuple(step[1:-1].split()) for step in
                      validate(config.domain, config.problem, config.plan)]
         data = sections(read_expr(config.problem))
-        self.permissions = {tuple(fact) for fact in data[":init"]}
+        self.permissions = {tuple(fact) for fact in data[":init"] if fact[0] != "="}
         self.routes = sorting_routes()  # found by HermiT from material and use
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
@@ -122,8 +123,7 @@ class StageSession:
         """Match the current saved PDDL action, its assignment and its payload."""
         if action == "return_empty":
             self.require_plan(action, robot, source, destination)
-            require((source, destination) == ("recycling_area", "glass_pickup_area"),
-                    "unsupported empty return")
+            require(self.robot_at(source), f"empty drive from {source}, but the robot is elsewhere")
             require(not self.client.attached, "empty return requested with attached object")
             return
         require(obj in OBJECTS, f"unknown object {obj}")
@@ -152,8 +152,7 @@ class StageSession:
                 f"invalid sorting assignment: {obj} -> {destination}")
         _, candidate, station = route
         require({("valid_destination", obj, destination), (candidate, obj),
-                 (station, destination), ("connected", source, destination),
-                 ("awaiting_classification", obj)} <= self.permissions,
+                 (station, destination), ("awaiting_classification", obj)} <= self.permissions,
                 f"sorting assignment not permitted in this problem: {obj} -> {destination}")
         self.require_plan("classify_for_sorting", robot, obj, source, destination)
         require(self.phase == "ready" and not self.client.attached and
@@ -179,7 +178,7 @@ class StageSession:
         if motion == "place" and self.inject_plan_failure_once:
             self.inject_plan_failure_once = False
             raise RuntimeError("controlled pre-motion placement planning failure injected")
-        self.motions.plan(motion, obj, settings)
+        self.motions.plan(motion, obj, settings, (source, destination))
 
     def execute(self, stage, robot, obj, source, destination, motion="", *settings):
         c = self.client
@@ -231,16 +230,16 @@ class StageSession:
             require(self.object_at_target(obj), f"{obj} moved after release")
             self.sorted[obj] = self.assignments.pop(obj)
             self.verify_sorted("after placement")
-            self.complete("placed")
+            self.complete("ready")
             print(f"SORT COMPLETE: {obj} -> {destination}; "
                   f"pose={pose_position(self.object_pose(obj))}; upright and detached", flush=True)
         elif stage == "ReturnEmpty":
-            self.enter("return_empty", "placed", *action)
+            self.enter("return_empty", "ready", *action)
             self.motions.return_empty(self.verify_sorted)
             require(self.robot_at(destination), f"empty return missed {destination}")
             self.complete("ready")
         elif stage == "VerifyGoal":
-            require(self.action_index == len(self.plan) and self.phase == "placed" and
+            require(self.action_index == len(self.plan) and self.phase == "ready" and
                     not c.attached and not self.assignments and self.sorted == self.goals,
                     "sorting goals incomplete, active assignment or attached payload remains")
             self.verify_sorted("final goal")

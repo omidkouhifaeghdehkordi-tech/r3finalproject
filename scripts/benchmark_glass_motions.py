@@ -4,10 +4,11 @@
 kautham-console -b cannot hold an object, so this script uses the ROS services. It
 executes the saved Problem 2 plan with the project's own motion code. Before each
 glass motion it stops and plans that motion repeatedly with every configuration,
-without moving the robot. The can is then already sorted, both trays are present and
-the glass is attached whenever the robot carries it. With --object cokecan_1 it does
-the same for the can motions, before the glass is touched. Every returned path is checked
-again for collisions in small steps, independently of the planner.
+without moving the robot. The glass is attached whenever the robot carries it, and both
+trays are present. With --object cokecan_1 it does the same for the can motions. Every
+returned path is checked again for collisions in small steps, independently of the planner.
+The plan decides the state of the other object: since 2026-12-30 the glass is sorted first,
+with the can still on the counter. The results saved before were measured the other way round.
 
 Needs a running Kautham server; scripts/run_glass_benchmark.sh starts one.
 """
@@ -31,7 +32,7 @@ from analyze_glass_benchmark import CAN, GLASS, MOTIONS, bt_settings
 from arm_path_runtime import spaced_arm_controls, spaced_base_controls
 from bt_stage_server import StageSession
 from can_transfer_runtime import PlannerUnsolved
-from sorting_motions import ARM_HOME, OBJECTS, WRIST, WRIST_POUR, tilt_and_rim
+from sorting_motions import ARM_HOME, OBJECTS, STATION_BASES, WRIST, WRIST_POUR, tilt_and_rim
 from test_can1_attachment import ARM_NAMES
 
 FIELDS = ["object", "motion", "config", "planner", "range", "limit_s", "control_mode", "run", "outcome",
@@ -58,6 +59,8 @@ ARM_STEP, BASE_STEP = .005, .001
 # planner also moves the fingers.
 GUIDED, ONE = "guided", "all_joints"
 BY_POSES = [(GUIDED, p) for p in ARM] + [(ONE, "connect_r010")]
+# The empty drive that belongs to the can: from the stored glass back to the counter.
+DRIVE_TO_CAN = ("glass_storage", OBJECTS[CAN].pickup_station)
 PLANS = {
     GLASS: {"approach": BY_POSES, "retreat": [("", p) for p in CAREFUL],
             "transport": [("", p) for p in BASE], "tip": [("", p) for p in CAREFUL],
@@ -86,7 +89,7 @@ def waypoints(motion, o):
             "transport": [o.base_start, o.base_goal], "tip": [o.carry, pour],
             "place": [o.carry, *past(o.place_via, o.place[-1]), o.place],
             "clear": [o.place_open, *past(o.clear_via), ARM_HOME],
-            "return": [OBJECTS[CAN].base_goal, OBJECTS[GLASS].base_start]}[motion]
+            "return": [STATION_BASES[station] for station in DRIVE_TO_CAN]}[motion]
 
 
 class Recorder:
@@ -125,7 +128,7 @@ class Recorder:
             time.sleep(.02)
         self.solves, self.paths, note = [], [], ""
         try:
-            self.session.motions.plan(motion, self.obj, settings)
+            self.session.motions.plan(motion, self.obj, settings, DRIVE_TO_CAN)
             outcome = "solved"
         except RuntimeError as exc:
             note = str(exc)
@@ -204,7 +207,7 @@ class Benchmark:
             self.session.execute(name, robot, obj, source, destination, motion, *settings)
 
     def motion(self, motion, robot, obj, source, destination):
-        if (obj == self.args.object or motion == "return") and motion in self.remaining:
+        if motion in self.remaining and (obj == self.args.object or (source, destination) == DRIVE_TO_CAN):
             self.measure(motion)
             self.remaining.discard(motion)
         if not self.remaining:
@@ -312,8 +315,8 @@ def main():
         writer.writeheader()
         benchmark = Benchmark(args, writer, handle, log)
         try:
-            if args.object == GLASS:
-                print("Preparing Problem 2: the can is sorted first (about half a minute)", flush=True)
+            if args.object == CAN:
+                print("Preparing Problem 2: the glass is sorted first (about half a minute)", flush=True)
             benchmark.run()
         finally:
             benchmark.close()

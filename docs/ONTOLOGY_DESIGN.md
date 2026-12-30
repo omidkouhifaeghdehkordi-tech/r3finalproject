@@ -71,6 +71,7 @@ owl:Thing
 │   ├── RecyclingLocation
 │   ├── GlassStorageLocation
 │   └── SinkLocation *
+├── Drive
 └── KitchenFixture
     ├── Appliance
     │   ├── Fridge
@@ -88,6 +89,7 @@ Disjoint: `SingleUseItem` and `ReusableItem`, `Can` and `DrinkingGlass`, `EmptyG
 | `tiago` | `Robot` | yes |
 | `cokecan_1`, `glass_1` | `Can`, `DrinkingGlass` | yes |
 | `pickup_area`, `glass_pickup_area`, `recycling_area`, `glass_storage` | the matching location classes | yes |
+| `drive_pickup_area_to_recycling_area` and 11 more, only in the problem files | `Drive` | yes, as costs |
 | `aluminium`, `ordinary_glass` | `Metal`, `GlassMaterial` | no, only through the inferred destinations |
 | `sink` | `Sink` | no, only through the inferred `sink_station` |
 | `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
@@ -103,7 +105,8 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 | --- | --- | --- |
 | Types `robot`, `movable_object`, `location` | `Robot`, `MovableObject`, `Location` | stated through subclasses |
 | `robot_at`, `object_at`, `holding`, `assigned_destination`, `sorted_at` | Object properties with the same names, at most one value each | stated |
-| `connected(from,to)` | `connected`, directed: the way back is a separate fact | stated |
+| `connected(from,to)` | `connected`; the way back is a separate fact, as in the PDDL | stated |
+| `(= (distance from to) cm)` | an individual of the class `Drive` with `drive_from`, `drive_to` and the number `distance` | stated |
 | `hand_empty` | `HandEmptyRobot` ≡ `Robot` and not (`holding` some `MovableObject`) | stated. Holding something as well is a contradiction |
 | `awaiting_classification`, `contains_liquid`, `is_empty` | `AwaitingClassification`, `ContainsLiquid`, `EmptyGlass` | stated |
 | `recycling_station`, `glass_storage_station` | `RecyclingLocation`, `GlassStorageLocation` | stated |
@@ -117,9 +120,11 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 
 | Problem | Initial facts | Stated in OWL | Inferred |
 | --- | ---: | ---: | ---: |
-| 1 | 11 | 8 | 3 |
-| 2 | 17 | 12 | 5 |
-| 3 | 16 | 11 | 5 |
+| 1 | 21 | 18 | 3 |
+| 2 | 26 | 21 | 5 |
+| 3 | 26 | 21 | 5 |
+
+It also compares the 12 distances of each problem. An OWL property joins two things, but a distance belongs to a start, an end and a number. So every drive is an individual, for example `drive_glass_storage_to_pickup_area`. The reasoner does not add up costs: choosing the shortest drive is the planner's work. `(total-cost)` is left out, because it is a counter of the planner and not knowledge about the kitchen.
 
 Problem 1 does not mention the glass. The ontology still knows its destination, because the glass stands in the scene. The check compares only the objects that the problem uses.
 

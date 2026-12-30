@@ -75,7 +75,7 @@ Each invocation writes uniquely named raw logs under `benchmarking/raw/`; use th
 
 # Glass motions in the task scene — 2026-12-29
 
-The experiment above uses static objects and a scene without the trays. This one measures the six motions that handle the glass in Problem 2, in the state where the Behavior Tree plans them: the can is already sorted, both trays are present, and the glass is attached whenever the robot carries it.
+The experiment above uses static objects and a scene without the trays. This one measures the six motions that handle the glass in Problem 2, in the state where the Behavior Tree plans them: the can is already sorted, both trays are present, and the glass is attached whenever the robot carries it. Since 30 December the plan sorts the glass first, so a new run of the script measures the glass motions with the can still on the counter. The numbers here and in the next section belong to the earlier order.
 
 ## Method
 

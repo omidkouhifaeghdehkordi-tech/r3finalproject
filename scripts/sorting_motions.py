@@ -38,6 +38,13 @@ STATIONS = {
     "glass_pickup_area": (*glass.PICKUP_BASE, 0.),
     "glass_storage": (*glass.STORAGE_BASE, math.pi / 2),
 }
+# The same stations as normalized base controls, for planning.
+STATION_BASES = {
+    "pickup_area": can.BASE_START,
+    "recycling_area": can.BASE_GOAL,
+    "glass_pickup_area": glass.BASE_START,
+    "glass_storage": glass.BASE_GOAL,
+}
 
 # The glass is carried upright. The same arm pose is collision-free at the pickup
 # and storage stations, and from it the wrist alone can tip the glass over the sink.
@@ -200,15 +207,18 @@ class SortingMotions:
         # Simplified paths have collided with an attached object in earlier tests.
         self.c.planner_parameter("_Simplify Solution", "0")
 
-    def plan(self, motion, obj, settings):
-        """Plan one motion from the committed state. The robot does not move."""
+    def plan(self, motion, obj, settings, route=None):
+        """Plan one motion from the committed state. The robot does not move.
+
+        An empty drive belongs to no object: it needs the route (from, to) instead.
+        """
         self.paths.pop(motion, None)
         planners = {"approach": self._plan_approach, "retreat": self._plan_retreat,
                     "transport": self._plan_transport, "place": self._plan_place,
                     "clear": self._plan_clear, "return": self._plan_return,
                     "tip": self._plan_tip}
         require(motion in planners, f"unknown motion {motion}")
-        path = planners[motion](OBJECTS.get(obj), settings)
+        path = planners[motion](route if motion == "return" else OBJECTS.get(obj), settings)
         self.paths[motion] = path
         print(f"PLAN PASS {motion}: {len(path)} states; planner={settings[0]} "
               f"range={settings[1]} max_time={settings[2]}s", flush=True)
@@ -376,9 +386,10 @@ class SortingMotions:
                                o.place_station, f"{o.name} loaded route", settings,
                                controls=o.base_controls)
 
-    def _plan_return(self, _, settings):
-        return self._plan_base(glass.CAN_RECYCLING_BASE, glass.BASE_START,
-                               "recycling_area", "glass_pickup_area", "empty return", settings)
+    def _plan_return(self, route, settings):
+        start, goal = route
+        return self._plan_base(STATION_BASES[start], STATION_BASES[goal], start, goal,
+                               f"empty drive from {start} to {goal}", settings)
 
     # --- execution ----------------------------------------------------------
 

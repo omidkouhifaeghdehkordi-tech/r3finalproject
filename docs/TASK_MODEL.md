@@ -13,4 +13,4 @@ Kautham poses are in the kitchen world frame, in metres. The two pickup stations
 | `recycling_area` | Orange tray, can placement target `(1.470, -0.580, 0.910)`. Tiago base `(1.500, -1.380)`, yaw 90°. |
 | `glass_storage` | Blue sink tray, upright glass placement target `(0.750, 1.200, 0.904)`. Tiago base `(0.400, 0.500)`, yaw 90°. Also the sink station: the right basin, x 0.20 to 0.48 and y 1.07 to 1.25, is in front of this stop. |
 
-Problem 2 follows the directed station links through can pickup, recycling, glass pickup and storage. Problem 3 starts Tiago at recycling and the glass already sorted at storage in its symbolic initial state. See [PDDL design](PDDL_DESIGN.md) and [execution evidence](BT_EXECUTION_TEST.md).
+Tiago can drive between all four stations in both directions. The planner chooses the shortest drive that sorts everything: in Problem 2 from the start to the glass pickup, storage, can pickup and recycling. Problem 3 starts Tiago at recycling and the glass already sorted at storage in its symbolic initial state. See [PDDL design](PDDL_DESIGN.md) and [execution evidence](BT_EXECUTION_TEST.md).

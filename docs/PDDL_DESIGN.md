@@ -1,58 +1,120 @@
-# PDDL task design and experiments
+# PDDL design
 
-The sorting domain uses STRIPS, typing and equality. `robot_at`, `object_at`, `holding` and `hand_empty` represent robot and gripper state. Directed `connected` edges represent station routes. Static `valid_destination` permissions come from known object and destination roles, represented by `recycling_candidate`, `glass_storage_candidate`, `recycling_station` and `glass_storage_station`.
+One domain (`domain.pddl`) describes the sorting task, and three problem files describe three situations. Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of Problems 1 and 2.
 
-| Action | Sorting constraint and effect |
+## Domain
+
+The domain uses STRIPS, typing, equality and action costs. It has three types: `robot`, `movable_object` and `location`.
+
+| Predicates | Meaning |
 | --- | --- |
-| `classify_for_sorting` | With an empty gripper and the object present, consume `awaiting_classification` and record one permitted `assigned_destination`. |
-| `pick_for_sorting` | Require the assignment, an empty gripper and co-location. Transfer the object from its source to the gripper. |
-| `transport_object` | Require the held object and its matching destination assignment. Follow a directed link to that destination. |
-| `return_empty` | Require an empty gripper and a directed station link. |
-| `recycle_can` | Require a recycling candidate, recycling station, matching assignment and held object. Release the object, consume the assignment and establish `sorted_at`. |
-| `empty_glass` | Require the held glass to contain liquid and the robot to stand at a sink. Replace `contains_liquid` with `is_empty`. |
-| `store_glass` | Require `is_empty` and a glass storage candidate and station with the same assignment and holding checks. Consume the assignment and establish `sorted_at` on release. The BT verifies upright placement. |
+| `robot_at`, `object_at`, `holding`, `hand_empty` | Where the robot and the objects are |
+| `connected`, function `distance` | Which drives are possible, and how long they are in cm |
+| `recycling_candidate`, `glass_storage_candidate`, `valid_destination` | What kind of object it is, and where it may go. The ontology infers these from material and use |
+| `recycling_station`, `glass_storage_station`, `sink_station` | What a place is for |
+| `awaiting_classification`, `assigned_destination`, `sorted_at` | How far the sorting of an object is |
+| `contains_liquid`, `is_empty` | State of a glass. A can has neither |
 
-`contains_liquid` and `is_empty` are complementary. The domain keeps to `:strips`, so it uses a positive predicate for each state instead of a negative precondition. Every glass has exactly one of them and cans have neither, which the replay validator checks. As a result `empty_glass` appears in a plan only when the problem says the glass holds liquid: Problem 2 needs it, and the same problem with a clean glass is solved in nine actions without it (`tests/test_pddl_plan.py`). `glass_storage` is also the `sink_station`, because Tiago reaches both the right basin and the blue tray from that stop.
+| Action | What must be true | What changes |
+| --- | --- | --- |
+| `classify_for_sorting` | The robot stands at the object with an empty hand, and the object still waits for a decision | The object gets one allowed destination |
+| `pick_for_sorting` | Same place, empty hand, destination decided | The object is in the hand |
+| `transport_object` | The robot holds the object, and the drive leads to its destination | The robot is there. Costs the distance |
+| `return_empty` | Empty hand, and the two places are connected | The robot is there. Costs the distance |
+| `recycle_can` | A held recycling candidate at its recycling station | The can is sorted, the hand is empty |
+| `empty_glass` | A held glass with liquid at a sink | The glass is empty |
+| `store_glass` | A held, empty glass at its storage station | The glass is sorted, the hand is empty |
 
-The pending fact can be consumed once. Completion deletes the active assignment and leaves a distinct sorting goal fact. An object already sorted has no pending token. The replay validator also rejects contradictory pending, assigned or completed states, wrong destination roles, held objects without assignments and completion at the wrong location.
+## Problems and plans
 
-Problem 2 separates the can and glass pickup stations. Its directed network mirrors the executed route from can pickup through recycling and glass pickup to storage. Problem 3 leaves the already stored glass sorted in its initial state and requires Tiago to finish back at can pickup.
+| Problem | What is different | Plan | Steps | Driving |
+| --- | --- | --- | ---: | ---: |
+| 1 | One can. The basic task | Classify can → pick → transport → recycle | 4 | 2.29 m |
+| 2 | A can and a glass with liquid. The planner has to choose the order, and must empty the glass before storing it | Drive to the glass → classify glass → pick → transport → empty → store → drive to the can → classify can → pick → transport → recycle | 11 | 3.67 m |
+| 3 | Tiago starts at the recycling station, the glass is already stored, and Tiago has to be back at the can pickup at the end | Drive to the can → classify can → pick → transport → recycle → drive back | 6 | 6.87 m |
 
-## Generated plans
+The plans are in `pddl/solutions/`. A clean glass in Problem 2 leads to the same plan without `empty_glass`, because that action needs a glass with liquid (`tests/test_pddl_plan.py`).
 
-Fast Downward 26.6 (release commit `7ea2755`) solved all three with `astar(lmcut())`. Unit costs equal action counts. The saved plans passed independent symbolic replay and goal checks.
+## Driving costs
 
-| Problem | Saved action sequence | Cost |
-| --- | --- | ---: |
-| 1 | Classify can → pick can → transport can → recycle can | 4 |
-| 2 | Problem 1 sequence → return empty to glass pickup → classify glass → pick glass → transport glass → empty glass → store glass | 10 |
-| 3 | Return empty to can pickup → Problem 1 sequence → return empty to can pickup | 6 |
+Tiago can drive between all four stations in both directions. `scripts/measure_drives.py` planned every drive in Kautham, ten times in each direction, with the first base setting of the Behavior Trees. The distance is the median length of the usable paths, over both directions.
 
-Problem 3 is validated symbolically. See [BT mapping](PDDL_TO_BT_MAPPING.md) for the geometric execution contract for Problems 1 and 2.
+| Drive | Distance | Shortest and longest path | Straight line |
+| --- | ---: | ---: | ---: |
+| Can pickup ↔ glass pickup | 51 cm | 45 to 62 cm | 45 cm |
+| Can pickup ↔ glass storage | 59 cm | 54 to 69 cm | 54 cm |
+| Glass pickup ↔ glass storage | 28 cm | 20 to 43 cm | 16 cm |
+| Can pickup ↔ recycling | 229 cm | 201 to 306 cm | 181 cm |
+| Glass pickup ↔ recycling | 289 cm | 255 to 417 cm | 202 cm |
+| Glass storage ↔ recycling | 328 cm | 295 to 380 cm | 218 cm |
 
-## Reproduction and independent replay
+118 of the 120 paths were usable. Two touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv`.
 
-Fast Downward is not included in this repository. On an Ubuntu host with `cmake`, `g++`, `make`, and Python 3, clone and build the [official release](https://github.com/aibasel/downward/blob/main/BUILD.md) in a separate directory:
+The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The three plans do not depend on such small differences.
+
+## Who decides the order in Problem 2?
+
+The planner, by comparing the driving distance. Both orders solve the problem:
+
+| Goal of the search | Order | Steps | Driving |
+| --- | --- | ---: | ---: |
+| Fewest steps | Can first | 10 | 5.46 m |
+| Shortest drive (used) | Glass first | 11 | 3.67 m |
+
+Glass first needs one more step, because Tiago first has to drive to the glass. But it avoids the long empty drive from the recycling station back to the glass, and saves 33% of the driving. With straight lines instead of measured paths, glass first is shorter as well (2.96 m against 3.99 m).
+
+The decision is made before Tiago starts moving. The robot does not change the order during the run.
+
+## Comparison of search methods
+
+`plan_tasks.py --compare` solves Problem 2 and two larger problems with five search methods of Fast Downward. The larger ones have two cans and two glasses, and five of each. They only compare the planners. The kitchen scene has one can and one glass, so the robot never executes them.
+
+| Search | Problem 2: driving, states | Four objects | Ten objects | Time, ten objects |
+| --- | ---: | ---: | ---: | ---: |
+| A\*, no estimate (`blind`) | 3.67 m, 39 | 8.81 m, 549 | 24.23 m, 726,983 | 1.01 s |
+| A\*, `hmax` | 3.67 m, 25 | 8.81 m, 491 | 24.23 m, 725,088 | 2.19 s |
+| A\*, landmark-cut (`lmcut`), **used** | 3.67 m, 19 | 8.81 m, 475 | 24.23 m, 724,988 | 6.25 s |
+| Greedy, `ff` | 5.46 m, 27 | 10.60 m, 209 | 26.02 m, 58,585 | 0.35 s |
+| Lazy greedy, `ff` | 5.46 m, 33 | 11.71 m, 256 | 30.46 m, 78,431 | 0.38 s |
+
+Each cell shows the length of the drive and the number of states that the search visited. Measured with Fast Downward 24.06.1 in the course image. The time is the median of five runs of the search alone, without the translation of the PDDL files. Problem 2 and four objects take less than 0.01 s with every method. All numbers are in `benchmarking/planner_comparison.csv`.
+
+- **The three A\* searches always find the shortest drive.** The greedy searches do not: in Problem 2 both choose can first, with 49% more driving.
+- **Greedy search visits far fewer states**, about 12 times fewer with ten objects, and takes about a third of the time of the fastest A\* search.
+- **A better estimate does not help here.** Landmark-cut is the most careful estimate, but it visits almost as many states as search without any estimate, and needs more time for each. Only driving has a cost, and the estimates do not see that Tiago has to come back for the next object.
+- **Our choice is A\* with landmark-cut.** It guarantees the shortest drive, visits the fewest states of the three, and needs under 0.01 s for our problems. For ten objects A\* without an estimate would be the better choice.
+
+## Design choices
+
+- **Classifying is an action of its own.** The sorting decision is visible in the plan and in the Behavior Tree, instead of being hidden in the goal. Picking needs a destination, so nothing is picked up without a reason.
+- **`recycle_can` and `store_glass` instead of one `place`.** Both check what kind of object it is and what the place is for. A can in the glass storage is impossible, also in a wrong plan.
+- **Only driving has a cost.** Every object needs the same handling steps in either order, so only the driving can differ. One unit for everything also avoids an invented exchange rate between metres and grasps.
+- **`connected` and `distance` are both kept.** `connected` says which drives are possible, `distance` how long they are. A blocked drive can be removed without touching the costs.
+- **Classifying and picking do not need a connection.** They happen at one place. Until 30 December both also required `connected`, which has nothing to do with them.
+- **Positive facts only.** Instead of "not empty" the domain has `contains_liquid` and `is_empty`. This keeps the domain in STRIPS. The replay script checks that a glass has exactly one of them.
+- **The storage place is also the sink station**, because Tiago reaches both the right basin and the blue tray from there. So emptying needs no extra drive.
+
+Limits: one robot carries one object at a time, drives have a length but no duration, and the planner does not know about collisions. Kautham checks those during the execution.
+
+## Reproduction
+
+In the course container (see [local testing](LOCAL_TESTING_WSL.md)):
 
 ```bash
-git clone --depth 1 --branch release-26.6.0 https://github.com/aibasel/downward.git /tmp/robotics3_fast_downward
-cd /tmp/robotics3_fast_downward
-./build.py -j 4
-./fast-downward.py --version
+python3 scripts/plan_tasks.py
+python3 scripts/plan_tasks.py 2 --fewest-steps
+python3 scripts/plan_tasks.py --compare
 ```
 
-From the final-work project root, set `FD_DIR` to that build and run each problem. The driver writes the plan files specified by `--plan-file`:
+The first command solves all three problems and compares the result with the saved plans. `--save` replaces the saved files. After a change of a problem file, `scripts/build_ontology.py` has to run as well.
+
+Outside the container, build [Fast Downward](https://github.com/aibasel/downward/blob/main/BUILD.md) and set `FAST_DOWNWARD` to its `fast-downward.py`. Versions 24.06.1 and 26.6 find the same three plans.
+
+New distances need a running Kautham server. The measurement takes about three minutes, in a second terminal:
 
 ```bash
-FD_DIR=/tmp/robotics3_fast_downward
-PDDL=scenarios/kitchen_sorting/pddl
-for name in 01_single_can 02_mixed_sorting 03_alternative_start; do
-  number=${name%%_*}
-  "$FD_DIR/fast-downward.py" --plan-file "$PDDL/solutions/problem_${number}_plan.txt" \
-    "$PDDL/domain.pddl" "$PDDL/problem_${name}.pddl" --search 'astar(lmcut())'
-  python3 scripts/validate_pddl_plan.py "$PDDL/domain.pddl" \
-    "$PDDL/problem_${name}.pddl" "$PDDL/solutions/problem_${number}_plan.txt"
-done
+source /opt/ros/jazzy/setup.bash && source /opt/roboticsIII_ws/install/setup.bash
+python3 scripts/measure_drives.py --output new_drives.csv
 ```
 
-The standard-library replay script parses the supported PDDL subset from the domain and problem files, checks action argument types and every precondition, applies simultaneous add/delete effects, checks one robot location, one object location-or-holder and one-object gripper capacity, and exactly one sorting status per object after each step, then checks the declared goal. It rejects unsupported syntax. This is an independent project-specific action-state simulator, not VAL or a geometric validator. Fast Downward's translator provided the primary PDDL syntax/type/grounding check. Exact local commands and outcomes are in `VALIDATION_LOG.md`.
+The replay script supports the part of PDDL that this project uses, and refuses anything else. It checks argument types, every precondition, that the robot and each object are in one place, that the hand holds at most one object, that each object has one sorting status, the goal, and that the cost under the plan is right. It is a check written for this project, not the general tool VAL, and it does not check geometry.

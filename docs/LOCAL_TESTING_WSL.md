@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b ontology-reasoning https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b pddl-costs https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -67,10 +67,10 @@ Terminal 2 runs the Behavior Tree. RViz opens by itself after a few seconds:
 
 You can start it right after the server: it waits up to 30 s for Kautham. Expect several minutes and `BT RESULT: SUCCESS` at the end. Check by eye:
 
-- Tiago reaches the can from its home pose. It does not start at the grasp.
+- Tiago drives to the glass first, although the can is right in front of it at the start.
 - The glass stays upright from the pick until the sink.
 - At the sink only the wrist turns. The glass tips over the right basin, holds, and turns back.
-- The glass ends upright in the blue tray and the can in the orange tray.
+- The glass ends upright in the blue tray. Then Tiago drives back to the can and brings it to the orange tray.
 
 Before every movement the robot rushes along the route once, jumps back, and then moves at normal speed. The fast pass is the collision check of the planned route, not the execution. If it stops halfway, the route touches something, and the tree plans again with other settings.
 
@@ -117,6 +117,8 @@ Then the same in Protégé:
 5. Click `:glass_1`: `NeedsEmptying` and `valid_destination :glass_storage`. Its other class, `GlassStorageCandidate`, is also true, but Protégé leaves it out because `NeedsEmptying` already implies it.
 6. Click `:glass_storage`: `SinkLocation`, because it is in front of the sink.
 
+7. Click `:drive_glass_storage_to_pickup_area`: start, end and distance of one drive, the same number as in the PDDL.
+
 The **x** buttons on the bold rows delete facts. If Protégé asks to save, choose **No**.
 
 Pictures of each step are in the [reasoning tests](ONTOLOGY_REASONING_TESTS.md).
@@ -129,7 +131,7 @@ One command in either terminal. It starts its own Kautham server in a separate R
 ./scripts/run_glass_benchmark.sh --quick
 ```
 
-It sorts the can first, then plans the three motions close to the glass with six settings, two runs each. It takes two to three minutes, and no window opens. The end should read `Table and figures: ...`. In the lines above it, `RRTConnect 0.05` is the setting of the Behavior Tree and should show `usable  2` almost everywhere. `RRT` and `fingers planned too` mostly fail, which is expected. The numbers differ from run to run.
+It plans the three motions close to the glass with six settings, two runs each. It takes two to three minutes, and no window opens. The end should read `Table and figures: ...`. In the lines above it, `RRTConnect 0.05` is the setting of the Behavior Tree and should show `usable  2` almost everywhere. `RRT` and `fingers planned too` mostly fail, which is expected. The numbers differ from run to run.
 
 The same for the can: `./scripts/run_glass_benchmark.sh --can --quick`
 
@@ -146,6 +148,28 @@ The full benchmark is optional. Ten runs of every glass motion should take rough
 ```
 
 The results used in the report are in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md).
+
+## 8. Let the planner choose the order
+
+This needs neither the server nor a window. Solve Problem 2 with the shortest drive, then with the fewest steps:
+
+```bash
+python3 scripts/plan_tasks.py 2
+```
+
+```bash
+python3 scripts/plan_tasks.py 2 --fewest-steps
+```
+
+The first plan starts with the glass: 11 steps, 3.67 m, and `The same plan as the saved one`. The second starts with the can: 10 steps, but 5.46 m.
+
+The comparison of five search methods takes about a minute, longer on a slower computer:
+
+```bash
+python3 scripts/plan_tasks.py --compare
+```
+
+Only the times should differ from the table in [PDDL_DESIGN.md](PDDL_DESIGN.md).
 
 ## If something fails
 
