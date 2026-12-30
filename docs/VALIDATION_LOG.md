@@ -738,7 +738,7 @@ Branch `messy-kitchen`. What changed:
 | Unit tests | 42/42 passed |
 | Static validator and scene checks | 0 issues |
 
-Not tested yet: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there later, see the last entry.
 
 ## A new plan during the run — 2026-12-30
 
@@ -762,7 +762,7 @@ Branch `replanning`. What changed:
 
 In Problem 3 one planned drive touched the kitchen and was refused. The next setting of the tree solved it.
 
-Not tested yet: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there later, see the last entry.
 
 ## Wiping the counter — 2026-12-30
 
@@ -789,7 +789,7 @@ Branch `wipe-counter`. What changed:
 | Unit tests | 48/48 passed |
 | Static validator and scene checks | 0 issues |
 
-Not tested yet: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there later, see the last entry.
 
 ## Second robot and report — 2026-12-30
 
@@ -807,4 +807,16 @@ Branch `extra-report`. What changed:
 | Unit tests | 48/48 passed, also in the course image |
 | Static validator and scene checks | 0 issues |
 
-Not tested yet: Problems 4, 5 and 6 on the Windows laptop.
+Not tested at that time: Problems 4, 5 and 6 on the Windows laptop. They ran there later, see below.
+
+## Problems 4, 5 and 6 on the target laptop — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `extra-report`. Run by hand in RViz with `--visualize --delay 0.02 --playback fast`; the results are from the user's report.
+
+| Test | Result |
+| --- | --- |
+| Problem 5, wrong belief | Works. Tiago says that the bottle is in the way, makes a new plan with 15 steps and reaches the goal. The picture was a little unsteady at the start, without an effect on the result |
+| Problem 6, wiping | Works |
+| Problem 4, messy kitchen | Works |
+
+The motion benchmarks of the messy kitchen and the comparison with Tiago Dual ran only in the course environment, not on the laptop.

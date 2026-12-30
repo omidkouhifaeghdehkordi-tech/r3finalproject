@@ -277,7 +277,7 @@ The pour, seen closer:
 
 ![Problem 3 in RViz](evidence/behavior_trees/problem_03/rviz_alternative_start.png)
 
-**Results.** All six problems end with SUCCESS in the course environment. Problems 4, 5 and 6 have not run on the laptop yet. Problems 2 and 3 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
+**Results.** All six problems end with SUCCESS in the course environment. Problems 2 to 6 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
 
 ## 6. Ontology
 
