@@ -123,7 +123,7 @@ def summarize(groups, target):
                              solved[0]["travel_unit"] if solved else "",
                              f"{max(tilts):.1f}" if tilts else "",
                              len({row["path_id"] for row in solved})])
-            print(f"{MOTIONS[motion]:40}{label(rows[0]):36}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
+            print(f"{MOTIONS[motion]:41}{label(rows[0]):36}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
                   (f"  median {statistics.median(times):6.2f} s, max {max(times):6.2f} s" if times else ""))
 
 

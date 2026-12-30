@@ -644,3 +644,30 @@ Windows laptop with WSL2 and the course image, branch `plan-trees`. Run by hand;
 | --- | --- |
 | Problem 3 in RViz, fast | BT SUCCESS, one run. Only the can is transported, to the orange tray |
 | Problem 2 with a clean glass, planned and executed with `--replan --problem-file`, in RViz, fast | BT SUCCESS, one run. The glass goes to the blue tray without being emptied, then the can to the orange tray |
+
+## Joints, drives and the new order — 2026-12-30
+
+Branch `motion-planning`. What changed:
+
+- The benchmark script also measures the three empty drives and the pour with all nine joints. The analysis draws the length of the drives.
+- All motions of Problem 2 were measured again in the order of the present plan, glass first.
+- `CONTROL_MODES.md` explains which joints each action uses.
+- `problem_03_recycling_to_pickup_base_empty.xml` is a drive in the present scene for the Kautham GUI. The older base query stays: it ends about 35 cm from the present recycling station and has no trays.
+
+No Behavior Tree, planner setting, arm pose, main scene, PDDL or OWL file changed.
+
+| Test | Result |
+| --- | --- |
+| Full benchmark, 20 runs per setting, three processes at a time | 1,560 trials in 30 parts, all completed. Results in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#all-motions-in-the-order-of-the-plan--2026-12-30) |
+| Arm motions, first setting of the tree | 178 of 180 paths usable. The two others touched the kitchen while the arm left the glass |
+| Drives, first setting of the tree | 94 of 100 paths usable. The six others touched the kitchen in the two long drives |
+| Pour with RRTConnect 0.02 | Wrist 20/20, all nine joints 11/20 |
+| Drive query in the Kautham GUI | Get Path found a path, Start Move followed it to the goal ([start, halfway, goal and search trees](evidence/kautham/base_drive_gui/sequence.png), [whole window](evidence/kautham/base_drive_gui/window.png)) |
+| Problems 1, 2 and 3, fast | BT SUCCESS, one run each |
+| `run_glass_benchmark.sh --quick` and `--drives --quick` | Completed, about 2 minutes and 45 s |
+| Wrong motions for an object, and drives of two problems at once | Refused with the reason |
+| Fresh clone as a normal user in the course image: `--drives --quick`, `--drives --runs 1 to_can`, Problem 2 | Completed, completed, BT SUCCESS |
+| Unit tests | 28/28 passed |
+| Static validator | 0 issues |
+
+Not tested: this change on the Windows laptop.
