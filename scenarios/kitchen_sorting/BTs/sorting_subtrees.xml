@@ -65,7 +65,8 @@
     </Fallback>
   </BehaviorTree>
 
-  <!-- PDDL pick_for_sorting -->
+  <!-- PDDL pick_for_sorting and pick_blocking_object. CanReach asks Kautham whether the
+       open hand would touch another object. The facts of the plan may be wrong about that. -->
   <BehaviorTree ID="PickForSortingTask">
     <Fallback>
       <IsHolding robot="{robot}" object_id="{object_id}"/>
@@ -73,6 +74,7 @@
         <IsAssigned object_id="{object_id}" location="{destination}"/>
         <HandEmpty robot="{robot}"/>
         <RobotAt robot="{robot}" location="{source}"/>
+        <CanReach robot="{robot}" object_id="{object_id}" location="{source}"/>
         <SubTree ID="PlanArmMotion" motion="approach" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
         <GraspObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
         <IfThenElse>

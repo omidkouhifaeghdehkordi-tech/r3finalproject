@@ -11,13 +11,13 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
-from build_tree import SAME_WORK, SUBTREE_OF_ACTION, with_main_tree
+from build_tree import SAME_WORK, SUBTREE_OF_ACTION, main_tree, with_main_tree
 from validate_pddl_plan import domain_data, read_expr
 
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
 CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-              "ContainsLiquid", "IsEmpty"}
+              "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked"}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
                  "StoreGlass", "ClearPlacement", "ReturnEmpty"}
 
@@ -36,6 +36,7 @@ class BehaviorTreeStructureTest(unittest.TestCase):
         registered = set()
         for names in re.findall(r"for \(const std::string id : \{(.*?)\}\)", source, re.S):
             registered |= set(re.findall(r'"(\w+)"', names))
+        registered |= set(re.findall(r'registerNodeType<\w+>\("(\w+)"', source))
         for path in BTS.glob("*.xml"):
             for tree in ET.parse(path).getroot().iter("BehaviorTree"):
                 used = {node.tag for node in tree.iter()} - CONTROL - {"BehaviorTree"}
@@ -79,7 +80,8 @@ class BehaviorTreeStructureTest(unittest.TestCase):
                     del words[2]  # the object behind it: the planner needs it, the arm does not
                 expected.append((SUBTREE_OF_ACTION[action], tuple(words)))
             actual = []
-            for node in trees(config.tree_file.name)[config.tree_id].find("Sequence").findall("SubTree"):
+            chain = next(trees(config.tree_file.name)[config.tree_id].iter("Sequence"))
+            for node in chain.findall("SubTree"):
                 ports = [node.get(key) for key in ("robot", "object_id", "source", "destination")]
                 actual.append((node.get("ID"), tuple(p for p in ports if p)))
             self.assertEqual(actual, expected)
@@ -98,6 +100,27 @@ class BehaviorTreeStructureTest(unittest.TestCase):
         simple, messy = ({node.get("ID") for node in trees(tamp_config.load(number).tree_file.name)
                           [tamp_config.load(number).tree_id].iter("SubTree")} for number in (2, 4))
         self.assertEqual(messy, simple)
+
+    def test_the_way_is_checked_before_every_pick(self):
+        tags = [node.tag for node in self.shared["PickForSortingTask"].find("Fallback/Sequence")]
+        self.assertLess(tags.index("CanReach"), tags.index("SubTree"))  # the first one plans the approach
+
+    def test_only_a_blocked_way_leads_to_a_new_plan(self):
+        for number in tamp_config.available():
+            config = tamp_config.load(number)
+            tree = trees(config.tree_file.name)[config.tree_id]
+            self.assertEqual(config.plan_again, tree.find(".//PlanAgain") is not None)
+            if config.plan_again:
+                first, second = tree.find("Fallback")
+                self.assertEqual(first[-1].tag, "VerifyGoal")
+                self.assertEqual([node.tag for node in second], ["WayIsBlocked", "PlanAgain", "RunNewPlan"])
+
+    def test_a_tree_that_takes_over_does_not_open_the_scene_again(self):
+        config = tamp_config.load(5)
+        tree = ET.fromstring(main_tree(config.domain, ["(return_empty tiago glass_storage pickup_area)"],
+                                       "NewPlan1", plan_again=True, open_scene=False))
+        self.assertIsNone(tree.find(".//InitializeScenario"))
+        self.assertEqual([node.tag for node in next(tree.iter("Sequence"))], ["SubTree", "VerifyGoal"])
 
     def test_saved_trees_are_up_to_date(self):
         for number in tamp_config.available():

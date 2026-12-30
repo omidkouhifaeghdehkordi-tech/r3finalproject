@@ -34,7 +34,7 @@ Step 7 waits until the extra parts are done.
 | --- | --- | --- |
 | A | More kinds of objects in the ontology, and Tiago explains its decisions | Done, see `ONTOLOGY_DESIGN.md` |
 | B | Messy kitchen: a bottle blocks the glass; second domain, second scene, comparison of both | Done, see `PDDL_DESIGN.md` and `BENCHMARK_RESULTS.md` |
-| C | Tiago notices during the task that the way is blocked, plans again and continues | Planned |
+| C | Tiago notices during the task that the way is blocked, plans again and continues | Done, see `BT_ARCHITECTURE.md` |
 | D | Wipe the counter after sorting | Planned |
 | E | Update the report. If time remains: a second robot, then objects in any position | Planned |
 

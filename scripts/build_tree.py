@@ -8,12 +8,15 @@
 
 The main tree is a chain: open the scene, one SubTree per step of the plan, check the
 goal. Everything the robot decides while it moves is inside these SubTrees, which are
-written by hand in sorting_subtrees.xml.
+written by hand in sorting_subtrees.xml. With plan_again="yes" in the settings file the
+chain gets a second branch: if an object turns out to be blocked, plan again and go on
+with the new tree.
 """
 
 import argparse
 from pathlib import Path
 import re
+from textwrap import indent
 from xml.sax.saxutils import quoteattr
 
 import tamp_config
@@ -48,14 +51,18 @@ def robot_work(domain, steps):
     return work
 
 
-def main_tree(domain, steps, tree_id):
+def main_tree(domain, steps, tree_id, plan_again=False, open_scene=True):
     """The XML of one main tree, for the steps of a plan that was already checked."""
-    lines = []
+    lines = ["      <InitializeScenario/>\n"] if open_scene else []
     for action, values in robot_work(domain, steps):
         ports = "".join(f" {port}={quoteattr(value)}" for port, value in values.items())
         lines.append(f'      <SubTree ID="{SUBTREE_OF_ACTION[action]}"{ports}/>\n')
-    return (f'{NOTE}  <BehaviorTree ID="{tree_id}">\n    <Sequence>\n      <InitializeScenario/>\n'
-            f'{"".join(lines)}      <VerifyGoal/>\n    </Sequence>\n  </BehaviorTree>\n')
+    chain = f'    <Sequence>\n{"".join(lines)}      <VerifyGoal/>\n    </Sequence>\n'
+    if plan_again:
+        chain = (f'    <Fallback name="plan_again_if_blocked">\n{indent(chain, "  ")}'
+                 '      <Sequence>\n        <WayIsBlocked/>\n        <PlanAgain/>\n        <RunNewPlan/>\n'
+                 '      </Sequence>\n    </Fallback>\n')
+    return f'{NOTE}  <BehaviorTree ID="{tree_id}">\n{chain}  </BehaviorTree>\n'
 
 
 def tree_file(tree, tree_id, subtrees):
@@ -67,7 +74,7 @@ def tree_file(tree, tree_id, subtrees):
 def with_main_tree(config):
     """The tree file of a problem with its main tree built anew. Other trees in it stay."""
     steps, _ = replay(config.domain, config.problem, config.plan)
-    tree = main_tree(config.domain, steps, config.tree_id)
+    tree = main_tree(config.domain, steps, config.tree_id, config.plan_again)
     if not config.tree_file.is_file():
         return tree_file(tree, config.tree_id, SUBTREES.name)
     text = config.tree_file.read_text()
@@ -77,22 +84,27 @@ def with_main_tree(config):
     return old.sub(lambda _: tree, text)
 
 
-def plan_and_build(config, problem, folder):
-    """Solve a problem now. Write plan, tree and settings file, and return the settings file."""
+def plan_and_build(config, problem, folder, open_scene=True):
+    """Solve a problem now. Write plan, tree and settings file, and return the settings file.
+
+    A tree that takes over from a running one must not open the scene again.
+    """
     from plan_tasks import SHORTEST, solve
 
     text, steps, cost, *_ = solve(problem, SHORTEST)
     folder.mkdir(parents=True, exist_ok=True)
     plan, tree, settings = (folder / name for name in ("plan.txt", "tree.xml", "tampconfig.xml"))
     plan.write_text(text)
-    tree.write_text(tree_file(main_tree(config.domain, steps, config.tree_id), config.tree_id, SUBTREES))
+    chain = main_tree(config.domain, steps, config.tree_id, config.plan_again, open_scene)
+    tree.write_text(tree_file(chain, config.tree_id, SUBTREES))
+    plan_again = ' plan_again="yes"' if config.plan_again else ""
     settings.write_text(f'<?xml version="1.0"?>\n<TampConfig name="plan_and_go">\n'
                         f'    <Scene file={quoteattr(str(config.scene))} rviz={quoteattr(str(config.rviz))} />\n'
                         f'    <Ontology file={quoteattr(str(config.ontology))} />\n'
                         f'    <Domain file={quoteattr(str(config.domain))} />\n'
                         f'    <Problem file={quoteattr(str(problem.resolve()))} />\n'
                         f'    <Plan file={quoteattr(str(plan))} />\n'
-                        f'    <BehaviorTree file={quoteattr(str(tree))} id="{config.tree_id}" />\n'
+                        f'    <BehaviorTree file={quoteattr(str(tree))} id="{config.tree_id}"{plan_again} />\n'
                         f'</TampConfig>\n')
     print(f"New plan for {problem.name}: {len(steps)} steps, {cost / 100:.2f} m of driving")
     print("\n".join(f"  {index:2} {step}" for index, step in enumerate(steps, 1)), flush=True)

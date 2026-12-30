@@ -9,6 +9,7 @@
 #include <cstring>
 #include <future>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 
@@ -120,13 +121,54 @@ public:
     for (const char* key : {"robot", "object_id", "location"})
       request += "\t" + port_text(*this, key);
     std::string reply = ask_server(socket_, request);
-    if (reply == "TRUE") return BT::NodeStatus::SUCCESS;
-    if (reply == "FALSE") return BT::NodeStatus::FAILURE;
+    // After the answer the server may add what Tiago says about it.
+    const std::string answer = reply.substr(0, reply.find('\t'));
+    if (answer != reply) std::cout << "condition " << condition_ << ": " << reply << std::endl;
+    if (answer == "TRUE") return BT::NodeStatus::SUCCESS;
+    if (answer == "FALSE") return BT::NodeStatus::FAILURE;
     throw std::runtime_error("condition " + condition_ + ": " + reply);
   }
 
 private:
   std::string condition_, socket_;
+};
+
+// Runs the tree of a plan that was made during the run. The server says which file it is.
+// The old tree stays alive around it, and Kautham and the server keep their state.
+class RunNewPlan : public BT::StatefulActionNode {
+public:
+  RunNewPlan(const std::string& name, const BT::NodeConfig& config,
+             BT::BehaviorTreeFactory* factory, std::string socket_path)
+      : BT::StatefulActionNode(name, config), factory_(factory), socket_(std::move(socket_path)) {}
+
+  static BT::PortsList providedPorts() { return {}; }
+
+  BT::NodeStatus onStart() override {
+    const std::string reply = ask_server(socket_, "NEW_TREE");
+    const size_t file = reply.find('\t'), id = reply.rfind('\t');
+    if (reply.rfind("PASS\t", 0) != 0 || id == file) {
+      std::cerr << "RunNewPlan: " << reply << std::endl;
+      return BT::NodeStatus::FAILURE;
+    }
+    factory_->registerBehaviorTreeFromFile(reply.substr(file + 1, id - file - 1));
+    logger_.reset();
+    tree_ = std::make_unique<BT::Tree>(factory_->createTree(reply.substr(id + 1)));
+    logger_ = std::make_unique<BT::StdCoutLogger>(*tree_);
+    std::cout << "NEW TREE: " << reply.substr(id + 1) << std::endl;
+    return tree_->tickOnce();
+  }
+
+  BT::NodeStatus onRunning() override { return tree_->tickOnce(); }
+
+  void onHalted() override {
+    if (tree_) tree_->haltTree();
+  }
+
+private:
+  BT::BehaviorTreeFactory* factory_;
+  std::string socket_;
+  std::unique_ptr<BT::Tree> tree_;
+  std::unique_ptr<BT::StdCoutLogger> logger_;  // destroyed before the tree it watches
 };
 }  // namespace
 
@@ -141,11 +183,12 @@ int main(int argc, char** argv) {
     for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "PlanMotion",
                                  "GraspObject", "RetreatWithObject", "TransportObject",
                                  "EmptyGlass", "RecycleCan", "StoreGlass", "ClearPlacement",
-                                 "ReturnEmpty", "VerifyGoal"})
+                                 "ReturnEmpty", "VerifyGoal", "PlanAgain"})
       factory.registerNodeType<StageAction>(id, id, socket);
     for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-                                 "ContainsLiquid", "IsEmpty"})
+                                 "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked"})
       factory.registerNodeType<StageCondition>(id, id, socket);
+    factory.registerNodeType<RunNewPlan>("RunNewPlan", &factory, socket);
     factory.registerBehaviorTreeFromFile(argv[1]);
     BT::Tree tree = factory.createTree(argc == 4 ? argv[3] : "KitchenSortingProblem1");
     BT::StdCoutLogger logger(tree);

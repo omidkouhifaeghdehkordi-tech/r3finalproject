@@ -202,8 +202,8 @@ def invariants(state, objects):
             raise ValueError(f"sorted object is not at its verified destination: {obj}")
 
 
-def replay(domain_path: Path, problem_path: Path, plan_path: Path):
-    """Return the steps of a valid plan and its cost: the distance, or the number of steps."""
+def run_steps(domain_path: Path, problem_path: Path, lines):
+    """Apply steps to the initial state. Return them, their cost, the last state, and a goal check."""
     domain = read_expr(domain_path)
     domain_name, types, signatures, actions = domain_data(domain)
     functions = function_data(domain)
@@ -221,7 +221,7 @@ def replay(domain_path: Path, problem_path: Path, plan_path: Path):
     state, values = initial_state(data, objects, signatures, functions)
     invariants(state, objects)
     steps, cost = [], 0
-    for line in plan_path.read_text().splitlines():
+    for line in lines:
         line = line.split(";", 1)[0].strip().lower()
         if not line:
             continue
@@ -245,13 +245,35 @@ def replay(domain_path: Path, problem_path: Path, plan_path: Path):
         invariants(state, objects)
         cost += action_cost(effects, env, objects, functions, values) if functions else 1
         steps.append(line)
-    if not holds(data[":goal"][0], state, {}, objects, signatures):
+    return steps, cost, state, holds(data[":goal"][0], state, {}, objects, signatures)
+
+
+def replay(domain_path: Path, problem_path: Path, plan_path: Path):
+    """Return the steps of a valid plan and its cost: the distance, or the number of steps."""
+    text = plan_path.read_text()
+    steps, cost, _, reached = run_steps(domain_path, problem_path, text.splitlines())
+    if not reached:
         raise ValueError("final state does not satisfy goal")
     # Fast Downward writes the cost under the plan.
-    written = re.search(r"^; cost = (\d+)", plan_path.read_text(), re.M)
+    written = re.search(r"^; cost = (\d+)", text, re.M)
     if written and int(written.group(1)) != cost:
         raise ValueError(f"the plan file says cost {written.group(1)}, the replay gives {cost}")
     return steps, cost
+
+
+def with_new_state(problem_path: Path, state):
+    """The text of a problem with other facts in its :init. The distances stay."""
+    def text(part):
+        return f"({' '.join(map(text, part))})" if isinstance(part, list) else part
+
+    lines = []
+    for part in read_expr(problem_path)[1:]:
+        if part[0] == ":init":
+            facts = [list(fact) for fact in sorted(state)] + [form for form in part[1:] if form[0] == "="]
+            lines += ["  (:init", *(f"    {text(fact)}" for fact in facts), "  )"]
+        else:
+            lines.append(f"  {text(part)}")
+    return "\n".join(["(define", *lines, ")"]) + "\n"
 
 
 def validate(domain_path: Path, problem_path: Path, plan_path: Path):

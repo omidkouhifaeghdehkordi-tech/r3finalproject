@@ -1,6 +1,6 @@
 # PDDL design
 
-The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problem 4 uses it, see [Messy kitchen](#messy-kitchen-problem-4). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -67,6 +67,22 @@ The middle column is a changed copy of Problem 4 in which the glass is reachable
 **Why an action of its own?** In STRIPS an action always has the same effects. "The glass becomes reachable" is only true if the picked object blocked it, so this needs either a second action or conditional effects. The landmark-cut search does not support conditional effects. An object that blocks two others would need a further action; our kitchen does not have that case.
 
 For the robot both picks are the same work, so they share one SubTree. A test checks that Problem 4 needs no SubTree that Problem 2 does not have.
+
+## A wrong belief: Problem 5
+
+The kitchen is the one of Problem 4, but the facts are wrong: `(reachable glass_1)` instead of `(blocks bottle_1 glass_1)`. The saved plan has 16 steps and starts with the glass. It is a correct plan for the facts, and it does not work in the kitchen.
+
+Tiago notices this at the glass, corrects the two facts and plans again from there. The first plan was followed for three steps. [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-new-plan-during-the-run) explains how.
+
+| | Steps | Driving |
+| --- | ---: | ---: |
+| First plan, for the wrong facts | 16 | 8.54 m |
+| Done of it until the surprise | 3 | 0.51 m |
+| New plan, from the glass station | 15 | 9.13 m |
+| Problem 5 in total | 18 | 9.64 m |
+| Problem 4, with the right facts from the start | 17 | 9.36 m |
+
+`validate_pddl_plan.py` can apply only the first steps of a plan and give the facts after them. A test checks that the facts of Problem 5 become exactly those of Problem 4 after the correction.
 
 ## Driving costs
 

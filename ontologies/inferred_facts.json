@@ -100,6 +100,24 @@
         "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.",
         "glass_1": "The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
       }
+    },
+    "problem_05_initial.owl": {
+      "sha256": "559e82ccda2eb0a0abfed609a1991fc3c384958fa62ccb94d53313e6706038a0",
+      "facts": [
+        "glass_storage_candidate glass_1",
+        "needs_emptying glass_1",
+        "recycling_candidate bottle_1",
+        "recycling_candidate cokecan_1",
+        "sink_station glass_storage",
+        "valid_destination bottle_1 recycling_area",
+        "valid_destination cokecan_1 recycling_area",
+        "valid_destination glass_1 glass_storage"
+      ],
+      "reasons": {
+        "bottle_1": "The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material.",
+        "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.",
+        "glass_1": "The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
+      }
     }
   }
 }

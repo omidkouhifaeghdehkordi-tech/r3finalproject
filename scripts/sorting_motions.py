@@ -12,6 +12,7 @@ states. Every plan is therefore checked in small steps, and refused if it does.
 from dataclasses import dataclass
 import math
 from pathlib import Path
+import re
 import time
 import xml.etree.ElementTree as ET
 
@@ -419,6 +420,23 @@ class SortingMotions:
         start, goal = route
         return self._plan_base(STATION_BASES[start], STATION_BASES[goal], start, goal,
                                f"empty drive from {start} to {goal}", settings)
+
+    def blocker(self, obj):
+        """The thing that the open hand would touch while it grasps the object, or None.
+
+        Kautham only checks the pose. The robot does not move, and nothing is planned.
+        """
+        o = OBJECTS[obj]
+        self.c.switch(o.pickup_controls)
+        result = self.c.call("CheckCollision", CheckCollision, CheckCollision.Request(config=o.grasp_open))
+        self._restore(ARM_HOME, "restore arm home after the reach check")
+        message = " ".join(result.msg.split())
+        print(f"reach check {obj}: collisionfree={result.collisionfree}; {message}", flush=True)
+        if result.response and result.collisionfree:
+            return None
+        touched = re.search(r"in collision with obstacle \d+ \((\w+)\)", message)
+        require(touched, f"reach check of {obj} failed: {message}")
+        return touched[1]
 
     # --- execution ----------------------------------------------------------
 

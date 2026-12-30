@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from measure_drives import distances
 from plan_tasks import domain_of
-from validate_pddl_plan import read_expr, replay, sections, typed, validate
+from validate_pddl_plan import (read_expr, replay, run_steps, sections, typed, validate,
+                                with_new_state)
 
 
 class PddlPlanTests(unittest.TestCase):
@@ -25,6 +26,9 @@ class PddlPlanTests(unittest.TestCase):
             ("problem_04_messy_kitchen.pddl", "problem_04_plan.txt", 17,
              ["pickup_area", "bottle_pickup_area", "recycling_area", "pickup_area", "glass_pickup_area",
               "glass_storage", "pickup_area", "recycling_area"]),
+            ("problem_05_wrong_belief.pddl", "problem_05_plan.txt", 16,
+             ["pickup_area", "glass_pickup_area", "glass_storage", "bottle_pickup_area", "recycling_area",
+              "pickup_area", "recycling_area"]),
         )
         length_of = distances()
         for problem, plan, length, route in cases:
@@ -38,7 +42,7 @@ class PddlPlanTests(unittest.TestCase):
         """The larger problems for the planner comparison use the same network too."""
         problems = sorted(self.pddl.glob("problem_*.pddl")) + \
             sorted((self.pddl / "planner_comparison").glob("*.pddl"))
-        self.assertGreaterEqual(len(problems), 6)
+        self.assertGreaterEqual(len(problems), 7)
         for path in problems:
             with self.subTest(problem=path.name):
                 data = sections(read_expr(path))
@@ -133,6 +137,35 @@ class PddlPlanTests(unittest.TestCase):
                                           "(pick_for_sorting tiago bottle_1 ")
         with self.assertRaisesRegex(ValueError, "precondition false at step 9: .pick_for_sorting tiago glass_1"):
             self.replay_variant(edit_plan=plain, name=messy)
+
+    def test_the_wrong_belief_can_be_corrected_during_the_plan(self):
+        """What the robot does in Problem 5: correct the facts and plan from there."""
+        domain, believed = self.pddl / "domain_messy.pddl", self.pddl / "problem_05_wrong_belief.pddl"
+        truth = run_steps(domain, self.pddl / "problem_04_messy_kitchen.pddl", [])[2]
+
+        def corrected(facts):
+            return facts - {("reachable", "glass_1")} | {("blocks", "bottle_1", "glass_1")}
+
+        self.assertEqual(corrected(run_steps(domain, believed, [])[2]), truth)
+        plan = (self.pddl / "solutions/problem_05_plan.txt").read_text().splitlines()
+        *done, pick = plan[:4]
+        self.assertTrue(pick.startswith("(pick_for_sorting tiago glass_1 "))
+        steps, cost, facts, reached = run_steps(domain, believed, done)
+        self.assertEqual((len(steps), cost, reached), (3, 51, False))
+        with TemporaryDirectory() as tmp:
+            problem = Path(tmp) / "problem.pddl"
+            problem.write_text(with_new_state(believed, corrected(facts)))
+            self.assertEqual(run_steps(domain, problem, [])[2], corrected(facts))
+            with self.assertRaisesRegex(ValueError, "precondition false at step 1"):
+                run_steps(domain, problem, [pick])
+            # The bottle first, and nothing that was already done is done again.
+            rest = ["(return_empty tiago glass_pickup_area bottle_pickup_area)",
+                    "(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)",
+                    "(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)",
+                    "(transport_object tiago bottle_1 bottle_pickup_area recycling_area)",
+                    "(recycle_item tiago bottle_1 recycling_area)",
+                    "(return_empty tiago recycling_area glass_pickup_area)", pick]
+            self.assertIn(("holding", "tiago", "glass_1"), run_steps(domain, problem, rest)[2])
 
     def test_blocked_and_reachable_exclude_each_other(self):
         both = lambda text: text.replace("(reachable bottle_1)", "(reachable bottle_1) (reachable glass_1)")

@@ -2,7 +2,7 @@
 
 The problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
 
-Problems 1 to 3 run in the main scene, `kitchen_sorting_kautham_problem.xml`, and Problem 4 in the messy kitchen, `kitchen_sorting_messy_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its scene, ontology, PDDL files, saved plan and tree.
+Problems 1 to 3 run in the main scene, `kitchen_sorting_kautham_problem.xml`, and the others in the messy kitchen, `kitchen_sorting_messy_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its scene, ontology, PDDL files, saved plan and tree.
 
 **The same SubTrees work in both kitchens.** The main tree of Problem 4 is new, but it was built from its plan. The bottle needed a station and arm poses in `sorting_motions.py`, and no new node or SubTree.
 
@@ -43,7 +43,35 @@ The trees built from the plans of Problems 1 and 2 have the same steps as the tr
 - **Planner settings are ports in the XML**, so the results of the benchmarks are visible in the tree and can be changed without changing code.
 - **Every step is checked twice.** The Conditions check the measured state, and the server checks that the step is the next one of the plan.
 
-Limits: the plan is made before Tiago moves. If all settings of a Fallback fail, the tree ends with FAILURE. It does not look for another plan during the run.
+Limits: Tiago makes a new plan for one kind of surprise, an object in the way of another one, see [the next section](#a-new-plan-during-the-run). If all settings of a planning Fallback fail for another reason, the tree ends with FAILURE.
+
+## A new plan during the run
+
+In Problem 5 Tiago believes that nothing stands in front of the glass. The bottle does. So the plan sends Tiago to the glass first, and there the plan turns out to be wrong.
+
+**Finding out.** `PickForSortingTask` asks `CanReach` before every pick, in all problems. The server lets Kautham check the arm pose of the grasp for collisions. The robot does not move for this. If the hand would touch another object, Kautham says which one, and Tiago says it too. This takes the place of a camera: Tiago knows the way is blocked only when it stands there and asks.
+
+![Tiago finds the bottle, plans again and goes on](evidence/behavior_trees/problem_05/rviz_plan_again.png)
+
+**The main tree of Problem 5** has a second branch:
+
+```text
+Fallback plan_again_if_blocked
+├── Sequence                  the first plan, like in every other main tree
+│   ├── InitializeScenario
+│   ├── one SubTree per step
+│   └── VerifyGoal
+└── Sequence
+    ├── WayIsBlocked          only this failure leads to a new plan
+    ├── PlanAgain             correct the facts, plan, build a new tree
+    └── RunNewPlan            tick the new tree inside this one
+```
+
+**What `PlanAgain` does.** The server follows the PDDL facts along the finished steps. It removes `(reachable glass_1)` and adds `(blocks bottle_1 glass_1)`, writes the problem with the facts of this moment, and calls Fast Downward and `build_tree.py`. So Tiago plans from where it stands, and nothing that is done is done again. Problem, plan and tree of the last run are in `build/new_plans/`.
+
+**What `RunNewPlan` does.** It loads the new tree file and ticks it as a tree inside the running one. Kautham, the server and the scene stay open. The new tree uses the same SubTrees and has the same second branch, so Tiago could be surprised again. Each surprise makes one fact true that was wrong, so this ends.
+
+A settings file asks for the second branch with `plan_again="yes"`. In the other problems a blocked object ends the run with FAILURE and the reason, because there the facts should be right.
 
 ## Task structure
 
@@ -82,10 +110,11 @@ EmptyGlassTask
 
 | Node type | Nodes | Role |
 | --- | --- | --- |
-| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty` | Yes/no questions. `RobotAt` and `IsSorted` query poses from Kautham; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
+| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `WayIsBlocked` | Yes/no questions. `RobotAt` and `IsSorted` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
 | Planning action | `PlanMotion` | Plans one named motion (`approach`, `retreat`, `transport`, `place`, `clear`, `return`, `tip`) with the planner, Range and time limit given in its ports. It never moves the robot. |
 | Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty` | Replays the stored path once with collision and grasp checks. |
 | Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene in the initial state of the problem, record the assignment, check the goal. |
+| New plan | `PlanAgain`, `RunNewPlan` | Correct the facts and plan again, tick the new tree. |
 
 `PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
 

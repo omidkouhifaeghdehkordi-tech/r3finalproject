@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- What the start script runs for Problem 5, read by scripts/tamp_config.py.
+     Paths are relative to scenarios/kitchen_sorting/. plan_again: if an object turns out
+     to be blocked, the main tree makes a new plan and goes on with it. -->
+<TampConfig name="kitchen_sorting_problem_05">
+    <Scene file="kitchen_sorting_messy_kautham_problem.xml" rviz="rviz/kautham_tiago_messy_kitchen.rviz" />
+    <Ontology file="../../ontologies/problem_05_initial.owl" />
+    <Domain file="pddl/domain_messy.pddl" />
+    <Problem file="pddl/problem_05_wrong_belief.pddl" />
+    <Plan file="pddl/solutions/problem_05_plan.txt" />
+    <BehaviorTree file="BTs/problem_05_wrong_belief.xml" id="KitchenSortingProblem5" plan_again="yes" />
+</TampConfig>

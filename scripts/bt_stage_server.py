@@ -7,22 +7,25 @@ state, runs one stage at a time and checks each PDDL action against the saved pl
 """
 
 import argparse
+from dataclasses import replace
+from pathlib import Path
 import socketserver
 import time
 from types import SimpleNamespace
 
 from kautham_ros_interfaces.srv import ObsPos
 
+from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
-from build_tree import robot_work
-from ontology_contract import sorting_reasons, sorting_routes
+from ontology_contract import sorting_reasons, sorting_routes, spoken_name
 from robot_speech import SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS,
                              SortingMotions)
 from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
-from validate_pddl_plan import read_expr, sections, validate
+from validate_pddl_plan import read_expr, run_steps, sections, validate, with_new_state
 
+NEW_PLANS = Path(__file__).resolve().parents[1] / "build/new_plans"  # made while the robot works
 PLAN_ORDER = ("robot", "object_id", "source", "destination")
 # motion: (session phase in which it may be planned, PDDL action it belongs to)
 # "ready" means an empty hand and no unfinished object.
@@ -46,15 +49,11 @@ class StageSession:
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
                  inject_plan_failure_once=False):
         config = load(problem)
-        steps = validate(config.domain, config.problem, config.plan)
-        self.plan = [(action, *(values[port] for port in PLAN_ORDER if port in values))
-                     for action, values in robot_work(config.domain, steps)]
-        data = sections(read_expr(config.problem))
-        self.permissions = {tuple(fact) for fact in data[":init"] if fact[0] != "="}
+        self.follow(config)
         # Found by HermiT from material, use and condition, and the same results in words.
         self.routes = sorting_routes(config.ontology.name)
         self.reasons = sorting_reasons(config.ontology.name)
-        goal = data[":goal"][0]
+        goal = sections(read_expr(config.problem))[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
         require(all(fact[0] in ("sorted_at", "robot_at") for fact in goal_atoms),
                 "the robot can only check goals about sorted objects and its own place")
@@ -75,9 +74,20 @@ class StageSession:
         self.empty = {fact[1] for fact in self.permissions if fact[0] == "is_empty"}
         self.phase = "new"
         self.inject_plan_failure_once = inject_plan_failure_once
-        self.action_index = 0
         self.assignments = {}
+        self.blocked = None  # (object in the way, object behind it), found by the last reach check
+        self.new_plans = 0
         self.remark = ""  # said during the current request
+
+    def follow(self, config):
+        """Take over the plan and the facts of a settings file, from the first step."""
+        self.config = config
+        self.steps = validate(config.domain, config.problem, config.plan)
+        self.plan = [(action, *(values[port] for port in PLAN_ORDER if port in values))
+                     for action, values in robot_work(config.domain, self.steps)]
+        self.permissions = {tuple(fact) for fact in sections(read_expr(config.problem))[":init"]
+                            if fact[0] != "="}
+        self.action_index = 0
 
     def check_start_places(self):
         """The arm poses are known for one pickup place and one target per object."""
@@ -133,7 +143,46 @@ class StageSession:
             return obj in self.empty
         if name == "IsSorted":
             return self.sorted.get(obj) == location and self.object_at_target(obj)
+        if name == "CanReach":
+            return self.can_reach(obj, location)
+        if name == "WayIsBlocked":
+            return self.blocked is not None
         raise ValueError("unknown BT condition " + name)
+
+    def can_reach(self, obj, location):
+        """Would the hand touch another object? The PDDL facts may be wrong about that."""
+        require(self.phase == "ready" and not self.client.attached and
+                self.robot_at(OBJECTS[obj].pickup_station) and location == OBJECTS[obj].pickup_station,
+                f"reach check of {obj} needs an empty hand at its pickup station")
+        self.blocked = None
+        touched = self.motions.blocker(obj)
+        if touched is None:
+            return True
+        require(touched in OBJECTS and touched != obj, f"the hand would touch {touched} at {obj}")
+        self.blocked = (touched, obj)
+        self.say(f"I cannot reach the {spoken_name(obj)}, because the {spoken_name(touched)} is in the way.")
+        return False
+
+    def plan_again(self):
+        """Correct the facts, plan from the present state, and build the tree for the new plan."""
+        require(self.blocked, "nothing new was found, so a new plan would not help")
+        require(self.phase == "ready" and not self.client.attached, "a new plan needs an empty hand")
+        front, behind = self.blocked
+        config, done = self.config, self.steps[:self.action_index]
+        *_, facts, _ = run_steps(config.domain, config.problem, done)
+        require(("reachable", behind) in facts, f"the facts already say that {behind} is blocked")
+        facts = facts - {("reachable", behind)} | {("blocks", front, behind)}
+        self.new_plans += 1
+        folder = NEW_PLANS / str(self.new_plans)
+        folder.mkdir(parents=True, exist_ok=True)
+        problem = folder / "problem.pddl"
+        problem.write_text(with_new_state(config.problem, facts))
+        self.follow(load(plan_and_build(replace(config, tree_id=f"NewPlan{self.new_plans}"),
+                                        problem, folder, open_scene=False)))
+        self.blocked = None
+        order = [f"the {spoken_name(obj)}" for action, _, obj, *_ in self.plan if action == "pick_for_sorting"]
+        self.say(f"I corrected my facts and made a new plan with {len(self.plan)} steps: "
+                 f"first {', then '.join(order)}.")
 
     # --- plan bookkeeping ---------------------------------------------------
 
@@ -194,6 +243,10 @@ class StageSession:
         print(self.remark, flush=True)
         if self.bubble:
             self.bubble.show(sentence)
+
+    def pause_to_read(self, seconds=4):
+        if self.args.visualize:
+            time.sleep(seconds)
 
     def arrange_start(self):
         """Bring the opened scene into the initial state of the PDDL problem."""
@@ -295,6 +348,10 @@ class StageSession:
             self.motions.return_empty(self.verify_sorted)
             require(self.robot_at(destination), f"empty return missed {destination}")
             self.complete("ready")
+        elif stage == "PlanAgain":
+            self.pause_to_read()  # the reason is still above the robot
+            self.plan_again()
+            self.pause_to_read()
         elif stage == "VerifyGoal":
             require(self.action_index == len(self.plan) and self.phase == "ready" and
                     not c.attached and not self.assignments and
@@ -313,15 +370,18 @@ class StageSession:
     def handle(self, line):
         """Answer one tab-separated BT request."""
         fields = line.split("\t")
+        self.remark = ""
         try:
             if fields[0] == "CONDITION":
                 require(len(fields) == 5, "BT condition needs name, robot, object, location")
                 result = self.condition(*fields[1:])
                 print(f"BT condition {' '.join(f for f in fields[1:] if f)}: {result}", flush=True)
-                return "TRUE" if result else "FALSE"
+                return "\t".join(["TRUE" if result else "FALSE", *([self.remark] if self.remark else [])])
+            if fields == ["NEW_TREE"]:
+                require(self.new_plans and self.action_index == 0, "there is no new plan to start")
+                return f"PASS\t{self.config.tree_file}\t{self.config.tree_id}"
             require(len(fields) == 9, "BT request needs stage, robot, object, source, "
                                       "destination, motion, planner, range, max_time")
-            self.remark = ""
             reply = "PASS\t" + self.execute(*fields)
             return f"{reply}\t{self.remark}" if self.remark else reply  # shown in the terminal
         except Exception as exc:

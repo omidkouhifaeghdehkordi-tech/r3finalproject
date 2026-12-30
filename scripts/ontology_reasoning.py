@@ -5,7 +5,6 @@ Behavior Tree server and the static checks need neither.
 """
 
 import json
-import re
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -13,7 +12,7 @@ import owlready2
 from owlready2 import And, Restriction, World, sync_reasoner_hermit
 
 from ontology_contract import (INFERRED, INFERRED_CLASSES, MORE_OBJECTS_FILE, ONTOLOGY_ONLY, OUT,
-                               PROBLEMS, SCHEMA_FILE, fingerprint)
+                               PROBLEMS, SCHEMA_FILE, fingerprint, plain_words)
 
 TESTED_VERSIONS = ("0.46", "0.51")  # course image, pip install
 FILES = (SCHEMA_FILE, MORE_OBJECTS_FILE, *PROBLEMS)
@@ -62,9 +61,7 @@ def infer(path, change=None):
 
 def words(entity):
     """Plain words for a name of the ontology: SingleUseItem -> single-use item."""
-    name = re.sub(r"_\d+$", "", entity.name)
-    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).replace("_", " ").lower()
-    return text.replace("single use", "single-use")
+    return plain_words(entity.name)
 
 
 def an(text):

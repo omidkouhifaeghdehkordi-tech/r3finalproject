@@ -25,6 +25,7 @@ class TampConfig:
     scene: Path
     rviz: Path
     ontology: Path
+    plan_again: bool  # the main tree makes a new plan if an object turns out to be blocked
 
     def tree_ids(self):
         """Every tree of the file: the full task and any single-action tests."""
@@ -55,7 +56,8 @@ def load(which, tree_exists=True):
     config = TampConfig(file_of("Domain"), file_of("Problem"), file_of("Plan"),
                         file_of("BehaviorTree", tree_exists), root.find("BehaviorTree").get("id"),
                         file_of("Scene"), file_of("Scene", attribute="rviz"),
-                        file_of("Ontology", must_exist=False))
+                        file_of("Ontology", must_exist=False),
+                        root.find("BehaviorTree").get("plan_again") == "yes")
     if tree_exists and config.tree_id not in config.tree_ids():
         raise ValueError(f"{path.name}: tree {config.tree_id} is not in {config.tree_file.name}")
     return config

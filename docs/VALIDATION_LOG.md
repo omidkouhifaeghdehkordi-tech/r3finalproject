@@ -739,3 +739,27 @@ Branch `messy-kitchen`. What changed:
 | Static validator and scene checks | 0 issues |
 
 Not tested yet: this change on the Windows laptop.
+
+## A new plan during the run — 2026-12-30
+
+Branch `replanning`. What changed:
+
+- Problem 5: the kitchen of Problem 4, but Tiago does not know that the bottle blocks the glass.
+- Before every pick, in all problems, Kautham checks whether the open hand can reach the object.
+- If it cannot, the server corrects the facts, plans from the present state with Fast Downward, builds a new tree, and the runtime continues with it in the same session.
+
+| Test | Result |
+| --- | --- |
+| Problem 5, fast | BT SUCCESS, two runs. Three steps of the first plan, then the bottle is found, a new plan with 15 steps, and the goal is reached |
+| Problem 5 in RViz, smooth | BT SUCCESS, one run ([picture](evidence/behavior_trees/problem_05/rviz_plan_again.png)) |
+| The wrong belief with the settings of Problem 4, which do not allow a new plan | BT FAILURE after 7 s with the reason, as intended |
+| Problem 5 with the right facts of Problem 4 | BT SUCCESS without a new plan |
+| Problems 1, 2, 3 and 4, fast | BT SUCCESS, one run each. The new check found every object free |
+| Ontology of Problem 5 | Consistent, PDDL facts match, the glass is not blocked in what Tiago believes ([output](evidence/ontology/wrong_belief_reasoning_20261230.txt)) |
+| Fresh clone as a normal user in the course image: Problem 5 | BT SUCCESS, with the new plan |
+| Unit tests | 46/46 passed |
+| Static validator | 0 issues |
+
+In Problem 3 one planned drive touched the kitchen and was refused. The next setting of the tree solved it.
+
+Not tested yet: this change on the Windows laptop.

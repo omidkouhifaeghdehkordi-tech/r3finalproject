@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -147,6 +148,17 @@ def individuals_of(filename):
         names.update(objects)
     names.update(MADE_OF[name] for name in names & set(MADE_OF))
     return {name: kinds for name, kinds in KINDS.items() if name in names}
+
+
+def plain_words(name):
+    """DrinkingGlass or glass_storage -> drinking glass, glass storage"""
+    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", re.sub(r"_\d+$", "", name)).replace("_", " ").lower()
+    return text.replace("single use", "single-use")
+
+
+def spoken_name(obj):
+    """What Tiago calls an object: its kind in the ontology."""
+    return plain_words(KINDS[obj][0])
 
 
 def drive_name(start, goal):
