@@ -1,8 +1,8 @@
 # Autonomous kitchen sorting: project report
 
-**Costin Boiciuc and Omid Kouhifaeghdehkordi** · Robotics III, UPC · Working version of 30 December 2026
+**Costin Boiciuc and Omid Kouhifaeghdehkordi** · Robotics III, UPC · Version of 30 December 2026
 
-This is the short text about the whole project, for our own reference. It follows the six parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
+This report describes the whole project. It follows the parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
 **In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again. Six problems run from start to end, in two versions of the kitchen.
 
@@ -130,7 +130,7 @@ Problem 3, 6 steps, 6.87 m:
 (return_empty tiago recycling_area pickup_area)
 ```
 
-**Plans in the messy kitchen.** The full plans are in `pddl/solutions/`.
+**Plans in the messy kitchen.** The raw files of all six plans are in `pddl/solutions/`.
 
 | Problem | Steps | Driving | Order |
 | --- | ---: | ---: | --- |
@@ -139,6 +139,99 @@ Problem 3, 6 steps, 6.87 m:
 | 6 | 25 | 12.62 m | Bottle, glass, can, then the sponge |
 
 If nothing blocks the glass, the same three objects take 16 steps and 8.54 m, and the glass comes first. So the bottle changes the order, not only the length.
+
+Problem 4, 17 steps, 9.36 m. The bottle goes first, because it blocks the glass:
+
+```text
+(return_empty tiago pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area pickup_area)
+(return_empty tiago pickup_area glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage pickup_area)
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+```
+
+Problem 5, first plan for the wrong facts, 16 steps, 8.54 m. Tiago does only the first three steps:
+
+```text
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(return_empty tiago pickup_area glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area pickup_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+```
+
+Problem 5, new plan made during the run at the glass, 15 steps, 9.13 m:
+
+```text
+(return_empty tiago glass_pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area pickup_area)
+(return_empty tiago pickup_area glass_pickup_area)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage pickup_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+```
+
+Problem 6, 25 steps, 12.62 m. Sorting comes first, then Tiago fetches the sponge once for both places:
+
+```text
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(return_empty tiago pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage pickup_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(take_sponge tiago sponge_1 sponge_area)
+(carry_sponge tiago sponge_1 sponge_area pickup_area)
+(wipe_place tiago sponge_1 pickup_area)
+(carry_sponge tiago sponge_1 pickup_area glass_pickup_area)
+(wipe_place tiago sponge_1 glass_pickup_area)
+(carry_sponge tiago sponge_1 glass_pickup_area sponge_area)
+(put_back_sponge tiago sponge_1 sponge_area)
+```
 
 **The planner chooses the order.** In Problem 2 the glass comes first, although the can is right in front of Tiago. This needs one step more than can first, but saves 33% of the driving: 3.67 m against 5.46 m.
 
@@ -159,7 +252,7 @@ Details: [CONTROL_MODES.md](CONTROL_MODES.md) and [BENCHMARK_RESULTS.md](BENCHMA
 
 Base and arm never move at the same time. Near the objects the arm passes fixed poses, and each short leg is planned alone.
 
-### Two queries in Kautham
+### Three queries in Kautham
 
 The first drive of Problem 3. The red line is the way of the base:
 
@@ -168,6 +261,10 @@ The first drive of Problem 3. The red line is the way of the base:
 The approach to the can:
 
 ![Arm approach in Kautham](evidence/kautham/arm_approach_gui/sequence.png)
+
+The approach to the bottle in the messy kitchen. The red line is the way of the wrist:
+
+![Approach to the bottle in Kautham](evidence/kautham/messy_bottle_approach_gui/sequence.png)
 
 ### Benchmarks
 
@@ -343,6 +440,14 @@ The can in Protégé after reasoning. The lines on yellow were inferred:
 Why the can goes to the recycling area:
 
 ![Explanation of the destination](evidence/ontology/protege_can_explanation_20261229.png)
+
+The glass in the messy kitchen. HermiT adds the class `BlockedItem`, although the file states only that the bottle blocks the glass:
+
+![The blocked glass before and after reasoning](evidence/ontology/protege_messy_glass_before_after_20261230.png)
+
+Why it is blocked. Protégé shows several explanations; this is the first one:
+
+![Explanation of the blocked glass](evidence/ontology/protege_messy_glass_blocked_explanation_20261230.png)
 
 ## 7. Limits
 

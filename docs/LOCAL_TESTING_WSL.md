@@ -104,6 +104,8 @@ The pictures from the laptop are in [`evidence/kautham/arm_approach_gui/`](evide
 
 Every new path is a little different. The pictures are in [`evidence/kautham/base_drive_gui/`](evidence/kautham/base_drive_gui/).
 
+**An arm motion in the messy kitchen.** Open `/work/scenarios/kitchen_sorting/problem_04_bottle_arm_approach.xml` in the same way and use the steps of the first motion. The arm goes from beside the counter to the bottle in front of the glass, and a red line shows the way of the wrist. **Get Path** took 2 to 14 s in the course environment; the limit is 30 s. The pictures are in [`evidence/kautham/messy_bottle_approach_gui/`](evidence/kautham/messy_bottle_approach_gui/).
+
 ## 6. Ontology and Protégé
 
 This does not need the server. First the reasoning tests, about ten seconds:

@@ -9,7 +9,7 @@ A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago ta
 
 ![The messy kitchen](docs/evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 
-**Start here:** the [project report](docs/REPORT.md) explains the whole project in one text.
+**Start here:** the [project report](docs/REPORT.md), also as [report.pdf](report.pdf), explains the whole project in one text.
 
 ## Task planning and Behavior Trees
 
@@ -144,7 +144,7 @@ The robot takes its sorting table from these results and says why each object go
 python3 scripts/validate_ontology.py --reason --negative-test
 ```
 
-This runs HermiT and needs Java and Owlready2 0.46 or 0.51, which the course image has. To see it in Protégé Desktop, open `ontologies/problem_02_initial.owl`, choose **Reasoner > HermiT**, start the reasoner and select `cokecan_1` or `glass_1` under **Individuals**. The [reasoning tests](docs/ONTOLOGY_REASONING_TESTS.md) have pictures from before and after reasoning, and the [ontology design](docs/ONTOLOGY_DESIGN.md) explains the classes and rules.
+This runs HermiT and needs Java and Owlready2 0.46 or 0.51, which the course image has. To see it in Protégé Desktop, open `ontologies/problem_02_initial.owl`, choose **Reasoner > HermiT**, start the reasoner and select `cokecan_1` or `glass_1` under **Individuals**. In `problem_06_initial.owl` the glass also becomes a `BlockedItem`. The [reasoning tests](docs/ONTOLOGY_REASONING_TESTS.md) have pictures from before and after reasoning, and the [ontology design](docs/ONTOLOGY_DESIGN.md) explains the classes and rules.
 
 The same reasoning works for objects that the robot does not know. This prints the place and the reason:
 

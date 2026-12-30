@@ -14,7 +14,7 @@ Status on 30 December 2026.
 | 7 Integration | One PDDL plan solved by final BT, settings supported by benchmark | Tested for all three problems, with trees built from the plans |
 | 8 Ontology | OWL model, actual inference and Protégé evidence | Tested: destinations inferred from material and use, and used by the robot. Protégé pictures before and after reasoning, class list and explanation |
 | 9 Optional enhancement | One scoped improvement after required workflow | Tested: `empty_glass`, planner recovery in the trees, extra benchmarks |
-| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; working version of the report in `REPORT.md`; presentation and GitLab project are missing |
+| 10 Finalize | Complete report, reproduction, evidence, presentation, GitLab display name `Final Work` | Installation and tests reproduced on a second computer; report in `REPORT.md` and `report.pdf`; presentation and GitLab project are missing |
 
 ## Next steps
 
@@ -23,7 +23,7 @@ Status on 30 December 2026.
 3. **PDDL:** links in both directions and driving costs, so that the planner chooses the order; compare search settings. Done, see `PDDL_DESIGN.md`.
 4. **Behavior Trees:** a tree for Problem 3, and trees built from the plans, so that a new plan needs no new tree. Done, see `BT_ARCHITECTURE.md`.
 5. **Motion planning:** measure new drives, explain the controlled joints of each action, picture the base query in the GUI. Done, see `CONTROL_MODES.md` and `BENCHMARK_RESULTS.md`.
-6. **Report:** one complete text with the six parts that the course requires. Working version done, see `REPORT.md`. To be updated when the project changes.
+6. **Report:** one complete text with the parts that the course requires. Done, see `REPORT.md`. After every change of it run `scripts/build_report_pdf.sh`, which writes `report.pdf` in the main folder.
 7. **Final check** on the target laptop, review by both, merge into `main`, GitLab project.
 
 Step 7 waits until the extra parts are done.
@@ -37,6 +37,25 @@ Step 7 waits until the extra parts are done.
 | C | Tiago notices during the task that the way is blocked, plans again and continues | Done, see `BT_ARCHITECTURE.md` |
 | D | Wipe the counter after sorting | Done, see `PDDL_DESIGN.md` and `BT_ARCHITECTURE.md` |
 | E | Update the report, and a second robot in the benchmark | Done, see `REPORT.md`. Not included: objects in any position |
+
+### Comparison with the assignment and the feedback, 30 December
+
+All expected points of the course page and Oriol's feedback are covered. The comparison found these gaps, and they are closed:
+
+- The report had no full plans of Problems 4, 5 and 6.
+- The Protégé pictures did not show the messy kitchen.
+- The main folder had no report. It has `report.pdf` now.
+- Kautham queries were shown only in the simple kitchen.
+
+Still open: the presentation, the GitLab project, and the review by both.
+
+### The safe version
+
+The tag **`complete-a-to-e`** marks the project with parts A to E, all tests passed and the report finished. **It can be submitted as it is.** Work after it is done on a new branch, and `extra-report` and the tag are not changed by it. If a new part is not ready and tested on **9 January**, it is left out and the final check starts from the tag.
+
+### Proposal: part F, Tiago finds out by itself
+
+Not decided and not started. In the messy kitchen Tiago would not know everything at the start. It would look at the objects and places when it reaches them, add what it finds to its facts, set itself new goals, for example to clean a dirty place, and plan again. It would reuse the motions of Problems 4 to 6.
 
 ## Milestone history
 

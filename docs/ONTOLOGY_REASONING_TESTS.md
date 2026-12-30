@@ -40,6 +40,26 @@ Tiago says the sentence when it assigns an object to its place, here in Problem 
 
 ![Tiago explains where the glass and the can belong](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)
 
+## The messy kitchen in Protégé — 2026-12-30
+
+`problem_06_initial.owl` in Protégé 5 with HermiT 1.4.3.456, from the course image. This file has the blocked glass and the sponge. Lines on yellow were inferred.
+
+![The glass before and after reasoning](evidence/ontology/protege_messy_glass_before_after_20261230.png)
+
+| Individual | Stated | Inferred |
+| --- | --- | --- |
+| Glass ([before](evidence/ontology/protege_messy_glass_before_reasoning_20261230.png), [after](evidence/ontology/protege_messy_glass_after_reasoning_20261230.png)) | A drinking glass, intact, with liquid, made of glass | `BlockedItem`, `NeedsEmptying`, `valid_destination glass_storage` |
+| Bottle ([after](evidence/ontology/protege_messy_bottle_after_reasoning_20261230.png)) | A bottle, reachable, made of PET plastic, `blocks glass_1` | `RecyclingCandidate`, `valid_destination recycling_area` |
+| Sponge and place of the can ([after](evidence/ontology/protege_messy_sponge_and_dirty_place_20261230.png)) | `Sponge`, `DirtyPlace` | Nothing, as intended: a tool has no destination |
+
+Why the glass is blocked. Protégé finds many explanations, because several facts show that glass and bottle are movable objects. This is the first one:
+
+![Explanation of the blocked glass](evidence/ontology/protege_messy_glass_blocked_explanation_20261230.png)
+
+The present class list, in two columns. Classes with three lines in the circle have a definition, so HermiT can find their members:
+
+![Class list with the classes of the messy kitchen](evidence/ontology/protege_messy_classes_20261230.png)
+
 ## Destination from material and use — 2026-12-29
 
 HermiT finds the destination of each object from its material and its use. The files no longer state it. See [the design](ONTOLOGY_DESIGN.md) for the definitions and rules.
@@ -145,3 +165,5 @@ During the original milestone Protégé Desktop was not installed or opened. The
 6. Repeat with `problem_01_initial.owl` to show that can classification survives a different PDDL problem; repeat with `problem_03_initial.owl` to show changed initial location facts. Do not save inferred types back as asserted types in the committed source.
 
 Save genuine screenshots under `ontologies/evidence/` or `docs/evidence/ontology/` with descriptive names. Required capture checklist: asserted class hierarchy; object property and individual assertions; equivalent-class definition; inferred can and glass types after HermiT; consistency status. An optional screenshot may show Problem 3's changed robot/glass start. Record the actual Protégé and HermiT versions shown on the GUI host. The pictures listed above cover the glass; the remaining items are pending, and complete professor rubric compliance cannot yet be claimed.
+
+**Update, 2026-12-30:** the pictures that were pending here exist now. See the first sections of this page.

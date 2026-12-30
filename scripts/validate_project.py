@@ -16,7 +16,7 @@ REQUIRED = [
     "docs/evidence/kautham", "docs/evidence/benchmarking",
     "docs/evidence/behavior_trees", "docs/evidence/ontology", "scripts", "tests",
 ]
-REQUIRED_FILES = ["README.md", "AGENTS.md", "docs/REQUIREMENTS_MATRIX.md",
+REQUIRED_FILES = ["README.md", "report.pdf", "AGENTS.md", "docs/REQUIREMENTS_MATRIX.md",
                   "docs/SOURCE_INVENTORY.md", "docs/VALIDATION_LOG.md"]
 MACHINE_PATH = re.compile(r"(?:/home/[^/\s<\"']+|/Users/[^/\s<\"']+|[A-Za-z]:\\\\Users\\\\[^\\\s]+)")
 GENERATED_DIRS = {".git", "build", "install", "__pycache__"}
