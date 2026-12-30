@@ -8,6 +8,7 @@ state, runs one stage at a time and checks each PDDL action against the saved pl
 
 import argparse
 import socketserver
+import time
 from types import SimpleNamespace
 
 from kautham_ros_interfaces.srv import ObsPos
@@ -194,6 +195,16 @@ class StageSession:
         for item in self.goals.keys() - self.sorted.keys():
             self.verify_source(item)
 
+    def wait_for_rviz(self, limit=30):
+        """RViz draws the scene seconds after Kautham starts it. Do not move unseen."""
+        deadline = time.monotonic() + limit
+        while "rviz" not in self.client.node.get_node_names():
+            if time.monotonic() > deadline:
+                print(f"RViz did not appear within {limit} s; continuing", flush=True)
+                return
+            time.sleep(.2)
+        time.sleep(2)  # time to look at the start position
+
     def verify_source(self, obj):
         require(distance(pose_position(self.object_pose(obj)), OBJECTS[obj].source) < .002,
                 f"{obj} not at pickup")
@@ -219,6 +230,8 @@ class StageSession:
             c.collisionfree(ARM_HOME, "initial arm home")
             c.move(ARM_HOME, "initial arm home")
             self.arrange_start()
+            if self.args.visualize:
+                self.wait_for_rviz()
             self.phase = "ready"
         elif stage == "ClassifyForSorting":
             self.classify(*action)

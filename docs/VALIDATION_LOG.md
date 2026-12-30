@@ -611,13 +611,15 @@ Branch `plan-trees`. What changed:
 - Problem 3 has a settings file, a tree and a start command.
 - The scene starts in the initial state of the PDDL problem, and the goal check includes the final station of the robot.
 - `--replan` and `--problem-file` run the planner first and execute the new tree.
+- With `--visualize`, the robot waits until RViz has drawn the scene.
 
 No SubTree, arm pose, motion planner setting, scene file, PDDL file, saved plan or OWL file changed.
 
 | Test | Result |
 | --- | --- |
-| Problem 3 | BT SUCCESS in 6 of 6 runs: three fast, one smooth, one with `--inject-place-plan-failure-once`, and one in RViz (67 s). In RViz the glass stands in its tray from the first picture |
-| Problem 2 from the saved tree, and with `--replan` | BT SUCCESS, one run each |
+| Problem 3 | BT SUCCESS in 8 of 8 runs: four fast, one smooth, one with `--inject-place-plan-failure-once`, and two in RViz (67 and 71 s). In RViz the glass stands in its tray from the first picture |
+| RViz and the first drive | At first the robot started about 3 s before RViz had drawn the scene, so the first drive could not be seen. The run now waits for RViz. Repeated: Tiago is visible at the recycling station before it moves |
+| Problem 2 from the saved tree, and with `--replan` | BT SUCCESS, one run and two runs |
 | Problem 1 | BT SUCCESS, one run |
 | `TestPick`, `TestMove`, `TestPlace` | BT SUCCESS, one run each |
 | `TestInvalidAssignment` | Expected BT FAILURE before pickup |
