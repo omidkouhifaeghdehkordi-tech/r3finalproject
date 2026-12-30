@@ -698,6 +698,7 @@ No PDDL, plan, Behavior Tree, scene, arm pose or planner setting changed. The ex
 | `ask_ontology.py` | Right place for four new objects, "I do not know" when a fact is missing, wrong or double words refused with the reason. About 0.7 s in the course image |
 | Problems 1, 2 and 3, fast | BT SUCCESS, one run each with the final version. The sentence is in the terminal |
 | Problem 2 in RViz, smooth | BT SUCCESS, one run. The text stands above Tiago and moves with it ([picture](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)) |
+| Fresh clone as a normal user in the course image: `ask_ontology.py`, the reasoning tests, Problem 2 fast | Passed, passed, BT SUCCESS |
 | Unit tests | 37/37 passed; without Owlready2, 34 passed and 3 were skipped |
 | Static validator | 0 issues |
 
