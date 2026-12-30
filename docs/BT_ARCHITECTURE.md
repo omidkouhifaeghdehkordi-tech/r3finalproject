@@ -110,9 +110,9 @@ EmptyGlassTask
 
 | Node type | Nodes | Role |
 | --- | --- | --- |
-| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `WayIsBlocked` | Yes/no questions. `RobotAt` and `IsSorted` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
+| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `WayIsBlocked`, `IsClean`, `PlaceIsEmpty`, `ToolAt` | Yes/no questions. `RobotAt`, `IsSorted`, `PlaceIsEmpty` and `ToolAt` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
 | Planning action | `PlanMotion` | Plans one named motion (`approach`, `retreat`, `transport`, `place`, `clear`, `return`, `tip`) with the planner, Range and time limit given in its ports. It never moves the robot. |
-| Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty` | Replays the stored path once with collision and grasp checks. |
+| Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty`, `WipePlace`, `PutBackSponge` | Replays the stored path once with collision and grasp checks. |
 | Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene in the initial state of the problem, record the assignment, check the goal. |
 | New plan | `PlanAgain`, `RunNewPlan` | Correct the facts and plan again, tick the new tree. |
 
@@ -121,6 +121,31 @@ EmptyGlassTask
 Which joints each motion may use is a separate choice, made by its control file. [CONTROL_MODES.md](CONTROL_MODES.md) explains it.
 
 `PlanCarefulMotion` is a third Fallback, for motions where the path matters and not only its goal. A detour of RRTConnect grows with its Range, so it uses Range 0.02 and 0.01 to stay near the direct motion. The result is still checked before the robot moves, and a plan that would spill counts as a planner failure.
+
+## Wiping
+
+![Tiago sorts, wipes both places and puts the sponge back](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
+
+Problem 6 has three SubTrees that the other problems do not use: `TakeSpongeTask`, `WipePlaceTask` and `PutBackSpongeTask`. Carrying the sponge is the same work as carrying an object, so it uses `TransportObjectTask`.
+
+```text
+WipePlaceTask
+└── Fallback
+    ├── IsClean                   already clean? then nothing to do
+    └── Sequence
+        ├── IsHolding sponge, RobotAt place
+        ├── PlaceIsEmpty          asks Kautham where the object of this place is now
+        ├── PlanArmMotion     "reach_counter"
+        ├── PlanCarefulMotion "wipe"           two strokes of 20 cm
+        ├── PlanArmMotion     "leave_counter"
+        └── WipePlace             follow all three
+```
+
+All three parts are planned before the arm moves, so a failure cannot leave the arm standing on the counter. The strokes pass six fixed poses, found with inverse kinematics from the pose in which Tiago holds the sponge. A planned stroke is refused if the sponge would leave the counter by more than 1 cm. The can and the glass stand at the same spot in front of Tiago, so the same poses wipe both places.
+
+Kautham knows no dirt. A place is dirty because the PDDL facts say so, and clean after the strokes were followed. In RViz brown spots show the dirty places. They are only a picture. The sponge moves less than 1 cm above the counter without touching it, because Kautham would call real contact a collision.
+
+The strokes use the careful planner settings. In a test with twelve plans per setting, RRTConnect with Range 0.02 kept the sponge low enough in 11, Range 0.05 only in 6. If a stroke is refused, the tree tries the next setting.
 
 ## Paths that touch nothing
 

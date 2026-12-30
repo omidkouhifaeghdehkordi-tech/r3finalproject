@@ -6,7 +6,8 @@ Open **one** file in Protégé. Each is complete, without imports:
 - `problem_01_initial.owl`, `problem_02_initial.owl`, `problem_03_initial.owl`: the same, plus the initial state of the matching PDDL problem.
 - `problem_04_initial.owl`: the messy kitchen, with the bottle in front of the glass.
 - `problem_05_initial.owl`: the same kitchen as Tiago believes it to be, without the fact that the bottle blocks the glass.
-- `more_objects.owl`: as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass that Tiago does not move.
+- `problem_06_initial.owl`: the messy kitchen with a sponge and two dirty places.
+- `more_objects.owl`: as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass, which are not in the main scene.
 
 The files state material, use, condition and position. HermiT infers the destination of each object, the station at the sink, which glass needs emptying, and which object is blocked. `inferred_facts.json` holds its results for the robot, with the reasons in words. Do not edit these files by hand: `scripts/build_ontology.py` writes them together.
 

@@ -8,7 +8,7 @@ The ontology states what the things in the kitchen **are**: their material, use,
 | --- | --- |
 | `kitchen_sorting.owl` | Classes, properties, rules and scene, without any task state |
 | `problem_0N_initial.owl` | The same, plus the initial state of PDDL Problem N. Each file is complete and can be opened alone in Protégé |
-| `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass that Tiago does not move |
+| `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass, which are not in the main scene |
 | `inferred_facts.json` | What HermiT inferred from each file, and the reasons in words |
 
 `scripts/build_ontology.py` writes all files from the PDDL problems and the Kautham scenes. The settings file of a problem says which scene belongs to it. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
@@ -66,6 +66,10 @@ HermiT finds `BlockedItem(glass_1)`: something stands in front of the glass. Not
 
 In `problem_04_initial.owl` the bottle is an object of the scene like the can and the glass, with a model file, a pickup place and drives.
 
+## The sponge
+
+`CleaningTool` is a class beside `MovableObject`, so the sponge gets no destination and needs no reason. `HandEmptyRobot` now also means that no tool is held. `DirtyPlace` and `CleanPlace` are disjoint. These classes only repeat the PDDL facts of Problem 6. Nothing is inferred from them.
+
 ## More objects
 
 `more_objects.owl` has three objects that are not in the main scene. Only their facts are written; HermiT finds the place:
@@ -78,7 +82,7 @@ In `problem_04_initial.owl` the bottle is an object of the scene like the can an
 
 `glass_1` and `broken_glass_1` have the same kind and the same material. Only the condition differs, and it leads to another place.
 
-This goes beyond the PDDL, which has no condition, no material, no cupboard and no waste bin. Tiago does not move these objects.
+This goes beyond the PDDL, which has no condition, no material, no cupboard and no waste bin. Tiago moves only the bottle, in the messy kitchen.
 
 ## Reasons in words
 
@@ -161,7 +165,9 @@ Disjoint: `SingleUseItem` and `ReusableItem`, `IntactItem` and `BrokenItem`, `Ca
 | `sink` | `Sink` | no, only through the inferred `sink_station` |
 | `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
 | `kitchen`, `recycling_tray`, `glass_storage_tray` | `KitchenFixture` | no |
-| `bottle_1`, `mug_1`, `broken_glass_1`, `pet_plastic`, `stoneware`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
+| `bottle_1` and `bottle_pickup_area`, in the files of the messy kitchen | `Bottle`, `PickupLocation` | yes, in Problems 4 to 6 |
+| `sponge_1`, in the files of the messy kitchen, and `sponge_area`, in the file of Problem 6 | `Sponge`, `ToolPlace` | yes, in Problem 6 |
+| `mug_1`, `broken_glass_1`, `stoneware`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
 
 The fridge, oven, hob and sink are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen. The kitchen, trays, objects and robot have a `modelPath` to their model file.
 
@@ -181,6 +187,9 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 | `sink_station` | `SinkLocation` | **inferred** |
 | `recycling_candidate`, `glass_storage_candidate` | `RecyclingCandidate`, `GlassStorageCandidate` | **inferred** |
 | `valid_destination` | `valid_destination` | **inferred** |
+| `blocks`, `reachable`, only in the messy kitchen | `blocks`, `ReachableItem`. The opposite, `BlockedItem`, is inferred | stated |
+| Type `tool`, `tool_at`, `holding_tool`, only in Problem 6 | `CleaningTool`, and properties with the same names | stated |
+| `tool_place`, `place_empty`, `dirty`, `clean`, only in Problem 6 | `ToolPlace`, `ClearedPlace`, `DirtyPlace`, `CleanPlace` | stated |
 
 `marksLocation` (tray to location), `made_of`, `part_of`, `in_front_of`, `IntactItem` and `BrokenItem` have no PDDL counterpart.
 

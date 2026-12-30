@@ -18,9 +18,9 @@ from kautham_ros_interfaces.srv import ObsPos
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
 from ontology_contract import sorting_reasons, sorting_routes, spoken_name
-from robot_speech import SpeechBubble
-from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS,
-                             SortingMotions)
+from robot_speech import DirtySpots, SpeechBubble
+from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
+                             SortingMotions, object_at)
 from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, run_steps, sections, validate, with_new_state
@@ -37,10 +37,17 @@ MOTIONS = {
     "place": ("moved", "placement"),
     "clear": ("released", "placement"),
     "return": ("ready", "return_empty"),
+    "reach_counter": ("moved", "wipe_place"),
+    "wipe": ("moved", "wipe_place"),
+    "leave_counter": ("moved", "wipe_place"),
 }
 PLACEMENTS = {"cokecan_1": ("RecycleCan", "recycle_can"),
               "bottle_1": ("RecycleCan", "recycle_can"),
-              "glass_1": ("StoreGlass", "store_glass")}
+              "glass_1": ("StoreGlass", "store_glass"),
+              "sponge_1": ("PutBackSponge", "put_back_sponge")}
+# A tool has its own PDDL actions for the same work, and no destination to be assigned.
+TOOL_ACTIONS = {"pick_for_sorting": "take_sponge", "transport_object": "carry_sponge",
+                "placement": "put_back_sponge", "wipe_place": "wipe_place"}
 
 
 class StageSession:
@@ -55,12 +62,18 @@ class StageSession:
         self.reasons = sorting_reasons(config.ontology.name)
         goal = sections(read_expr(config.problem))[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
-        require(all(fact[0] in ("sorted_at", "robot_at") for fact in goal_atoms),
-                "the robot can only check goals about sorted objects and its own place")
+        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at") for fact in goal_atoms),
+                "the robot can only check goals about sorted objects, clean places, tools and its own place")
         self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
+        self.goal_clean = {fact[1] for fact in goal_atoms if fact[0] == "clean"}
+        self.goal_tools = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "tool_at"}
         self.final_station = next((fact[2] for fact in goal_atoms if fact[0] == "robot_at"), None)
         self.start_station = next(fact[2] for fact in self.permissions if fact[0] == "robot_at")
         self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
+        # Kautham knows no dirt. Which places are dirty comes from the PDDL facts.
+        self.dirty = {fact[1] for fact in self.permissions if fact[0] == "dirty"}
+        self.clean = {fact[1] for fact in self.permissions if fact[0] == "clean"}
+        self.tools = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "tool_at"}
         self.check_start_places()
         self.args = SimpleNamespace(visualize=visualize, delay=delay, playback=playback,
                                     record=None, trace_rviz=False, scene=config.scene,
@@ -68,6 +81,7 @@ class StageSession:
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
         self.bubble = SpeechBubble(self.client.node) if visualize else None
+        self.spots = DirtySpots(self.client.node) if visualize else None
         # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
         self.liquid = self.motions.liquid
         self.liquid.update(fact[1] for fact in self.permissions if fact[0] == "contains_liquid")
@@ -96,6 +110,11 @@ class StageSession:
             expected = OBJECTS[obj].place_station if obj in self.sorted else OBJECTS[obj].pickup_station
             require(place == expected, f"{obj} cannot start at {place}, only at its pickup station "
                                        f"{OBJECTS[obj].pickup_station} or already sorted in its tray")
+        for tool, place in self.tools.items():
+            require(tool in TOOLS and place == OBJECTS[tool].pickup_station, f"{tool} cannot start at {place}")
+        for place in self.dirty:
+            require(place in (OBJECTS["cokecan_1"].pickup_station, OBJECTS["glass_1"].pickup_station),
+                    f"the arm poses for wiping do not fit {place}")
 
     def close(self):
         self.client.close()
@@ -147,6 +166,13 @@ class StageSession:
             return self.can_reach(obj, location)
         if name == "WayIsBlocked":
             return self.blocked is not None
+        if name == "IsClean":
+            return location in self.clean
+        if name == "PlaceIsEmpty":
+            source = object_at(location)
+            return distance(pose_position(self.object_pose(source.name)), source.source) > .1
+        if name == "ToolAt":
+            return self.tools.get(obj) == location and self.object_at_target(obj)
         raise ValueError("unknown BT condition " + name)
 
     def can_reach(self, obj, location):
@@ -199,6 +225,9 @@ class StageSession:
             require(not self.client.attached, "empty return requested with attached object")
             return
         require(obj in OBJECTS, f"unknown object {obj}")
+        if obj in TOOLS:
+            self.require_plan(TOOL_ACTIONS[action], robot, obj, *(p for p in (source, destination) if p))
+            return
         if action == "placement":
             self.require_plan(PLACEMENTS[obj][1], robot, obj, destination)
         elif action == "empty_glass":
@@ -212,6 +241,8 @@ class StageSession:
 
     def enter(self, action, phase, robot, obj, source, destination):
         self.require_action(action, robot, obj, source, destination)
+        if obj in TOOLS and phase == "moved":
+            phase = "picked"  # a tool in the hand can be used, carried on or put back
         require(self.phase == phase, f"{action} step needs phase {phase}, not {self.phase}")
 
     def complete(self, phase):
@@ -302,6 +333,8 @@ class StageSession:
             self.arrange_start()
             if self.args.visualize:
                 self.wait_for_rviz()
+                for place in sorted(self.dirty):
+                    self.spots.show(object_at(place).source, place)
             self.phase = "ready"
         elif stage == "ClassifyForSorting":
             self.classify(*action)
@@ -315,20 +348,32 @@ class StageSession:
         elif stage == "RetreatWithObject":
             self.enter("pick_for_sorting", "grasped", *action)
             self.motions.retreat(obj)
+            self.tools.pop(obj, None)
             self.complete("picked")
         elif stage == "TransportObject":
             self.enter("transport_object", "picked", *action)
-            self.motions.transport(obj)
+            self.motions.transport(obj, (source, destination))
             require(self.robot_at(destination), f"transport missed {destination}")
             self.verify_sorted("after loaded transport")
-            self.complete("moved")
+            self.complete("picked" if obj in TOOLS else "moved")
+        elif stage == "WipePlace":
+            self.enter("wipe_place", "moved", *action)
+            require(destination in self.dirty, f"{destination} is not dirty")
+            self.motions.wipe(obj, destination)
+            self.dirty.discard(destination)
+            self.clean.add(destination)
+            if self.spots:
+                self.spots.remove(object_at(destination).source, destination)
+            self.verify_sorted("after wiping")
+            self.complete("picked")
+            print(f"WIPED: {destination}", flush=True)
         elif stage == "EmptyGlass":
             self.enter("empty_glass", "moved", *action)
             self.motions.empty(obj)
             self.empty.add(obj)
             self.verify_sorted("after emptying")
             self.complete("moved")
-        elif stage in ("RecycleCan", "StoreGlass"):
+        elif stage in ("RecycleCan", "StoreGlass", "PutBackSponge"):
             self.enter("placement", "moved", *action)
             require(stage == PLACEMENTS[obj][0], f"{stage} cannot place {obj}")
             require(obj not in self.liquid, f"{obj} still holds liquid")
@@ -338,10 +383,13 @@ class StageSession:
             self.enter("placement", "released", *action)
             self.motions.clear(obj)
             require(self.object_at_target(obj), f"{obj} moved after release")
-            self.sorted[obj] = self.assignments.pop(obj)
+            if obj in TOOLS:
+                self.tools[obj] = destination
+            else:
+                self.sorted[obj] = self.assignments.pop(obj)
             self.verify_sorted("after placement")
             self.complete("ready")
-            print(f"SORT COMPLETE: {obj} -> {destination}; "
+            print(f"{'TOOL BACK' if obj in TOOLS else 'SORT COMPLETE'}: {obj} -> {destination}; "
                   f"pose={pose_position(self.object_pose(obj))}; upright and detached", flush=True)
         elif stage == "ReturnEmpty":
             self.enter("return_empty", "ready", *action)
@@ -357,6 +405,9 @@ class StageSession:
                     not c.attached and not self.assignments and
                     self.goals.items() <= self.sorted.items(),
                     "sorting goals incomplete, active assignment or attached payload remains")
+            require(self.goal_clean <= self.clean, f"still dirty: {sorted(self.goal_clean - self.clean)}")
+            require(self.goal_tools.items() <= self.tools.items() and all(map(self.object_at_target, self.tools)),
+                    "a tool is not back at its place")
             require(self.final_station is None or self.robot_at(self.final_station),
                     f"robot does not end at {self.final_station}")
             self.verify_sorted("final goal")

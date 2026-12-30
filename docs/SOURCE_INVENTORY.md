@@ -58,4 +58,4 @@ The separate official dependency checkout is `../ros_tamp_dependency_ws/src/task
 
 ## Messy kitchen, 30 December 2026
 
-No new file comes from another source. `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own model of two cylinders, because the course examples have no bottle. `recycling_tray_long.urdf` is our own `recycling_tray.urdf` with other sizes. `kitchen_sorting_messy_kautham_problem.xml` and the two `*_bottle_pickup.cntr` files are copies of our main scene and of our control files for the glass, with the bottle, the long tray and the position of the new station.
+No new file comes from another source. `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own model of two cylinders, because the course examples have no bottle, and `sponge/sponge.urdf` is our own model of one box. `recycling_tray_long.urdf` is our own `recycling_tray.urdf` with other sizes. `kitchen_sorting_messy_kautham_problem.xml` and the control files `*_bottle_pickup.cntr` and `*_sponge.cntr` are copies of our main scene and of our control files for the glass and the can, with the new objects and the position of the new station.

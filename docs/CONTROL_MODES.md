@@ -30,6 +30,9 @@ Kautham plans only the joints that a control file (`.cntr`) leaves free. All oth
 | `recycle_can` | Place, and retreat | Torso and arm (8) | Base, fingers open | `tiago_torso_arm_open_gripper_recycling` |
 | `pick_blocking_object` | Approach, lift and retreat with the bottle | As for the glass | Base at the bottle, fingers open | `tiago_torso_arm_open_gripper_bottle_pickup`, `tiago_torso_arm_gripper_bottle_pickup` |
 | `recycle_item` | Place, and retreat | As `recycle_can` | Base, fingers open | `tiago_torso_arm_open_gripper_recycling` |
+| `take_sponge`, `put_back_sponge` | Approach, retreat, place and leave | As for the can | Base at the sponge, fingers open | `tiago_torso_arm_open_gripper_sponge`, `tiago_torso_arm_gripper_sponge` |
+| `carry_sponge` | Drive | Base (3) | Arm folded at home | `tiago_only_mobile` |
+| `wipe_place` | Down to the counter, strokes, and back | Torso and arm (8) | Base at the place, fingers open | The files of the can or the glass at this place |
 | `store_glass` | Place | Torso, arm, fingers (9) | Base | `tiago_torso_arm_gripper_glass_storage` |
 | | Retreat | Torso and arm (8) | Base, fingers open | `tiago_torso_arm_open_gripper_glass_storage` |
 

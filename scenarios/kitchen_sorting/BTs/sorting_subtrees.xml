@@ -87,7 +87,7 @@
     </Fallback>
   </BehaviorTree>
 
-  <!-- PDDL transport_object -->
+  <!-- PDDL transport_object and carry_sponge -->
   <BehaviorTree ID="TransportObjectTask">
     <Sequence>
       <IsHolding robot="{robot}" object_id="{object_id}"/>
@@ -169,6 +169,53 @@
         <IsEmpty object_id="{object_id}"/>
         <SubTree ID="PrepareSortingPlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
         <StoreGlass robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <SubTree ID="LeavePlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- PDDL take_sponge. Like PickForSortingTask, but a tool has no destination to check. -->
+  <BehaviorTree ID="TakeSpongeTask">
+    <Fallback>
+      <IsHolding robot="{robot}" object_id="{object_id}"/>
+      <Sequence>
+        <HandEmpty robot="{robot}"/>
+        <RobotAt robot="{robot}" location="{source}"/>
+        <CanReach robot="{robot}" object_id="{object_id}" location="{source}"/>
+        <SubTree ID="PlanArmMotion" motion="approach" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
+        <GraspObject robot="{robot}" object_id="{object_id}" source="{source}"/>
+        <SubTree ID="PlanArmMotion" motion="retreat" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
+        <RetreatWithObject robot="{robot}" object_id="{object_id}" source="{source}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- PDDL wipe_place. All three parts are planned before the arm moves. During the strokes
+       the path matters, because the sponge has to stay on the counter. -->
+  <BehaviorTree ID="WipePlaceTask">
+    <Fallback>
+      <IsClean location="{destination}"/>
+      <Sequence>
+        <IsHolding robot="{robot}" object_id="{object_id}"/>
+        <RobotAt robot="{robot}" location="{destination}"/>
+        <PlaceIsEmpty location="{destination}"/>
+        <SubTree ID="PlanArmMotion" motion="reach_counter" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+        <SubTree ID="PlanCarefulMotion" motion="wipe" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+        <SubTree ID="PlanArmMotion" motion="leave_counter" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+        <WipePlace robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- PDDL put_back_sponge -->
+  <BehaviorTree ID="PutBackSpongeTask">
+    <Fallback>
+      <ToolAt object_id="{object_id}" location="{destination}"/>
+      <Sequence>
+        <IsHolding robot="{robot}" object_id="{object_id}"/>
+        <RobotAt robot="{robot}" location="{destination}"/>
+        <SubTree ID="PlanArmMotion" motion="place" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+        <PutBackSponge robot="{robot}" object_id="{object_id}" destination="{destination}"/>
         <SubTree ID="LeavePlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
       </Sequence>
     </Fallback>

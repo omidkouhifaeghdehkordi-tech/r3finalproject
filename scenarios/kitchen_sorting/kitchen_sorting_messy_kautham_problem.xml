@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 
 <!-- The messy kitchen: the main scene with a plastic bottle in front of the glass, and a
-     longer recycling tray for the can and the bottle. Used from Problem 4 on. -->
+     longer recycling tray for the can and the bottle. Used from Problem 4 on. Only Problem 6
+     uses the sponge. -->
 <Problem name="kitchen_sorting_messy">
 
     <Robot robot="/robots/robot_instances/tiago_robot/tiago.urdf.xacro" scale="1.0">
@@ -34,6 +35,10 @@
     <Obstacle obstacle="/obstacles/kitchen_stuff/bottle/bottle.urdf" scale="1">
         <KauthamName name="bottle_1" />
         <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.905" Y="0.4" X="1.1" />
+    </Obstacle>
+    <Obstacle obstacle="/obstacles/kitchen_stuff/sponge/sponge.urdf" scale="1">
+        <KauthamName name="sponge_1" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.905" Y="-0.35" X="1.1" />
     </Obstacle>
     <Obstacle obstacle="/obstacles/kitchen_stuff/sorting_containers/recycling_tray_long.urdf" scale="1">
         <KauthamName name="recycling_tray" />

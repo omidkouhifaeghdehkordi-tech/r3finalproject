@@ -23,8 +23,8 @@ import statistics
 import time
 
 BENCHMARKING = Path(__file__).resolve().parents[1] / "benchmarking"
-# The four stations of the main scene, and the drives from and to the bottle.
-DRIVES = (BENCHMARKING / "drive_lengths.csv", BENCHMARKING / "drive_lengths_bottle.csv")
+# The four stations of the main scene, then the drives from and to the bottle and the sponge.
+DRIVES = tuple(BENCHMARKING / f"drive_lengths{name}.csv" for name in ("", "_bottle", "_sponge"))
 FIELDS = ["from", "to", "run", "outcome", "length_m", "time_s", "note"]
 
 
@@ -106,7 +106,7 @@ def main():
     parser.add_argument("--show", action="store_true", help="summarize the saved measurement only")
     parser.add_argument("--runs", type=int, default=10, help="per drive and direction")
     parser.add_argument("--start", nargs="+", default=["pickup_area", "glass_pickup_area", "recycling_area",
-                                                       "glass_storage", "bottle_pickup_area"],
+                                                       "glass_storage", "bottle_pickup_area", "sponge_area"],
                         help="only drives that start here")
     parser.add_argument("--station", help="only drives from or to this station")
     args = parser.parse_args()

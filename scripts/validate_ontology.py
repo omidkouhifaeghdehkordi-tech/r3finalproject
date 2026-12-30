@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 from ontology_contract import (ALL_SIGNATURES, BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_CLASSES,
                                INFERRED_PREDICATES, KITCHEN_PARTS, MADE_OF, MORE_OBJECTS_FILE,
                                ONTOLOGY_ONLY, OUT, PROBLEMS, ROOT, RULES, SCHEMA_FILE, UNARY_CLASSES,
-                               drive_name, individuals_of, inferred_facts, saved_results,
+                               drive_name, expected_types, individuals_of, inferred_facts, saved_results,
                                scene_models, scene_of, sorting_reasons, sorting_routes)
 from validate_pddl_plan import (domain_data, function_data, initial_state, invariants, read_expr,
                                 sections, typed)
@@ -31,7 +31,9 @@ SUBCLASS = {"SingleUseItem": "MovableObject", "ReusableItem": "MovableObject",
             "CeramicMaterial": "Material",
             "PickupLocation": "Location", "RecyclingLocation": "Location",
             "GlassStorageLocation": "Location", "DishStorageLocation": "Location",
-            "WasteLocation": "Location", "SinkLocation": "Location",
+            "WasteLocation": "Location", "SinkLocation": "Location", "ToolPlace": "Location",
+            "ClearedPlace": "Location", "DirtyPlace": "Location", "CleanPlace": "Location",
+            "Sponge": "CleaningTool",
             "Appliance": "KitchenFixture", "Fridge": "Appliance", "Oven": "Appliance",
             "Hob": "Appliance", "Sink": "KitchenFixture", "HandEmptyRobot": "Robot",
             "AwaitingClassification": "MovableObject", "RecyclingCandidate": "MovableObject",
@@ -40,13 +42,15 @@ SUBCLASS = {"SingleUseItem": "MovableObject", "ReusableItem": "MovableObject",
             "EmptyGlass": "DrinkingGlass", "NeedsEmptying": "MovableObject",
             "ReachableItem": "MovableObject", "BlockedItem": "MovableObject"}
 CLASSES = SUBCLASS.keys() | {"Robot", "MovableObject", "Location", "KitchenFixture", "Material",
-                             "Drive"}
+                             "Drive", "CleaningTool"}
 PROPERTIES = set(ALL_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
 OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
                   "holding": ("Robot", "MovableObject"),
                   "connected": ("Location", "Location"),
                   "blocks": ("MovableObject", "MovableObject"),
+                  "tool_at": ("CleaningTool", "Location"),
+                  "holding_tool": ("Robot", "CleaningTool"),
                   "drive_from": ("Drive", "Location"),
                   "drive_to": ("Drive", "Location"),
                   "valid_destination": ("MovableObject", "Location"),
@@ -57,7 +61,7 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "in_front_of": ("Location", "KitchenFixture"),
                   "marksLocation": ("KitchenFixture", "Location")}
 FUNCTIONAL = {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at", "made_of",
-              "drive_from", "drive_to"}
+              "drive_from", "drive_to", "tool_at", "holding_tool"}
 DRIVE_PROPERTIES = {"drive_from", "drive_to"}
 # Scene knowledge without a PDDL counterpart, the same in every file. With it come the materials.
 SCENE_FACTS = ({("part_of", part, "kitchen") for part in KITCHEN_PARTS} |
@@ -158,9 +162,9 @@ def parse_owl(path):
     empty_axiom = classes["HandEmptyRobot"].find("{" + OWL + "}equivalentClass")
     if empty_axiom is None:
         raise ValueError(f"{path.name}: hand_empty class has no equivalence axiom")
-    if ({local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}onProperty")} != {"holding"}
-            or {local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}someValuesFrom")} != {"MovableObject"}
-            or empty_axiom.find(".//{" + OWL + "}complementOf") is None):
+    if ({local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}onProperty")} != {"holding", "holding_tool"}
+            or {local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}someValuesFrom")} != {"MovableObject", "CleaningTool"}
+            or len(empty_axiom.findall(".//{" + OWL + "}complementOf")) != 2):
         raise ValueError(f"{path.name}: hand_empty class no longer means no held object")
     for name, expected in DEFINITIONS.items():
         definition = classes[name].find("{" + OWL + "}equivalentClass")
@@ -235,7 +239,7 @@ def static_check():
     for filename, config in PROBLEMS.items():
         domain = read_expr(config.domain)
         domain_name, types, signatures, _ = domain_data(domain)
-        if domain_name not in DOMAINS or types != {"robot", "movable_object", "location"}:
+        if domain_name not in DOMAINS or types != expected_types(domain_name):
             raise ValueError(f"{config.domain.name}: PDDL types/name changed")
         if signatures != DOMAINS[domain_name] or function_data(domain) != EXPECTED_FUNCTIONS:
             raise ValueError(f"{config.domain.name}: PDDL predicate or function signature changed")
@@ -302,6 +306,8 @@ def reasoning_check(negative_test=False):
         "intact + broken glass": lambda onto: onto.glass_1.is_a.append(onto.BrokenItem),
         "blocked + reachable glass": lambda onto: (onto.cokecan_1.blocks.append(onto.glass_1),
                                                    onto.glass_1.is_a.append(onto.ReachableItem)),
+        "dirty + clean place": lambda onto: onto.pickup_area.is_a.extend([onto.DirtyPlace, onto.CleanPlace]),
+        "hand_empty + holding a tool": lambda onto: setattr(onto.tiago, "holding_tool", onto.Sponge("sponge_2")),
         "hand_empty + holding": lambda onto: setattr(onto.tiago, "holding", onto.cokecan_1),
         "EmptyGlass + ContainsLiquid": lambda onto: onto.glass_1.is_a.append(onto.EmptyGlass),
     }

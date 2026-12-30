@@ -42,7 +42,7 @@ class PddlPlanTests(unittest.TestCase):
         """The larger problems for the planner comparison use the same network too."""
         problems = sorted(self.pddl.glob("problem_*.pddl")) + \
             sorted((self.pddl / "planner_comparison").glob("*.pddl"))
-        self.assertGreaterEqual(len(problems), 7)
+        self.assertGreaterEqual(len(problems), 8)
         for path in problems:
             with self.subTest(problem=path.name):
                 data = sections(read_expr(path))
@@ -137,6 +137,27 @@ class PddlPlanTests(unittest.TestCase):
                                           "(pick_for_sorting tiago bottle_1 ")
         with self.assertRaisesRegex(ValueError, "precondition false at step 9: .pick_for_sorting tiago glass_1"):
             self.replay_variant(edit_plan=plain, name=messy)
+
+    def test_a_place_is_wiped_after_its_object_is_gone(self):
+        domain, problem = self.pddl / "domain_cleaning.pddl", self.pddl / "problem_06_wipe_counter.pddl"
+        too_early = ["(return_empty tiago pickup_area sponge_area)", "(take_sponge tiago sponge_1 sponge_area)",
+                     "(carry_sponge tiago sponge_1 sponge_area pickup_area)"]
+        self.assertIn(("holding_tool", "tiago", "sponge_1"), run_steps(domain, problem, too_early)[2])
+        with self.assertRaisesRegex(ValueError, "precondition false at step 4: .wipe_place"):
+            run_steps(domain, problem, [*too_early, "(wipe_place tiago sponge_1 pickup_area)"])
+        with self.assertRaisesRegex(ValueError, "precondition false at step 4: .classify_for_sorting"):
+            run_steps(domain, problem, [*too_early, "(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)"])
+
+    def test_wiping_goals_make_the_plan_longer(self):
+        """The first 17 steps sort like Problem 4, the rest is wiping."""
+        steps = [step.split()[0][1:] for step in validate(
+            self.pddl / "domain_cleaning.pddl", self.pddl / "problem_06_wipe_counter.pddl",
+            self.pddl / "solutions/problem_06_plan.txt")]
+        self.assertEqual(steps.count("wipe_place"), 2)
+        wiping = steps[steps.index("take_sponge"):]
+        self.assertEqual(wiping, ["take_sponge", "carry_sponge", "wipe_place", "carry_sponge", "wipe_place",
+                                  "carry_sponge", "put_back_sponge"])
+        self.assertEqual(steps.count("pick_for_sorting") + steps.count("pick_blocking_object"), 3)
 
     def test_the_wrong_belief_can_be_corrected_during_the_plan(self):
         """What the robot does in Problem 5: correct the facts and plan from there."""

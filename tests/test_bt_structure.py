@@ -17,9 +17,10 @@ from validate_pddl_plan import domain_data, read_expr
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
 CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-              "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked"}
+              "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked", "IsClean",
+              "PlaceIsEmpty", "ToolAt"}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
-                 "StoreGlass", "ClearPlacement", "ReturnEmpty"}
+                 "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge"}
 
 
 def trees(name):

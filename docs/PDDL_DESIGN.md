@@ -1,6 +1,6 @@
 # PDDL design
 
-The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -84,6 +84,58 @@ Tiago notices this at the glass, corrects the two facts and plans again from the
 
 `validate_pddl_plan.py` can apply only the first steps of a plan and give the facts after them. A test checks that the facts of Problem 5 become exactly those of Problem 4 after the correction.
 
+## Wiping the counter: Problem 6
+
+After the objects are gone, Tiago wipes the places of the can and the glass with a sponge. `domain_cleaning.pddl` is `domain_messy.pddl` with this:
+
+| New | Meaning |
+| --- | --- |
+| Type `tool` | The sponge. It is not a `movable_object`, because it is not sorted and has no destination |
+| `(dirty ?l)`, `(clean ?l)` | State of a place on the counter |
+| `(place_empty ?l)` | The object of this place was taken away. Both picks now have this effect |
+| `(tool_at ?t ?l)`, `(holding_tool ?r ?t)`, `(tool_place ?l)` | Where the sponge is and where it belongs |
+
+| Action | What must be true | What changes |
+| --- | --- | --- |
+| `take_sponge` | The robot stands at the sponge with an empty hand | The sponge is in the hand |
+| `carry_sponge` | The robot holds the sponge | The robot is there. Costs the distance |
+| `wipe_place` | The robot stands at a dirty and empty place with the sponge | The place is clean |
+| `put_back_sponge` | The robot holds the sponge at its place | The sponge is back, the hand is empty |
+
+Problem 6 is Problem 4 with three more goals: both places are clean, and the sponge is back. The plan has 25 steps and 12.62 m of driving:
+
+```text
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(return_empty tiago pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage pickup_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(take_sponge tiago sponge_1 sponge_area)
+(carry_sponge tiago sponge_1 sponge_area pickup_area)
+(wipe_place tiago sponge_1 pickup_area)
+(carry_sponge tiago sponge_1 pickup_area glass_pickup_area)
+(wipe_place tiago sponge_1 glass_pickup_area)
+(carry_sponge tiago sponge_1 glass_pickup_area sponge_area)
+(put_back_sponge tiago sponge_1 sponge_area)
+```
+
+**The order is not written anywhere.** `wipe_place` needs an empty place, and the hand can hold the sponge or an object, not both. From this and the distances the planner finds that it is best to sort everything first, and to fetch the sponge only once.
+
+The sponge has actions of its own for picking and carrying, although the arm does the same as with the can. `transport_object` needs an assigned destination, and a tool has none.
+
 ## Driving costs
 
 Tiago can drive between all stations in both directions. `scripts/measure_drives.py` planned every drive in Kautham, ten times in each direction, with the first base setting of the Behavior Trees. The distance is the median length of the usable paths, over both directions.
@@ -100,10 +152,15 @@ Tiago can drive between all stations in both directions. `scripts/measure_drives
 | Bottle pickup ↔ glass pickup | 26 cm | 20 to 36 cm | 20 cm |
 | Bottle pickup ↔ glass storage | 26 cm | 17 to 33 cm | 17 cm |
 | Bottle pickup ↔ recycling | 291 cm | 247 to 337 cm | 212 cm |
+| Sponge ↔ can pickup | 45 cm | 35 to 53 cm | 35 cm |
+| Sponge ↔ glass pickup | 83 cm | 78 to 92 cm | 78 cm |
+| Sponge ↔ bottle pickup | 79 cm | 75 to 90 cm | 75 cm |
+| Sponge ↔ glass storage | 94 cm | 89 to 106 cm | 89 cm |
+| Sponge ↔ recycling | 172 cm | 160 to 222 cm | 156 cm |
 
-Of the 120 paths between the first four stations 118 were usable, and 78 of the 80 paths from and to the bottle. The others touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv` and `drive_lengths_bottle.csv`.
+Of the 120 paths between the first four stations 118 were usable, 78 of the 80 paths from and to the bottle, and all 100 paths from and to the sponge. The others touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv`, `drive_lengths_bottle.csv` and `drive_lengths_sponge.csv`.
 
-The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The plans of Problems 1 to 3 do not depend on such small differences. In other situations the planner may stop on the way because of it. Problem 4 does so between the recycling station and the glass.
+The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The plans of Problems 1 to 3 do not depend on such small differences. In other situations the planner may stop on the way because of it. Problems 4 and 6 do so between the recycling station and the glass: in Problem 6 Tiago passes the sponge on this way and takes it only later.
 
 ## Who decides the order in Problem 2?
 

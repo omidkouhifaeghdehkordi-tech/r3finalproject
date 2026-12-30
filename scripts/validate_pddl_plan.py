@@ -163,9 +163,18 @@ def invariants(state, objects):
     movable = [name for name, kind in objects.items() if kind == "movable_object"]
     for robot in robots:
         positions = [fact for fact in state if fact[0] == "robot_at" and fact[1] == robot]
-        held = [fact for fact in state if fact[0] == "holding" and fact[1] == robot]
+        held = [fact for fact in state if fact[0] in ("holding", "holding_tool") and fact[1] == robot]
         if len(positions) != 1 or len(held) > 1 or (("hand_empty", robot) in state) != (len(held) == 0):
             raise ValueError(f"robot position or gripper invariant failed for {robot}")
+    for tool in (name for name, kind in objects.items() if kind == "tool"):
+        if sum(fact[:2] == ("tool_at", tool) or (fact[0] == "holding_tool" and fact[2] == tool)
+               for fact in state) != 1:
+            raise ValueError(f"tool must be at one location or held once: {tool}")
+    for place in (name for name, kind in objects.items() if kind == "location"):
+        if {("dirty", place), ("clean", place)} <= state:
+            raise ValueError(f"a place cannot be dirty and clean: {place}")
+        if ("place_empty", place) in state and any(fact[0] == "object_at" and fact[2] == place for fact in state):
+            raise ValueError(f"a place with an object is not empty: {place}")
     for obj in movable:
         count = sum((fact[0] == "object_at" and fact[1] == obj) or
                     (fact[0] == "holding" and fact[2] == obj) for fact in state)

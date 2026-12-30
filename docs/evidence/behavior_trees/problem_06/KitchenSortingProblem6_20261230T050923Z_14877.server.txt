@@ -1,0 +1,1191 @@
+[WARN] [1798607363.685787655] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798607363.685806907] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+BT stage server ready: /tmp/rob3_bt_eweg47/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+start at pickup_area: collisionfree=True; Collision free
+start at pickup_area: endpoint set
+BT stage InitializeScenario: PASS; action=0/25; phase=ready
+BT condition IsAssigned tiago cokecan_1 recycling_area: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+TIAGO SAYS: The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.
+BT stage ClassifyForSorting: PASS; action=1/25; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago bottle_pickup_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from pickup_area to bottle_pickup_area start: collisionfree=True; Collision free
+empty drive from pickup_area to bottle_pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from pickup_area to bottle_pickup_area: solved
+empty drive from pickup_area to bottle_pickup_area: 10 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.30000001192092896, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from pickup_area to bottle_pickup_area: touches nothing in 73 states
+PLAN PASS return: 10 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=1/25; phase=ready
+PASS EMPTY RETURN: 10 states
+BT stage ReturnEmpty: PASS; action=2/25; phase=ready
+BT condition IsAssigned tiago bottle_1 recycling_area: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago bottle_pickup_area: True
+SORT ASSIGNED: bottle_1 -> recycling_area (recycling_candidate)
+TIAGO SAYS: The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material.
+BT stage ClassifyForSorting: PASS; action=3/25; phase=ready
+BT condition IsHolding tiago bottle_1: False
+BT condition IsAssigned tiago bottle_1 recycling_area: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago bottle_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+reach check bottle_1: collisionfree=True; Collision free
+BT condition CanReach tiago bottle_1 bottle_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+bottle_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 approach leg 1/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 1/3: solved; 400 actual path states
+bottle_1 approach leg 1/3: touches nothing in 400 states
+bottle_1 approach leg 2/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 2/3: solved; 51 actual path states
+bottle_1 approach leg 2/3: touches nothing in 100 states
+bottle_1 approach leg 3/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 3/3: solved; 153 actual path states
+bottle_1 approach leg 3/3: touches nothing in 153 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS approach: 602 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=3/25; phase=ready
+before approach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+MOTION PLANNER bottle_1 approach: 602 arm states; normalized joint step median=0.001499 max=0.009674 sum=1.148138
+MOTION REPLAY bottle_1 approach: 113 states; normalized joint step median=0.011215 max=0.011994 sum=1.135285
+bottle_1 approach: replay 1/113; local error 0.000000 m / 0.000000 rad
+bottle_1 approach: replay 101/113; local error 0.000000 m / 0.000000 rad
+bottle_1 approach: replay 113/113; local error 0.000000 m / 0.000000 rad
+PASS bottle_1 approach: 113 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/bottle/bottle_1_approach_20261230T050931Z_15044.csv
+MOTION TIMING bottle_1 approach: elapsed=2.925s move interval median=0.0249s max=0.0386s
+after approach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+bottle_1-to-gripper 6D reference captured at attachment
+bottle_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+bottle_1 lift: solved; 18 actual path states
+MOTION PLANNER bottle_1 lift: 18 arm states; normalized joint step median=0.001060 max=0.001445 sum=0.014956
+MOTION REPLAY bottle_1 lift: 18 states; normalized joint step median=0.001060 max=0.001445 sum=0.014956
+bottle_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+bottle_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS bottle_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/bottle/bottle_1_lift_20261230T050934Z_15044.csv
+MOTION TIMING bottle_1 lift: elapsed=0.435s move interval median=0.0241s max=0.0342s
+after lift: bottle_1 position=(1.100000023841858, 0.3999999761581421, 0.9099997282028198)
+PASS GRASP bottle_1
+BT stage GraspObject: PASS; action=3/25; phase=grasped
+BT condition ContainsLiquid tiago bottle_1: False
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 21 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 42 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 265 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 265 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 61 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 238 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 345 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion retreat: PASS; action=3/25; phase=grasped
+before loaded retreat: bottle_1 position=(1.100000023841858, 0.3999999761581421, 0.9099997282028198)
+MOTION PLANNER bottle_1 loaded retreat: 345 arm states; normalized joint step median=0.000877 max=0.013691 sum=1.155756
+MOTION REPLAY bottle_1 loaded retreat: 101 states; normalized joint step median=0.012831 max=0.013691 sum=1.154357
+bottle_1 loaded retreat: replay 1/101; local error 0.000000 m / 0.000000 rad
+bottle_1 loaded retreat: replay 101/101; local error 0.000001 m / 0.000001 rad
+PASS bottle_1 loaded retreat: 101 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/bottle/bottle_1_loaded_retreat_20261230T050936Z_15044.csv
+MOTION TIMING bottle_1 loaded retreat: elapsed=2.574s move interval median=0.0255s max=0.0466s
+after loaded retreat: bottle_1 position=(0.47166579961776733, 0.265306681394577, 0.37834566831588745)
+PASS RETREAT bottle_1
+BT stage RetreatWithObject: PASS; action=4/25; phase=picked
+BT condition IsHolding tiago bottle_1: True
+BT condition RobotAt tiago recycling_area: False
+BT condition RobotAt tiago bottle_pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+bottle_1 loaded route start: collisionfree=True; Collision free
+bottle_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded route: solved
+bottle_1 loaded route: 993 path states, first base=[0.30000001192092896, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+bottle_1 loaded route: touches nothing in 993 states
+PLAN PASS transport: 993 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=4/25; phase=picked
+loaded replay 1/993; bottle_1 error 0.00000 m
+loaded replay 101/993; bottle_1 error 0.00000 m
+loaded replay 201/993; bottle_1 error 0.00000 m
+loaded replay 301/993; bottle_1 error 0.00000 m
+loaded replay 401/993; bottle_1 error 0.00000 m
+loaded replay 501/993; bottle_1 error 0.00000 m
+loaded replay 601/993; bottle_1 error 0.00000 m
+loaded replay 701/993; bottle_1 error 0.00000 m
+loaded replay 801/993; bottle_1 error 0.00000 m
+loaded replay 901/993; bottle_1 error 0.00000 m
+loaded replay 993/993; bottle_1 error 0.00000 m
+PASS MOVE replay: 993 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/bottle/loaded_path_20261230T050942Z_15044.csv
+PASS TRANSPORT bottle_1
+BT stage TransportObject: PASS; action=5/25; phase=moved
+BT condition IsSorted tiago bottle_1 recycling_area: False
+BT condition IsHolding tiago bottle_1: True
+BT condition IsAssigned tiago bottle_1 recycling_area: True
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+bottle_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+bottle_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded placement leg 1/2: solved; 602 actual path states
+bottle_1 loaded placement leg 1/2: touches nothing in 602 states
+bottle_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+bottle_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 loaded placement leg 2/2: solved; 10 actual path states
+bottle_1 loaded placement leg 2/2: touches nothing in 26 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS place: 611 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=5/25; phase=moved
+MOTION PLANNER bottle_1 loaded placement: 611 arm states; normalized joint step median=0.001289 max=0.011563 sum=0.869155
+MOTION REPLAY bottle_1 loaded placement: 75 states; normalized joint step median=0.011599 max=0.011993 sum=0.855978
+bottle_1 loaded placement: replay 1/75; local error 0.000000 m / 0.000000 rad
+bottle_1 loaded placement: replay 75/75; local error 0.000000 m / 0.000001 rad
+PASS bottle_1 loaded placement: 75 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/bottle/bottle_1_loaded_placement_20261230T051009Z_15044.csv
+MOTION TIMING bottle_1 loaded placement: elapsed=1.893s move interval median=0.0242s max=0.0459s
+before detach: bottle_1 position=(1.6000010967254639, -0.5799993872642517, 0.9100000262260437)
+after detach: bottle_1 position=(1.6000010967254639, -0.5799993872642517, 0.9100000262260437)
+PASS RELEASE bottle_1
+BT stage RecycleCan: PASS; action=5/25; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+bottle_1 postrelease retreat leg 1/2 start: collisionfree=True; Collision free
+bottle_1 postrelease retreat leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 postrelease retreat leg 1/2: solved; 132 actual path states
+bottle_1 postrelease retreat leg 1/2: touches nothing in 132 states
+bottle_1 postrelease retreat leg 2/2 start: collisionfree=True; Collision free
+bottle_1 postrelease retreat leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 postrelease retreat leg 2/2: solved; 77 actual path states
+bottle_1 postrelease retreat leg 2/2: touches nothing in 230 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS clear: 208 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=5/25; phase=released
+MOTION PLANNER bottle_1 postrelease retreat: 208 arm states; normalized joint step median=0.001059 max=0.012056 sum=0.934480
+MOTION REPLAY bottle_1 postrelease retreat: 88 states; normalized joint step median=0.010445 max=0.011650 sum=0.918848
+bottle_1 postrelease retreat: replay 1/88; local error 0.000000 m / 0.000000 rad
+bottle_1 postrelease retreat: replay 88/88; local error 0.000000 m / 0.000000 rad
+PASS bottle_1 postrelease retreat: 88 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/bottle/bottle_1_postrelease_retreat_20261230T051012Z_15044.csv
+MOTION TIMING bottle_1 postrelease retreat: elapsed=2.239s move interval median=0.0248s max=0.0342s
+PASS CLEAR bottle_1
+SORT COMPLETE: bottle_1 -> recycling_area; pose=(1.6000010967254639, -0.5799993872642517, 0.9100000262260437); upright and detached
+BT stage ClearPlacement: PASS; action=6/25; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago sponge_area: False
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to sponge_area start: collisionfree=True; Collision free
+empty drive from recycling_area to sponge_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to sponge_area: solved
+empty drive from recycling_area to sponge_area: 781 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to sponge_area: touches nothing in 781 states
+PLAN PASS return: 781 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=6/25; phase=ready
+PASS EMPTY RETURN: 781 states
+BT stage ReturnEmpty: PASS; action=7/25; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: False
+BT condition RobotAt tiago sponge_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from sponge_area to glass_pickup_area start: collisionfree=True; Collision free
+empty drive from sponge_area to glass_pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from sponge_area to glass_pickup_area: solved
+empty drive from sponge_area to glass_pickup_area: 18 path states, first base=[0.30000001192092896, -0.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from sponge_area to glass_pickup_area: touches nothing in 131 states
+PLAN PASS return: 18 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=7/25; phase=ready
+PASS EMPTY RETURN: 18 states
+BT stage ReturnEmpty: PASS; action=8/25; phase=ready
+BT condition IsAssigned tiago glass_1 glass_storage: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: True
+SORT ASSIGNED: glass_1 -> glass_storage (glass_storage_candidate)
+TIAGO SAYS: The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material.
+BT stage ClassifyForSorting: PASS; action=9/25; phase=ready
+BT condition IsHolding tiago glass_1: False
+BT condition IsAssigned tiago glass_1 glass_storage: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago glass_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+reach check glass_1: collisionfree=True; Collision free
+BT condition CanReach tiago glass_1 glass_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+glass_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+glass_1 approach leg 1/3 start: collisionfree=True; Collision free
+glass_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 1/3: solved; 403 actual path states
+glass_1 approach leg 1/3: touches nothing in 403 states
+glass_1 approach leg 2/3 start: collisionfree=True; Collision free
+glass_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 2/3: solved; 51 actual path states
+glass_1 approach leg 2/3: touches nothing in 100 states
+glass_1 approach leg 3/3 start: collisionfree=True; Collision free
+glass_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 3/3: solved; 150 actual path states
+glass_1 approach leg 3/3: touches nothing in 150 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+PLAN PASS approach: 602 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=9/25; phase=ready
+before approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+MOTION PLANNER glass_1 approach: 602 arm states; normalized joint step median=0.001493 max=0.008100 sum=1.143754
+MOTION REPLAY glass_1 approach: 112 states; normalized joint step median=0.011174 max=0.011989 sum=1.124617
+glass_1 approach: replay 1/112; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 101/112; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 112/112; local error 0.000000 m / 0.000000 rad
+PASS glass_1 approach: 112 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_approach_20261230T051037Z_15044.csv
+MOTION TIMING glass_1 approach: elapsed=2.920s move interval median=0.0251s max=0.0440s
+after approach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+partial finger closure: endpoint set
+after attach: glass_1 position=(1.2999999523162842, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 lift: solved; 18 actual path states
+glass_1 stays upright: largest tilt in lift plan 0.2 deg
+MOTION PLANNER glass_1 lift: 18 arm states; normalized joint step median=0.001174 max=0.001486 sum=0.015051
+MOTION REPLAY glass_1 lift: 18 states; normalized joint step median=0.001174 max=0.001486 sum=0.015051
+glass_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+glass_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS glass_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_lift_20261230T051040Z_15044.csv
+MOTION TIMING glass_1 lift: elapsed=0.443s move interval median=0.0251s max=0.0312s
+after lift: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+PASS GRASP glass_1
+BT stage GraspObject: PASS; action=9/25; phase=grasped
+BT condition ContainsLiquid tiago glass_1: True
+glass_1 loaded retreat start: collisionfree=True; Collision free
+glass_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 loaded retreat: solved; 30 actual path states
+glass_1 loaded retreat: touches nothing in 57 states
+glass_1 stays upright: largest tilt in loaded retreat plan 0.4 deg
+PLAN PASS retreat: 30 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion retreat: PASS; action=9/25; phase=grasped
+before loaded retreat: glass_1 position=(1.2999999523162842, 0.3999999761581421, 0.9049997925758362)
+MOTION PLANNER glass_1 loaded retreat: 30 arm states; normalized joint step median=0.005461 max=0.005461 sum=0.153963
+MOTION REPLAY glass_1 loaded retreat: 15 states; normalized joint step median=0.010922 max=0.010922 sum=0.147369
+glass_1 loaded retreat: replay 1/15; local error 0.000000 m / 0.000000 rad
+glass_1 loaded retreat: replay 15/15; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded retreat: 15 validated replay states; max local error 0.000000 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_loaded_retreat_20261230T051041Z_15044.csv
+MOTION TIMING glass_1 loaded retreat: elapsed=0.375s move interval median=0.0261s max=0.0308s
+after loaded retreat: glass_1 position=(1.2679789066314697, 0.2588003873825073, 0.9449999928474426)
+PASS RETREAT glass_1
+BT stage RetreatWithObject: PASS; action=10/25; phase=picked
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago glass_storage: False
+BT condition RobotAt tiago glass_pickup_area: True
+control mode: controls/tiago_only_mobile_glass_upright.cntr
+glass_1 loaded route start: collisionfree=True; Collision free
+glass_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded route: solved
+glass_1 loaded route: 771 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+glass_1 loaded route: touches nothing in 771 states
+PLAN PASS transport: 771 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=10/25; phase=picked
+loaded replay 1/771; glass_1 error 0.00000 m
+loaded replay 101/771; glass_1 error 0.00000 m
+loaded replay 201/771; glass_1 error 0.00000 m
+loaded replay 301/771; glass_1 error 0.00000 m
+loaded replay 401/771; glass_1 error 0.00000 m
+loaded replay 501/771; glass_1 error 0.00000 m
+loaded replay 601/771; glass_1 error 0.00000 m
+loaded replay 701/771; glass_1 error 0.00000 m
+loaded replay 771/771; glass_1 error 0.00000 m
+PASS MOVE replay: 771 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/loaded_path_20261230T051043Z_15044.csv
+PASS TRANSPORT glass_1
+BT stage TransportObject: PASS; action=11/25; phase=moved
+BT condition IsEmpty tiago glass_1: False
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago glass_storage: True
+control mode: controls/tiago_wrist_glass_sink.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 980 actual path states
+glass_1 tip over sink: touches nothing in 980 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS tip: 980 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion tip: PASS; action=11/25; phase=moved
+MOTION PLANNER glass_1 tip over sink: 980 arm states; normalized joint step median=0.000582 max=0.000686 sum=0.570061
+MOTION REPLAY glass_1 tip over sink: 164 states; normalized joint step median=0.003491 max=0.003529 sum=0.567224
+glass_1 tip over sink: replay 1/164; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 101/164; local error 0.000001 m / 0.000000 rad
+glass_1 tip over sink: replay 164/164; local error 0.000001 m / 0.000000 rad
+PASS glass_1 tip over sink: 164 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_tip_over_sink_20261230T051107Z_15044.csv
+MOTION TIMING glass_1 tip over sink: elapsed=4.200s move interval median=0.0248s max=0.0361s
+POURED glass_1: tilt 125.0 deg, rim at (0.446, 1.234, 1.067) m over the basin
+MOTION PLANNER glass_1 turn back upright: 980 arm states; normalized joint step median=0.000582 max=0.000686 sum=0.570061
+MOTION REPLAY glass_1 turn back upright: 164 states; normalized joint step median=0.003491 max=0.003809 sum=0.567876
+glass_1 turn back upright: replay 1/164; local error 0.000001 m / 0.000000 rad
+glass_1 turn back upright: replay 101/164; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 164/164; local error 0.000000 m / 0.000000 rad
+PASS glass_1 turn back upright: 164 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_turn_back_upright_20261230T051113Z_15044.csv
+MOTION TIMING glass_1 turn back upright: elapsed=4.196s move interval median=0.0252s max=0.0411s
+PASS EMPTY glass_1
+BT stage EmptyGlass: PASS; action=12/25; phase=moved
+BT condition IsSorted tiago glass_1 glass_storage: False
+BT condition IsEmpty tiago glass_1: True
+BT condition IsHolding tiago glass_1: True
+BT condition IsAssigned tiago glass_1 glass_storage: True
+BT condition RobotAt tiago glass_storage: True
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+glass_1 loaded placement leg 1/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/2: solved; 35 actual path states
+glass_1 loaded placement leg 1/2: touches nothing in 71 states
+glass_1 loaded placement leg 2/2 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/2 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/2: solved; 105 actual path states
+glass_1 loaded placement leg 2/2: touches nothing in 105 states
+PLAN PASS place: 139 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=12/25; phase=moved
+MOTION PLANNER glass_1 loaded placement: 139 arm states; normalized joint step median=0.000894 max=0.016968 sum=0.421801
+MOTION REPLAY glass_1 loaded placement: 43 states; normalized joint step median=0.009106 max=0.016968 sum=0.404042
+glass_1 loaded placement: replay 1/43; local error 0.000000 m / 0.000000 rad
+glass_1 loaded placement: replay 43/43; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded placement: 43 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_loaded_placement_20261230T051118Z_15044.csv
+MOTION TIMING glass_1 loaded placement: elapsed=1.084s move interval median=0.0251s max=0.0340s
+before detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+after detach: glass_1 position=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708)
+open fingers after release: collisionfree=True; Collision free
+open fingers after release: endpoint set
+PASS RELEASE glass_1
+BT stage StoreGlass: PASS; action=12/25; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_glass_storage.cntr
+glass_1 postrelease retreat leg 1/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 1/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 1/6: solved; 9 actual path states
+glass_1 postrelease retreat leg 1/6: touches nothing in 19 states
+glass_1 postrelease retreat leg 2/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 2/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 2/6: solved; 253 actual path states
+glass_1 postrelease retreat leg 2/6: touches nothing in 253 states
+glass_1 postrelease retreat leg 3/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 3/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 3/6: solved; 71 actual path states
+glass_1 postrelease retreat leg 3/6: touches nothing in 211 states
+glass_1 postrelease retreat leg 4/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 4/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 4/6: solved; 174 actual path states
+glass_1 postrelease retreat leg 4/6: touches nothing in 174 states
+glass_1 postrelease retreat leg 5/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 5/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 5/6: solved; 50 actual path states
+glass_1 postrelease retreat leg 5/6: touches nothing in 100 states
+glass_1 postrelease retreat leg 6/6 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 6/6 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 6/6: solved; 426 actual path states
+glass_1 postrelease retreat leg 6/6: touches nothing in 426 states
+control mode: controls/tiago_torso_arm_gripper_glass_storage.cntr
+PLAN PASS clear: 978 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=12/25; phase=released
+MOTION PLANNER glass_1 postrelease retreat: 978 arm states; normalized joint step median=0.001221 max=0.015436 sum=2.277742
+MOTION REPLAY glass_1 postrelease retreat: 214 states; normalized joint step median=0.010717 max=0.015436 sum=2.240479
+glass_1 postrelease retreat: replay 1/214; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 101/214; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 201/214; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 214/214; local error 0.000000 m / 0.000000 rad
+PASS glass_1 postrelease retreat: 214 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/milestone8b/glass_1_postrelease_retreat_20261230T051123Z_15044.csv
+MOTION TIMING glass_1 postrelease retreat: elapsed=5.331s move interval median=0.0243s max=0.0383s
+PASS CLEAR glass_1
+SORT COMPLETE: glass_1 -> glass_storage; pose=(0.7500000596046448, 1.1999995708465576, 0.9039994478225708); upright and detached
+BT stage ClearPlacement: PASS; action=13/25; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: False
+BT condition RobotAt tiago glass_storage: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from glass_storage to pickup_area start: collisionfree=True; Collision free
+empty drive from glass_storage to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from glass_storage to pickup_area: solved
+empty drive from glass_storage to pickup_area: 59 path states, first base=[0.4000000059604645, 0.5, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from glass_storage to pickup_area: touches nothing in 297 states
+PLAN PASS return: 59 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=13/25; phase=ready
+PASS EMPTY RETURN: 59 states
+BT stage ReturnEmpty: PASS; action=14/25; phase=ready
+BT condition IsHolding tiago cokecan_1: False
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+reach check cokecan_1: collisionfree=True; Collision free
+BT condition CanReach tiago cokecan_1 pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 475 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 475 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 41 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 80 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 113 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 113 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 627 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=14/25; phase=ready
+before approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+MOTION PLANNER cokecan_1 approach: 627 arm states; normalized joint step median=0.001028 max=0.009061 sum=0.887623
+MOTION REPLAY cokecan_1 approach: 95 states; normalized joint step median=0.011111 max=0.011818 sum=0.880583
+cokecan_1 approach: replay 1/95; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 95/95; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 approach: 95 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/cokecan_1_approach_20261230T051132Z_15044.csv
+MOTION TIMING cokecan_1 approach: elapsed=2.432s move interval median=0.0247s max=0.0408s
+after approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+cokecan_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+cokecan_1 lift: solved; 18 actual path states
+MOTION PLANNER cokecan_1 lift: 18 arm states; normalized joint step median=0.001379 max=0.001556 sum=0.015720
+MOTION REPLAY cokecan_1 lift: 18 states; normalized joint step median=0.001379 max=0.001556 sum=0.015720
+cokecan_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+cokecan_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/cokecan_1_lift_20261230T051135Z_15044.csv
+MOTION TIMING cokecan_1 lift: elapsed=0.448s move interval median=0.0248s max=0.0342s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS GRASP cokecan_1
+BT stage GraspObject: PASS; action=14/25; phase=grasped
+BT condition ContainsLiquid tiago cokecan_1: False
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 1/3: solved; 15 actual path states
+cokecan_1 loaded retreat leg 1/3: touches nothing in 29 states
+cokecan_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 2/3: solved; 320 actual path states
+cokecan_1 loaded retreat leg 2/3: touches nothing in 320 states
+cokecan_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 3/3: solved; 61 actual path states
+cokecan_1 loaded retreat leg 3/3: touches nothing in 120 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS retreat: 394 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion retreat: PASS; action=14/25; phase=grasped
+before loaded retreat: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+MOTION PLANNER cokecan_1 loaded retreat: 394 arm states; normalized joint step median=0.000772 max=0.011025 sum=0.881999
+MOTION REPLAY cokecan_1 loaded retreat: 93 states; normalized joint step median=0.008435 max=0.011887 sum=0.864519
+cokecan_1 loaded retreat: replay 1/93; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 93/93; local error 0.000001 m / 0.000001 rad
+PASS cokecan_1 loaded retreat: 93 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/cokecan_1_loaded_retreat_20261230T051137Z_15044.csv
+MOTION TIMING cokecan_1 loaded retreat: elapsed=2.369s move interval median=0.0248s max=0.0369s
+after loaded retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS RETREAT cokecan_1
+BT stage RetreatWithObject: PASS; action=15/25; phase=picked
+BT condition IsHolding tiago cokecan_1: True
+BT condition RobotAt tiago recycling_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+cokecan_1 loaded route start: collisionfree=True; Collision free
+cokecan_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded route: solved
+cokecan_1 loaded route: 907 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+cokecan_1 loaded route: touches nothing in 907 states
+PLAN PASS transport: 907 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=15/25; phase=picked
+loaded replay 1/907; cokecan_1 error 0.00000 m
+loaded replay 101/907; cokecan_1 error 0.00000 m
+loaded replay 201/907; cokecan_1 error 0.00000 m
+loaded replay 301/907; cokecan_1 error 0.00000 m
+loaded replay 401/907; cokecan_1 error 0.00000 m
+loaded replay 501/907; cokecan_1 error 0.00000 m
+loaded replay 601/907; cokecan_1 error 0.00000 m
+loaded replay 701/907; cokecan_1 error 0.00000 m
+loaded replay 801/907; cokecan_1 error 0.00000 m
+loaded replay 901/907; cokecan_1 error 0.00000 m
+loaded replay 907/907; cokecan_1 error 0.00000 m
+PASS MOVE replay: 907 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/loaded_path_20261230T051142Z_15044.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+PASS TRANSPORT cokecan_1
+BT stage TransportObject: PASS; action=16/25; phase=moved
+BT condition IsSorted tiago cokecan_1 recycling_area: False
+BT condition IsHolding tiago cokecan_1: True
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 loaded placement leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 1/3: solved; 403 actual path states
+cokecan_1 loaded placement leg 1/3: touches nothing in 403 states
+cokecan_1 loaded placement leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 2/3: solved; 46 actual path states
+cokecan_1 loaded placement leg 2/3: touches nothing in 93 states
+cokecan_1 loaded placement leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 3/3: solved; 109 actual path states
+cokecan_1 loaded placement leg 3/3: touches nothing in 109 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS place: 556 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=16/25; phase=moved
+MOTION PLANNER cokecan_1 loaded placement: 556 arm states; normalized joint step median=0.001484 max=0.013049 sum=1.135535
+MOTION REPLAY cokecan_1 loaded placement: 107 states; normalized joint step median=0.011183 max=0.013049 sum=1.125800
+cokecan_1 loaded placement: replay 1/107; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 101/107; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 107/107; local error 0.000000 m / 0.000001 rad
+PASS cokecan_1 loaded placement: 107 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/cokecan_1_loaded_placement_20261230T051208Z_15044.csv
+MOTION TIMING cokecan_1 loaded placement: elapsed=2.573s move interval median=0.0233s max=0.0336s
+before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS RELEASE cokecan_1
+BT stage RecycleCan: PASS; action=16/25; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 postrelease retreat leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 1/3: solved; 15 actual path states
+cokecan_1 postrelease retreat leg 1/3: touches nothing in 28 states
+cokecan_1 postrelease retreat leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 2/3: solved; 359 actual path states
+cokecan_1 postrelease retreat leg 2/3: touches nothing in 359 states
+cokecan_1 postrelease retreat leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 3/3: solved; 52 actual path states
+cokecan_1 postrelease retreat leg 3/3: touches nothing in 152 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS clear: 424 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=16/25; phase=released
+MOTION PLANNER cokecan_1 postrelease retreat: 424 arm states; normalized joint step median=0.001160 max=0.011941 sum=1.135712
+MOTION REPLAY cokecan_1 postrelease retreat: 99 states; normalized joint step median=0.011891 max=0.011941 sum=1.126684
+cokecan_1 postrelease retreat: replay 1/99; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 99/99; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 postrelease retreat: 99 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/milestone6b/cokecan_1_postrelease_retreat_20261230T051212Z_15044.csv
+MOTION TIMING cokecan_1 postrelease retreat: elapsed=2.401s move interval median=0.0236s max=0.0311s
+PASS CLEAR cokecan_1
+SORT COMPLETE: cokecan_1 -> recycling_area; pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); upright and detached
+BT stage ClearPlacement: PASS; action=17/25; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago sponge_area: False
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from recycling_area to sponge_area start: collisionfree=True; Collision free
+empty drive from recycling_area to sponge_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from recycling_area to sponge_area: solved
+empty drive from recycling_area to sponge_area: 871 path states, first base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from recycling_area to sponge_area: touches nothing in 871 states
+PLAN PASS return: 871 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=17/25; phase=ready
+PASS EMPTY RETURN: 871 states
+BT stage ReturnEmpty: PASS; action=18/25; phase=ready
+BT condition IsHolding tiago sponge_1: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago sponge_area: True
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+reach check sponge_1: collisionfree=True; Collision free
+BT condition CanReach tiago sponge_1 sponge_area: True
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+sponge_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_sponge.cntr
+sponge_1 approach leg 1/3 start: collisionfree=True; Collision free
+sponge_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 approach leg 1/3: solved; 474 actual path states
+sponge_1 approach leg 1/3: touches nothing in 474 states
+sponge_1 approach leg 2/3 start: collisionfree=True; Collision free
+sponge_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 approach leg 2/3: solved; 41 actual path states
+sponge_1 approach leg 2/3: touches nothing in 80 states
+sponge_1 approach leg 3/3 start: collisionfree=True; Collision free
+sponge_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 approach leg 3/3: solved; 107 actual path states
+sponge_1 approach leg 3/3: touches nothing in 107 states
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+PLAN PASS approach: 620 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=18/25; phase=ready
+before approach: sponge_1 position=(1.100000023841858, -0.3499999940395355, 0.9049999713897705)
+MOTION PLANNER sponge_1 approach: 620 arm states; normalized joint step median=0.001044 max=0.008286 sum=0.877052
+MOTION REPLAY sponge_1 approach: 93 states; normalized joint step median=0.011037 max=0.011974 sum=0.861791
+sponge_1 approach: replay 1/93; local error 0.000000 m / 0.000000 rad
+sponge_1 approach: replay 93/93; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 approach: 93 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_approach_20261230T051237Z_15044.csv
+MOTION TIMING sponge_1 approach: elapsed=2.080s move interval median=0.0220s max=0.0321s
+after approach: sponge_1 position=(1.100000023841858, -0.3499999940395355, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: sponge_1 position=(1.100000023841858, -0.3499999940395355, 0.9049999713897705)
+sponge_1-to-gripper 6D reference captured at attachment
+sponge_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 lift: solved; 18 actual path states
+MOTION PLANNER sponge_1 lift: 18 arm states; normalized joint step median=0.001169 max=0.001485 sum=0.014903
+MOTION REPLAY sponge_1 lift: 18 states; normalized joint step median=0.001169 max=0.001485 sum=0.014903
+sponge_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+sponge_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_lift_20261230T051239Z_15044.csv
+MOTION TIMING sponge_1 lift: elapsed=0.380s move interval median=0.0219s max=0.0270s
+after lift: sponge_1 position=(1.0999999046325684, -0.34999996423721313, 0.9099997282028198)
+PASS GRASP sponge_1
+BT stage GraspObject: PASS; action=18/25; phase=grasped
+control mode: controls/tiago_torso_arm_open_gripper_sponge.cntr
+sponge_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+sponge_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded retreat leg 1/3: solved; 15 actual path states
+sponge_1 loaded retreat leg 1/3: touches nothing in 30 states
+sponge_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+sponge_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded retreat leg 2/3: solved; 323 actual path states
+sponge_1 loaded retreat leg 2/3: touches nothing in 323 states
+sponge_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+sponge_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded retreat leg 3/3: solved; 60 actual path states
+sponge_1 loaded retreat leg 3/3: touches nothing in 119 states
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+PLAN PASS retreat: 396 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion retreat: PASS; action=18/25; phase=grasped
+before loaded retreat: sponge_1 position=(1.0999999046325684, -0.34999996423721313, 0.9099997282028198)
+MOTION PLANNER sponge_1 loaded retreat: 396 arm states; normalized joint step median=0.000793 max=0.016349 sum=0.892812
+MOTION REPLAY sponge_1 loaded retreat: 95 states; normalized joint step median=0.008361 max=0.016349 sum=0.888522
+sponge_1 loaded retreat: replay 1/95; local error 0.000000 m / 0.000000 rad
+sponge_1 loaded retreat: replay 95/95; local error 0.000000 m / 0.000001 rad
+PASS sponge_1 loaded retreat: 95 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_loaded_retreat_20261230T051240Z_15044.csv
+MOTION TIMING sponge_1 loaded retreat: elapsed=2.146s move interval median=0.0220s max=0.0350s
+after loaded retreat: sponge_1 position=(0.4622596204280853, -0.48830175399780273, 0.3974072337150574)
+PASS RETREAT sponge_1
+BT stage RetreatWithObject: PASS; action=19/25; phase=picked
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago pickup_area: False
+BT condition RobotAt tiago sponge_area: True
+control mode: controls/tiago_only_mobile.cntr
+sponge_1 loaded route start: collisionfree=True; Collision free
+sponge_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded route: solved
+sponge_1 loaded route: 85 path states, first base=[0.30000001192092896, -0.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+sponge_1 loaded route: touches nothing in 85 states
+PLAN PASS transport: 85 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=19/25; phase=picked
+loaded replay 1/85; sponge_1 error 0.00000 m
+loaded replay 85/85; sponge_1 error 0.00000 m
+PASS MOVE replay: 85 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/loaded_path_20261230T051242Z_15044.csv
+PASS TRANSPORT sponge_1
+BT stage TransportObject: PASS; action=20/25; phase=picked
+BT condition IsClean tiago pickup_area: False
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago pickup_area: True
+BT condition PlaceIsEmpty tiago pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+sponge_1 reach_counter leg 1/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 1/3: solved; 402 actual path states
+sponge_1 reach_counter leg 1/3: touches nothing in 402 states
+sponge_1 reach_counter leg 2/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 2/3: solved; 46 actual path states
+sponge_1 reach_counter leg 2/3: touches nothing in 91 states
+sponge_1 reach_counter leg 3/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 3/3: solved; 171 actual path states
+sponge_1 reach_counter leg 3/3: touches nothing in 171 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS reach_counter: 617 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion reach_counter: PASS; action=20/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+sponge_1 wipe leg 1/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 1/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 1/5: solved; 141 actual path states
+sponge_1 wipe leg 1/5: touches nothing in 141 states
+sponge_1 wipe leg 2/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 2/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 2/5: solved; 17 actual path states
+sponge_1 wipe leg 2/5: touches nothing in 17 states
+sponge_1 wipe leg 3/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 3/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 3/5: solved; 205 actual path states
+sponge_1 wipe leg 3/5: touches nothing in 205 states
+sponge_1 wipe leg 4/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 4/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 4/5: solved; 15 actual path states
+sponge_1 wipe leg 4/5: touches nothing in 15 states
+sponge_1 wipe leg 5/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 5/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 5/5: solved; 107 actual path states
+sponge_1 wipe leg 5/5: touches nothing in 107 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+sponge_1 stays 0.9 to 6.5 mm above the counter
+PLAN PASS wipe: 481 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion wipe: PASS; action=20/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+sponge_1 leave_counter leg 1/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 1/3: solved; 17 actual path states
+sponge_1 leave_counter leg 1/3: touches nothing in 33 states
+sponge_1 leave_counter leg 2/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 2/3: solved; 356 actual path states
+sponge_1 leave_counter leg 2/3: touches nothing in 356 states
+sponge_1 leave_counter leg 3/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 3/3: solved; 52 actual path states
+sponge_1 leave_counter leg 3/3: touches nothing in 153 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS leave_counter: 423 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion leave_counter: PASS; action=20/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+MOTION PLANNER sponge_1 reach_counter: 617 arm states; normalized joint step median=0.001499 max=0.010284 sum=1.268769
+MOTION REPLAY sponge_1 reach_counter: 118 states; normalized joint step median=0.010979 max=0.011994 sum=1.258626
+sponge_1 reach_counter: replay 1/118; local error 0.000000 m / 0.000001 rad
+sponge_1 reach_counter: replay 101/118; local error 0.000000 m / 0.000000 rad
+sponge_1 reach_counter: replay 118/118; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 reach_counter: 118 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_reach_counter_20261230T051248Z_15044.csv
+MOTION TIMING sponge_1 reach_counter: elapsed=2.675s move interval median=0.0221s max=0.0311s
+MOTION PLANNER sponge_1 wipe: 481 arm states; normalized joint step median=0.000486 max=0.004866 sum=0.387476
+MOTION REPLAY sponge_1 wipe: 34 states; normalized joint step median=0.011428 max=0.011853 sum=0.356902
+sponge_1 wipe: replay 1/34; local error 0.000000 m / 0.000000 rad
+sponge_1 wipe: replay 34/34; local error 0.000000 m / 0.000001 rad
+PASS sponge_1 wipe: 34 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_wipe_20261230T051251Z_15044.csv
+MOTION TIMING sponge_1 wipe: elapsed=0.771s move interval median=0.0222s max=0.0280s
+MOTION PLANNER sponge_1 leave_counter: 423 arm states; normalized joint step median=0.001167 max=0.011843 sum=1.149629
+MOTION REPLAY sponge_1 leave_counter: 101 states; normalized joint step median=0.011703 max=0.011843 sum=1.123910
+sponge_1 leave_counter: replay 1/101; local error 0.000000 m / 0.000001 rad
+sponge_1 leave_counter: replay 101/101; local error 0.000000 m / 0.000001 rad
+PASS sponge_1 leave_counter: 101 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_leave_counter_20261230T051251Z_15044.csv
+MOTION TIMING sponge_1 leave_counter: elapsed=2.276s move interval median=0.0220s max=0.0291s
+PASS WIPE at pickup_area
+WIPED: pickup_area
+BT stage WipePlace: PASS; action=21/25; phase=picked
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago glass_pickup_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+sponge_1 loaded route start: collisionfree=True; Collision free
+sponge_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded route: solved
+sponge_1 loaded route: 109 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+sponge_1 loaded route: touches nothing in 109 states
+PLAN PASS transport: 109 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=21/25; phase=picked
+loaded replay 1/109; sponge_1 error 0.00000 m
+loaded replay 101/109; sponge_1 error 0.00000 m
+loaded replay 109/109; sponge_1 error 0.00000 m
+PASS MOVE replay: 109 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/loaded_path_20261230T051254Z_15044.csv
+PASS TRANSPORT sponge_1
+BT stage TransportObject: PASS; action=22/25; phase=picked
+BT condition IsClean tiago glass_pickup_area: False
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago glass_pickup_area: True
+BT condition PlaceIsEmpty tiago glass_pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+sponge_1 reach_counter leg 1/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 1/3: solved; 403 actual path states
+sponge_1 reach_counter leg 1/3: touches nothing in 403 states
+sponge_1 reach_counter leg 2/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 2/3: solved; 46 actual path states
+sponge_1 reach_counter leg 2/3: touches nothing in 91 states
+sponge_1 reach_counter leg 3/3 start: collisionfree=True; Collision free
+sponge_1 reach_counter leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 reach_counter leg 3/3: solved; 166 actual path states
+sponge_1 reach_counter leg 3/3: touches nothing in 166 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+PLAN PASS reach_counter: 613 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion reach_counter: PASS; action=22/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+sponge_1 wipe leg 1/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 1/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 1/5: solved; 137 actual path states
+sponge_1 wipe leg 1/5: touches nothing in 137 states
+sponge_1 wipe leg 2/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 2/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 2/5: solved; 16 actual path states
+sponge_1 wipe leg 2/5: touches nothing in 16 states
+sponge_1 wipe leg 3/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 3/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 3/5: solved; 206 actual path states
+sponge_1 wipe leg 3/5: touches nothing in 206 states
+sponge_1 wipe leg 4/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 4/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 4/5: solved; 15 actual path states
+sponge_1 wipe leg 4/5: touches nothing in 15 states
+sponge_1 wipe leg 5/5 start: collisionfree=True; Collision free
+sponge_1 wipe leg 5/5 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+sponge_1 wipe leg 5/5: solved; 111 actual path states
+sponge_1 wipe leg 5/5: touches nothing in 111 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+sponge_1 stays 4.6 to 8.1 mm above the counter
+PLAN PASS wipe: 481 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion wipe: PASS; action=22/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+control mode: controls/tiago_torso_arm_open_gripper_glass_pickup.cntr
+sponge_1 leave_counter leg 1/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 1/3: solved; 18 actual path states
+sponge_1 leave_counter leg 1/3: touches nothing in 34 states
+sponge_1 leave_counter leg 2/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 2/3: solved; 361 actual path states
+sponge_1 leave_counter leg 2/3: touches nothing in 361 states
+sponge_1 leave_counter leg 3/3 start: collisionfree=True; Collision free
+sponge_1 leave_counter leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 leave_counter leg 3/3: solved; 52 actual path states
+sponge_1 leave_counter leg 3/3: touches nothing in 151 states
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+PLAN PASS leave_counter: 429 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion leave_counter: PASS; action=22/25; phase=picked
+control mode: controls/tiago_torso_arm_gripper_glass_pickup.cntr
+MOTION PLANNER sponge_1 reach_counter: 613 arm states; normalized joint step median=0.001499 max=0.009185 sum=1.273010
+MOTION REPLAY sponge_1 reach_counter: 118 states; normalized joint step median=0.011376 max=0.011996 sum=1.253957
+sponge_1 reach_counter: replay 1/118; local error 0.000000 m / 0.000001 rad
+sponge_1 reach_counter: replay 101/118; local error 0.000000 m / 0.000001 rad
+sponge_1 reach_counter: replay 118/118; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 reach_counter: 118 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_reach_counter_20261230T051300Z_15044.csv
+MOTION TIMING sponge_1 reach_counter: elapsed=2.684s move interval median=0.0221s max=0.0366s
+MOTION PLANNER sponge_1 wipe: 481 arm states; normalized joint step median=0.000508 max=0.004922 sum=0.389644
+MOTION REPLAY sponge_1 wipe: 35 states; normalized joint step median=0.011593 max=0.011950 sum=0.363031
+sponge_1 wipe: replay 1/35; local error 0.000000 m / 0.000000 rad
+sponge_1 wipe: replay 35/35; local error 0.000000 m / 0.000001 rad
+PASS sponge_1 wipe: 35 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_wipe_20261230T051303Z_15044.csv
+MOTION TIMING sponge_1 wipe: elapsed=0.788s move interval median=0.0222s max=0.0305s
+MOTION PLANNER sponge_1 leave_counter: 429 arm states; normalized joint step median=0.001177 max=0.011869 sum=1.135965
+MOTION REPLAY sponge_1 leave_counter: 102 states; normalized joint step median=0.011765 max=0.011869 sum=1.129183
+sponge_1 leave_counter: replay 1/102; local error 0.000000 m / 0.000001 rad
+sponge_1 leave_counter: replay 101/102; local error 0.000001 m / 0.000001 rad
+sponge_1 leave_counter: replay 102/102; local error 0.000000 m / 0.000001 rad
+PASS sponge_1 leave_counter: 102 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_leave_counter_20261230T051304Z_15044.csv
+MOTION TIMING sponge_1 leave_counter: elapsed=2.295s move interval median=0.0221s max=0.0280s
+PASS WIPE at glass_pickup_area
+WIPED: glass_pickup_area
+BT stage WipePlace: PASS; action=23/25; phase=picked
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago sponge_area: False
+BT condition RobotAt tiago glass_pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+sponge_1 loaded route start: collisionfree=True; Collision free
+sponge_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded route: solved
+sponge_1 loaded route: 144 path states, first base=[0.5, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.30000001192092896, -0.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+sponge_1 loaded route: touches nothing in 144 states
+PLAN PASS transport: 144 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=23/25; phase=picked
+loaded replay 1/144; sponge_1 error 0.00000 m
+loaded replay 101/144; sponge_1 error 0.00000 m
+loaded replay 144/144; sponge_1 error 0.00000 m
+PASS MOVE replay: 144 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/loaded_path_20261230T051306Z_15044.csv
+PASS TRANSPORT sponge_1
+BT stage TransportObject: PASS; action=24/25; phase=picked
+BT condition ToolAt tiago sponge_1 sponge_area: False
+BT condition IsHolding tiago sponge_1: True
+BT condition RobotAt tiago sponge_area: True
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+control mode: controls/tiago_torso_arm_open_gripper_sponge.cntr
+sponge_1 loaded placement leg 1/3 start: collisionfree=True; Collision free
+sponge_1 loaded placement leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded placement leg 1/3: solved; 405 actual path states
+sponge_1 loaded placement leg 1/3: touches nothing in 405 states
+sponge_1 loaded placement leg 2/3 start: collisionfree=True; Collision free
+sponge_1 loaded placement leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded placement leg 2/3: solved; 47 actual path states
+sponge_1 loaded placement leg 2/3: touches nothing in 92 states
+sponge_1 loaded placement leg 3/3 start: collisionfree=True; Collision free
+sponge_1 loaded placement leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 loaded placement leg 3/3: solved; 115 actual path states
+sponge_1 loaded placement leg 3/3: touches nothing in 115 states
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+PLAN PASS place: 565 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=24/25; phase=picked
+MOTION PLANNER sponge_1 loaded placement: 565 arm states; normalized joint step median=0.001481 max=0.009079 sum=1.144306
+MOTION REPLAY sponge_1 loaded placement: 107 states; normalized joint step median=0.010997 max=0.011915 sum=1.117417
+sponge_1 loaded placement: replay 1/107; local error 0.000000 m / 0.000001 rad
+sponge_1 loaded placement: replay 101/107; local error 0.000000 m / 0.000000 rad
+sponge_1 loaded placement: replay 107/107; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 loaded placement: 107 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_loaded_placement_20261230T051311Z_15044.csv
+MOTION TIMING sponge_1 loaded placement: elapsed=2.415s move interval median=0.0221s max=0.0314s
+before detach: sponge_1 position=(1.0999999046325684, -0.34999996423721313, 0.904999852180481)
+after detach: sponge_1 position=(1.0999999046325684, -0.34999996423721313, 0.904999852180481)
+PASS RELEASE sponge_1
+BT stage PutBackSponge: PASS; action=24/25; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_sponge.cntr
+sponge_1 postrelease retreat leg 1/3 start: collisionfree=True; Collision free
+sponge_1 postrelease retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 postrelease retreat leg 1/3: solved; 15 actual path states
+sponge_1 postrelease retreat leg 1/3: touches nothing in 42 states
+sponge_1 postrelease retreat leg 2/3 start: collisionfree=True; Collision free
+sponge_1 postrelease retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 postrelease retreat leg 2/3: solved; 362 actual path states
+sponge_1 postrelease retreat leg 2/3: touches nothing in 362 states
+sponge_1 postrelease retreat leg 3/3 start: collisionfree=True; Collision free
+sponge_1 postrelease retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+sponge_1 postrelease retreat leg 3/3: solved; 52 actual path states
+sponge_1 postrelease retreat leg 3/3: touches nothing in 152 states
+control mode: controls/tiago_torso_arm_gripper_sponge.cntr
+PLAN PASS clear: 427 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=24/25; phase=released
+MOTION PLANNER sponge_1 postrelease retreat: 427 arm states; normalized joint step median=0.001170 max=0.011839 sum=1.157263
+MOTION REPLAY sponge_1 postrelease retreat: 99 states; normalized joint step median=0.011769 max=0.011839 sum=1.125129
+sponge_1 postrelease retreat: replay 1/99; local error 0.000000 m / 0.000000 rad
+sponge_1 postrelease retreat: replay 99/99; local error 0.000000 m / 0.000000 rad
+PASS sponge_1 postrelease retreat: 99 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap3/docs/evidence/kautham/sponge/sponge_1_postrelease_retreat_20261230T051314Z_15044.csv
+MOTION TIMING sponge_1 postrelease retreat: elapsed=2.238s move interval median=0.0221s max=0.0298s
+PASS CLEAR sponge_1
+TOOL BACK: sponge_1 -> sponge_area; pose=(1.0999999046325684, -0.34999996423721313, 0.904999852180481); upright and detached
+BT stage ClearPlacement: PASS; action=25/25; phase=ready
+BT stage VerifyGoal: PASS; action=25/25; phase=done
+problem closed

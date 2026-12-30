@@ -21,6 +21,7 @@ SITES = {"recycling_tray": (1.47, -.58, .9038),
 LONG_TRAY = "recycling_tray_long"  # stands for recycling_tray in the messy kitchen
 LONG_TRAY_SITE = (1.535, -.58, .9038)
 BOTTLE = "models/obstacles/kitchen_stuff/bottle/bottle.urdf"
+SPONGE = ("models/obstacles/kitchen_stuff/sponge/sponge.urdf", (1.1, -.35, .905))
 BOTTLE_START, BOTTLE_TARGET = (1.1, .4, .905), (1.6, -.58, .91)
 SIZES = {"recycling_tray": (.18, .18), LONG_TRAY: (.31, .18),
          "glass_storage_tray": (.20, .16)}
@@ -150,6 +151,7 @@ def bottle_bounds(home):
 def check_messy_kitchen(main_scene, can_final):
     messy = scene_obstacles(SCENE / "kitchen_sorting_messy_kautham_problem.xml")
     require(messy.pop("bottle_1", None) == (BOTTLE, BOTTLE_START), "bottle model/pose changed")
+    require(messy.pop("sponge_1", None) == SPONGE, "sponge model/pose changed")
     require(messy.pop("recycling_tray", None) ==
             (f"models/obstacles/kitchen_stuff/sorting_containers/{LONG_TRAY}.urdf", LONG_TRAY_SITE),
             "long tray model/pose changed")

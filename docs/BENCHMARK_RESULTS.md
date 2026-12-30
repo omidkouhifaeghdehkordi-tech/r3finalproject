@@ -327,6 +327,7 @@ As above: 20 runs of every setting in the task state, 15 s per query, settings t
 
 - **Same motion, two scenes.** Start, goal, arm poses and planner settings are the same. Only the obstacles differ.
 - **State of the scene.** In the simple kitchen the glass is already sorted, as in Problem 2. In the messy kitchen the bottle and the glass are already sorted, as in Problem 4.
+- The sponge of Problem 6 was added to the messy scene after these measurements. It stands 35 cm from the can.
 
 ## First result: one motion becomes much harder
 

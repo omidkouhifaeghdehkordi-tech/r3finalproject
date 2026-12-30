@@ -9,7 +9,7 @@ Kautham can call a path solved although it touches something between two of its
 states. Every plan is therefore checked in small steps, and refused if it does.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 import re
@@ -40,6 +40,7 @@ STATIONS = {
     "glass_storage": (*glass.STORAGE_BASE, math.pi / 2),
     # 20 cm behind the glass station, so that the bottle is where the arm expects the glass.
     "bottle_pickup_area": (.3, .37, 0.),
+    "sponge_area": (.3, -.38, 0.),
 }
 # The same stations as normalized base controls, for planning.
 STATION_BASES = {
@@ -48,6 +49,7 @@ STATION_BASES = {
     "glass_pickup_area": glass.BASE_START,
     "glass_storage": glass.BASE_GOAL,
     "bottle_pickup_area": [.55, (.37 + 3) / 6, 0.],
+    "sponge_area": [.55, (-.38 + 3) / 6, 0.],
 }
 
 # The glass is carried upright. The same arm pose is collision-free at the pickup
@@ -80,6 +82,18 @@ BOTTLE_PAST_CAN = [.777, .0951, .9439, .5967, .5193, .4358, .2096, .7429]
 BOTTLE_PLACE = [.826572, .293273, .970021, .510558, .716944, .726769, .281827, .594167]
 ABOVE_BOTTLE_PLACE = [.897179, .286955, .99, .491185, .634335, .751545, .186336, .570384]
 BEHIND_PLACED_BOTTLE = [.874829, .159551, .99, .397655, .716945, .703178, .171413, .622169]
+# Wiping: two strokes of 20 cm across the place where the object stood, 8 cm apart. The
+# hand keeps its grasp of the sponge and stays 2 to 5 mm above the height of that grasp.
+# Found with inverse kinematics. The can and the glass stand at the same spot in front of
+# Tiago, so the same poses work at both stations.
+WIPING = [[.9096, .3529, .9900, .5659, .6968, .8090, .1526, .5335],
+          [.9111, .3938, .9900, .5448, .7117, .7822, .1542, .5970],
+          [.9083, .4614, .9831, .5451, .7013, .7681, .1463, .6446],
+          [.9445, .5077, .8970, .5710, .5680, .7638, .1089, .6159],
+          [.9425, .4482, .9041, .5706, .5793, .7750, .1144, .5764],
+          [.9493, .3993, .8924, .5750, .5594, .7860, .1078, .5317]]
+COUNTER_HEIGHT = .9023
+WIPING_GAP = .010  # the sponge must stay this close to the counter
 FOLD_AT_SINK = [GLASS_CARRY[:8],
                 [.98, .98, .3114, .1082, .5765, .4839, .4062, .6886],
                 [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
@@ -201,6 +215,26 @@ OBJECTS = {
         retreat_via=(IN_FRONT_OF_GLASS, BOTTLE_PAST_CAN),
         place_via=(ABOVE_BOTTLE_PLACE,), clear_via=(BEHIND_PLACED_BOTTLE,)),
 }
+# The sponge is held like the can, and always goes back to where it was.
+OBJECTS["sponge_1"] = replace(
+    OBJECTS[can.CAN], name="sponge_1", source=(1.1, -.35, .905), target=(1.1, -.35, .905),
+    pickup_station="sponge_area", place_station="sponge_area", carried_to=None,
+    pickup_controls="controls/tiago_torso_arm_gripper_sponge.cntr",
+    place_controls="controls/tiago_torso_arm_gripper_sponge.cntr",
+    open_pickup_controls="controls/tiago_torso_arm_open_gripper_sponge.cntr",
+    open_place_controls="controls/tiago_torso_arm_open_gripper_sponge.cntr",
+    base_start=None, base_goal=None,  # a tool is carried between any two stations
+    place=can.PICKUP, place_open=can.PICKUP, evidence=ROOT / "docs/evidence/kautham/sponge")
+TOOLS = {"sponge_1"}
+# motion: (start, poses on the way, goal). The arm comes from home and returns there.
+WIPING_MOTIONS = {"reach_counter": (ARM_HOME, [UNFOLD_AT_COUNTER, ABOVE_CAN], WIPING[0]),
+                  "wipe": (WIPING[0], WIPING[1:-1], WIPING[-1]),
+                  "leave_counter": (WIPING[-1], [ABOVE_CAN, UNFOLD_AT_COUNTER], ARM_HOME)}
+
+
+def object_at(station):
+    """The object that is picked up at a station. Its control files fix the base there."""
+    return next(o for o in OBJECTS.values() if o.pickup_station == station)
 
 
 class SortingMotions:
@@ -242,13 +276,28 @@ class SortingMotions:
 
         An empty drive belongs to no object: it needs the route (from, to) instead.
         """
+        if motion in WIPING_MOTIONS:
+            self._store(motion, self._plan_wiping(motion, obj, route[1], settings), settings)
+            return
         self.paths.pop(motion, None)
         planners = {"approach": self._plan_approach, "retreat": self._plan_retreat,
                     "transport": self._plan_transport, "place": self._plan_place,
                     "clear": self._plan_clear, "return": self._plan_return,
                     "tip": self._plan_tip}
         require(motion in planners, f"unknown motion {motion}")
-        path = planners[motion](route if motion == "return" else OBJECTS.get(obj), settings)
+        path = planners[motion](route if motion == "return" else self._on_route(obj, route), settings)
+        self._store(motion, path, settings)
+
+    def _on_route(self, obj, route):
+        """The object. A tool has no route of its own, so the drive gives it one."""
+        o = OBJECTS.get(obj)
+        if obj in TOOLS and route and all(route):
+            start, goal = route
+            return replace(o, pickup_station=start, place_station=goal,
+                           base_start=STATION_BASES[start], base_goal=STATION_BASES[goal])
+        return o
+
+    def _store(self, motion, path, settings):
         self.paths[motion] = path
         print(f"PLAN PASS {motion}: {len(path)} states; planner={settings[0]} "
               f"range={settings[1]} max_time={settings[2]}s", flush=True)
@@ -374,6 +423,24 @@ class SortingMotions:
             raise PlannerUnsolved(errors[0])
         final = tilt_and_rim(poses[-1])[0]
         require(final > POUR_GOAL, f"pour pose tilts the glass only {final:.0f} deg")
+        return path
+
+    def _plan_wiping(self, motion, obj, station, settings):
+        """Plan one part of wiping. The sponge must touch the counter, but not dig into it."""
+        there = object_at(station)
+        start, via, goal = WIPING_MOTIONS[motion]
+        self.c.switch(there.pickup_controls)
+        try:
+            path = self._plan_by_poses([*start[:8], 1.], [*goal[:8], 1.], via, f"{obj} {motion}", settings,
+                                       there.pickup_controls, there.open_pickup_controls)
+        finally:
+            self._restore(ARM_HOME, "restore arm home after planning to wipe")
+        if motion == "wipe":
+            gaps = [pose[2, 3] - COUNTER_HEIGHT for pose in self._object_poses(path)]
+            if not 0 < min(gaps) <= max(gaps) < WIPING_GAP:
+                raise PlannerUnsolved(f"the sponge would be {1000 * min(gaps):.0f} to {1000 * max(gaps):.0f} mm "
+                                      "above the counter")
+            print(f"{obj} stays {1000 * min(gaps):.1f} to {1000 * max(gaps):.1f} mm above the counter", flush=True)
         return path
 
     def _plan_place(self, o, settings):
@@ -505,8 +572,18 @@ class SortingMotions:
                 "object did not follow the arm")
         print(f"PASS RETREAT {obj}", flush=True)
 
-    def transport(self, obj):
-        o = OBJECTS[obj]
+    def wipe(self, obj, station):
+        """Reach the counter, follow the strokes, and come back. All three are planned before."""
+        paths = [(motion, self.take_path(motion)) for motion in WIPING_MOTIONS]
+        self.c.switch(object_at(station).pickup_controls)
+        for motion, path in paths:
+            start, _, goal = WIPING_MOTIONS[motion]
+            self._replay_arm(path, [*start[:8], 1.], [*goal[:8], 1.], f"{obj} {motion}", OBJECTS[obj],
+                             station, loaded=True)
+        print(f"PASS WIPE at {station}", flush=True)
+
+    def transport(self, obj, route=None):
+        o = self._on_route(obj, route)
         replay_loaded_path(self.c, self.take_path("transport"), self.args,
                            start_controls=o.base_start, goal_controls=o.base_goal,
                            expected_object_end=o.carried_to, evidence_dir=o.evidence)

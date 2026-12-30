@@ -27,6 +27,18 @@
   <rdfs:range rdf:resource="#MovableObject"/>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="#tool_at">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CleaningTool"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#holding_tool">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Robot"/>
+  <rdfs:range rdf:resource="#CleaningTool"/>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="#blocks">
   <rdfs:domain rdf:resource="#MovableObject"/>
   <rdfs:range rdf:resource="#MovableObject"/>
@@ -196,6 +208,31 @@
   <rdfs:subClassOf rdf:resource="#Location"/>
 </owl:Class>
 
+<owl:Class rdf:about="#ToolPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClearedPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DirtyPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <owl:disjointWith rdf:resource="#CleanPlace"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CleanPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CleaningTool">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sponge">
+  <rdfs:subClassOf rdf:resource="#CleaningTool"/>
+</owl:Class>
+
 <owl:Class rdf:about="#Drive">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
@@ -239,6 +276,14 @@
             <owl:Restriction>
               <owl:onProperty rdf:resource="#holding"/>
               <owl:someValuesFrom rdf:resource="#MovableObject"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#holding_tool"/>
+              <owl:someValuesFrom rdf:resource="#CleaningTool"/>
             </owl:Restriction>
           </owl:complementOf>
         </owl:Class>

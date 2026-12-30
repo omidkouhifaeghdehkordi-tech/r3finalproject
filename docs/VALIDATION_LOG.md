@@ -763,3 +763,30 @@ Branch `replanning`. What changed:
 In Problem 3 one planned drive touched the kitchen and was refused. The next setting of the tree solved it.
 
 Not tested yet: this change on the Windows laptop.
+
+## Wiping the counter — 2026-12-30
+
+Branch `wipe-counter`. What changed:
+
+- A yellow sponge stands in the messy kitchen. A third PDDL domain adds four actions: take the sponge, carry it, wipe a place, put it back. A place can only be wiped when its object is gone.
+- Problem 6 is Problem 4 plus two clean places. Three new SubTrees and six arm poses for two strokes of 20 cm.
+- New classes in the ontology: tools, and dirty, clean and cleared places.
+- Brown spots in RViz show the dirty places.
+
+| Test | Result |
+| --- | --- |
+| Plan of Problem 6 | 25 steps, 12.62 m. All sorting first, then the sponge is fetched once. Valid in the independent replay |
+| Plans that wipe a place before its object is gone | Refused by the replay |
+| Drives from and to the sponge | 100 of 100 paths usable |
+| Problem 6, fast | First run: FAILURE. The arm unfolded into the counter's edge on the way to the first stroke, and no planner found a way in time. With one more pose on the way: BT SUCCESS, two runs |
+| Height of the sponge during the strokes | 0.9 to 9.5 mm above the counter in all these runs. The limit is 10 mm |
+| Planning the strokes, 12 plans per setting | RRTConnect 0.02 (used first): 11 usable. RRTConnect 0.05: 6. PRM: 12 |
+| Problem 6 in RViz, `--playback fast` | BT SUCCESS in 4 minutes ([picture](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)). An earlier run with `--playback smooth` had no error, but the test script stopped it after 8 minutes, with 19 of 25 steps done or more |
+| Problems 4 and 5 with the sponge in the scene, fast | BT SUCCESS, one run each |
+| Problems 1, 2 and 3, fast | BT SUCCESS, one run each |
+| Reasoning in the course image | All eight files consistent, PDDL facts of all six problems match, ten negative tests as expected ([output](evidence/ontology/wipe_counter_reasoning_20261230.txt)) |
+| Fresh clone as a normal user in the course image: Problem 6 | BT SUCCESS |
+| Unit tests | 48/48 passed |
+| Static validator and scene checks | 0 issues |
+
+Not tested yet: this change on the Windows laptop.

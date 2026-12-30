@@ -14,7 +14,8 @@ from owlready2 import (AllDifferent, AllDisjoint, DataProperty, FunctionalProper
 
 from ontology_contract import (BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_PREDICATES, KITCHEN_PARTS,
                                MADE_OF, MORE_OBJECTS_FILE, OUT, PROBLEMS, RULES, SCHEMA_FILE,
-                               UNARY_CLASSES, drive_name, individuals_of, scene_models, scene_of)
+                               UNARY_CLASSES, drive_name, expected_types, individuals_of,
+                               scene_models, scene_of)
 from ontology_reasoning import save_inferences
 from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
                                 typed)
@@ -24,7 +25,7 @@ def initial_state_of(config):
     """The facts and the distances in the :init of one task problem."""
     domain = read_expr(config.domain)
     name, types, signatures, _ = domain_data(domain)
-    if name not in DOMAINS or types != {"robot", "movable_object", "location"}:
+    if name not in DOMAINS or types != expected_types(name):
         raise ValueError("PDDL domain types/name changed; review ontology mapping")
     if signatures != DOMAINS[name] or function_data(domain) != EXPECTED_FUNCTIONS:
         raise ValueError("PDDL predicate or function signature changed; review ontology mapping")
@@ -60,6 +61,12 @@ def create_ontology(filename):
         class GlassStorageLocation(Location): pass
         class DishStorageLocation(Location): pass
         class WasteLocation(Location): pass
+        class ToolPlace(Location): pass
+        class ClearedPlace(Location): pass
+        class DirtyPlace(Location): pass
+        class CleanPlace(Location): pass
+        class CleaningTool(Thing): pass
+        class Sponge(CleaningTool): pass
         class Drive(Thing): pass
         class KitchenFixture(Thing): pass
         class Appliance(KitchenFixture): pass
@@ -79,6 +86,14 @@ def create_ontology(filename):
         class holding(ObjectProperty, FunctionalProperty):
             domain = [Robot]
             range = [MovableObject]
+
+        class tool_at(ObjectProperty, FunctionalProperty):
+            domain = [CleaningTool]
+            range = [Location]
+
+        class holding_tool(ObjectProperty, FunctionalProperty):
+            domain = [Robot]
+            range = [CleaningTool]
 
         class blocks(ObjectProperty):
             domain = [MovableObject]
@@ -138,7 +153,7 @@ def create_ontology(filename):
             range = [Location]
 
         class HandEmptyRobot(Robot):
-            equivalent_to = [Robot & Not(holding.some(MovableObject))]
+            equivalent_to = [Robot & Not(holding.some(MovableObject)) & Not(holding_tool.some(CleaningTool))]
 
         # Aluminium, plastic and glass are recyclable. The use decides: a drinking glass is kept.
         class RecyclingCandidate(MovableObject):
@@ -177,6 +192,7 @@ def create_ontology(filename):
         AllDisjoint([SingleUseItem, ReusableItem])
         AllDisjoint([IntactItem, BrokenItem])
         AllDisjoint([BlockedItem, ReachableItem])
+        AllDisjoint([DirtyPlace, CleanPlace])
         Can.is_a.append(Not(DrinkingGlass))
         EmptyGlass.is_a.append(Not(ContainsLiquid))
         # PDDL uses distinct names; OWL does not assume this without an axiom.

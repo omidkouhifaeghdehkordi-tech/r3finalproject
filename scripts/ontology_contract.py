@@ -40,11 +40,21 @@ MESSY_SIGNATURES = {
     "blocks": ["movable_object", "movable_object"],
     "reachable": ["movable_object"],
 }
+# What the domain with the sponge adds to that.
+CLEANING_SIGNATURES = {
+    "place_empty": ["location"],
+    "dirty": ["location"],
+    "clean": ["location"],
+    "tool_at": ["tool", "location"],
+    "holding_tool": ["robot", "tool"],
+    "tool_place": ["location"],
+}
+ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES}
 DOMAINS = {  # {name of the domain: its predicates}
     "kitchen_sorting": EXPECTED_SIGNATURES,
     "kitchen_sorting_messy": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES},
+    "kitchen_sorting_cleaning": ALL_SIGNATURES,
 }
-ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES}
 # The distances become individuals of the class Drive: OWL properties join two things,
 # but a distance belongs to a start, an end and a number.
 EXPECTED_FUNCTIONS = {"distance": ["location", "location"], "total-cost": []}
@@ -71,6 +81,8 @@ KINDS = {
     "mug_1": ("Mug", "IntactItem"),
     "broken_glass_1": ("DrinkingGlass", "BrokenItem"),
     "bottle_pickup_area": ("PickupLocation",),
+    "sponge_1": ("Sponge",),
+    "sponge_area": ("Location",),
     # Visible in the kitchen mesh. Only the sink matters for the task.
     **{name: (kind,) for name, kind in KITCHEN_PARTS.items()},
 }
@@ -85,7 +97,8 @@ RULES = (
     "DishStorageCandidate(?o), DishStorageLocation(?l) -> valid_destination(?o, ?l)",
     "WasteCandidate(?o), WasteLocation(?l) -> valid_destination(?o, ?l)",
 )
-# The main scene and more kinds of objects, with places for them. Tiago does not move these.
+# The main scene and more kinds of objects, with places for them. Tiago moves only the
+# bottle, in the messy kitchen.
 MORE_OBJECTS_FILE = "more_objects.owl"
 MORE_OBJECTS = ("bottle_1", "mug_1", "broken_glass_1", "cupboard", "waste_bin")
 UNARY_CLASSES = {
@@ -96,6 +109,10 @@ UNARY_CLASSES = {
     "contains_liquid": "ContainsLiquid",
     "is_empty": "EmptyGlass",
     "reachable": "ReachableItem",
+    "place_empty": "ClearedPlace",
+    "dirty": "DirtyPlace",
+    "clean": "CleanPlace",
+    "tool_place": "ToolPlace",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",
@@ -115,6 +132,11 @@ ONTOLOGY_ONLY = {
     "waste_candidate": "WasteCandidate",
     "blocked": "BlockedItem",
 }
+
+
+def expected_types(domain):
+    """The PDDL types that the predicates of a domain use."""
+    return {kind for kinds in DOMAINS[domain].values() for kind in kinds}
 
 
 def scene_of(filename):

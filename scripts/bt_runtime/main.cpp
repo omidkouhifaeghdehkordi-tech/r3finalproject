@@ -183,10 +183,12 @@ int main(int argc, char** argv) {
     for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "PlanMotion",
                                  "GraspObject", "RetreatWithObject", "TransportObject",
                                  "EmptyGlass", "RecycleCan", "StoreGlass", "ClearPlacement",
-                                 "ReturnEmpty", "VerifyGoal", "PlanAgain"})
+                                 "ReturnEmpty", "VerifyGoal", "PlanAgain",
+                                 "WipePlace", "PutBackSponge"})
       factory.registerNodeType<StageAction>(id, id, socket);
     for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-                                 "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked"})
+                                 "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked",
+                                 "IsClean", "PlaceIsEmpty", "ToolAt"})
       factory.registerNodeType<StageCondition>(id, id, socket);
     factory.registerNodeType<RunNewPlan>("RunNewPlan", &factory, socket);
     factory.registerBehaviorTreeFromFile(argv[1]);

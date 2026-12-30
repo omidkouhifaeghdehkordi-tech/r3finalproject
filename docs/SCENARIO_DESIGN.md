@@ -14,20 +14,21 @@ The custom scene is intentionally the **basic** configuration. A cluttered varia
 
 ## Messy kitchen — 30 December 2026
 
-`kitchen_sorting_messy_kautham_problem.xml` is the cluttered variant that the paragraph above postponed. It is a copy of the main scene with two differences, and `scripts/check_sorting_containers.py` checks that there are no others:
+`kitchen_sorting_messy_kautham_problem.xml` is the cluttered variant that the paragraph above postponed. It is a copy of the main scene with three differences, and `scripts/check_sorting_containers.py` checks that there are no others:
 
 | Difference | Where | Why |
 | --- | --- | --- |
 | A green plastic bottle | `(1.1, 0.4)` on the counter, 12 cm in front of the glass | Tiago's grasp of the glass touches it, so it has to go first |
 | The orange tray is 31 cm long instead of 18 cm | Its left edge stays, the right edge moves by 13 cm | Can and bottle stand side by side, 6 cm apart |
+| A yellow sponge | `(1.1, -0.35)` on the counter, 35 cm beside the can | Tiago wipes the counter with it in Problem 6. In Problems 4 and 5 it only stands there |
 
 ![Problem 4 in the messy kitchen](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 
-The course models have no bottle, so `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own: two cylinders, 27 cm high and 6 cm wide. The wide part has the height at which Tiago already grasps the glass, so the bottle is grasped with the same arm pose from a station 20 cm further back. The long tray is our short tray with other numbers.
+The course models have no bottle, so `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own: two cylinders, 27 cm high and 6 cm wide. The wide part has the height at which Tiago already grasps the glass, so the bottle is grasped with the same arm pose from a station 20 cm further back. The long tray is our short tray with other numbers. The sponge is a box of our own, 12 × 5 × 8 cm. Its narrow side fits between the fingers, and Tiago holds it like the can.
 
 Before choosing the bottle we tried to use the can as the blocking object. That does not work with our grasps: the hand reaches the can from above and the glass from the front, and either the can is no obstacle, or the hand hits the glass while it takes the can.
 
-The main scene did not change. Problems 1 to 3 use it, Problem 4 uses the messy one. The settings file of a problem names its scene.
+The main scene did not change. Problems 1 to 3 use it, the others use the messy one. The settings file of a problem names its scene.
 
 ## Milestone 5A isolated queries
 

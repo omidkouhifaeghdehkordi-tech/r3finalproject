@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yellow sponge, 12 x 5 x 8 cm. Own model: the course examples have no sponge. The narrow
+     side fits between the fingers. The origin is on the bottom. -->
+<robot name="sponge">
+  <material name="sponge_yellow">
+    <color rgba="0.98 0.85 0.10 1" />
+  </material>
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 .04" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="0.00002" ixy="0" ixz="0" iyy="0.00004" iyz="0" izz="0.00003" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 .04" rpy="0 0 0" />
+      <geometry>
+        <box size=".12 .05 .08" />
+      </geometry>
+      <material name="sponge_yellow" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 .04" rpy="0 0 0" />
+      <geometry>
+        <box size=".12 .05 .08" />
+      </geometry>
+    </collision>
+  </link>
+</robot>
