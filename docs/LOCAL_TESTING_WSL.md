@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b pddl-costs https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b plan-trees https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -170,6 +170,30 @@ python3 scripts/plan_tasks.py --compare
 ```
 
 Only the times should differ from the table in [PDDL_DESIGN.md](PDDL_DESIGN.md).
+
+## 9. Problem 3, and plan and go
+
+Both need the server in terminal 1, as in step 4. In terminal 2, Problem 3:
+
+```bash
+./scripts/run_bt_problem3.sh --visualize --delay 0.02 --playback fast
+```
+
+Check by eye: Tiago starts beside the orange tray, and the glass is already in the blue one. Tiago drives to the can, brings it to the orange tray and drives back to the place where the can was.
+
+**Plan and go** runs the planner first, builds the tree from the new plan and starts the robot. Try it with a glass that is already clean. This makes a changed copy of Problem 2, and leaves the project as it is:
+
+```bash
+sed 's/(contains_liquid glass_1)/(is_empty glass_1)/' scenarios/kitchen_sorting/pddl/problem_02_mixed_sorting.pddl > /tmp/clean_glass.pddl
+```
+
+Close RViz, restart the server in terminal 1, then in terminal 2:
+
+```bash
+./scripts/run_bt_problem2.sh --problem-file /tmp/clean_glass.pddl --visualize --delay 0.02 --playback fast
+```
+
+It prints the new plan with 10 steps and no `empty_glass`. Tiago puts the glass into the blue tray without tipping it over the sink. The new tree is in `build/plan_and_go/tree.xml`.
 
 ## If something fails
 

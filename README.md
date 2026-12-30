@@ -21,13 +21,13 @@ Fast Downward solves the typed STRIPS domain with action costs, using `astar(lmc
 
 Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
 
-The assignment constrains pickup, transport and placement. Verified placement consumes it and records completion. Both trees share the sorting subtrees and use one ROS client per scene. See the [PDDL design](docs/PDDL_DESIGN.md), [BT architecture](docs/BT_ARCHITECTURE.md), and [PDDL-to-BT mapping](docs/PDDL_TO_BT_MAPPING.md).
+The assignment constrains pickup, transport and placement. Verified placement consumes it and records completion. The main tree of each problem is built from its plan (`scripts/build_tree.py`). All trees share the sorting subtrees and use one ROS client per scene. See the [PDDL design](docs/PDDL_DESIGN.md), [BT architecture](docs/BT_ARCHITECTURE.md), and [PDDL-to-BT mapping](docs/PDDL_TO_BT_MAPPING.md).
 
 | Problem | Saved plan | Validation |
 | --- | ---: | --- |
 | 1 · Single can | 4 actions | Independent PDDL replay and live BT SUCCESS. Can upright and detached at `(1.470000267, -0.579999924, 0.909999669)` m. |
 | 2 · Mixed sorting | 11 actions, glass first | Independent PDDL replay and continuous BT SUCCESS. The glass holds liquid, is carried upright and emptied at the sink. Can at the same target and glass upright and detached at `(0.750000060, 1.199999571, 0.903999448)` m. |
-| 3 · Alternative start | 6 actions | Symbolic validation only. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
+| 3 · Alternative start | 6 actions | Independent PDDL replay and continuous BT SUCCESS. Tiago starts at recycling, the glass is already sorted, and Tiago returns to can pickup after recycling the can. |
 
 ## Motion planning and evidence
 
@@ -85,7 +85,11 @@ In a second terminal, run one client at a time:
 # Headless execution and negative test
 ./scripts/run_bt_problem1.sh --playback fast
 ./scripts/run_bt_problem2.sh --playback fast
+./scripts/run_bt_problem3.sh --playback fast
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup
+
+# Plan now, build the tree from the new plan and run it
+./scripts/run_bt_problem2.sh --replan --playback fast
 
 # Visual smooth and fast playback
 ./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback smooth
@@ -137,6 +141,6 @@ This runs HermiT and needs Java and Owlready2 0.46 or 0.51, which the course ima
 
 ## Limits of the demonstration
 
-Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The two sorting trees have been executed in simulation. Problem 3 has only symbolic validation.
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all three problems have been executed in simulation.
 
 Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.

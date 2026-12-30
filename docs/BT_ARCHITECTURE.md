@@ -1,8 +1,47 @@
 # Executable Behavior Tree architecture
 
-The two problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
+The three problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
 
-Both trees run in the main scene, `kitchen_sorting_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its PDDL problem, saved plan and tree.
+All trees run in the main scene, `kitchen_sorting_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its PDDL problem, saved plan and tree.
+
+## From the plan to the tree
+
+```text
+PDDL domain and problem
+  → Fast Downward: shortest drive                   scripts/plan_tasks.py
+  → independent check of the plan                   scripts/validate_pddl_plan.py
+  → main tree: one SubTree per step                 scripts/build_tree.py
+  → execution, each step checked against the plan   run_bt_problem1.sh, bt_stage_server.py
+```
+
+`build_tree.py` writes the main trees in `BTs/` from the saved plans. Each PDDL action has one SubTree, and the arguments of the action become its ports. For example, step 2 of Problem 2:
+
+```text
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+<SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+```
+
+The trees built from the plans of Problems 1 and 2 have the same steps as the trees that were written by hand before. A unit test checks that the saved trees fit the saved plans.
+
+**Plan and go.** With `--replan` the start script runs the planner first, then builds the tree and starts the robot with it. `--problem-file` does the same for a changed copy of the problem. So a changed fact leads to another behaviour without touching a tree: if the glass is already clean, the plan and the tree have no emptying. Plan, tree and settings of the last such run are in `build/plan_and_go/`.
+
+```bash
+./scripts/run_bt_problem2.sh --replan
+./scripts/run_bt_problem2.sh --problem-file /tmp/clean_glass.pddl
+```
+
+`InitializeScenario` brings the scene into the initial state of the PDDL problem: Tiago stands at the station of `robot_at`, and objects that are already sorted stand in their trays. `VerifyGoal` checks the sorted objects and, if the goal has one, the final station of the robot. A problem can change the start station, which objects are already sorted, whether the glass holds liquid, and the goals. An unsorted object has to stand at its own pickup station, because the arm poses are known only there. Otherwise the run stops before anything moves.
+
+## Design choices
+
+- **The order comes from the planner, reactions come from the tree.** The plan is a sequence, so the main tree is a plain Sequence. Everything that can go differently during the run is decided inside the SubTrees, with Conditions and Fallbacks.
+- **One SubTree per PDDL action.** A plan can then be translated step by step, a new plan needs no new tree, and each action can be tested alone (`--tree TestPick`).
+- **The SubTrees are written by hand, the main trees are not.** How to pick up a glass needs engineering. The order of the steps does not, and copying it by hand is a source of mistakes.
+- **Planning and moving are separate nodes.** Planning may fail and be repeated, because it does not move the robot. A motion that has started is never repeated.
+- **Planner settings are ports in the XML**, so the results of the benchmarks are visible in the tree and can be changed without changing code.
+- **Every step is checked twice.** The Conditions check the measured state, and the server checks that the step is the next one of the plan.
+
+Limits: the plan is made before Tiago moves. If all settings of a Fallback fail, the tree ends with FAILURE. It does not look for another plan during the run.
 
 ## Task structure
 
@@ -44,7 +83,7 @@ EmptyGlassTask
 | Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty` | Yes/no questions. `RobotAt` and `IsSorted` query poses from Kautham; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
 | Planning action | `PlanMotion` | Plans one named motion (`approach`, `retreat`, `transport`, `place`, `clear`, `return`, `tip`) with the planner, Range and time limit given in its ports. It never moves the robot. |
 | Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty` | Replays the stored path once with collision and grasp checks. |
-| Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene, record the assignment, check the goal. |
+| Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene in the initial state of the problem, record the assignment, check the goal. |
 
 `PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
 

@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Build the main Behavior Tree of a problem from its plan.
+
+  build_tree.py             saved plans -> main trees in scenarios/kitchen_sorting/BTs/
+  build_tree.py 2 --replan  plan Problem 2 now and write plan, tree and settings to
+                            build/plan_and_go/, for the start scripts
+  build_tree.py 2 --replan --problem-file my_problem.pddl
+
+The main tree is a chain: open the scene, one SubTree per step of the plan, check the
+goal. Everything the robot decides while it moves is inside these SubTrees, which are
+written by hand in sorting_subtrees.xml.
+"""
+
+import argparse
+from pathlib import Path
+import re
+from xml.sax.saxutils import quoteattr
+
+import tamp_config
+from validate_pddl_plan import domain_data, read_expr, replay
+
+SUBTREES = tamp_config.SCENE / "BTs/sorting_subtrees.xml"
+OUTPUT = Path(__file__).resolve().parents[1] / "build/plan_and_go"
+# The SubTree that carries out each PDDL action.
+SUBTREE_OF_ACTION = {
+    "classify_for_sorting": "ClassifyTask", "pick_for_sorting": "PickForSortingTask",
+    "transport_object": "TransportObjectTask", "return_empty": "ReturnEmptyTask",
+    "empty_glass": "EmptyGlassTask", "recycle_can": "RecycleCanTask", "store_glass": "StoreGlassTask",
+}
+# PDDL parameter -> port of the SubTree, in the order in which the ports are written.
+PORTS = {"?r": "robot", "?o": "object_id", "?to": "destination", "?at": "destination",
+         "?from": "source"}
+NOTE = "  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->\n"
+
+
+def main_tree(domain, steps, tree_id):
+    """The XML of one main tree, for the steps of a plan that was already checked."""
+    actions = domain_data(read_expr(domain))[3]
+    lines = []
+    for step in steps:
+        action, *arguments = step[1:-1].split()
+        values = dict(zip(actions[action][0], arguments))
+        ports = "".join(f" {port}={quoteattr(values[parameter])}"
+                        for parameter, port in PORTS.items() if parameter in values)
+        lines.append(f'      <SubTree ID="{SUBTREE_OF_ACTION[action]}"{ports}/>\n')
+    return (f'{NOTE}  <BehaviorTree ID="{tree_id}">\n    <Sequence>\n      <InitializeScenario/>\n'
+            f'{"".join(lines)}      <VerifyGoal/>\n    </Sequence>\n  </BehaviorTree>\n')
+
+
+def tree_file(tree, tree_id, subtrees):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<root BTCPP_format="4" main_tree_to_execute="{tree_id}">\n'
+            f'  <include path={quoteattr(str(subtrees))}/>\n{tree}</root>\n')
+
+
+def with_main_tree(config):
+    """The tree file of a problem with its main tree built anew. Other trees in it stay."""
+    steps, _ = replay(config.domain, config.problem, config.plan)
+    tree = main_tree(config.domain, steps, config.tree_id)
+    if not config.tree_file.is_file():
+        return tree_file(tree, config.tree_id, SUBTREES.name)
+    text = config.tree_file.read_text()
+    old = re.compile(rf'(?:{re.escape(NOTE)})?  <BehaviorTree ID="{config.tree_id}">.*?</BehaviorTree>\n', re.S)
+    if len(old.findall(text)) != 1:
+        raise ValueError(f"{config.tree_file.name}: expected one tree {config.tree_id}")
+    return old.sub(lambda _: tree, text)
+
+
+def plan_and_build(config, problem, folder):
+    """Solve a problem now. Write plan, tree and settings file, and return the settings file."""
+    from plan_tasks import SHORTEST, solve
+
+    text, steps, cost, *_ = solve(problem, SHORTEST)
+    folder.mkdir(parents=True, exist_ok=True)
+    plan, tree, settings = (folder / name for name in ("plan.txt", "tree.xml", "tampconfig.xml"))
+    plan.write_text(text)
+    tree.write_text(tree_file(main_tree(config.domain, steps, config.tree_id), config.tree_id, SUBTREES))
+    settings.write_text(f'<?xml version="1.0"?>\n<TampConfig name="plan_and_go">\n'
+                        f'    <Domain file={quoteattr(str(config.domain))} />\n'
+                        f'    <Problem file={quoteattr(str(problem.resolve()))} />\n'
+                        f'    <Plan file={quoteattr(str(plan))} />\n'
+                        f'    <BehaviorTree file={quoteattr(str(tree))} id="{config.tree_id}" />\n'
+                        f'</TampConfig>\n')
+    print(f"New plan for {problem.name}: {len(steps)} steps, {cost / 100:.2f} m of driving")
+    print("\n".join(f"  {index:2} {step}" for index, step in enumerate(steps, 1)), flush=True)
+    return settings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("problems", nargs="*", type=int, metavar="PROBLEM", help="default: all")
+    parser.add_argument("--replan", action="store_true", help="run the planner instead of using the saved plan")
+    parser.add_argument("--problem-file", type=Path, help="with --replan: a changed copy of the PDDL problem")
+    args = parser.parse_args()
+    if (args.replan and len(args.problems) != 1) or (args.problem_file and not args.replan):
+        parser.error("--replan needs one problem number, and --problem-file needs --replan")
+    try:
+        if args.replan:
+            config = tamp_config.load(args.problems[0])
+            problem = args.problem_file or config.problem
+            if not problem.is_file():
+                raise ValueError(f"file not found: {problem}")
+            plan_and_build(config, problem, OUTPUT)
+            return
+        for number in args.problems or tamp_config.available():
+            config = tamp_config.load(number, tree_exists=False)
+            text = with_main_tree(config)
+            config.tree_file.write_text(text)
+            print(f"Problem {number}: {config.tree_id} in {config.tree_file.name}")
+    except (ValueError, KeyError, RuntimeError) as error:
+        parser.exit(1, f"No tree was built: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

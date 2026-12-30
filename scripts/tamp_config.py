@@ -31,31 +31,36 @@ def available():
     return sorted(int(path.name.split("_")[1]) for path in CONFIG.glob("problem_*_tampconfig.xml"))
 
 
-def load(number):
-    path = CONFIG / f"problem_{number:02}_tampconfig.xml"
+def load(which, tree_exists=True):
+    """Read the settings of a problem number, or of another settings file given by its path."""
+    path = CONFIG / f"problem_{which:02}_tampconfig.xml" if isinstance(which, int) else Path(which)
     if not path.is_file():
-        raise ValueError(f"no settings file for Problem {number}; available: {available()}")
+        raise ValueError(f"no settings file for Problem {which}; available: {available()}")
     root = ET.parse(path).getroot()
 
-    def file_of(tag):
+    def file_of(tag, must_exist=True):
         node = root.find(tag)
         if node is None or not node.get("file"):
             raise ValueError(f"{path.name}: missing <{tag} file=...>")
         target = SCENE / node.get("file")
-        if not target.is_file():
+        if must_exist and not target.is_file():
             raise ValueError(f"{path.name}: file not found: {node.get('file')}")
         return target
 
     config = TampConfig(file_of("Domain"), file_of("Problem"), file_of("Plan"),
-                        file_of("BehaviorTree"), root.find("BehaviorTree").get("id"))
-    if config.tree_id not in config.tree_ids():
+                        file_of("BehaviorTree", tree_exists), root.find("BehaviorTree").get("id"))
+    if tree_exists and config.tree_id not in config.tree_ids():
         raise ValueError(f"{path.name}: tree {config.tree_id} is not in {config.tree_file.name}")
     return config
 
 
+def number_or_path(text):
+    return int(text) if text.isdigit() else Path(text)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("problem", type=int)
+    parser.add_argument("problem", type=number_or_path, help="number, or path of a settings file")
     parser.add_argument("--tree", default="", help="another tree of the same file")
     args = parser.parse_args()
     try:

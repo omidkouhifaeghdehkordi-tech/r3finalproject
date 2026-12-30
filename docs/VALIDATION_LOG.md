@@ -591,4 +591,45 @@ No arm pose, arm planner setting, scene file or tree of Problem 1 changed.
 | Unit tests | 25/25 passed |
 | Static validator | 0 issues |
 
-Not tested: this change on the Windows laptop, and the real plan of Problem 3 on the robot, which has no tree yet. The full benchmarks were not repeated with the new order.
+Not tested at that time: this change on the Windows laptop, and the plan of Problem 3 on the robot. Both followed on the same day, see below. The full benchmarks were not repeated with the new order.
+
+## Tests on the target laptop, driving costs — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `pddl-costs`. Run by hand; the results are from the user's report.
+
+| Test | Result |
+| --- | --- |
+| `plan_tasks.py 2` | 11 steps |
+| `plan_tasks.py 2 --fewest-steps` | 10 steps |
+| Problem 2 in RViz, fast, delay 0.02 | BT SUCCESS, one run. The glass is emptied and placed on the blue tray, then the can is brought to the orange tray |
+
+## Trees built from the plans, and Problem 3 — 2026-12-30
+
+Branch `plan-trees`. What changed:
+
+- `build_tree.py` builds the main trees from the saved plans. For Problems 1 and 2 they have the same steps as the trees written by hand before.
+- Problem 3 has a settings file, a tree and a start command.
+- The scene starts in the initial state of the PDDL problem, and the goal check includes the final station of the robot.
+- `--replan` and `--problem-file` run the planner first and execute the new tree.
+
+No SubTree, arm pose, motion planner setting, scene file, PDDL file, saved plan or OWL file changed.
+
+| Test | Result |
+| --- | --- |
+| Problem 3 | BT SUCCESS in 6 of 6 runs: three fast, one smooth, one with `--inject-place-plan-failure-once`, and one in RViz (67 s). In RViz the glass stands in its tray from the first picture |
+| Problem 2 from the saved tree, and with `--replan` | BT SUCCESS, one run each |
+| Problem 1 | BT SUCCESS, one run |
+| `TestPick`, `TestMove`, `TestPlace` | BT SUCCESS, one run each |
+| `TestInvalidAssignment` | Expected BT FAILURE before pickup |
+| Changed problem: the glass is already clean | 10 steps without `empty_glass`, BT SUCCESS in 2 of 2 runs |
+| Changed problem: Tiago starts at the recycling station | 12 steps, BT SUCCESS, one run |
+| Changed problem: the can is already sorted and Tiago starts at the glass storage | 6 steps, BT SUCCESS, one run |
+| Changed problem: no sink | Refused: the problem has no solution |
+| Changed problem: a missing bracket | Refused: not valid PDDL, with the reason |
+| Changed problem: the glass starts at the pickup station of the can | Refused before anything moves, because the arm poses are not known there |
+| `run_glass_benchmark.sh --runs 1 approach` | Completed |
+| Fresh clone as a normal user in the course image: Problem 3, and Problem 2 with a clean glass | BT SUCCESS, included above |
+| Unit tests | 28/28 passed, three of them new |
+| Static validator | 0 issues |
+
+Not tested: this change on the Windows laptop.

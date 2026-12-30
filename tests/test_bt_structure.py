@@ -1,25 +1,23 @@
 """Check the Behavior Tree files without ROS or Kautham."""
 
+from dataclasses import replace
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
+from build_tree import SUBTREE_OF_ACTION, with_main_tree
+from validate_pddl_plan import domain_data, read_expr
 
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
 CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
               "ContainsLiquid", "IsEmpty"}
-# The SubTree that carries out each PDDL action.
-SUBTREE_OF_ACTION = {
-    "classify_for_sorting": "ClassifyTask", "pick_for_sorting": "PickForSortingTask",
-    "transport_object": "TransportObjectTask", "return_empty": "ReturnEmptyTask",
-    "empty_glass": "EmptyGlassTask", "recycle_can": "RecycleCanTask", "store_glass": "StoreGlassTask",
-}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
                  "StoreGlass", "ClearPlacement", "ReturnEmpty"}
 
@@ -80,6 +78,29 @@ class BehaviorTreeStructureTest(unittest.TestCase):
                 ports = [node.get(key) for key in ("robot", "object_id", "source", "destination")]
                 actual.append((node.get("ID"), tuple(p for p in ports if p)))
             self.assertEqual(actual, expected)
+
+    def test_every_pddl_action_has_a_subtree(self):
+        actions = domain_data(read_expr(tamp_config.load(1).domain))[3]
+        self.assertEqual(set(SUBTREE_OF_ACTION), set(actions))
+        self.assertLessEqual(set(SUBTREE_OF_ACTION.values()), set(self.shared))
+
+    def test_saved_trees_are_up_to_date(self):
+        for number in tamp_config.available():
+            config = tamp_config.load(number)
+            self.assertEqual(config.tree_file.read_text(), with_main_tree(config),
+                             "run scripts/build_tree.py")
+
+    def test_changed_plan_gives_a_changed_tree(self):
+        """A clean glass: the plan has no emptying, so the tree has none either."""
+        config = tamp_config.load(2)
+        with TemporaryDirectory() as folder:
+            problem, plan = Path(folder) / "problem.pddl", Path(folder) / "plan.txt"
+            problem.write_text(config.problem.read_text().replace("(contains_liquid glass_1)", "(is_empty glass_1)"))
+            plan.write_text(config.plan.read_text().replace("(empty_glass tiago glass_1 glass_storage)\n", ""))
+            tree = with_main_tree(replace(config, problem=problem, plan=plan, tree_file=Path(folder) / "new.xml"))
+        ET.fromstring(tree.encode())
+        self.assertEqual(tree.count("<SubTree"), 10)
+        self.assertNotIn("EmptyGlassTask", tree)
 
 
 if __name__ == "__main__":

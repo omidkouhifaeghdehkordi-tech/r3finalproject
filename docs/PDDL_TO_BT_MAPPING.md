@@ -1,6 +1,6 @@
 # Sorting PDDL to Behavior Tree mapping
 
-Both problem trees include `sorting_subtrees.xml` and use the same ROS stage session. The stage server compares each action's ports with the independently validated saved plan at the current cursor. A successful action advances the cursor after its runtime checks complete.
+The main tree of each problem is built from its plan by `scripts/build_tree.py`. All three trees include `sorting_subtrees.xml` and use the same ROS stage session. The stage server compares each action's ports with the independently validated saved plan at the current cursor. A successful action advances the cursor after its runtime checks complete.
 
 | Saved action | BT entry | Runtime checks |
 | --- | --- | --- |
@@ -14,4 +14,4 @@ Both problem trees include `sorting_subtrees.xml` and use the same ROS stage ses
 
 Both placement subtrees use `PrepareSortingPlacement` for preconditions and planning, and `LeavePlacement` for the retreat. Conditions and planner recovery are visible in the XML; see [BT architecture](BT_ARCHITECTURE.md). The low-level collision, rigid attachment, restoration after planning queries and path replay are shared with the existing runners. Placement consumes the session assignment and records completion only after a detached pose check. `VerifyGoal` checks the completed sorting goals, no remaining assignments, an empty gripper and independently queried final object poses.
 
-The can pickup base is `(0.300, -0.030)` m and the glass pickup base is `(0.500, 0.370)` m. Problem 2 uses one Kautham scene for the full eleven-action chain. Problem 3 has a different initial state and is a symbolic planning test. See [execution evidence](BT_EXECUTION_TEST.md).
+The can pickup base is `(0.300, -0.030)` m and the glass pickup base is `(0.500, 0.370)` m. Problem 2 uses one Kautham scene for the full eleven-action chain. Problem 3 starts with Tiago at the recycling station and the glass in its tray, and ends with Tiago back at the can pickup. See [execution evidence](BT_EXECUTION_TEST.md).

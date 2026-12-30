@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- What the start script runs for Problem 3, read by scripts/tamp_config.py.
+     Paths are relative to scenarios/kitchen_sorting/. -->
+<TampConfig name="kitchen_sorting_problem_03">
+    <Domain file="pddl/domain.pddl" />
+    <Problem file="pddl/problem_03_alternative_start.pddl" />
+    <Plan file="pddl/solutions/problem_03_plan.txt" />
+    <BehaviorTree file="BTs/problem_03_alternative_start.xml" id="KitchenSortingProblem3" />
+</TampConfig>

@@ -49,16 +49,26 @@ def fast_downward():
     return [sys.executable, chosen] if chosen.endswith(".py") else [chosen]
 
 
+def failure(problem, run):
+    """Say in one sentence why Fast Downward wrote no plan."""
+    if "translate exit code: 0" not in run.stdout:
+        details = run.stdout.split("Parsing...")[-1].split("translate exit code")[0]
+        return f"{problem.name} is not valid PDDL. {' '.join((details + run.stderr).split())}"
+    if "search exit code: 11" in run.stdout or "search exit code: 12" in run.stdout:
+        return f"{problem.name} has no solution: no sequence of actions reaches the goal"
+    return f"Fast Downward failed on {problem.name}:\n{run.stdout[-1500:]}{run.stderr[-1500:]}"
+
+
 def solve(problem, search, limit=60):
     """Return (plan text, steps, cost, expanded states, search seconds) of a checked plan."""
     with TemporaryDirectory() as folder:
         plan = Path(folder) / "plan.txt"
         # Works in the temporary folder: Fast Downward leaves its translation behind.
         run = subprocess.run([*fast_downward(), "--search-time-limit", f"{limit}s", "--plan-file", str(plan),
-                              str(DOMAIN), str(problem), "--search", search],
+                              str(DOMAIN), str(problem.resolve()), "--search", search],
                              cwd=folder, capture_output=True, text=True)
         if not plan.is_file():
-            raise RuntimeError(f"no plan for {problem.name} with {search}:\n{run.stdout[-1500:]}{run.stderr[-1500:]}")
+            raise RuntimeError(failure(problem, run))
         text = plan.read_text()
         steps, cost = replay(DOMAIN, problem, plan)
     expanded = re.search(r"Expanded (\d+) state", run.stdout)
@@ -115,7 +125,7 @@ def main():
             print(f"  {index:2} {step}")
         if args.save:
             saved.write_text(text)
-            print(f"Saved {saved.relative_to(ROOT)}")
+            print(f"Saved {saved.relative_to(ROOT)}. Now run scripts/build_tree.py")
         elif not args.fewest_steps:
             same = saved.read_text() == text
             print("The same plan as the saved one" if same else "NOTE: differs from the saved plan")

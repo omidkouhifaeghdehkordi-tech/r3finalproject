@@ -31,6 +31,7 @@
       <ClassifyForSorting robot="tiago" object_id="cokecan_1" source="pickup_area" destination="glass_storage"/>
     </Sequence>
   </BehaviorTree>
+  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->
   <BehaviorTree ID="KitchenSortingProblem1">
     <Sequence>
       <InitializeScenario/>

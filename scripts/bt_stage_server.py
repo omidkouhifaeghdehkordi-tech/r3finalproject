@@ -14,8 +14,9 @@ from kautham_ros_interfaces.srv import ObsPos
 
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
 from ontology_contract import sorting_routes
-from sorting_motions import ARM_HOME, OBJECTS, STATIONS, SortingMotions
-from tamp_config import available, load
+from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS,
+                             SortingMotions)
+from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, sections, validate
 
@@ -47,9 +48,13 @@ class StageSession:
         self.routes = sorting_routes()  # found by HermiT from material and use
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
-        require(all(fact[0] == "sorted_at" for fact in goal_atoms),
-                "geometric BT only supports sorting goals")
-        self.goals = {obj: destination for _, obj, destination in goal_atoms}
+        require(all(fact[0] in ("sorted_at", "robot_at") for fact in goal_atoms),
+                "the robot can only check goals about sorted objects and its own place")
+        self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
+        self.final_station = next((fact[2] for fact in goal_atoms if fact[0] == "robot_at"), None)
+        self.start_station = next(fact[2] for fact in self.permissions if fact[0] == "robot_at")
+        self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
+        self.check_start_places()
         self.args = SimpleNamespace(visualize=visualize, delay=delay, playback=playback,
                                     record=None, trace_rviz=False)
         self.client = Client()
@@ -62,7 +67,14 @@ class StageSession:
         self.inject_plan_failure_once = inject_plan_failure_once
         self.action_index = 0
         self.assignments = {}
-        self.sorted = {}
+
+    def check_start_places(self):
+        """The arm poses are known for one pickup place and one target per object."""
+        for _, obj, place in (fact for fact in self.permissions if fact[0] == "object_at"):
+            require(obj in OBJECTS, f"{obj} is not in the kitchen scene")
+            expected = OBJECTS[obj].place_station if obj in self.sorted else OBJECTS[obj].pickup_station
+            require(place == expected, f"{obj} cannot start at {place}, only at its pickup station "
+                                       f"{OBJECTS[obj].pickup_station} or already sorted in its tray")
 
     def close(self):
         self.client.close()
@@ -165,6 +177,23 @@ class StageSession:
         self.action_index += 1
         print(f"SORT ASSIGNED: {obj} -> {destination} ({candidate})", flush=True)
 
+    def arrange_start(self):
+        """Bring the opened scene into the initial state of the PDDL problem."""
+        c = self.client
+        for obj in self.sorted:
+            request = ObsPos.Request(obsname=obj, set_pose=self.object_pose(obj))
+            (request.set_pose.position.x, request.set_pose.position.y,
+             request.set_pose.position.z) = map(float, OBJECTS[obj].target)
+            require(c.call("SetObstaclePos", ObsPos, request).response, f"could not move {obj} to its tray")
+        base = STATION_BASES[self.start_station]
+        c.switch(EMPTY_BASE_CONTROLS)
+        c.collisionfree(base, f"start at {self.start_station}")
+        c.move(base, f"start at {self.start_station}")
+        require(self.robot_at(self.start_station), f"robot does not start at {self.start_station}")
+        self.verify_sorted("start")
+        for item in self.goals.keys() - self.sorted.keys():
+            self.verify_source(item)
+
     def verify_source(self, obj):
         require(distance(pose_position(self.object_pose(obj)), OBJECTS[obj].source) < .002,
                 f"{obj} not at pickup")
@@ -189,9 +218,7 @@ class StageSession:
             prepare(c, self.args)
             c.collisionfree(ARM_HOME, "initial arm home")
             c.move(ARM_HOME, "initial arm home")
-            require(self.robot_at("pickup_area"), "robot does not start at pickup_area")
-            for item in self.goals:
-                self.verify_source(item)
+            self.arrange_start()
             self.phase = "ready"
         elif stage == "ClassifyForSorting":
             self.classify(*action)
@@ -240,8 +267,11 @@ class StageSession:
             self.complete("ready")
         elif stage == "VerifyGoal":
             require(self.action_index == len(self.plan) and self.phase == "ready" and
-                    not c.attached and not self.assignments and self.sorted == self.goals,
+                    not c.attached and not self.assignments and
+                    self.goals.items() <= self.sorted.items(),
                     "sorting goals incomplete, active assignment or attached payload remains")
+            require(self.final_station is None or self.robot_at(self.final_station),
+                    f"robot does not end at {self.final_station}")
             self.verify_sorted("final goal")
             self.phase = "done"
         else:
@@ -275,7 +305,8 @@ def main():
     parser.add_argument("--playback", choices=("fast", "smooth"), default="smooth")
     parser.add_argument("--inject-place-plan-failure-once", action="store_true",
                         help="controlled BT retry test; fails before planning or movement")
-    parser.add_argument("--problem", type=int, choices=available(), default=1)
+    parser.add_argument("--problem", type=number_or_path, default=1,
+                        help="number, or path of a settings file")
     args = parser.parse_args()
     if args.delay < 0:
         parser.error("--delay must be nonnegative")

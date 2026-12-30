@@ -13,7 +13,7 @@ from validate_pddl_plan import validate
 
 class TampConfigTest(unittest.TestCase):
     def test_each_problem_names_its_own_valid_plan(self):
-        self.assertTrue({1, 2} <= set(tamp_config.available()))
+        self.assertTrue({1, 2, 3} <= set(tamp_config.available()))
         for number in tamp_config.available():
             config = tamp_config.load(number)
             self.assertTrue(config.problem.name.startswith(f"problem_{number:02}_"))

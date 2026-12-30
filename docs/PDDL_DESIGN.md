@@ -1,6 +1,6 @@
 # PDDL design
 
-One domain (`domain.pddl`) describes the sorting task, and three problem files describe three situations. Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of Problems 1 and 2.
+One domain (`domain.pddl`) describes the sorting task, and three problem files describe three situations. Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all three problems.
 
 ## Domain
 
@@ -50,7 +50,7 @@ Tiago can drive between all four stations in both directions. `scripts/measure_d
 
 118 of the 120 paths were usable. Two touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv`.
 
-The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The three plans do not depend on such small differences.
+The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The three plans do not depend on such small differences. In other situations the planner may stop on the way because of it. If Tiago starts Problem 2 at the recycling station, the plan drives past the can to the glass.
 
 ## Who decides the order in Problem 2?
 
@@ -106,7 +106,7 @@ python3 scripts/plan_tasks.py 2 --fewest-steps
 python3 scripts/plan_tasks.py --compare
 ```
 
-The first command solves all three problems and compares the result with the saved plans. `--save` replaces the saved files. After a change of a problem file, `scripts/build_ontology.py` has to run as well.
+The first command solves all three problems and compares the result with the saved plans. `--save` replaces the saved files. After a new plan run `scripts/build_tree.py`, and after a change of a problem file also `scripts/build_ontology.py`.
 
 Outside the container, build [Fast Downward](https://github.com/aibasel/downward/blob/main/BUILD.md) and set `FAST_DOWNWARD` to its `fast-downward.py`. Versions 24.06.1 and 26.6 find the same three plans.
 
