@@ -704,4 +704,38 @@ No PDDL, plan, Behavior Tree, scene, arm pose or planner setting changed. The ex
 
 RViz draws the spaces of such texts far too wide, so the text uses tabs. The gaps are still a little wide.
 
+Not tested at that time: this change on the Windows laptop. It ran there on the same day, see below.
+
+## Reasons in words on the target laptop — 2026-12-30
+
+Windows laptop with WSL2 and the course image, branch `explain-sorting`. Run by hand; the results are from the user's report.
+
+| Test | Result |
+| --- | --- |
+| `ask_ontology.py` for a known and for an incomplete object | Works |
+| Problem 2 in RViz with the texts of Tiago | Works |
+
+## Messy kitchen — 2026-12-30
+
+Branch `messy-kitchen`. What changed:
+
+- A second scene with a plastic bottle in front of the glass and a longer orange tray. The first scene is the same as before.
+- A second PDDL domain with `reachable`, `blocked`, `blocks` and the action `pick_blocking_object`, and Problem 4.
+- One new station, and arm poses for the bottle. The SubTrees are the same in both kitchens.
+- The ontology finds that the glass is blocked. Every problem has its own OWL file, made from its settings file.
+- The can gets one more arm pose at the tray, in both kitchens. The measurements showed that the bottle beside the can was in the way ([results](BENCHMARK_RESULTS.md#simple-and-messy-kitchen--2026-12-30)).
+
+| Test | Result |
+| --- | --- |
+| Plan of Problem 4 | 17 steps, 9.36 m, the bottle first. Valid in the independent replay |
+| Drives from and to the bottle | 78 of 80 paths usable |
+| Can motions in both kitchens, bottle motions | 2,120 trials, see the results. Two series were measured twice: a wrong copy command deleted the first files before they were saved |
+| Problems 1, 2, 3 and 4, fast | BT SUCCESS, one run each with the final arm poses |
+| Problem 4 in RViz, smooth | BT SUCCESS, one run ([picture](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)) |
+| Reasoning in the course image (Owlready2 0.46) and with version 0.51 | All six files consistent, all PDDL facts match, eight negative tests as expected ([output](evidence/ontology/messy_kitchen_reasoning_20261230.txt)) |
+| `run_glass_benchmark.sh --can-messy --quick` and `--bottle --quick` | Completed, both under two minutes. The settings of the tree gave usable paths in 11 of 12 runs; one retreat from the bottle touched something |
+| Fresh clone as a normal user in the course image: Problem 4 | BT SUCCESS |
+| Unit tests | 42/42 passed |
+| Static validator and scene checks | 0 issues |
+
 Not tested yet: this change on the Windows laptop.

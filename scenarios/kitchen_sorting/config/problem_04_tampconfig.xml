@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- What the start script runs for Problem 4, read by scripts/tamp_config.py.
+     Paths are relative to scenarios/kitchen_sorting/. -->
+<TampConfig name="kitchen_sorting_problem_04">
+    <Scene file="kitchen_sorting_messy_kautham_problem.xml" rviz="rviz/kautham_tiago_messy_kitchen.rviz" />
+    <Ontology file="../../ontologies/problem_04_initial.owl" />
+    <Domain file="pddl/domain_messy.pddl" />
+    <Problem file="pddl/problem_04_messy_kitchen.pddl" />
+    <Plan file="pddl/solutions/problem_04_plan.txt" />
+    <BehaviorTree file="BTs/problem_04_messy_kitchen.xml" id="KitchenSortingProblem4" />
+</TampConfig>

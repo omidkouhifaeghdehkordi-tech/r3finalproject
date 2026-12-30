@@ -179,6 +179,10 @@ def invariants(state, objects):
         if full and any(fact[:2] == ("sorted_at", obj) for fact in state):
             raise ValueError(f"glass stored with liquid in it: {obj}")
 
+        # Only in the domain of the messy kitchen.
+        if ("reachable", obj) in state and any(fact[0] == "blocks" and fact[2] == obj for fact in state):
+            raise ValueError(f"an object cannot be reachable and blocked: {obj}")
+
         pending = ("awaiting_classification", obj) in state
         assigned = [fact[2] for fact in state
                     if fact[:2] == ("assigned_destination", obj)]

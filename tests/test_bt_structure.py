@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
-from build_tree import SUBTREE_OF_ACTION, with_main_tree
+from build_tree import SAME_WORK, SUBTREE_OF_ACTION, with_main_tree
 from validate_pddl_plan import domain_data, read_expr
 
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
@@ -72,7 +72,12 @@ class BehaviorTreeStructureTest(unittest.TestCase):
         for number in tamp_config.available():
             config = tamp_config.load(number)
             plan = re.findall(r"(?m)^\((\w+) ([^)]*)\)", config.plan.read_text())
-            expected = [(SUBTREE_OF_ACTION[action], tuple(words.split())) for action, words in plan]
+            expected = []
+            for action, words in plan:
+                words = words.split()
+                if action == "pick_blocking_object":
+                    del words[2]  # the object behind it: the planner needs it, the arm does not
+                expected.append((SUBTREE_OF_ACTION[action], tuple(words)))
             actual = []
             for node in trees(config.tree_file.name)[config.tree_id].find("Sequence").findall("SubTree"):
                 ports = [node.get(key) for key in ("robot", "object_id", "source", "destination")]
@@ -80,9 +85,19 @@ class BehaviorTreeStructureTest(unittest.TestCase):
             self.assertEqual(actual, expected)
 
     def test_every_pddl_action_has_a_subtree(self):
-        actions = domain_data(read_expr(tamp_config.load(1).domain))[3]
-        self.assertEqual(set(SUBTREE_OF_ACTION), set(actions))
+        actions = set()
+        for number in tamp_config.available():
+            actions |= set(domain_data(read_expr(tamp_config.load(number).domain))[3])
+        self.assertEqual(set(SUBTREE_OF_ACTION), actions)
         self.assertLessEqual(set(SUBTREE_OF_ACTION.values()), set(self.shared))
+        for action, same in SAME_WORK.items():
+            self.assertEqual(SUBTREE_OF_ACTION[action], SUBTREE_OF_ACTION[same])
+
+    def test_both_kitchens_use_the_same_subtrees(self):
+        """Problem 4 brings a new scene and a new domain, but no new robot behavior."""
+        simple, messy = ({node.get("ID") for node in trees(tamp_config.load(number).tree_file.name)
+                          [tamp_config.load(number).tree_id].iter("SubTree")} for number in (2, 4))
+        self.assertEqual(messy, simple)
 
     def test_saved_trees_are_up_to_date(self):
         for number in tamp_config.available():

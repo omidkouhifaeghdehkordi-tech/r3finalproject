@@ -6,7 +6,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from measure_drives import distances
-from validate_pddl_plan import read_expr, replay, sections, validate
+from plan_tasks import domain_of
+from validate_pddl_plan import read_expr, replay, sections, typed, validate
 
 
 class PddlPlanTests(unittest.TestCase):
@@ -21,11 +22,14 @@ class PddlPlanTests(unittest.TestCase):
              ["pickup_area", "glass_pickup_area", "glass_storage", "pickup_area", "recycling_area"]),
             ("problem_03_alternative_start.pddl", "problem_03_plan.txt", 6,
              ["recycling_area", "pickup_area", "recycling_area", "pickup_area"]),
+            ("problem_04_messy_kitchen.pddl", "problem_04_plan.txt", 17,
+             ["pickup_area", "bottle_pickup_area", "recycling_area", "pickup_area", "glass_pickup_area",
+              "glass_storage", "pickup_area", "recycling_area"]),
         )
         length_of = distances()
         for problem, plan, length, route in cases:
             with self.subTest(problem=problem):
-                steps, cost = replay(self.pddl / "domain.pddl", self.pddl / problem,
+                steps, cost = replay(domain_of(self.pddl / problem), self.pddl / problem,
                                      self.pddl / "solutions" / plan)
                 self.assertEqual(len(steps), length)
                 self.assertEqual(cost, sum(length_of[drive] for drive in zip(route, route[1:])))
@@ -34,13 +38,16 @@ class PddlPlanTests(unittest.TestCase):
         """The larger problems for the planner comparison use the same network too."""
         problems = sorted(self.pddl.glob("problem_*.pddl")) + \
             sorted((self.pddl / "planner_comparison").glob("*.pddl"))
-        self.assertEqual(len(problems), 5)
+        self.assertGreaterEqual(len(problems), 6)
         for path in problems:
             with self.subTest(problem=path.name):
-                facts = sections(read_expr(path))[":init"]
+                data = sections(read_expr(path))
+                facts = data[":init"]
+                stations = {name for name, kind in typed(data[":objects"]).items() if kind == "location"}
                 written = {tuple(fact[1][1:]): int(fact[2]) for fact in facts
                            if fact[0] == "=" and fact[1][0] == "distance"}
-                self.assertEqual(written, distances())
+                self.assertEqual(written, {drive: length for drive, length in distances().items()
+                                           if stations.issuperset(drive)})
                 self.assertEqual({tuple(fact[1:]) for fact in facts if fact[0] == "connected"},
                                  set(written))
 
@@ -105,13 +112,32 @@ class PddlPlanTests(unittest.TestCase):
                 validate(self.pddl / "domain.pddl",
                          self.pddl / "problem_02_mixed_sorting.pddl", invalid)
 
-    def replay_variant(self, edit_problem=lambda text: text, edit_plan=lambda text: text):
-        """Validate an edited copy of Problem 2 and its saved plan."""
+    def replay_variant(self, edit_problem=lambda text: text, edit_plan=lambda text: text,
+                       name="problem_02_mixed_sorting"):
+        """Validate an edited copy of a problem (default: 2) and its saved plan."""
         with TemporaryDirectory() as tmp:
             problem, plan = Path(tmp) / "problem.pddl", Path(tmp) / "plan.txt"
-            problem.write_text(edit_problem((self.pddl / "problem_02_mixed_sorting.pddl").read_text()))
-            plan.write_text(edit_plan((self.pddl / "solutions/problem_02_plan.txt").read_text()))
-            return validate(self.pddl / "domain.pddl", problem, plan)
+            problem.write_text(edit_problem((self.pddl / f"{name}.pddl").read_text()))
+            plan.write_text(edit_plan((self.pddl / f"solutions/{name[:10]}_plan.txt").read_text()))
+            return validate(domain_of(problem), problem, plan)
+
+    def test_a_blocked_glass_cannot_be_picked(self):
+        messy = "problem_04_messy_kitchen"
+        lines = (self.pddl / "solutions/problem_04_plan.txt").read_text().splitlines()
+        # Problem 2 done first in the messy kitchen, as if the bottle were not there.
+        glass_first = "\n".join(["(return_empty tiago pickup_area glass_pickup_area)", *lines[7:9]])
+        with self.assertRaisesRegex(ValueError, "precondition false at step 3: .pick_for_sorting tiago glass_1"):
+            self.replay_variant(edit_plan=lambda _: glass_first, name=messy)
+        # Picking the bottle like any other object does not say that the glass is free now.
+        plain = lambda text: text.replace("(pick_blocking_object tiago bottle_1 glass_1 ",
+                                          "(pick_for_sorting tiago bottle_1 ")
+        with self.assertRaisesRegex(ValueError, "precondition false at step 9: .pick_for_sorting tiago glass_1"):
+            self.replay_variant(edit_plan=plain, name=messy)
+
+    def test_blocked_and_reachable_exclude_each_other(self):
+        both = lambda text: text.replace("(reachable bottle_1)", "(reachable bottle_1) (reachable glass_1)")
+        with self.assertRaisesRegex(ValueError, "cannot be reachable and blocked: glass_1"):
+            self.replay_variant(both, name="problem_04_messy_kitchen")
 
     def test_glass_with_liquid_must_be_emptied_before_storage(self):
         without = lambda text: text.replace("(empty_glass tiago glass_1 glass_storage)\n", "")

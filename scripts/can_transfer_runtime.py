@@ -118,8 +118,10 @@ def arm_path(c, start, goal, label, names=ARM_NAMES):
 
 
 def prepare(c, args):
+    """Open a scene: the main one, or the one named in args, with its RViz layout."""
+    scene = getattr(args, "scene", SCENE_FILE)
     response = c.call("OpenProblem", OpenProblem,
-                      OpenProblem.Request(problem=str(SCENE_FILE), dir=[str(ROOT / "models")]))
+                      OpenProblem.Request(problem=str(scene), dir=[str(ROOT / "models")]))
     require(response.response, "OpenProblem rejected the kitchen scene")
     c.opened = True
     c.visualize = args.visualize
@@ -129,7 +131,7 @@ def prepare(c, args):
     c.joint_names = c.path_dof_names()[7:]
     c.grasp_relative = None
     if args.visualize:
-        config = SCENE / "rviz/kautham_tiago_kitchen.rviz"
+        config = getattr(args, "rviz", SCENE / "rviz/kautham_tiago_kitchen.rviz")
         require(config.is_file(), "RViz configuration missing")
         response = c.call("visualizeRVIZ", KauthamRVIZ,
                           KauthamRVIZ.Request(rviz_config_file_path=str(config), rviz_freq=20),

@@ -3,18 +3,19 @@
 import hashlib
 import json
 from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import tamp_config
+from validate_pddl_plan import read_expr, sections, typed
 
 ROOT = Path(__file__).resolve().parents[1]
-PDDL = ROOT / "scenarios/kitchen_sorting/pddl"
-SCENE = ROOT / "scenarios/kitchen_sorting/kitchen_sorting_kautham_problem.xml"
 OUT = ROOT / "ontologies"
 INFERRED = "inferred_facts.json"  # in OUT, written by build_ontology.py
 BASE = "https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/"
-PROBLEMS = {
-    "problem_01_initial.owl": "problem_01_single_can.pddl",
-    "problem_02_initial.owl": "problem_02_mixed_sorting.pddl",
-    "problem_03_initial.owl": "problem_03_alternative_start.pddl",
-}
+SCHEMA_FILE = "kitchen_sorting.owl"
+MAIN_SCENE = tamp_config.SCENE / "kitchen_sorting_kautham_problem.xml"
+# {file with an initial state: settings of its task problem}
+PROBLEMS = {config.ontology.name: config for config in map(tamp_config.load, tamp_config.available())}
 EXPECTED_SIGNATURES = {
     "robot_at": ["robot", "location"],
     "object_at": ["movable_object", "location"],
@@ -33,31 +34,59 @@ EXPECTED_SIGNATURES = {
     "is_empty": ["movable_object"],
     "sink_station": ["location"],
 }
+# What the domain of the messy kitchen adds.
+MESSY_SIGNATURES = {
+    "blocks": ["movable_object", "movable_object"],
+    "reachable": ["movable_object"],
+}
+DOMAINS = {  # {name of the domain: its predicates}
+    "kitchen_sorting": EXPECTED_SIGNATURES,
+    "kitchen_sorting_messy": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES},
+}
+ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES}
 # The distances become individuals of the class Drive: OWL properties join two things,
 # but a distance belongs to a start, an end and a number.
 EXPECTED_FUNCTIONS = {"distance": ["location", "location"], "total-cost": []}
-SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1",
-             "recycling_tray", "glass_storage_tray"}
-LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
-# Scene knowledge that the PDDL does not have.
-MADE_OF = {"cokecan_1": "aluminium", "glass_1": "ordinary_glass"}
-CONDITION = {"glass_1": "IntactItem"}
 KITCHEN_PARTS = {"fridge": "Fridge", "oven": "Oven", "hob": "Hob", "sink": "Sink"}
+# {individual: classes that a file states for it, the kind first}
+KINDS = {
+    "tiago": ("Robot",),
+    "cokecan_1": ("Can",),
+    "glass_1": ("DrinkingGlass", "IntactItem"),
+    "kitchen": ("KitchenFixture",),
+    "recycling_tray": ("KitchenFixture",),
+    "glass_storage_tray": ("KitchenFixture",),
+    "pickup_area": ("PickupLocation",),
+    "glass_pickup_area": ("PickupLocation",),
+    "recycling_area": ("RecyclingLocation",),
+    "glass_storage": ("GlassStorageLocation",),
+    "aluminium": ("Metal",),
+    "ordinary_glass": ("GlassMaterial",),
+    "pet_plastic": ("Plastic",),
+    "stoneware": ("CeramicMaterial",),
+    "cupboard": ("DishStorageLocation",),
+    "waste_bin": ("WasteLocation",),
+    "bottle_1": ("Bottle",),
+    "mug_1": ("Mug", "IntactItem"),
+    "broken_glass_1": ("DrinkingGlass", "BrokenItem"),
+    "bottle_pickup_area": ("PickupLocation",),
+    # Visible in the kitchen mesh. Only the sink matters for the task.
+    **{name: (kind,) for name, kind in KITCHEN_PARTS.items()},
+}
+# Scene knowledge that the PDDL does not have.
+MADE_OF = {"cokecan_1": "aluminium", "glass_1": "ordinary_glass", "bottle_1": "pet_plastic",
+           "mug_1": "stoneware", "broken_glass_1": "ordinary_glass"}
+SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1", "recycling_tray", "glass_storage_tray"}
+LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
 RULES = (
     "RecyclingCandidate(?o), RecyclingLocation(?l) -> valid_destination(?o, ?l)",
     "GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)",
     "DishStorageCandidate(?o), DishStorageLocation(?l) -> valid_destination(?o, ?l)",
     "WasteCandidate(?o), WasteLocation(?l) -> valid_destination(?o, ?l)",
 )
-# Objects that are not in the Kautham scene, in a file of their own. Tiago does not move them.
+# The main scene and more kinds of objects, with places for them. Tiago does not move these.
 MORE_OBJECTS_FILE = "more_objects.owl"
-MORE_OBJECTS = {  # object: (classes, material)
-    "bottle_1": (("Bottle",), "pet_plastic"),
-    "mug_1": (("Mug", "IntactItem"), "stoneware"),
-    "broken_glass_1": (("DrinkingGlass", "BrokenItem"), "ordinary_glass"),
-}
-MORE_THINGS = {"pet_plastic": "Plastic", "stoneware": "CeramicMaterial",
-               "cupboard": "DishStorageLocation", "waste_bin": "WasteLocation"}
+MORE_OBJECTS = ("bottle_1", "mug_1", "broken_glass_1", "cupboard", "waste_bin")
 UNARY_CLASSES = {
     "hand_empty": "HandEmptyRobot",
     "recycling_station": "RecyclingLocation",
@@ -65,6 +94,7 @@ UNARY_CLASSES = {
     "awaiting_classification": "AwaitingClassification",
     "contains_liquid": "ContainsLiquid",
     "is_empty": "EmptyGlass",
+    "reachable": "ReachableItem",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",
@@ -82,7 +112,41 @@ ONTOLOGY_ONLY = {
     "needs_emptying": "NeedsEmptying",
     "dish_storage_candidate": "DishStorageCandidate",
     "waste_candidate": "WasteCandidate",
+    "blocked": "BlockedItem",
 }
+
+
+def scene_of(filename):
+    """The Kautham scene that a file describes."""
+    return PROBLEMS[filename].scene if filename in PROBLEMS else MAIN_SCENE
+
+
+def scene_models(scene):
+    """{name in the scene: model file, relative to the project}"""
+    models = {}
+    for tag in ("Robot", "Obstacle"):
+        for node in ET.parse(scene).iter(tag):
+            child = node.find("KauthamName")
+            if child is None:
+                raise ValueError(f"unnamed {tag} in {scene.name}")
+            models[child.attrib["name"]] = "models" + node.attrib[tag.lower()]
+    if not set(models) <= set(KINDS) or not SCENE_IDS <= set(models):
+        raise ValueError(f"scene IDs changed: {set(models)}")
+    return models
+
+
+def individuals_of(filename):
+    """{individual: its stated classes} for one OWL file, without the drives."""
+    names = {*SCENE_IDS, *LOCATIONS, *KITCHEN_PARTS, *scene_models(scene_of(filename))}
+    if filename == MORE_OBJECTS_FILE:
+        names.update(MORE_OBJECTS)
+    if filename in PROBLEMS:
+        objects = typed(sections(read_expr(PROBLEMS[filename].problem))[":objects"])
+        if not set(objects) <= set(KINDS):
+            raise ValueError(f"{filename}: no class for {sorted(set(objects) - set(KINDS))}")
+        names.update(objects)
+    names.update(MADE_OF[name] for name in names & set(MADE_OF))
+    return {name: kinds for name, kinds in KINDS.items() if name in names}
 
 
 def drive_name(start, goal):
@@ -107,14 +171,14 @@ def inferred_facts(filename, folder=None):
     return {tuple(fact.split()) for fact in saved_results(filename, folder)["facts"]}
 
 
-def sorting_reasons(filename="kitchen_sorting.owl", folder=None):
+def sorting_reasons(filename=SCHEMA_FILE, folder=None):
     """{object: sentence that says where it belongs and why}"""
     return saved_results(filename, folder)["reasons"]
 
 
-def sorting_routes():
+def sorting_routes(filename=SCHEMA_FILE):
     """{object: (destination, candidate fact, station fact)}, as inferred by HermiT."""
-    facts = inferred_facts("kitchen_sorting.owl")
+    facts = inferred_facts(filename)
     destinations = [fact[1:] for fact in facts if fact[0] == "valid_destination"]
     if len(destinations) != len({obj for obj, _ in destinations}):
         raise ValueError(f"an object has more than one destination: {sorted(destinations)}")

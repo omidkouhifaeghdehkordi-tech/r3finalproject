@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark the glass, can or empty-handed motions in the state where the BT plans them.
+"""Benchmark the glass, can, bottle or empty-handed motions in the state where the BT plans them.
 
 kautham-console -b cannot hold an object, so this script uses the ROS services. It
 executes the saved Problem 2 plan with the project's own motion code. Before each
@@ -7,7 +7,8 @@ glass motion it stops and plans that motion repeatedly with every configuration,
 without moving the robot. The glass is attached whenever the robot carries it, and both
 trays are present. With --object cokecan_1 it does the same for the can motions, and with
 --object empty_hand for the drives without an object. The drive from the recycling station
-back to the can belongs to Problem 3. Every returned path is checked again for collisions
+back to the can belongs to Problem 3. --problem 4 measures in the messy kitchen: the bottle, or
+the can that is placed beside it. Every returned path is checked again for collisions
 in small steps, independently of the planner.
 The plan decides the state of the other object: since 2026-12-30 the glass is sorted first,
 with the can still on the counter. The files glass_*_20261229 and poses_* in benchmarking/raw
@@ -31,7 +32,7 @@ import time
 from kautham_ros_interfaces.srv import CheckCollision
 
 import sorting_motions
-from analyze_glass_benchmark import CAN, DRIVES, GLASS, HAND, MOTIONS, bt_settings
+from analyze_glass_benchmark import BOTTLE, CAN, DRIVES, GLASS, HAND, MOTIONS, bt_settings
 from arm_path_runtime import spaced_arm_controls, spaced_base_controls
 from bt_stage_server import StageSession
 from can_transfer_runtime import PlannerUnsolved
@@ -40,7 +41,8 @@ from test_can1_attachment import ARM_NAMES
 
 FIELDS = ["object", "motion", "config", "planner", "range", "limit_s", "control_mode", "run", "outcome",
           "time_s", "queries", "states", "travel", "travel_unit", "max_tilt_deg",
-          "collision_free", "states_checked", "states_touching", "started_unix", "path_id", "note"]
+          "collision_free", "states_checked", "states_touching", "started_unix", "path_id", "note",
+          "problem"]
 # Planner and Range. The first three are those of the earlier can and base benchmark.
 PLANNERS = {
     "rrt_r010": ("omplRRT", "0.10"),
@@ -72,6 +74,7 @@ PLANS = {
           "place": BY_POSES, "clear": BY_POSES},
     HAND: {drive: [("", p) for p in BASE] for drive in DRIVES},
 }
+PLANS[BOTTLE] = PLANS[CAN]
 PROBLEM_3 = "back_to_can"  # the only motion that Problem 2 does not contain
 
 
@@ -218,7 +221,7 @@ class Benchmark:
     def __init__(self, args, writer, handle, log):
         self.args, self.writer, self.handle, self.log = args, writer, handle, log
         with redirect_stdout(log):
-            self.session = StageSession(problem=3 if PROBLEM_3 in args.motions else 2, playback="fast")
+            self.session = StageSession(problem=args.problem, playback="fast")
         self.recorder = Recorder(self.session, args.object)
         self.remaining = set(args.motions)
 
@@ -263,7 +266,7 @@ class Benchmark:
                 print(f"STRAIGHT LINE {motion} {mode}", flush=True)
                 self.activate(motion)
                 row = self.recorder.check(motion, waypoints(motion, OBJECTS.get(self.args.object)))
-            row.update(object=self.args.object, motion=motion, config="straight_line", control_mode=mode, run=0, outcome="checked")
+            row.update(object=self.args.object, motion=motion, config="straight_line", control_mode=mode, run=0, outcome="checked", problem=self.args.problem)
             self.writer.writerow(row)
             print(f"  straight line {mode or '':13} collision free: {row['collision_free']}", flush=True)
         for run in range(1, self.args.runs + 1):
@@ -276,7 +279,8 @@ class Benchmark:
                     print(f"TRIAL {motion} {mode} {config} run {run}", flush=True)
                     row = self.recorder.trial(motion, mode, settings)
                 row.update(object=self.args.object, motion=motion, config=config, planner=planner, range=planner_range,
-                           limit_s=settings[2], control_mode=mode, run=run)
+                           limit_s=settings[2], control_mode=mode, run=run,
+                           problem=self.args.problem)
                 self.writer.writerow(row)
                 self.handle.flush()
                 print(f"  run {run:2} {config:13}{mode:13} {row['outcome']:9} {float(row['time_s']):6.2f} s"
@@ -322,6 +326,7 @@ def main():
     parser.add_argument("--object", choices=tuple(PLANS), default=GLASS)
     parser.add_argument("--motions", nargs="+", choices=dict.fromkeys(m for _, m in MOTIONS), help="default: all")
     parser.add_argument("--configs", nargs="+", choices=tuple(PLANNERS), help="default: all")
+    parser.add_argument("--problem", type=int, choices=(2, 3, 4), help="default: the simplest with these motions")
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--limit", type=float, default=15., help="seconds per Kautham query")
     parser.add_argument("--output", type=Path, required=True, help="new CSV file for the trials")
@@ -332,6 +337,10 @@ def main():
         parser.error(f"motions of {args.object}: {', '.join(available)}")
     if PROBLEM_3 in args.motions and len(args.motions) > 1:
         parser.error(f"{PROBLEM_3} belongs to Problem 3: measure it alone")
+    needed = {HAND: (3 if PROBLEM_3 in args.motions else 2,), GLASS: (2,), CAN: (2, 4), BOTTLE: (4,)}[args.object]
+    args.problem = args.problem or needed[0]
+    if args.problem not in needed:
+        parser.error(f"{args.object}: measured in Problem {' or '.join(map(str, needed))}")
     log_path = args.output.with_suffix(".log")
     if args.output.exists() or log_path.exists():
         parser.error(f"refusing to overwrite {args.output}")
@@ -343,7 +352,7 @@ def main():
         benchmark = Benchmark(args, writer, handle, log)
         try:
             if args.object == CAN or "to_can" in args.motions:
-                print("Preparing Problem 2: the glass is sorted first (about half a minute)", flush=True)
+                print(f"Preparing Problem {args.problem}: other objects are sorted first (about half a minute)", flush=True)
             benchmark.run()
         finally:
             benchmark.close()

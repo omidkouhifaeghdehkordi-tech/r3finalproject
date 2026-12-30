@@ -15,16 +15,26 @@ import statistics
 import xml.etree.ElementTree as ET
 
 BT_XML = Path(__file__).resolve().parents[1] / "scenarios/kitchen_sorting/BTs/sorting_subtrees.xml"
-GLASS, CAN, HAND = "glass_1", "cokecan_1", "empty_hand"
+GLASS, CAN, HAND, BOTTLE = "glass_1", "cokecan_1", "empty_hand", "bottle_1"
+MESSY = "@messy"  # after the object: measured in the messy kitchen of Problem 4
 # The drives without an object that occur in the plans of Problems 1 to 3.
 DRIVES = {"to_glass": ("pickup_area", "glass_pickup_area"), "to_can": ("glass_storage", "pickup_area"),
           "back_to_can": ("recycling_area", "pickup_area")}
 MOTIONS = {(GLASS, "approach"): "Approach the glass", (GLASS, "retreat"): "Lift away, glass full",
            (GLASS, "transport"): "Drive with the glass", (GLASS, "tip"): "Tip over the sink",
            (GLASS, "place"): "Place the glass", (GLASS, "clear"): "Retreat from the glass",
-           (CAN, "approach"): "Approach the can", (CAN, "retreat"): "Lift the can away",
+           (CAN, "approach"): "Approach the can",
+           (CAN + MESSY, "approach"): "Approach the can, messy kitchen",
+           (CAN, "retreat"): "Lift the can away",
+           (CAN + MESSY, "retreat"): "Lift the can away, messy kitchen",
            (CAN, "transport"): "Drive with the can", (CAN, "place"): "Place the can",
-           (CAN, "clear"): "Retreat from the can", (CAN, "return"): "Drive back empty",
+           (CAN + MESSY, "place"): "Place the can beside the bottle",
+           (CAN, "clear"): "Retreat from the can",
+           (CAN + MESSY, "clear"): "Retreat from the can beside the bottle",
+           (CAN, "return"): "Drive back empty",
+           (BOTTLE, "approach"): "Approach the bottle", (BOTTLE, "retreat"): "Lift the bottle away",
+           (BOTTLE, "transport"): "Drive with the bottle", (BOTTLE, "place"): "Place the bottle",
+           (BOTTLE, "clear"): "Retreat from the bottle",
            (HAND, "to_glass"): "Empty drive: can pickup to glass pickup",
            (HAND, "to_can"): "Empty drive: glass storage to can pickup",
            (HAND, "back_to_can"): "Empty drive: recycling to can pickup"}
@@ -80,7 +90,9 @@ def read(files):
         rounds = {}
         with file.open(newline="") as handle:
             for row in csv.DictReader(handle):
-                key = (row.get("object", GLASS), row["motion"])  # the first trials had no can
+                # The first trials had no can, and the trials before Problem 4 no messy kitchen.
+                scene = MESSY if row.get("problem") == "4" and row["object"] == CAN else ""
+                key = (row.get("object", GLASS) + scene, row["motion"])
                 if row["config"] == "straight_line":
                     straight[key, row["control_mode"]] = row["collision_free"]
                 else:

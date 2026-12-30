@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="KitchenSortingProblem4">
+  <include path="sorting_subtrees.xml"/>
+  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->
+  <BehaviorTree ID="KitchenSortingProblem4">
+    <Sequence>
+      <InitializeScenario/>
+      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="bottle_pickup_area" source="pickup_area"/>
+      <SubTree ID="ClassifyTask" robot="tiago" object_id="bottle_1" destination="recycling_area" source="bottle_pickup_area"/>
+      <SubTree ID="PickForSortingTask" robot="tiago" object_id="bottle_1" destination="recycling_area" source="bottle_pickup_area"/>
+      <SubTree ID="TransportObjectTask" robot="tiago" object_id="bottle_1" destination="recycling_area" source="bottle_pickup_area"/>
+      <SubTree ID="RecycleCanTask" robot="tiago" object_id="bottle_1" destination="recycling_area"/>
+      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="recycling_area"/>
+      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="glass_pickup_area" source="pickup_area"/>
+      <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+      <SubTree ID="EmptyGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
+      <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
+      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="glass_storage"/>
+      <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+      <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
+      <VerifyGoal/>
+    </Sequence>
+  </BehaviorTree>
+</root>

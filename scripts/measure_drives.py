@@ -22,22 +22,29 @@ from pathlib import Path
 import statistics
 import time
 
-DRIVES = Path(__file__).resolve().parents[1] / "benchmarking/drive_lengths.csv"
+BENCHMARKING = Path(__file__).resolve().parents[1] / "benchmarking"
+# The four stations of the main scene, and the drives from and to the bottle.
+DRIVES = (BENCHMARKING / "drive_lengths.csv", BENCHMARKING / "drive_lengths_bottle.csv")
 FIELDS = ["from", "to", "run", "outcome", "length_m", "time_s", "note"]
 
 
-def distances(path=DRIVES):
+def rows_of(paths):
+    for path in paths:
+        with path.open(newline="") as handle:
+            yield from csv.DictReader(handle)
+
+
+def distances(paths=DRIVES):
     """{(from, to): cm}, with the same value in both directions."""
     lengths = {}
-    with path.open(newline="") as handle:
-        for row in csv.DictReader(handle):
-            if row["outcome"] == "usable":
-                lengths.setdefault(frozenset((row["from"], row["to"])), []).append(float(row["length_m"]))
+    for row in rows_of(paths):
+        if row["outcome"] == "usable":
+            lengths.setdefault(frozenset((row["from"], row["to"])), []).append(float(row["length_m"]))
     return {pair: round(100 * statistics.median(values))
             for stations, values in lengths.items() for pair in permutations(sorted(stations))}
 
 
-def measure(output, runs, starts):
+def measure(output, runs, starts, only=None):
     from types import SimpleNamespace
 
     from analyze_glass_benchmark import CAN, bt_settings
@@ -57,7 +64,7 @@ def measure(output, runs, starts):
             prepare(client, motions.args)
             client.move(ARM_HOME, "arm home")
             for start, goal in permutations(STATION_BASES, 2):
-                if start not in starts:
+                if start not in starts or (only and only not in (start, goal)):
                     continue
                 client.switch(EMPTY_BASE_CONTROLS)
                 motions._restore(STATION_BASES[start], f"stand at {start}")
@@ -83,13 +90,13 @@ def measure(output, runs, starts):
         client.close()
 
 
-def show(path):
-    rows = list(csv.DictReader(path.open(newline="")))
-    for (start, goal), length in sorted(distances(path).items()):
+def show(paths):
+    rows = list(rows_of(paths))
+    for (start, goal), length in sorted(distances(paths).items()):
         if start < goal:
             both = [r for r in rows if {r["from"], r["to"]} == {start, goal}]
             usable = [float(r["length_m"]) for r in both if r["outcome"] == "usable"]
-            print(f"{start:18}{goal:18} median {length:4} cm; {min(usable):.2f} to {max(usable):.2f} m; "
+            print(f"{start:20}{goal:20} median {length:4} cm; {min(usable):.2f} to {max(usable):.2f} m; "
                   f"usable {len(usable)}/{len(both)}")
 
 
@@ -98,15 +105,16 @@ def main():
     parser.add_argument("--output", type=Path, help="new CSV file")
     parser.add_argument("--show", action="store_true", help="summarize the saved measurement only")
     parser.add_argument("--runs", type=int, default=10, help="per drive and direction")
-    parser.add_argument("--start", nargs="+", default=["pickup_area", "glass_pickup_area",
-                                                       "recycling_area", "glass_storage"],
+    parser.add_argument("--start", nargs="+", default=["pickup_area", "glass_pickup_area", "recycling_area",
+                                                       "glass_storage", "bottle_pickup_area"],
                         help="only drives that start here")
+    parser.add_argument("--station", help="only drives from or to this station")
     args = parser.parse_args()
     if not args.show:
         if args.output is None:
             parser.error("--output is needed for a new measurement")
-        measure(args.output, args.runs, args.start)
-    show(DRIVES if args.show else args.output)
+        measure(args.output, args.runs, args.start, args.station)
+    show(DRIVES if args.show else [args.output])
 
 
 if __name__ == "__main__":

@@ -21,11 +21,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 from tamp_config import SCENE
-from validate_pddl_plan import replay
+from validate_pddl_plan import read_expr, replay, sections
 
 ROOT = Path(__file__).resolve().parents[1]
 PDDL = SCENE / "pddl"
-DOMAIN = PDDL / "domain.pddl"
 PROBLEMS = {int(path.name.split("_")[1]): path for path in sorted(PDDL.glob("problem_*.pddl"))}
 LARGER = PDDL / "planner_comparison"
 RESULTS = ROOT / "benchmarking/planner_comparison.csv"
@@ -49,6 +48,15 @@ def fast_downward():
     return [sys.executable, chosen] if chosen.endswith(".py") else [chosen]
 
 
+def domain_of(problem):
+    """The domain file in pddl/ that a problem names in its :domain."""
+    wanted = sections(read_expr(problem))[":domain"][0]
+    for path in sorted(PDDL.glob("domain*.pddl")):
+        if read_expr(path)[1][1] == wanted:
+            return path
+    raise RuntimeError(f"{problem.name} needs the domain {wanted}, which is not in {PDDL.name}/")
+
+
 def failure(problem, run):
     """Say in one sentence why Fast Downward wrote no plan."""
     if "translate exit code: 0" not in run.stdout:
@@ -61,16 +69,17 @@ def failure(problem, run):
 
 def solve(problem, search, limit=60):
     """Return (plan text, steps, cost, expanded states, search seconds) of a checked plan."""
+    domain = domain_of(problem)
     with TemporaryDirectory() as folder:
         plan = Path(folder) / "plan.txt"
         # Works in the temporary folder: Fast Downward leaves its translation behind.
         run = subprocess.run([*fast_downward(), "--search-time-limit", f"{limit}s", "--plan-file", str(plan),
-                              str(DOMAIN), str(problem.resolve()), "--search", search],
+                              str(domain), str(problem.resolve()), "--search", search],
                              cwd=folder, capture_output=True, text=True)
         if not plan.is_file():
             raise RuntimeError(failure(problem, run))
         text = plan.read_text()
-        steps, cost = replay(DOMAIN, problem, plan)
+        steps, cost = replay(domain, problem, plan)
     expanded = re.search(r"Expanded (\d+) state", run.stdout)
     seconds = re.search(r"Search time: ([\d.e+-]+)s", run.stdout)
     return text, steps, cost, int(expanded[1]), float(seconds[1])
@@ -98,7 +107,7 @@ def compare(runs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("problems", nargs="*", type=int, metavar="PROBLEM", help="1, 2 or 3; default: all")
+    parser.add_argument("problems", nargs="*", type=int, metavar="PROBLEM", help="for example 2; default: all")
     parser.add_argument("--fewest-steps", action="store_true", help="count steps instead of distance")
     parser.add_argument("--save", action="store_true", help="write the plans, or the comparison table")
     parser.add_argument("--compare", action="store_true", help="compare search methods")

@@ -13,10 +13,10 @@ import owlready2
 from owlready2 import And, Restriction, World, sync_reasoner_hermit
 
 from ontology_contract import (INFERRED, INFERRED_CLASSES, MORE_OBJECTS_FILE, ONTOLOGY_ONLY, OUT,
-                               PROBLEMS, fingerprint)
+                               PROBLEMS, SCHEMA_FILE, fingerprint)
 
 TESTED_VERSIONS = ("0.46", "0.51")  # course image, pip install
-FILES = ("kitchen_sorting.owl", MORE_OBJECTS_FILE, *PROBLEMS)
+FILES = (SCHEMA_FILE, MORE_OBJECTS_FILE, *PROBLEMS)
 
 
 def reasoner_name():

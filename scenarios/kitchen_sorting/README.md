@@ -5,9 +5,10 @@ One Tiago robot sorts a can and a glass in a kitchen. The project [README](../..
 | Path | Contents |
 | --- | --- |
 | `kitchen_sorting_kautham_problem.xml` | **Main scene**: robot, kitchen, can, glass and both trays. The Behavior Trees and the Kautham GUI open this file. Its own query is an arm retract, for a quick look in the GUI. |
+| `kitchen_sorting_messy_kautham_problem.xml` | **Messy kitchen** of Problem 4: a bottle in front of the glass, and a longer recycling tray. See [SCENARIO_DESIGN.md](../../docs/SCENARIO_DESIGN.md#messy-kitchen--30-december-2026). |
 | `kitchen_sorting_benchmarking.xml` | **Main benchmark**: the can approach with RRT and two RRTConnect settings, 10 runs each. The results are in [BENCHMARK_RESULTS.md](../../docs/BENCHMARK_RESULTS.md). |
-| `config/` | One settings file per task problem. It names the PDDL problem, the saved plan and the Behavior Tree. `scripts/tamp_config.py` reads it for the start scripts. |
-| `pddl/` | Domain, three problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
+| `config/` | One settings file per task problem. It names the scene, the ontology file, the PDDL files, the saved plan and the Behavior Tree. `scripts/tamp_config.py` reads it for the start scripts. |
+| `pddl/` | Two domains, four problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
 | `BTs/` | One main tree per problem, built from its plan by `scripts/build_tree.py`, and the shared subtrees, one for each PDDL action. |
 | `controls/` | Control modes: which joints each motion plans, and where the others stay. |
 | `rviz/`, `initial_robot_config/`, `robot_joint_limits/` | RViz layout and robot settings. |

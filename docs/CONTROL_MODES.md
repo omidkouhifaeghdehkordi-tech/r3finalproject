@@ -28,6 +28,8 @@ Kautham plans only the joints that a control file (`.cntr`) leaves free. All oth
 | | Drive with the glass | Base (3) | Arm in a pose that holds the glass upright | `tiago_only_mobile_glass_upright` |
 | `empty_glass` | Pour | Last three arm joints (3) | Base, torso, the first four arm joints, fingers | `tiago_wrist_glass_sink` |
 | `recycle_can` | Place, and retreat | Torso and arm (8) | Base, fingers open | `tiago_torso_arm_open_gripper_recycling` |
+| `pick_blocking_object` | Approach, lift and retreat with the bottle | As for the glass | Base at the bottle, fingers open | `tiago_torso_arm_open_gripper_bottle_pickup`, `tiago_torso_arm_gripper_bottle_pickup` |
+| `recycle_item` | Place, and retreat | As `recycle_can` | Base, fingers open | `tiago_torso_arm_open_gripper_recycling` |
 | `store_glass` | Place | Torso, arm, fingers (9) | Base | `tiago_torso_arm_gripper_glass_storage` |
 | | Retreat | Torso and arm (8) | Base, fingers open | `tiago_torso_arm_open_gripper_glass_storage` |
 

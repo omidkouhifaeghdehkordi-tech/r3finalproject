@@ -7,11 +7,11 @@ The ontology states what the things in the kitchen **are**: their material, use,
 | File in `ontologies/` | Contents |
 | --- | --- |
 | `kitchen_sorting.owl` | Classes, properties, rules and scene, without any task state |
-| `problem_01_initial.owl`, `problem_02_initial.owl`, `problem_03_initial.owl` | The same, plus the initial state of one PDDL problem. Each file is complete and can be opened alone in Protégé |
+| `problem_0N_initial.owl` | The same, plus the initial state of PDDL Problem N. Each file is complete and can be opened alone in Protégé |
 | `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass that Tiago does not move |
 | `inferred_facts.json` | What HermiT inferred from each file, and the reasons in words |
 
-`scripts/build_ontology.py` writes all six files from the PDDL problems and the Kautham scene. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
+`scripts/build_ontology.py` writes all files from the PDDL problems and the Kautham scenes. The settings file of a problem says which scene belongs to it. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
 
 ## From material to destination
 
@@ -52,9 +52,23 @@ NeedsEmptying ≡ GlassStorageCandidate and ContainsLiquid
 
 These inferences combine three methods from the course: the class hierarchy, equivalent classes with property restrictions, and SWRL rules. Rules are used for the last step because a definition can only put an object into a class. It cannot link the object to whichever location has the matching role.
 
+## What stands in the way
+
+Problem 4 has a bottle in front of the glass. Only the position is stated, as `blocks(bottle_1, glass_1)`. One more definition gives the consequence:
+
+```text
+BlockedItem ≡ MovableObject and (inverse(blocks) some MovableObject)
+```
+
+HermiT finds `BlockedItem(glass_1)`: something stands in front of the glass. Nothing says this about the glass itself. The definition uses the property backwards, which the others do not.
+
+`ReachableItem` is the PDDL fact `reachable`. It is disjoint with `BlockedItem`, so an object that is stated to be both is a contradiction, and HermiT reports it. The ontology does not infer `ReachableItem` for everything that is not blocked. It would need to know that nothing else stands there, and OWL does not assume that something is false only because it is not written.
+
+In `problem_04_initial.owl` the bottle is an object of the scene like the can and the glass, with a model file, a pickup place and drives.
+
 ## More objects
 
-`more_objects.owl` has three objects that are not in the Kautham scene. Only their facts are written; HermiT finds the place:
+`more_objects.owl` has three objects that are not in the main scene. Only their facts are written; HermiT finds the place:
 
 | Object | Stated | Inferred class | Inferred destination |
 | --- | --- | --- | --- |

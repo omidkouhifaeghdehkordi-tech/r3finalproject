@@ -1,5 +1,19 @@
 # Ontology reasoning tests and Protégé evidence
 
+## What stands in the way — 2026-12-30
+
+New are the messy kitchen in `problem_04_initial.owl`, the property `blocks`, and the classes `ReachableItem` and `BlockedItem`. See [the design](ONTOLOGY_DESIGN.md#what-stands-in-the-way). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:
+
+| Test | Result |
+| --- | --- |
+| Problem 4: the file states only that the bottle blocks the glass | HermiT finds that the glass is a `BlockedItem`, and that the bottle belongs in the recycling area |
+| Reasoning on all six files | Consistent. The results of the older files did not change |
+| Comparison with the PDDL | Stated and inferred facts together are exactly the initial facts of all four problems, and the distances match |
+| A glass that is blocked and reachable | Contradiction found |
+| The two cases with an unknown fact and the five earlier contradictions | As before |
+
+Output: [messy_kitchen_reasoning_20261230.txt](evidence/ontology/messy_kitchen_reasoning_20261230.txt). Version 0.51 of Owlready2 gives the same results.
+
 ## More objects and reasons — 2026-12-30
 
 New are the condition of an object (intact or broken), two more destinations, the file `more_objects.owl`, and a sentence that explains each destination. See [the design](ONTOLOGY_DESIGN.md#more-objects). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:

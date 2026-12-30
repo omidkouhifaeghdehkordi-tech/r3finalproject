@@ -1,6 +1,6 @@
 # PDDL design
 
-One domain (`domain.pddl`) describes the sorting task, and three problem files describe three situations. Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all three problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problem 4 uses it, see [Messy kitchen](#messy-kitchen-problem-4). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -35,9 +35,42 @@ The domain uses STRIPS, typing, equality and action costs. It has three types: `
 
 The plans are in `pddl/solutions/`. A clean glass in Problem 2 leads to the same plan without `empty_glass`, because that action needs a glass with liquid (`tests/test_pddl_plan.py`).
 
+## Messy kitchen: Problem 4
+
+A plastic bottle stands 12 cm in front of the glass, on the side of the robot. The pose in which Tiago grasps the glass then touches the bottle, so Tiago has to take the bottle away first. The bottle belongs in the recycling tray too.
+
+`domain_messy.pddl` is `domain.pddl` with this:
+
+| New | Meaning |
+| --- | --- |
+| `(blocks ?front ?behind)` | The arm cannot reach `?behind` as long as `?front` stands there |
+| `(reachable ?o)` | Nothing is in the way. Now a precondition of both picks |
+| `pick_blocking_object` | The same as `pick_for_sorting`, for an object that blocks another one. Afterwards the other one is reachable |
+| `recycle_item` | The new name of `recycle_can`, because it also places the bottle |
+
+Problem 4 is Problem 2 with the bottle. The planner found this by itself:
+
+```text
+bottle: drive there, classify, pick_blocking_object, transport, recycle
+glass:  drive to the can and on to the glass, classify, pick, transport, empty, store
+can:    drive back, classify, pick, transport, recycle
+```
+
+| | Problem 2 | The same three objects, nothing blocked | Problem 4 |
+| --- | ---: | ---: | ---: |
+| Steps | 11 | 16 | 17 |
+| Driving | 3.67 m | 8.54 m | 9.36 m |
+| First object | Glass | Glass | **Bottle** |
+
+The middle column is a changed copy of Problem 4 in which the glass is reachable. It separates the two effects: a third object costs five steps and 4.87 m, and the blocked glass changes the order and costs one more step and 0.82 m. That extra step is an empty drive that passes the can station, because recycling → can pickup → glass pickup is 9 cm shorter in the measured distances than the direct drive (see below).
+
+**Why an action of its own?** In STRIPS an action always has the same effects. "The glass becomes reachable" is only true if the picked object blocked it, so this needs either a second action or conditional effects. The landmark-cut search does not support conditional effects. An object that blocks two others would need a further action; our kitchen does not have that case.
+
+For the robot both picks are the same work, so they share one SubTree. A test checks that Problem 4 needs no SubTree that Problem 2 does not have.
+
 ## Driving costs
 
-Tiago can drive between all four stations in both directions. `scripts/measure_drives.py` planned every drive in Kautham, ten times in each direction, with the first base setting of the Behavior Trees. The distance is the median length of the usable paths, over both directions.
+Tiago can drive between all stations in both directions. `scripts/measure_drives.py` planned every drive in Kautham, ten times in each direction, with the first base setting of the Behavior Trees. The distance is the median length of the usable paths, over both directions.
 
 | Drive | Distance | Shortest and longest path | Straight line |
 | --- | ---: | ---: | ---: |
@@ -47,10 +80,14 @@ Tiago can drive between all four stations in both directions. `scripts/measure_d
 | Can pickup ↔ recycling | 229 cm | 201 to 306 cm | 181 cm |
 | Glass pickup ↔ recycling | 289 cm | 255 to 417 cm | 202 cm |
 | Glass storage ↔ recycling | 328 cm | 295 to 380 cm | 218 cm |
+| Bottle pickup ↔ can pickup | 49 cm | 40 to 59 cm | 40 cm |
+| Bottle pickup ↔ glass pickup | 26 cm | 20 to 36 cm | 20 cm |
+| Bottle pickup ↔ glass storage | 26 cm | 17 to 33 cm | 17 cm |
+| Bottle pickup ↔ recycling | 291 cm | 247 to 337 cm | 212 cm |
 
-118 of the 120 paths were usable. Two touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv`.
+Of the 120 paths between the first four stations 118 were usable, and 78 of the 80 paths from and to the bottle. The others touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv` and `drive_lengths_bottle.csv`.
 
-The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The three plans do not depend on such small differences. In other situations the planner may stop on the way because of it. If Tiago starts Problem 2 at the recycling station, the plan drives past the can to the glass.
+The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The plans of Problems 1 to 3 do not depend on such small differences. In other situations the planner may stop on the way because of it. Problem 4 does so between the recycling station and the glass.
 
 ## Who decides the order in Problem 2?
 
@@ -106,9 +143,9 @@ python3 scripts/plan_tasks.py 2 --fewest-steps
 python3 scripts/plan_tasks.py --compare
 ```
 
-The first command solves all three problems and compares the result with the saved plans. `--save` replaces the saved files. After a new plan run `scripts/build_tree.py`, and after a change of a problem file also `scripts/build_ontology.py`.
+The first command solves all problems and compares the result with the saved plans. `--save` replaces the saved files. After a new plan run `scripts/build_tree.py`, and after a change of a problem file also `scripts/build_ontology.py`.
 
-Outside the container, build [Fast Downward](https://github.com/aibasel/downward/blob/main/BUILD.md) and set `FAST_DOWNWARD` to its `fast-downward.py`. Versions 24.06.1 and 26.6 find the same three plans.
+Outside the container, build [Fast Downward](https://github.com/aibasel/downward/blob/main/BUILD.md) and set `FAST_DOWNWARD` to its `fast-downward.py`. Versions 24.06.1 and 26.6 find the same plans for Problems 1 to 3.
 
 New distances need a running Kautham server. The measurement takes about three minutes, in a second terminal:
 

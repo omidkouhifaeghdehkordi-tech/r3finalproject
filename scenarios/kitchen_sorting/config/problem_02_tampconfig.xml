@@ -2,6 +2,8 @@
 <!-- What the start script runs for Problem 2, read by scripts/tamp_config.py.
      Paths are relative to scenarios/kitchen_sorting/. -->
 <TampConfig name="kitchen_sorting_problem_02">
+    <Scene file="kitchen_sorting_kautham_problem.xml" rviz="rviz/kautham_tiago_kitchen.rviz" />
+    <Ontology file="../../ontologies/problem_02_initial.owl" />
     <Domain file="pddl/domain.pddl" />
     <Problem file="pddl/problem_02_mixed_sorting.pddl" />
     <Plan file="pddl/solutions/problem_02_plan.txt" />

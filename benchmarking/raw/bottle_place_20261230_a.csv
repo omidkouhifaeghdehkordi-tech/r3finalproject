@@ -1,0 +1,63 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note,problem
+bottle_1,place,straight_line,,,,guided,0,checked,,,,,,,yes,176,0,,,,4
+bottle_1,place,straight_line,,,,all_joints,0,checked,,,,,,,no,137,23,,,Robot 0 (tiago) is in collision with obstacle 4 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,1,rejected,2.2876,1,68,6.6735,rad,,no,336,3,1798604109.366,765598fa9e,bottle_1 loaded placement leg 1/2 path touches something at state 89/371: Attached object bottle_1 is in collision with obstacle 4 (kitchen) Collision between links 0 (base) and 0 (base),4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,0.0583,2,78,4.2677,rad,,yes,228,0,1798604112.443,12fdc7c1ff,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.2298,2,615,4.2129,rad,,yes,633,0,1798604113.464,9450f8b605,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,0.5325,2,1530,4.1743,rad,,yes,1530,0,1798604115.909,5b3b13214a,,4
+bottle_1,place,prm,omplPRM,,15,guided,1,solved,0.0287,2,23,4.1425,rad,,yes,193,0,1798604121.851,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,1,rejected,0.1986,1,42,4.0443,rad,,no,181,5,1798604123.031,760973f1e0,bottle_1 loaded placement path touches something at state 176/191: Attached object bottle_1 is in collision with obstacle 5 (recycling_tray) Collision between links 0 (base) and 1 (rim_east),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,15.0884,1,,,,,,,,1798604124.039,,approximate solution only,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,0.0581,2,82,4.3038,rad,,yes,233,0,1798604139.241,5680e98058,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,2,solved,0.2361,2,614,4.1892,rad,,yes,631,0,1798604140.146,1f9f2a0479,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,0.5341,2,1528,4.1785,rad,,yes,1529,0,1798604142.362,3653075cfa,,4
+bottle_1,place,prm,omplPRM,,15,guided,2,solved,0.0131,2,23,4.1425,rad,,yes,193,0,1798604147.735,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,2,rejected,0.6098,1,48,4.6097,rad,,no,205,1,1798604149.026,4eaf09fc6d,bottle_1 loaded placement path touches something at state 204/218: Attached object bottle_1 is in collision with obstacle 5 (recycling_tray) Collision between links 0 (base) and 2 (rim_north),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,3,rejected,0.3210,1,75,7.3139,rad,,no,375,6,1798604150.370,d95a37cfc6,bottle_1 loaded placement leg 1/2 path touches something at state 270/421: Attached object bottle_1 is in collision with obstacle 4 (kitchen) Collision between links 0 (base) and 0 (base),4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,0.0462,2,76,4.2140,rad,,yes,227,0,1798604151.717,18c1372856,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,0.2522,2,618,4.2339,rad,,yes,636,0,1798604153.018,18547d2f3f,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,3,solved,0.5066,2,1527,4.1568,rad,,yes,1528,0,1798604155.342,c0d5aa2ea7,,4
+bottle_1,place,prm,omplPRM,,15,guided,3,solved,0.0284,2,23,4.1425,rad,,yes,193,0,1798604160.570,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,3,solved,0.2425,1,46,4.4789,rad,,yes,196,0,1798604161.350,95efbcccb1,,4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,4,rejected,1.2210,1,58,5.6254,rad,,no,295,6,1798604162.221,3e0a497381,bottle_1 loaded placement leg 1/2 path touches something at state 11/328: Robot 0 (tiago) is in collision with obstacle 0 (bottle_1) Collision between links 13 (torso_fixed_link) and 0 (base),4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,0.0502,2,79,4.2692,rad,,yes,230,0,1798604163.986,333c90a13e,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,0.2380,2,615,4.1933,rad,,yes,632,0,1798604165.019,8e496759ba,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,4,solved,0.5435,2,1530,4.1647,rad,,yes,1530,0,1798604167.430,75efd80050,,4
+bottle_1,place,prm,omplPRM,,15,guided,4,solved,0.0350,2,23,4.1425,rad,,yes,193,0,1798604172.783,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,4,rejected,0.0491,1,42,4.0726,rad,,no,184,2,1798604174.034,5922f9d7d7,bottle_1 loaded placement path touches something at state 154/194: Robot 0 (tiago) is in collision with obstacle 5 (recycling_tray) Collision between links 34 (gripper_right_finger_link) and 1 (rim_east),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,5,unsolved,15.1546,1,,,,,,,,1798604175.040,,approximate solution only,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,0.0482,2,81,4.2850,rad,,yes,231,0,1798604190.278,28bbace12e,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,0.2253,2,614,4.1988,rad,,yes,630,0,1798604191.020,99040815b2,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,5,solved,0.5612,2,1530,4.1786,rad,,yes,1530,0,1798604193.281,a7da95bfcf,,4
+bottle_1,place,prm,omplPRM,,15,guided,5,solved,0.0293,2,23,4.1425,rad,,yes,193,0,1798604198.380,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,0.0699,1,40,3.8888,rad,,no,162,1,1798604199.146,7dee124d15,bottle_1 loaded placement path touches something at state 125/165: Robot 0 (tiago) is in collision with obstacle 5 (recycling_tray) Collision between links 34 (gripper_right_finger_link) and 1 (rim_east),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,6,rejected,2.7920,1,78,7.6527,rad,,no,389,6,1798604200.028,58433b601d,bottle_1 loaded placement leg 1/2 path touches something at state 402/456: Robot 0 (tiago) is in collision with obstacle 5 (recycling_tray) Collision between links 34 (gripper_right_finger_link) and 1 (rim_east),4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,6,solved,0.0498,2,79,4.2615,rad,,yes,230,0,1798604204.077,7270f56825,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,0.2313,2,614,4.1967,rad,,yes,630,0,1798604205.032,36b703dcb3,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,6,solved,0.5300,2,1527,4.1658,rad,,yes,1527,0,1798604207.125,fc9ab9b8dc,,4
+bottle_1,place,prm,omplPRM,,15,guided,6,solved,0.0374,2,23,4.1425,rad,,yes,193,0,1798604212.125,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,6,rejected,0.1724,1,47,4.5322,rad,,no,200,6,1798604213.021,89576b6ca5,bottle_1 loaded placement path touches something at state 186/212: Attached object bottle_1 is in collision with obstacle 5 (recycling_tray) Collision between links 0 (base) and 1 (rim_east),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,7,solved,0.4948,2,123,7.6900,rad,,yes,391,0,1798604214.018,7f059edf2e,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,0.0464,2,76,4.2414,rad,,yes,228,0,1798604215.528,a3a8568e36,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,7,solved,0.2293,2,614,4.1929,rad,,yes,630,0,1798604216.158,e06bee3e3f,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,7,solved,0.5145,2,1527,4.1692,rad,,yes,1527,0,1798604217.752,ca3faad432,,4
+bottle_1,place,prm,omplPRM,,15,guided,7,solved,0.0371,2,23,4.1425,rad,,yes,193,0,1798604222.683,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,7,solved,0.2203,1,60,5.8211,rad,,yes,250,0,1798604224.021,ab17174eae,,4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,8,unsolved,15.1561,1,,,,,,,,1798604225.039,,approximate solution only,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,8,solved,0.0522,2,84,4.3096,rad,,yes,233,0,1798604240.278,62d8eed04c,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,0.2303,2,614,4.1948,rad,,yes,631,0,1798604241.019,df4f9d04da,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,8,solved,0.6111,2,1526,4.1607,rad,,yes,1527,0,1798604243.212,1ec5dfd88c,,4
+bottle_1,place,prm,omplPRM,,15,guided,8,solved,0.0134,2,23,4.1425,rad,,yes,193,0,1798604248.458,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,8,rejected,1.4915,1,90,8.8630,rad,,no,383,4,1798604249.210,efeff5a56d,bottle_1 loaded placement path touches something at state 240/412: Attached object bottle_1 is in collision with obstacle 4 (kitchen) Collision between links 0 (base) and 0 (base),4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,9,unsolved,15.1141,1,,,,,,,,1798604251.683,,approximate solution only,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,0.0441,2,81,4.2992,rad,,yes,232,0,1798604266.886,acbc6a53b8,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,0.2143,2,616,4.2066,rad,,yes,632,0,1798604268.027,cabafc49be,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,0.5082,2,1526,4.1550,rad,,yes,1527,0,1798604270.128,4297c39ee3,,4
+bottle_1,place,prm,omplPRM,,15,guided,9,solved,0.0184,2,23,4.1425,rad,,yes,193,0,1798604274.953,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,9,solved,0.5718,1,61,5.9348,rad,,yes,258,0,1798604276.034,ad9f30041f,,4
+bottle_1,place,rrt_r010,omplRRT,0.10,15,guided,10,unsolved,15.1363,1,,,,,,,,1798604277.438,,approximate solution only,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,guided,10,solved,0.0699,2,77,4.2405,rad,,yes,228,0,1798604292.700,be06ee2a53,,4
+bottle_1,place,connect_r005,omplRRTConnect,0.05,15,guided,10,solved,0.2345,2,617,4.2028,rad,,yes,634,0,1798604294.019,16594809a0,,4
+bottle_1,place,connect_r002,omplRRTConnect,0.02,15,guided,10,solved,0.5345,2,1526,4.1660,rad,,yes,1526,0,1798604296.213,7d5e31ea07,,4
+bottle_1,place,prm,omplPRM,,15,guided,10,solved,0.0247,2,23,4.1425,rad,,yes,193,0,1798604301.148,8aa1afde08,,4
+bottle_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,10,rejected,0.0349,1,38,3.6620,rad,,no,155,7,1798604302.038,23fa9254f5,bottle_1 loaded placement path touches something at state 136/160: Robot 0 (tiago) is in collision with obstacle 5 (recycling_tray) Collision between links 34 (gripper_right_finger_link) and 1 (rim_east),4

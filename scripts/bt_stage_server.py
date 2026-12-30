@@ -14,6 +14,7 @@ from types import SimpleNamespace
 from kautham_ros_interfaces.srv import ObsPos
 
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
+from build_tree import robot_work
 from ontology_contract import sorting_reasons, sorting_routes
 from robot_speech import SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS,
@@ -22,6 +23,7 @@ from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, sections, validate
 
+PLAN_ORDER = ("robot", "object_id", "source", "destination")
 # motion: (session phase in which it may be planned, PDDL action it belongs to)
 # "ready" means an empty hand and no unfinished object.
 MOTIONS = {
@@ -34,6 +36,7 @@ MOTIONS = {
     "return": ("ready", "return_empty"),
 }
 PLACEMENTS = {"cokecan_1": ("RecycleCan", "recycle_can"),
+              "bottle_1": ("RecycleCan", "recycle_can"),
               "glass_1": ("StoreGlass", "store_glass")}
 
 
@@ -43,12 +46,14 @@ class StageSession:
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
                  inject_plan_failure_once=False):
         config = load(problem)
-        self.plan = [tuple(step[1:-1].split()) for step in
-                     validate(config.domain, config.problem, config.plan)]
+        steps = validate(config.domain, config.problem, config.plan)
+        self.plan = [(action, *(values[port] for port in PLAN_ORDER if port in values))
+                     for action, values in robot_work(config.domain, steps)]
         data = sections(read_expr(config.problem))
         self.permissions = {tuple(fact) for fact in data[":init"] if fact[0] != "="}
-        self.routes = sorting_routes()  # found by HermiT from material, use and condition
-        self.reasons = sorting_reasons()  # the same results in words
+        # Found by HermiT from material, use and condition, and the same results in words.
+        self.routes = sorting_routes(config.ontology.name)
+        self.reasons = sorting_reasons(config.ontology.name)
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
         require(all(fact[0] in ("sorted_at", "robot_at") for fact in goal_atoms),
@@ -59,7 +64,8 @@ class StageSession:
         self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
         self.check_start_places()
         self.args = SimpleNamespace(visualize=visualize, delay=delay, playback=playback,
-                                    record=None, trace_rviz=False)
+                                    record=None, trace_rviz=False, scene=config.scene,
+                                    rviz=config.rviz)
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
         self.bubble = SpeechBubble(self.client.node) if visualize else None

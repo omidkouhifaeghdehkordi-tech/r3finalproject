@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Static source-geometry checks for the two real Kautham tray obstacles.
+"""Static source-geometry checks for the trays and for the bottle of the messy kitchen.
 
 This proves model/scene consistency and bounding-box clearance at the recorded
-can target. It does not replace Kautham's swept-path collision checks.
+targets. It does not replace Kautham's swept-path collision checks.
 """
 
 import ast
@@ -18,11 +18,15 @@ SCENE = ROOT / "scenarios/kitchen_sorting"
 MODEL_DIR = ROOT / "models/obstacles/kitchen_stuff/sorting_containers"
 SITES = {"recycling_tray": (1.47, -.58, .9038),
          "glass_storage_tray": (.75, 1.2, .9038)}
-SIZES = {"recycling_tray": (.18, .18),
+LONG_TRAY = "recycling_tray_long"  # stands for recycling_tray in the messy kitchen
+LONG_TRAY_SITE = (1.535, -.58, .9038)
+BOTTLE = "models/obstacles/kitchen_stuff/bottle/bottle.urdf"
+BOTTLE_START, BOTTLE_TARGET = (1.1, .4, .905), (1.6, -.58, .91)
+SIZES = {"recycling_tray": (.18, .18), LONG_TRAY: (.31, .18),
          "glass_storage_tray": (.20, .16)}
-COLORS = {"recycling_tray": "0.95 0.30 0.03 1",
+COLORS = {"recycling_tray": "0.95 0.30 0.03 1", LONG_TRAY: "0.95 0.30 0.03 1",
           "glass_storage_tray": "0.05 0.35 0.90 1"}
-RIM_HEIGHTS = {"recycling_tray": .020, "glass_storage_tray": .012}
+RIM_HEIGHTS = {"recycling_tray": .020, LONG_TRAY: .020, "glass_storage_tray": .012}
 GLASS_TARGET = (.75, 1.2, .904)
 
 
@@ -128,6 +132,47 @@ def mesh_bounds(model, home, yaw_quarter_turn=False):
     return tuple(tuple(b) for b in bounds)
 
 
+def bottle_bounds(home):
+    """Bounds of the two upright cylinders, which are the visual and the collision shape."""
+    boxes = {}
+    for tag in ("visual", "collision"):
+        boxes[tag] = []
+        for shape in ET.parse(ROOT / BOTTLE).getroot().iter(tag):
+            cylinder = shape.find("geometry/cylinder").attrib
+            offset = vector(shape.find("origin").attrib["xyz"])
+            width, height = 2*float(cylinder["radius"]), float(cylinder["length"])
+            boxes[tag].append(box_bounds([home[i] + offset[i] for i in range(3)], (width, width, height)))
+    require(boxes["visual"] == boxes["collision"], "bottle visual/collision geometry differs")
+    return tuple((min(b[i][0] for b in boxes["visual"]), max(b[i][1] for b in boxes["visual"]))
+                 for i in range(3))
+
+
+def check_messy_kitchen(main_scene, can_final):
+    messy = scene_obstacles(SCENE / "kitchen_sorting_messy_kautham_problem.xml")
+    require(messy.pop("bottle_1", None) == (BOTTLE, BOTTLE_START), "bottle model/pose changed")
+    require(messy.pop("recycling_tray", None) ==
+            (f"models/obstacles/kitchen_stuff/sorting_containers/{LONG_TRAY}.urdf", LONG_TRAY_SITE),
+            "long tray model/pose changed")
+    require(messy == {name: value for name, value in main_scene.items() if name != "recycling_tray"},
+            "the other obstacles differ between the two kitchens")
+    tray, start, final = tray_boxes(LONG_TRAY, LONG_TRAY_SITE), bottle_bounds(BOTTLE_START), bottle_bounds(BOTTLE_TARGET)
+    glass = mesh_bounds(main_scene["glass_1"][0], main_scene["glass_1"][1])
+    require(start[0][1] < glass[0][0] and start[1][0] < glass[1][1] and glass[1][0] < start[1][1],
+            "the bottle does not stand between the robot and the glass")
+    require(not overlap(can_final, final), "can and bottle overlap in the tray")
+    for name, box in tray.items():
+        require(not overlap(can_final, box) and not overlap(final, box), f"an object cuts the long tray at {name}")
+    for obj, bounds in (("can", can_final), ("bottle", final)):
+        require(all(tray["base"][i][0] < bounds[i][0] and bounds[i][1] < tray["base"][i][1] for i in (0, 1)),
+                f"the {obj} is not completely over the long tray")
+    objects = typed(sections(read_expr(SCENE / "pddl/problem_04_messy_kitchen.pddl"))[":objects"])
+    require({x for x, t in objects.items() if t == "location"} == LOCATIONS | {"bottle_pickup_area"},
+            "problem_04_messy_kitchen.pddl locations changed")
+    gap = final[0][0] - can_final[0][1]
+    print(f"messy kitchen: bottle {100*(glass[0][0] - start[0][1]):.0f} cm in front of the glass; "
+          f"can and bottle {100*gap:.0f} cm apart in the long tray")
+
+
 def counter_height(x, y):
     kitchen = ET.parse(ROOT / "models/obstacles/3D-environments/kitchen/kitchen.urdf")
     mesh = kitchen.find(".//collision/geometry/mesh")
@@ -205,7 +250,8 @@ def main():
           f"tray floor top={all_boxes['recycling_tray']['base'][2][1]:.6f} m")
     print(f"glass candidate: {GLASS_TARGET}; collision-mesh bottom={glass_candidate[2][0]:.6f} m; "
           f"tray floor top={all_boxes['glass_storage_tray']['base'][2][1]:.6f} m")
-    print("STATIC PASS: two collision trays, original objects, exact PDDL locations and target AABB clearance")
+    check_messy_kitchen(gui, can_final)
+    print("STATIC PASS: collision trays, messy kitchen, original objects, exact PDDL locations and target AABB clearance")
 
 
 if __name__ == "__main__":

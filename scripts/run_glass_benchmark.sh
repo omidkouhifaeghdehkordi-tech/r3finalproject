@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Benchmark the glass, can or empty-handed motions with private Kautham servers.
-#   run_glass_benchmark.sh [--can|--drives] --quick                  a few motions, one to three minutes
-#   run_glass_benchmark.sh [--can|--drives] [--runs N] [MOTION...]   default: 10 runs of every motion
+# Benchmark the glass, can, bottle or empty-handed motions with private Kautham servers.
+#   run_glass_benchmark.sh [OBJECT] --quick                  a few motions, one to three minutes
+#   run_glass_benchmark.sh [OBJECT] [--runs N] [MOTION...]   default: 10 runs of every motion
+# OBJECT: --can, --can-messy (beside the bottle), --bottle, --drives; default: the glass
 # Glass motions: approach retreat transport tip place clear
-# Can motions:   approach retreat transport place clear
+# Can and bottle motions: approach retreat transport place clear
 # Empty drives:  to_glass to_can back_to_can
 set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,17 +18,22 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --quick) quick=1; shift ;;
     --can) object=can; shift ;;
+    --can-messy) object=can_messy; shift ;;
+    --bottle) object=bottle; shift ;;
     --drives) object=drives; shift ;;
     --runs) runs="${2:?missing number of runs}"; shift 2 ;;
     approach|retreat|transport|tip|place|clear|to_glass|to_can|back_to_can) motions+=("$1"); shift ;;
-    *) sed -n '2,7p' "$0" >&2; exit 2 ;;
+    *) sed -n '2,8p' "$0" >&2; exit 2 ;;
   esac
 done
 [[ "$runs" =~ ^[1-9][0-9]*$ ]] || { echo "--runs needs a positive number" >&2; exit 2; }
-declare -A object_ids=([glass]=glass_1 [can]=cokecan_1 [drives]=empty_hand)
+declare -A object_ids=([glass]=glass_1 [can]=cokecan_1 [can_messy]=cokecan_1 [bottle]=bottle_1 [drives]=empty_hand)
 declare -A available=([glass]="approach retreat transport tip place clear" [can]="approach retreat transport place clear"
+                      [can_messy]="approach retreat transport place clear" [bottle]="approach retreat transport place clear"
                       [drives]="to_glass to_can back_to_can")
 object_id="${object_ids[$object]}"
+scene=()
+[[ "$object" != can_messy ]] || scene=(--problem 4)
 [[ "${#motions[@]}" -gt 0 ]] || read -ra motions <<< "${available[$object]}"
 for motion in "${motions[@]}"; do
   [[ " ${available[$object]} " == *" $motion "* ]] || { echo "$object has no motion $motion" >&2; exit 2; }
@@ -56,7 +62,7 @@ measure() {  # LABEL, then options of benchmark_glass_motions.py
   setsid ros2 launch kautham_ros kautham_ros_node.launch.py > "$log" 2>&1 &
   server=$!
   "$project_root/scripts/check_manipulation_runtime.sh" --services > /dev/null
-  python3 "$project_root/scripts/benchmark_glass_motions.py" --output "$output" "${@:2}" ||
+  python3 "$project_root/scripts/benchmark_glass_motions.py" --output "$output" "${scene[@]}" "${@:2}" ||
     { echo "BENCHMARK FAILED; inspect $log" >&2; exit 1; }
   stop_server
   outputs+=("$output")

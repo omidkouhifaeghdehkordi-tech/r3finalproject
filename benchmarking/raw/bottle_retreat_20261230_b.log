@@ -1,0 +1,1205 @@
+Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39; 4 logical CPUs; Namespace(object='bottle_1', motions=['retreat'], configs=None, problem=4, runs=10, limit=15.0, output=PosixPath('benchmarking/raw/bottle_retreat_20261230_b.csv'))
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+start at pickup_area: collisionfree=True; Collision free
+start at pickup_area: endpoint set
+BT stage InitializeScenario: PASS; action=0/17; phase=ready
+control mode: controls/tiago_only_mobile.cntr
+empty drive from pickup_area to bottle_pickup_area start: collisionfree=True; Collision free
+empty drive from pickup_area to bottle_pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from pickup_area to bottle_pickup_area: solved
+empty drive from pickup_area to bottle_pickup_area: 12 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.30000001192092896, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from pickup_area to bottle_pickup_area: touches nothing in 98 states
+PLAN PASS return: 12 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=0/17; phase=ready
+PASS EMPTY RETURN: 12 states
+BT stage ReturnEmpty: PASS; action=1/17; phase=ready
+SORT ASSIGNED: bottle_1 -> recycling_area (recycling_candidate)
+TIAGO SAYS: The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material.
+BT stage ClassifyForSorting: PASS; action=2/17; phase=ready
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+bottle_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 approach leg 1/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 1/3: solved; 405 actual path states
+bottle_1 approach leg 1/3: touches nothing in 405 states
+bottle_1 approach leg 2/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 2/3: solved; 51 actual path states
+bottle_1 approach leg 2/3: touches nothing in 100 states
+bottle_1 approach leg 3/3 start: collisionfree=True; Collision free
+bottle_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+bottle_1 approach leg 3/3: solved; 168 actual path states
+bottle_1 approach leg 3/3: touches nothing in 168 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS approach: 622 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=2/17; phase=ready
+before approach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+MOTION PLANNER bottle_1 approach: 622 arm states; normalized joint step median=0.001473 max=0.009901 sum=1.149350
+MOTION REPLAY bottle_1 approach: 113 states; normalized joint step median=0.011664 max=0.011970 sum=1.125002
+bottle_1 approach: replay 1/113; local error 0.000000 m / 0.000000 rad
+bottle_1 approach: replay 101/113; local error 0.000000 m / 0.000000 rad
+bottle_1 approach: replay 113/113; local error 0.000000 m / 0.000000 rad
+PASS bottle_1 approach: 113 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/ap1/docs/evidence/kautham/bottle/bottle_1_approach_20261230T041119Z_22969.csv
+MOTION TIMING bottle_1 approach: elapsed=0.341s move interval median=0.0026s max=0.0088s
+after approach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: bottle_1 position=(1.100000023841858, 0.4000000059604645, 0.9049999713897705)
+bottle_1-to-gripper 6D reference captured at attachment
+bottle_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+bottle_1 lift: solved; 19 actual path states
+MOTION PLANNER bottle_1 lift: 19 arm states; normalized joint step median=0.000906 max=0.001689 sum=0.017680
+MOTION REPLAY bottle_1 lift: 19 states; normalized joint step median=0.000906 max=0.001689 sum=0.017680
+bottle_1 lift: replay 1/19; local error 0.000000 m / 0.000000 rad
+bottle_1 lift: replay 19/19; local error 0.000000 m / 0.000000 rad
+PASS bottle_1 lift: 19 validated replay states; max local error 0.000000 m / 0.000001 rad; evidence /work/ap1/docs/evidence/kautham/bottle/bottle_1_lift_20261230T041119Z_22969.csv
+MOTION TIMING bottle_1 lift: elapsed=0.070s move interval median=0.0035s max=0.0070s
+after lift: bottle_1 position=(1.100000023841858, 0.3999999761581421, 0.9099997282028198)
+PASS GRASP bottle_1
+BT stage GraspObject: PASS; action=2/17; phase=grasped
+STRAIGHT LINE retreat guided
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+STRAIGHT LINE retreat all_joints
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided rrt_r010 run 1
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 14 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 59 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 357 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 357 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 38 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 216 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 407 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 1
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 39 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 235 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 235 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 151 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 271 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 1
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 150 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 150 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 147 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 339 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 407 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 407 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 702 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL retreat guided connect_r002 run 1
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 373 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 373 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 490 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 533 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1000 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1000 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1861 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 1
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 1
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 147 actual path states
+bottle_1 loaded retreat: touches nothing in 755 states
+PLAN PASS retreat: 147 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided rrt_r010 run 2
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 38 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r010 run 2
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 43 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 243 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 243 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 153 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 279 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 2
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 154 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 154 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 55 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r002 run 2
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 372 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 372 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 187 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 200 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1003 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1003 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1560 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 2
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 2
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 163 actual path states
+bottle_1 loaded retreat: touches nothing in 777 states
+PLAN PASS retreat: 163 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided rrt_r010 run 3
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 12 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 53 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r010 run 3
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 41 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 426 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 426 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 155 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 462 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 3
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 148 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 148 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 62 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r002 run 3
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 370 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 370 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 136 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 138 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1001 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1001 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1505 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 3
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 3
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+TRIAL retreat guided rrt_r010 run 4
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 39 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 856 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 864 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 41 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 219 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 906 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 4
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 12 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 42 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 395 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 395 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 155 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 432 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 4
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 159 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 159 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 82 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r002 run 4
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 367 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 367 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 133 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 133 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1004 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1004 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1502 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 4
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 4
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 134 actual path states
+TRIAL retreat guided rrt_r010 run 5
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 14 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 57 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 571 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 579 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 37 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 202 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 620 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 5
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 12 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 42 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 421 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 421 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 154 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 458 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 5
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 153 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 153 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 57 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 118 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 405 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 405 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 613 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL retreat guided connect_r002 run 5
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 367 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 367 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 181 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 192 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 999 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 999 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1545 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 5
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 5
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 123 actual path states
+bottle_1 loaded retreat: touches nothing in 651 states
+PLAN PASS retreat: 123 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided rrt_r010 run 6
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 16 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 87 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r010 run 6
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 12 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 45 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 222 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 222 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 28 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 159 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 260 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 6
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 151 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 151 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 138 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 335 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 402 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 402 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 689 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL retreat guided connect_r002 run 6
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 369 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 369 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 139 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 142 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1001 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1001 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1507 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 6
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 6
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+TRIAL retreat guided rrt_r010 run 7
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 13 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 49 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 498 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 498 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 41 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 219 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 550 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 7
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 39 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 244 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 244 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 154 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 280 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 7
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 158 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 158 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 66 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r002 run 7
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 375 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 375 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 142 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided prm run 7
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 7
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 130 actual path states
+TRIAL retreat guided rrt_r010 run 8
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 38 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 439 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 463 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 39 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 216 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 487 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 8
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 39 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 334 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 334 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 152 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 370 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 8
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 156 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 156 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 87 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 224 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 405 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 405 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 646 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL retreat guided connect_r002 run 8
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 376 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 376 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 138 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 139 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1009 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1009 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1521 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 8
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 8
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+TRIAL retreat guided rrt_r010 run 9
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 12 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 44 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r010 run 9
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 41 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 248 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 248 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 153 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 284 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 9
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 156 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 156 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 84 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 198 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 405 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 405 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 643 states; planner=omplRRTConnect range=0.05 max_time=15s
+TRIAL retreat guided connect_r002 run 9
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 379 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 379 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 471 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 498 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1006 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1006 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1854 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 9
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 9
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 128 actual path states
+bottle_1 loaded retreat: touches nothing in 605 states
+PLAN PASS retreat: 128 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided rrt_r010 run 10
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 53 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 834 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 850 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 34 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 201 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 877 states; planner=omplRRT range=0.10 max_time=15s
+TRIAL retreat guided connect_r010 run 10
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 11 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 41 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 218 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 218 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 27 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 151 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 254 states; planner=omplRRTConnect range=0.10 max_time=15s
+TRIAL retreat guided connect_r005 run 10
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 151 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 151 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 74 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat guided connect_r002 run 10
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 372 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 372 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 524 actual path states
+bottle_1 loaded retreat leg 2/3: touches nothing in 574 states
+bottle_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 3/3: solved; 1004 actual path states
+bottle_1 loaded retreat leg 3/3: touches nothing in 1004 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS retreat: 1898 states; planner=omplRRTConnect range=0.02 max_time=15s
+TRIAL retreat guided prm run 10
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+bottle_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 1/3: solved; 6 actual path states
+bottle_1 loaded retreat leg 1/3: touches nothing in 31 states
+bottle_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+bottle_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat leg 2/3: solved; 13 actual path states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+TRIAL retreat all_joints connect_r010 run 10
+bottle_1 loaded retreat start: collisionfree=True; Collision free
+bottle_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=15
+planner parameter: _Simplify Solution=0
+bottle_1 loaded retreat: solved; 120 actual path states
+bottle_1 detached
+after detach: bottle_1 position=(1.100000023841858, 0.3999999761581421, 0.9099997282028198)
+problem closed

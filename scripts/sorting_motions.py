@@ -37,6 +37,8 @@ STATIONS = {
     "recycling_area": (1.5, -1.38, math.pi / 2),
     "glass_pickup_area": (*glass.PICKUP_BASE, 0.),
     "glass_storage": (*glass.STORAGE_BASE, math.pi / 2),
+    # 20 cm behind the glass station, so that the bottle is where the arm expects the glass.
+    "bottle_pickup_area": (.3, .37, 0.),
 }
 # The same stations as normalized base controls, for planning.
 STATION_BASES = {
@@ -44,6 +46,7 @@ STATION_BASES = {
     "recycling_area": can.BASE_GOAL,
     "glass_pickup_area": glass.BASE_START,
     "glass_storage": glass.BASE_GOAL,
+    "bottle_pickup_area": [.55, (.37 + 3) / 6, 0.],
 }
 
 # The glass is carried upright. The same arm pose is collision-free at the pickup
@@ -69,6 +72,13 @@ IN_FRONT_OF_GLASS = [.8858, .2444, .999, .3898, .7422, .6619, .1526, .7094]
 # After the release the open hand leaves sideways, 14 cm away from the glass.
 ABOVE_GLASS_TRAY = [.8598, .3975, .987, .5947, .5579, .6183, .1012, .9224]
 BESIDE_STORED_GLASS = [.869, .4946, .9882, .6612, .6135, .6979, .1303, .8218]
+# The held bottle passes the can on the counter with more room here than at UNFOLD_AT_COUNTER.
+BOTTLE_PAST_CAN = [.777, .0951, .9439, .5967, .5193, .4358, .2096, .7429]
+# The bottle is held like the glass and stands 13 cm beside the can in the tray. It comes
+# down from 12 cm above, and the open hand leaves it backwards by 15 cm.
+BOTTLE_PLACE = [.826572, .293273, .970021, .510558, .716944, .726769, .281827, .594167]
+ABOVE_BOTTLE_PLACE = [.897179, .286955, .99, .491185, .634335, .751545, .186336, .570384]
+BEHIND_PLACED_BOTTLE = [.874829, .159551, .99, .397655, .716945, .703178, .171413, .622169]
 FOLD_AT_SINK = [GLASS_CARRY[:8],
                 [.98, .98, .3114, .1082, .5765, .4839, .4062, .6886],
                 [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
@@ -153,7 +163,8 @@ OBJECTS = {
         open_pickup_controls="controls/tiago_torso_arm_open_gripper_can1_west_source.cntr",
         open_place_controls="controls/tiago_torso_arm_open_gripper_recycling.cntr",
         approach_via=(UNFOLD_TO_CAN, ABOVE_CAN), retreat_via=(ABOVE_CAN, UNFOLD_TO_CAN),
-        place_via=(ABOVE_CAN,), clear_via=(ABOVE_CAN,)),
+        # The straight way from home to the pose above the can passes the bottle in the long tray.
+        place_via=(UNFOLD_AT_COUNTER, ABOVE_CAN), clear_via=(ABOVE_CAN, UNFOLD_AT_COUNTER)),
     glass.GLASS: SortingObject(
         name=glass.GLASS, source=(1.3, .4, .9), target=glass.GLASS_TARGET,
         pickup_station="glass_pickup_area", place_station="glass_storage",
@@ -170,6 +181,24 @@ OBJECTS = {
         open_place_controls="controls/tiago_torso_arm_open_gripper_glass_storage.cntr",
         approach_via=(UNFOLD_AT_COUNTER, IN_FRONT_OF_GLASS),
         place_via=(ABOVE_GLASS_TRAY,), clear_via=(BESIDE_STORED_GLASS, *FOLD_AT_SINK)),
+    "bottle_1": SortingObject(
+        name="bottle_1", source=(1.1, .4, .905), target=(1.6, -.58, .91),
+        pickup_station="bottle_pickup_area", place_station="recycling_area",
+        pickup_controls="controls/tiago_torso_arm_gripper_bottle_pickup.cntr",
+        place_controls="controls/tiago_torso_arm_gripper_recycling.cntr",
+        base_controls=EMPTY_BASE_CONTROLS,
+        base_start=STATION_BASES["bottle_pickup_area"], base_goal=can.BASE_GOAL,
+        # An empty bottle need not stay upright, so it is carried like the can.
+        grasp_open=glass.GLASS_OPEN, finger_check=glass.GLASS_GRASP + [.95],
+        grasp_attached=glass.GLASS_OPEN,
+        lift=glass.GLASS_LIFT[:8] + [1.], carry=can.ARM_HOME,
+        place=BOTTLE_PLACE + [1.], place_open=BOTTLE_PLACE + [1.],
+        evidence=ROOT / "docs/evidence/kautham/bottle",
+        open_pickup_controls="controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr",
+        open_place_controls="controls/tiago_torso_arm_open_gripper_recycling.cntr",
+        approach_via=(UNFOLD_AT_COUNTER, IN_FRONT_OF_GLASS),
+        retreat_via=(IN_FRONT_OF_GLASS, BOTTLE_PAST_CAN),
+        place_via=(ABOVE_BOTTLE_PLACE,), clear_via=(BEHIND_PLACED_BOTTLE,)),
 }
 
 

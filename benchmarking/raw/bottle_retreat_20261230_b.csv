@@ -1,0 +1,63 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note,problem
+bottle_1,retreat,straight_line,,,,guided,0,checked,,,,,,,no,226,4,,,Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,straight_line,,,,all_joints,0,checked,,,,,,,no,138,82,,,Robot 0 (tiago) is in collision with obstacle 4 (kitchen) Collision between links 31 (gripper_link) and 0 (base),4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,1,solved,2.2152,3,409,9.3258,rad,,yes,610,0,1798603880.220,97bf29843e,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,1,solved,0.2097,3,273,6.3890,rad,,yes,400,0,1798603884.583,4b30c5cde7,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,0.6150,3,704,10.7185,rad,,yes,882,0,1798603886.121,139f8694af,,4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,1,solved,2.6839,3,1863,13.1810,rad,,yes,1906,0,1798603889.727,cd2e512360,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,1,rejected,0.0237,2,19,3.3476,rad,,no,116,4,1798603898.338,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,1,solved,9.6399,1,147,14.4783,rad,,yes,694,0,1798603899.033,358e9ea55d,,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,15.1345,2,,,,,,,,1798603910.752,,approximate solution only,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,0.2875,3,281,6.5630,rad,,yes,413,0,1798603926.019,85404e86f0,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,2,rejected,0.1869,2,209,3.6435,rad,,no,266,1,1798603927.610,93d7cfb5f7,bottle_1 loaded retreat leg 2/3 path touches something at state 43/113: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,2,solved,2.5536,3,1562,7.1210,rad,,yes,1575,0,1798603928.469,23653bf9ca,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,2,rejected,0.0234,2,19,3.3476,rad,,no,116,4,1798603936.030,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,2,solved,5.5716,1,163,16.1328,rad,,yes,724,0,1798603937.029,0f02233165,,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,3,unsolved,15.2309,2,,,,,,,,1798603945.078,,approximate solution only,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,0.3710,3,464,8.8482,rad,,yes,595,0,1798603960.455,60bf46dea9,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,3,rejected,0.1842,2,210,3.9228,rad,,no,277,1,1798603962.755,99537f46f2,bottle_1 loaded retreat leg 2/3 path touches something at state 56/131: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,3,solved,0.7962,3,1507,6.0987,rad,,yes,1509,0,1798603964.020,b77f6bffae,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,3,rejected,0.0272,2,19,3.3476,rad,,no,116,4,1798603969.717,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,3,unsolved,15.1243,1,,,,,,,,1798603970.074,,bottle_1 loaded retreat planner failed,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,4,solved,14.3476,3,908,15.5620,rad,,yes,1107,0,1798603985.231,4aaa0c3d3f,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,0.4756,3,434,8.5147,rad,,yes,567,0,1798604003.250,b133d9fcc7,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,4,rejected,0.2188,2,241,4.9910,rad,,no,347,3,1798604005.598,bdc01071cf,bottle_1 loaded retreat leg 2/3 path touches something at state 109/192: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,4,solved,0.7412,3,1504,6.0425,rad,,yes,1504,0,1798604006.874,f3ca6b39b0,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,4,rejected,0.0310,2,19,3.3476,rad,,no,116,4,1798604012.298,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,4,rejected,4.2078,1,134,13.2208,rad,,no,603,1,1798604013.020,db51e7e38b,bottle_1 loaded retreat path touches something at state 368/673: Robot 0 (tiago) is in collision with obstacle 4 (kitchen) Collision between links 27 (arm_5_link) and 0 (base),4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,5,solved,1.9888,3,622,11.9172,rad,,yes,819,0,1798604018.891,1faa7b47e0,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,0.5085,3,460,8.8000,rad,,yes,592,0,1798604023.861,b0bd157575,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,0.3407,3,615,6.2233,rad,,yes,675,0,1798604026.591,38aed0eaf3,,4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,5,solved,1.2643,3,1547,6.9851,rad,,yes,1558,0,1798604029.342,81adf48302,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,5,rejected,0.0304,2,19,3.3476,rad,,no,116,4,1798604036.341,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,5,solved,8.8009,1,123,12.1005,rad,,yes,586,0,1798604037.019,55a2d117ca,,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,6,unsolved,15.2084,2,,,,,,,,1798604048.106,,approximate solution only,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,6,solved,0.3656,3,262,6.4487,rad,,yes,399,0,1798604063.555,f7c4fb6d04,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,6,solved,0.7930,3,691,10.2414,rad,,yes,879,0,1798604065.569,904ca84fb8,,4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,6,solved,0.9003,3,1509,6.1508,rad,,yes,1512,0,1798604069.876,570dce2f07,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,6,rejected,0.0308,2,19,3.3476,rad,,no,116,4,1798604076.590,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,6,unsolved,15.1030,1,,,,,,,,1798604077.038,,bottle_1 loaded retreat planner failed,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,7,solved,5.3041,3,552,11.2627,rad,,yes,735,0,1798604092.168,c23e7b0e90,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,7,solved,0.1989,3,282,6.5056,rad,,yes,412,0,1798604100.218,27c5d8f42f,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,7,rejected,0.1827,2,224,4.2230,rad,,no,298,1,1798604102.062,8740d319e2,bottle_1 loaded retreat leg 2/3 path touches something at state 76/145: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,7,rejected,1.0067,2,517,3.7399,rad,,no,521,1,1798604103.345,05c6b71deb,bottle_1 loaded retreat leg 2/3 path touches something at state 58/146: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,prm,omplPRM,,15,guided,7,rejected,0.0261,2,19,3.3476,rad,,no,116,4,1798604106.254,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,7,rejected,3.9307,1,130,12.8657,rad,,no,563,1,1798604107.019,1ab72fdada,bottle_1 loaded retreat path touches something at state 360/615: Attached object bottle_1 is in collision with obstacle 4 (kitchen) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,8,solved,7.5436,3,489,10.1503,rad,,yes,698,0,1798604112.702,d18215f669,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,8,solved,0.2603,3,372,7.6096,rad,,yes,501,0,1798604122.893,9cc3444b72,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,8,solved,1.4979,3,648,7.7764,rad,,yes,765,0,1798604125.051,2e441675c5,,4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,8,solved,0.7970,3,1523,6.1721,rad,,yes,1524,0,1798604129.252,97d096832e,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,8,rejected,0.0312,2,19,3.3476,rad,,no,116,4,1798604135.424,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,8,unsolved,15.0659,1,,,,,,,,1798604136.025,,bottle_1 loaded retreat planner failed,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,9,unsolved,15.1295,2,,,,,,,,1798604151.125,,approximate solution only,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,9,solved,0.1930,3,286,6.5462,rad,,yes,417,0,1798604166.395,08c14fdc4e,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,9,solved,0.3791,3,645,7.5814,rad,,yes,757,0,1798604168.054,4fab2dc5f7,,4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,9,solved,2.4715,3,1856,12.8337,rad,,yes,1883,0,1798604171.148,7ee40305c6,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,9,rejected,0.0324,2,19,3.3476,rad,,no,116,4,1798604179.742,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,9,solved,2.2486,1,128,12.6396,rad,,yes,571,0,1798604180.114,c73f52b5cf,,4
+bottle_1,retreat,rrt_r010,omplRRT,0.10,15,guided,10,solved,14.1981,3,879,14.6398,rad,,yes,1085,0,1798604184.294,1879eb5e7c,,4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,guided,10,solved,0.1554,3,256,6.2234,rad,,yes,385,0,1798604201.821,5c9afade92,,4
+bottle_1,retreat,connect_r005,omplRRTConnect,0.05,15,guided,10,rejected,0.1717,2,225,4.5750,rad,,no,319,1,1798604203.194,0124b90af5,bottle_1 loaded retreat leg 2/3 path touches something at state 99/169: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r002,omplRRTConnect,0.02,15,guided,10,solved,6.2009,3,1900,13.8721,rad,,yes,1950,0,1798604204.301,97d2cf4cff,,4
+bottle_1,retreat,prm,omplPRM,,15,guided,10,rejected,0.0213,2,19,3.3476,rad,,no,116,4,1798604216.047,9ba70f7606,bottle_1 loaded retreat leg 2/3 path touches something at state 28/109: Attached object bottle_1 is in collision with obstacle 1 (cokecan_1) Collision between links 0 (base) and 0 (base),4
+bottle_1,retreat,connect_r010,omplRRTConnect,0.10,15,all_joints,10,rejected,12.2195,1,120,11.8307,rad,,no,578,4,1798604217.017,694273f7a2,bottle_1 loaded retreat path touches something at state 139/635: Attached object bottle_1 is in collision with obstacle 4 (kitchen) Collision between links 0 (base) and 0 (base),4

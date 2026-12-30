@@ -1,8 +1,10 @@
 # Executable Behavior Tree architecture
 
-The three problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
+The problem trees include the same sorting subtrees and use one `StageSession` per execution. BehaviorTree.CPP 4.11 stateful nodes send robot, object and location ports over a Unix socket to the ROS stage server. Nodes remain `RUNNING` during Kautham operations and return the checked result. The server validates the saved plan and matches each tick against the next action before advancing the cursor.
 
-All trees run in the main scene, `kitchen_sorting_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its PDDL problem, saved plan and tree.
+Problems 1 to 3 run in the main scene, `kitchen_sorting_kautham_problem.xml`, and Problem 4 in the messy kitchen, `kitchen_sorting_messy_kautham_problem.xml`. The settings file of each problem in `scenarios/kitchen_sorting/config/` names its scene, ontology, PDDL files, saved plan and tree.
+
+**The same SubTrees work in both kitchens.** The main tree of Problem 4 is new, but it was built from its plan. The bottle needed a station and arm poses in `sorting_motions.py`, and no new node or SubTree.
 
 ## From the plan to the tree
 
@@ -14,7 +16,7 @@ PDDL domain and problem
   → execution, each step checked against the plan   run_bt_problem1.sh, bt_stage_server.py
 ```
 
-`build_tree.py` writes the main trees in `BTs/` from the saved plans. Each PDDL action has one SubTree, and the arguments of the action become its ports. For example, step 2 of Problem 2:
+`build_tree.py` writes the main trees in `BTs/` from the saved plans. Each PDDL action has one SubTree, and the arguments of the action become its ports. Two actions can share a SubTree if they are the same work for the robot: `pick_blocking_object` differs from `pick_for_sorting` only for the planner. For example, step 2 of Problem 2:
 
 ```text
 (classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)

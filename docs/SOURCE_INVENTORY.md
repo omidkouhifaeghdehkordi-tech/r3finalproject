@@ -55,3 +55,7 @@ Copied unchanged from `../kautham_demos/kautham_demos/scenarios/OMPL_geometric_d
 ## Milestone 5A.3 ROS source and placement-control provenance
 
 The separate official dependency checkout is `../ros_tamp_dependency_ws/src/task_and_motion_planning2` (meta commit `ecaca957e64e413e0c40e9332503c859b1a370ae`). Its `kautham_ros` submodule is at `77c67436dd1ab01ee22ee6acdd15a992cc0116d5`. The project does not vendor this ROS source. `scenarios/kitchen_sorting/controls/tiago_torso_arm_gripper_recycling.cntr` is a byte-for-byte copy of that checkout's `ktmpb/ktmpb_demos/OMPL_geometric_demos/Tiago/controls/tiago_torso_arm_gripper_counterA.cntr` (`cmp` exit 0). The copied control loads, but the attached can is in collision at its arm goal; it is retained only as a traceable reference for the next placement investigation. No reference control or university clone was modified.
+
+## Messy kitchen, 30 December 2026
+
+No new file comes from another source. `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own model of two cylinders, because the course examples have no bottle. `recycling_tray_long.urdf` is our own `recycling_tray.urdf` with other sizes. `kitchen_sorting_messy_kautham_problem.xml` and the two `*_bottle_pickup.cntr` files are copies of our main scene and of our control files for the glass, with the bottle, the long tray and the position of the new station.

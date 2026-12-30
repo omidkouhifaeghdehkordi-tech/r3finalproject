@@ -1,0 +1,33 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note,problem
+cokecan_1,place,straight_line,,,,guided,0,checked,,,,,,,no,173,14,,,Robot 0 (tiago) is in collision with obstacle 0 (bottle_1) Collision between links 31 (gripper_link) and 0 (base),4
+cokecan_1,place,straight_line,,,,all_joints,0,checked,,,,,,,no,171,43,,,Robot 0 (tiago) is in collision with obstacle 0 (bottle_1) Collision between links 31 (gripper_link) and 0 (base),4
+cokecan_1,place,rrt_r010,omplRRT,0.10,15,guided,1,unsolved,15.1655,1,,,,,,,,1798602438.167,,approximate solution only,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,guided,1,rejected,1.7286,1,150,14.8438,rad,,no,672,4,1798602453.439,8629ec80b3,cokecan_1 loaded placement leg 1/2 path touches something at state 270/728: Robot 0 (tiago) is in collision with obstacle 4 (kitchen) Collision between links 34 (gripper_right_finger_link) and 0 (base),4
+cokecan_1,place,connect_r005,omplRRTConnect,0.05,15,guided,1,solved,13.7435,2,2023,13.1958,rad,,yes,2048,0,1798602456.647,6836bc2ffc,,4
+cokecan_1,place,connect_r002,omplRRTConnect,0.02,15,guided,1,unsolved,15.0695,1,,,,,,,,1798602477.504,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,prm,omplPRM,,15,guided,1,rejected,0.0793,1,52,10.1647,rad,,no,402,10,1798602492.602,55f4c3110c,cokecan_1 loaded placement leg 1/2 path touches something at state 19/484: Robot 0 (tiago) is in collision with obstacle 1 (cokecan_1) Collision between links 1 (base_link) and 0 (base),4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,1,rejected,1.1120,1,105,10.3422,rad,,no,478,3,1798602493.425,36c5a9ac17,cokecan_1 loaded placement path touches something at state 260/535: Robot 0 (tiago) is in collision with obstacle 0 (bottle_1) Collision between links 31 (gripper_link) and 0 (base),4
+cokecan_1,place,rrt_r010,omplRRT,0.10,15,guided,2,unsolved,15.0937,1,,,,,,,,1798602495.802,,approximate solution only,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,guided,2,solved,1.4224,2,177,12.2465,rad,,yes,562,0,1798602511.002,c60fc48dee,,4
+cokecan_1,place,connect_r005,omplRRTConnect,0.05,15,guided,2,unsolved,15.0288,1,,,,,,,,1798602514.420,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,connect_r002,omplRRTConnect,0.02,15,guided,2,unsolved,15.1100,1,,,,,,,,1798602529.478,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,prm,omplPRM,,15,guided,2,solved,0.0537,2,43,7.8411,rad,,yes,343,0,1798602544.619,7296bcb8c7,,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,2,solved,1.1772,1,114,11.2590,rad,,yes,532,0,1798602546.016,cf7c6c2814,,4
+cokecan_1,place,rrt_r010,omplRRT,0.10,15,guided,3,unsolved,15.1684,1,,,,,,,,1798602549.198,,approximate solution only,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,guided,3,solved,1.6316,2,173,11.9130,rad,,yes,585,0,1798602564.486,fe947d1a3e,,4
+cokecan_1,place,connect_r005,omplRRTConnect,0.05,15,guided,3,solved,11.2174,2,785,5.4737,rad,,yes,799,0,1798602568.369,d0b8fbae1e,,4
+cokecan_1,place,connect_r002,omplRRTConnect,0.02,15,guided,3,unsolved,15.0832,1,,,,,,,,1798602583.103,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,prm,omplPRM,,15,guided,3,solved,0.1263,2,56,10.4194,rad,,yes,395,0,1798602598.221,e57b5a3b4b,,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,3,solved,2.6244,1,131,12.8904,rad,,yes,599,0,1798602600.020,eaddf24d6a,,4
+cokecan_1,place,rrt_r010,omplRRT,0.10,15,guided,4,unsolved,15.2007,1,,,,,,,,1798602604.905,,approximate solution only,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,guided,4,solved,1.2768,2,190,13.2393,rad,,yes,632,0,1798602620.228,f44588f1fa,,4
+cokecan_1,place,connect_r005,omplRRTConnect,0.05,15,guided,4,solved,13.2329,2,2195,14.2946,rad,,yes,2209,0,1798602624.195,f8d09b7446,,4
+cokecan_1,place,connect_r002,omplRRTConnect,0.02,15,guided,4,unsolved,15.0736,1,,,,,,,,1798602645.142,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,prm,omplPRM,,15,guided,4,solved,0.0491,2,40,7.3055,rad,,yes,308,0,1798602660.264,36b83ae6f7,,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,4,rejected,3.2647,1,145,14.3623,rad,,no,673,3,1798602661.576,d30251b84d,cokecan_1 loaded placement path touches something at state 454/756: Robot 0 (tiago) is in collision with obstacle 4 (kitchen) Collision between links 31 (gripper_link) and 0 (base),4
+cokecan_1,place,rrt_r010,omplRRT,0.10,15,guided,5,unsolved,15.1214,1,,,,,,,,1798602666.818,,approximate solution only,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,guided,5,solved,1.3673,2,181,12.5478,rad,,yes,568,0,1798602682.043,e0f8e8a949,,4
+cokecan_1,place,connect_r005,omplRRTConnect,0.05,15,guided,5,solved,6.9889,2,750,5.2418,rad,,yes,763,0,1798602685.726,e2a418cc31,,4
+cokecan_1,place,connect_r002,omplRRTConnect,0.02,15,guided,5,unsolved,15.1335,1,,,,,,,,1798602695.371,,cokecan_1 loaded placement leg 1/2 planner failed,4
+cokecan_1,place,prm,omplPRM,,15,guided,5,solved,0.0837,2,61,11.5997,rad,,yes,492,0,1798602710.546,4fe98a1034,,4
+cokecan_1,place,connect_r010,omplRRTConnect,0.10,15,all_joints,5,rejected,1.3877,1,113,11.1784,rad,,no,493,2,1798602712.534,190c47adc6,cokecan_1 loaded placement path touches something at state 18/539: Robot 0 (tiago) is in collision with obstacle 1 (cokecan_1) Collision between links 13 (torso_fixed_link) and 0 (base),4

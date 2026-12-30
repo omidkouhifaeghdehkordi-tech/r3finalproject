@@ -26,22 +26,33 @@ SUBTREE_OF_ACTION = {
     "classify_for_sorting": "ClassifyTask", "pick_for_sorting": "PickForSortingTask",
     "transport_object": "TransportObjectTask", "return_empty": "ReturnEmptyTask",
     "empty_glass": "EmptyGlassTask", "recycle_can": "RecycleCanTask", "store_glass": "StoreGlassTask",
+    "pick_blocking_object": "PickForSortingTask", "recycle_item": "RecycleCanTask",
 }
+# Actions that mean more in the PDDL, but are the same work for the robot.
+SAME_WORK = {"pick_blocking_object": "pick_for_sorting", "recycle_item": "recycle_can"}
 # PDDL parameter -> port of the SubTree, in the order in which the ports are written.
 PORTS = {"?r": "robot", "?o": "object_id", "?to": "destination", "?at": "destination",
          "?from": "source"}
 NOTE = "  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->\n"
 
 
-def main_tree(domain, steps, tree_id):
-    """The XML of one main tree, for the steps of a plan that was already checked."""
+def robot_work(domain, steps):
+    """[(action, {port: value})]: what the robot has to do in each step of a plan."""
     actions = domain_data(read_expr(domain))[3]
-    lines = []
+    work = []
     for step in steps:
         action, *arguments = step[1:-1].split()
         values = dict(zip(actions[action][0], arguments))
-        ports = "".join(f" {port}={quoteattr(values[parameter])}"
-                        for parameter, port in PORTS.items() if parameter in values)
+        work.append((SAME_WORK.get(action, action),
+                     {port: values[parameter] for parameter, port in PORTS.items() if parameter in values}))
+    return work
+
+
+def main_tree(domain, steps, tree_id):
+    """The XML of one main tree, for the steps of a plan that was already checked."""
+    lines = []
+    for action, values in robot_work(domain, steps):
+        ports = "".join(f" {port}={quoteattr(value)}" for port, value in values.items())
         lines.append(f'      <SubTree ID="{SUBTREE_OF_ACTION[action]}"{ports}/>\n')
     return (f'{NOTE}  <BehaviorTree ID="{tree_id}">\n    <Sequence>\n      <InitializeScenario/>\n'
             f'{"".join(lines)}      <VerifyGoal/>\n    </Sequence>\n  </BehaviorTree>\n')
@@ -76,6 +87,8 @@ def plan_and_build(config, problem, folder):
     plan.write_text(text)
     tree.write_text(tree_file(main_tree(config.domain, steps, config.tree_id), config.tree_id, SUBTREES))
     settings.write_text(f'<?xml version="1.0"?>\n<TampConfig name="plan_and_go">\n'
+                        f'    <Scene file={quoteattr(str(config.scene))} rviz={quoteattr(str(config.rviz))} />\n'
+                        f'    <Ontology file={quoteattr(str(config.ontology))} />\n'
                         f'    <Domain file={quoteattr(str(config.domain))} />\n'
                         f'    <Problem file={quoteattr(str(problem.resolve()))} />\n'
                         f'    <Plan file={quoteattr(str(plan))} />\n'

@@ -316,3 +316,87 @@ The figures and tables above come from the archived trials:
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/glass_first_*_{approach,retreat,tip,place,clear}_*.csv --folder benchmarking --name glass_first_arm
 python3 scripts/analyze_glass_benchmark.py benchmarking/raw/glass_first_*{transport,to_glass,to_can}_*.csv --folder benchmarking --name glass_first_drives
 ```
+
+# Simple and messy kitchen — 2026-12-30
+
+Problem 4 uses a second scene. A bottle stands in front of the glass, and later beside the can in a longer tray. Does the same motion become harder in this kitchen? The four can motions were measured in both scenes in the same session, and the motions of the bottle were measured for the first time.
+
+## Method
+
+As above: 20 runs of every setting in the task state, 15 s per query, settings taking turns, two to four benchmark processes at a time. In the second part other simulations ran beside them for some minutes, so small differences in time mean nothing. In total 2,120 trials.
+
+- **Same motion, two scenes.** Start, goal, arm poses and planner settings are the same. Only the obstacles differ.
+- **State of the scene.** In the simple kitchen the glass is already sorted, as in Problem 2. In the messy kitchen the bottle and the glass are already sorted, as in Problem 4.
+
+## First result: one motion becomes much harder
+
+![Usable paths in both kitchens](../benchmarking/kitchens_outcomes.png)
+
+![Planning times in both kitchens](../benchmarking/kitchens_times.png)
+
+Usable runs and median planning time of the solved runs, first setting of the tree (RRTConnect 0.05):
+
+| Motion | Simple kitchen | Messy kitchen |
+| --- | ---: | ---: |
+| Approach the can | 20/20, 0.28 s | 20/20, 0.29 s |
+| Lift the can away | 20/20, 0.28 s | 20/20, 0.28 s |
+| Place the can | 20/20, 0.26 s | 16/20, 10.55 s |
+| Retreat from the can | 20/20, 0.10 s | 12/20, 2.18 s |
+
+**At the pickup nothing changes.** The bottle is gone when Tiago takes the can.
+
+**At the tray everything changes.** The bottle stands 6 cm beside the can. In the simple kitchen the straight way from the folded arm to the pose above the can is free, so RRTConnect and PRM find it at once. In the messy kitchen the hand hits the bottle on this way, and the planner has to find a detour in a space of 8 joints:
+
+| Setting | Place, simple | Place, messy | Retreat, simple | Retreat, messy |
+| --- | ---: | ---: | ---: | ---: |
+| RRTConnect 0.05 (used) | 20/20, 0.26 s | 16/20, 10.55 s | 20/20, 0.10 s | 12/20, 2.18 s |
+| RRTConnect 0.10 | 20/20, 0.07 s | 11/20, 1.26 s | 20/20, 0.13 s | 20/20, 3.72 s |
+| RRTConnect 0.02 | 20/20, 0.62 s | 0/20 | 20/20, 0.24 s | 12/20, 9.97 s |
+| PRM | 20/20, 0.02 s | 17/20, 0.07 s | 20/20, 0.03 s | 20/20, 0.06 s |
+| RRT 0.10 | 10/20, 1.06 s | 1/20, 6.54 s | 18/20, 1.18 s | 18/20, 3.78 s |
+
+**The finest Range is the worst here.** RRTConnect 0.02 found no way to place the can within 15 s in 20 runs. It grows its trees in tiny steps, which is good along a known direction and bad for a search. PRM is fast, because its samples are spread over the whole space, but some of its paths touch something.
+
+## Second result: a better description solves it
+
+The arm now passes one more pose on this way, `UNFOLD_AT_COUNTER`, which was already used at the glass. From there the hand reaches the can from the free side. The same poses are used in both kitchens.
+
+![Usable paths with the additional pose](../benchmarking/kitchens_new_pose_outcomes.png)
+
+| Setting | Place, simple | Place, messy | Retreat, simple | Retreat, messy |
+| --- | ---: | ---: | ---: | ---: |
+| RRTConnect 0.05 (used) | 20/20, 0.24 s | 20/20, 0.23 s | 20/20, 0.24 s | 20/20, 0.24 s |
+| RRTConnect 0.10 | 20/20, 0.10 s | 20/20, 0.10 s | 18/20, 0.10 s | 20/20, 0.11 s |
+| RRTConnect 0.02 | 20/20, 0.55 s | 20/20, 0.52 s | 20/20, 0.56 s | 20/20, 0.57 s |
+| PRM | 20/20, 0.04 s | 20/20, 0.03 s | 20/20, 0.04 s | 20/20, 0.04 s |
+| RRT 0.10 | 18/20, 0.90 s | 0/20 | 17/20, 0.88 s | 9/20, 6.73 s |
+
+With the setting of the tree, placing the can beside the bottle now takes as long as in the empty tray. **Again the description of the motion matters more than the planner**, as in the [experiment with the glass](#motions-next-to-the-objects-with-fixed-poses--2026-12-29). In the simple kitchen the additional leg costs at most 0.15 s.
+
+Plain RRT stays unreliable. It has to find a path for every leg, and beside the bottle it often runs out of time. The project does not use it.
+
+## The bottle
+
+| Motion | Usable, median time | Setting of the tree |
+| --- | ---: | --- |
+| Approach the bottle | 20/20, 0.30 s | RRTConnect 0.05 |
+| Drive with the bottle | 17/20, 0.08 s | RRTConnect 0.10 |
+| Place the bottle | 20/20, 0.23 s | RRTConnect 0.05 |
+| Retreat from the bottle | 20/20, 0.10 s | RRTConnect 0.05 |
+
+Lifting the bottle away was the weak motion: 11/20, 0.31 s with RRTConnect 0.05, because the held bottle passed the can too closely. With the further pose `BOTTLE_PAST_CAN` it is 20/20, 0.33 s. PRM, which takes the straight line when it can, went from 0 to 20 usable paths.
+
+## Reproduction
+
+```bash
+./scripts/run_glass_benchmark.sh --can --runs 20 approach retreat place clear
+./scripts/run_glass_benchmark.sh --can-messy --runs 20 approach retreat place clear
+./scripts/run_glass_benchmark.sh --bottle --runs 20
+```
+
+The figures and tables come from the archived trials, before and after the additional pose:
+
+```bash
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/{simple_can,messy_can,bottle}_*_20261230_*.csv --folder benchmarking --name kitchens
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/new_pose_*.csv --folder benchmarking --name kitchens_new_pose
+```

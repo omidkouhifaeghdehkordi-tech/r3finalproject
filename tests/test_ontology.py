@@ -82,6 +82,24 @@ class OntologyRegressionTests(unittest.TestCase):
             "cokecan_1": ("recycling_area", "recycling_candidate", "recycling_station"),
             "glass_1": ("glass_storage", "glass_storage_candidate", "glass_storage_station")})
 
+    def test_messy_kitchen_has_a_blocked_glass(self):
+        messy = "problem_04_initial.owl"
+        self.assertEqual({name: route[0] for name, route in sorting_routes(messy).items()}, {
+            "cokecan_1": "recycling_area", "bottle_1": "recycling_area", "glass_1": "glass_storage"})
+        for filename in (messy, "problem_02_initial.owl"):
+            blocked = {fact for fact in inferred_facts(filename) if fact[0] == "blocked"}
+            self.assertEqual(blocked, {("blocked", "glass_1")} if filename == messy else set())
+
+    def test_scene_objects_are_those_of_the_kautham_file(self):
+        def without_bottle_model(root):
+            bottle = self.individual(root, "bottle_1")
+            for model in [e for e in bottle if e.tag.endswith("}modelPath")]:
+                bottle.remove(model)
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.edited_copy(directory, "problem_04_initial.owl", without_bottle_model)
+            with self.assertRaisesRegex(ValueError, "modelPath differs from scene"):
+                validator.parse_owl(path)
+
     def test_more_objects_have_the_expected_places(self):
         found = {fact[1:] for fact in inferred_facts(MORE_OBJECTS_FILE)
                  if fact[0] == "valid_destination"}

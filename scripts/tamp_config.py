@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Read the settings files in scenarios/kitchen_sorting/config/.
 
-Each file names the PDDL problem, the saved plan and the Behavior Tree of one task
-problem. Adding a problem needs a new file there, not a change in the start script.
+Each file names the Kautham scene, the ontology, the PDDL files, the saved plan and the
+Behavior Tree of one task problem. Adding a problem needs a new file there, not a change in
+the start script.
 """
 
 import argparse
@@ -21,6 +22,9 @@ class TampConfig:
     plan: Path
     tree_file: Path
     tree_id: str
+    scene: Path
+    rviz: Path
+    ontology: Path
 
     def tree_ids(self):
         """Every tree of the file: the full task and any single-action tests."""
@@ -38,17 +42,20 @@ def load(which, tree_exists=True):
         raise ValueError(f"no settings file for Problem {which}; available: {available()}")
     root = ET.parse(path).getroot()
 
-    def file_of(tag, must_exist=True):
+    def file_of(tag, must_exist=True, attribute="file"):
         node = root.find(tag)
-        if node is None or not node.get("file"):
-            raise ValueError(f"{path.name}: missing <{tag} file=...>")
-        target = SCENE / node.get("file")
+        if node is None or not node.get(attribute):
+            raise ValueError(f"{path.name}: missing <{tag} {attribute}=...>")
+        target = (SCENE / node.get(attribute)).resolve()
         if must_exist and not target.is_file():
-            raise ValueError(f"{path.name}: file not found: {node.get('file')}")
+            raise ValueError(f"{path.name}: file not found: {node.get(attribute)}")
         return target
 
+    # A new problem has its plan before its tree and its ontology.
     config = TampConfig(file_of("Domain"), file_of("Problem"), file_of("Plan"),
-                        file_of("BehaviorTree", tree_exists), root.find("BehaviorTree").get("id"))
+                        file_of("BehaviorTree", tree_exists), root.find("BehaviorTree").get("id"),
+                        file_of("Scene"), file_of("Scene", attribute="rviz"),
+                        file_of("Ontology", must_exist=False))
     if tree_exists and config.tree_id not in config.tree_ids():
         raise ValueError(f"{path.name}: tree {config.tree_id} is not in {config.tree_file.name}")
     return config

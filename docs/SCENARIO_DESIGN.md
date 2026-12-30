@@ -12,6 +12,23 @@ The one-run Kautham console probe loaded the custom XML and reported an exact co
 
 The custom scene is intentionally the **basic** configuration. A cluttered variant should wait until the current scene is visually validated; adding an obstacle now would obscure whether a failure comes from geometry or the task definition.
 
+## Messy kitchen — 30 December 2026
+
+`kitchen_sorting_messy_kautham_problem.xml` is the cluttered variant that the paragraph above postponed. It is a copy of the main scene with two differences, and `scripts/check_sorting_containers.py` checks that there are no others:
+
+| Difference | Where | Why |
+| --- | --- | --- |
+| A green plastic bottle | `(1.1, 0.4)` on the counter, 12 cm in front of the glass | Tiago's grasp of the glass touches it, so it has to go first |
+| The orange tray is 31 cm long instead of 18 cm | Its left edge stays, the right edge moves by 13 cm | Can and bottle stand side by side, 6 cm apart |
+
+![Problem 4 in the messy kitchen](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
+
+The course models have no bottle, so `models/obstacles/kitchen_stuff/bottle/bottle.urdf` is our own: two cylinders, 27 cm high and 6 cm wide. The wide part has the height at which Tiago already grasps the glass, so the bottle is grasped with the same arm pose from a station 20 cm further back. The long tray is our short tray with other numbers.
+
+Before choosing the bottle we tried to use the can as the blocking object. That does not work with our grasps: the hand reaches the can from above and the glass from the front, and either the can is no obstacle, or the hand hits the glass while it takes the can.
+
+The main scene did not change. Problems 1 to 3 use it, Problem 4 uses the messy one. The settings file of a problem names its scene.
+
 ## Milestone 5A isolated queries
 
 `problem_01_reference_arm_approach.xml` reverses the existing custom retract, using the original can-2 TAMP arm endpoint as a reference-derived raised pose. `problem_01_reference_base_route.xml` uses the upstream `tiago_only_mobile.cntr` and its TAMP counter-to-counter controls, with the arm fixed at the upstream home tuple. Both solved in Kautham console on this custom two-object scene. Neither alters the known-good scene or proves the can-1 PICK/PLACE. The standalone mobile control was copied unchanged from the university Tiago_BT example. See `PROBLEM_01_MOTION_TEST.md` and `GEOMETRIC_FEASIBILITY.md`.
