@@ -219,11 +219,11 @@ The pour, seen closer:
 
 Details: [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md) and [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md). Files: `ontologies/`.
 
-The ontology says what things are. HermiT finds where they belong. For a destination we state only what the object is, its material, and what each place is for:
+The ontology says what things are. HermiT finds where they belong. For a destination we state only what the object is, its material, whether it is intact, and what each place is for:
 
 ```text
 RecyclingCandidate    ≡ SingleUseItem and (made_of some RecyclableMaterial)
-GlassStorageCandidate ≡ ReusableItem  and (made_of some GlassMaterial)
+GlassStorageCandidate ≡ ReusableItem  and IntactItem and (made_of some GlassMaterial)
 
 RecyclingCandidate(?o),    RecyclingLocation(?l)    -> valid_destination(?o, ?l)
 GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)
@@ -231,7 +231,7 @@ GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)
 
 | | Can | Glass |
 | --- | --- | --- |
-| Stated | A can, made of aluminium | A drinking glass, made of glass |
+| Stated | A can, made of aluminium | A drinking glass, intact, made of glass |
 | Inferred class | `RecyclingCandidate` | `GlassStorageCandidate`; with liquid also `NeedsEmptying` |
 | Inferred destination | `recycling_area` | `glass_storage` |
 
@@ -239,13 +239,32 @@ Material alone is not enough, because glass can be recycled too. The use decides
 
 **The robot uses the result.** The server of the Behavior Trees reads the inferred destinations. No sorting table is written by hand.
 
+**Tiago explains its decision.** The sentence is built from the definition and the facts of the object, not written by hand. It appears in the terminal and above Tiago in RViz:
+
+![Tiago explains where the glass and the can belong](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)
+
+**More objects than the planner knows.** A file of its own has three objects that Tiago does not move, with two more definitions and rules. Two drinking glasses of the same material end in different places, because one is broken:
+
+| Object | Stated | Inferred destination |
+| --- | --- | --- |
+| Plastic bottle | Single-use, plastic | `recycling_area` |
+| Mug | Reusable, intact, ceramic | `cupboard` |
+| Broken glass | Reusable, broken, glass | `waste_bin` |
+
+`scripts/ask_ontology.py` answers the same question for any object in about a second, for example:
+
+```bash
+python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
+```
+
 **Reasoning tests:**
 
 | Test | Result |
 | --- | --- |
-| Reasoning on all four files | Consistent, with the expected destinations |
+| Reasoning on all five files | Consistent, with the expected destinations |
 | Comparison with the PDDL | Stated and inferred facts together are exactly the initial facts of each problem |
-| Can of unknown material | No destination |
+| Can of unknown material, or glass of unknown condition | No destination |
+| Glass that is intact and broken | Contradiction found |
 | Glass marked as single-use | Contradiction found |
 | Empty glass that holds liquid | Contradiction found |
 | Can that is also a glass, empty hand that holds something | Contradiction found |
@@ -275,6 +294,7 @@ For the supplementary part, the project already has:
 - trees built from the plan, also for a changed problem
 - driving costs measured in Kautham, and a comparison of five search methods
 - an extra action, `empty_glass`, with conditions of its own
+- ontology knowledge that the PDDL does not have, such as condition and material, with more objects and reasons in words
 
 Ideas and next steps are in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 

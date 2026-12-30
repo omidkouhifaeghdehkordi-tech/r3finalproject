@@ -1,5 +1,31 @@
 # Ontology reasoning tests and Protégé evidence
 
+## More objects and reasons — 2026-12-30
+
+New are the condition of an object (intact or broken), two more destinations, the file `more_objects.owl`, and a sentence that explains each destination. See [the design](ONTOLOGY_DESIGN.md#more-objects). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:
+
+| Object | Stated facts | What HermiT finds, in words |
+| --- | --- | --- |
+| `bottle_1` | single-use, PET plastic | The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material. |
+| `mug_1` | reusable, intact, stoneware | The mug belongs in the cupboard, because it is a reusable item, it is an intact item, and it is made of stoneware, which is a ceramic material. |
+| `broken_glass_1` | reusable, broken, glass | The drinking glass belongs in the waste bin, because it is a reusable item, and it is a broken item. |
+
+| Test | Result |
+| --- | --- |
+| Reasoning on all five files | Consistent. The destinations of the can and the glass did not change |
+| Comparison with the PDDL | Stated and inferred facts together are still exactly the initial facts of each problem |
+| Glass whose condition is unknown | No destination: it may be broken |
+| Glass that is intact and broken | Contradiction found |
+| Can of unknown material, and the four earlier contradictions | As before |
+| Definition changed in a test copy | The sentence changes with it |
+| Objects that no file contains, with `scripts/ask_ontology.py` | Right place for four examples; "I do not know" when a fact is missing |
+
+Output: [more_objects_reasoning_20261230.txt](evidence/ontology/more_objects_reasoning_20261230.txt). Version 0.51 of Owlready2 gives the same results. The Protégé pictures below were taken before this change, so the new classes are missing in them.
+
+Tiago says the sentence when it assigns an object to its place, here in Problem 2:
+
+![Tiago explains where the glass and the can belong](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)
+
 ## Destination from material and use — 2026-12-29
 
 HermiT finds the destination of each object from its material and its use. The files no longer state it. See [the design](ONTOLOGY_DESIGN.md) for the definitions and rules.

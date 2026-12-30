@@ -2,15 +2,16 @@
 
 ## Purpose and files
 
-The ontology states what the things in the kitchen **are**: their material, their use and their position. A reasoner then finds where each object **belongs**. The robot uses that result as its sorting table. The ontology does not move Tiago and does not replace the PDDL planner.
+The ontology states what the things in the kitchen **are**: their material, use, condition and position. A reasoner then finds where each object **belongs**. The robot uses that result as its sorting table and explains it in words. The ontology does not move Tiago and does not replace the PDDL planner.
 
 | File in `ontologies/` | Contents |
 | --- | --- |
 | `kitchen_sorting.owl` | Classes, properties, rules and scene, without any task state |
 | `problem_01_initial.owl`, `problem_02_initial.owl`, `problem_03_initial.owl` | The same, plus the initial state of one PDDL problem. Each file is complete and can be opened alone in Protégé |
-| `inferred_facts.json` | What HermiT inferred from each file |
+| `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass that Tiago does not move |
+| `inferred_facts.json` | What HermiT inferred from each file, and the reasons in words |
 
-`scripts/build_ontology.py` writes all five files from the PDDL problems and the Kautham scene. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
+`scripts/build_ontology.py` writes all six files from the PDDL problems and the Kautham scene. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
 
 ## From material to destination
 
@@ -18,20 +19,26 @@ Two steps lead to the destination. The first uses definitions, the second uses r
 
 ```text
 RecyclingCandidate    ≡ SingleUseItem and (made_of some RecyclableMaterial)
-GlassStorageCandidate ≡ ReusableItem  and (made_of some GlassMaterial)
+GlassStorageCandidate ≡ ReusableItem  and IntactItem and (made_of some GlassMaterial)
+DishStorageCandidate  ≡ ReusableItem  and IntactItem and (made_of some CeramicMaterial)
+WasteCandidate        ≡ ReusableItem  and BrokenItem
 
 RecyclingCandidate(?o),    RecyclingLocation(?l)    -> valid_destination(?o, ?l)
 GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)
+DishStorageCandidate(?o),  DishStorageLocation(?l)  -> valid_destination(?o, ?l)
+WasteCandidate(?o),        WasteLocation(?l)        -> valid_destination(?o, ?l)
 ```
 
 | | Can | Glass |
 | --- | --- | --- |
-| Stated | `Can(cokecan_1)`, `made_of aluminium` | `DrinkingGlass(glass_1)`, `made_of ordinary_glass` |
+| Stated | `Can(cokecan_1)`, `made_of aluminium` | `DrinkingGlass(glass_1)`, `IntactItem(glass_1)`, `made_of ordinary_glass` |
 | From the class list | a can is a single-use item, aluminium is a metal, metals are recyclable | a drinking glass is reusable, its material is glass |
 | Inferred class | `RecyclingCandidate` | `GlassStorageCandidate` |
 | Inferred destination | `recycling_area` | `glass_storage` |
 
 **Why material alone is not enough:** glass is recyclable too. With the material as the only criterion, the drinking glass would be thrown away. The use decides: something reusable is kept. A drinking glass marked as single-use is therefore a contradiction, and HermiT reports it.
+
+**Why the condition matters:** a broken drinking glass must not go into the cupboard with the others, and we do not put it into recycling either. So only intact things are stored, and broken reusable things go to the waste bin. A single-use item is recycled in any condition.
 
 Two more classes are inferred:
 
@@ -45,6 +52,42 @@ NeedsEmptying ≡ GlassStorageCandidate and ContainsLiquid
 
 These inferences combine three methods from the course: the class hierarchy, equivalent classes with property restrictions, and SWRL rules. Rules are used for the last step because a definition can only put an object into a class. It cannot link the object to whichever location has the matching role.
 
+## More objects
+
+`more_objects.owl` has three objects that are not in the Kautham scene. Only their facts are written; HermiT finds the place:
+
+| Object | Stated | Inferred class | Inferred destination |
+| --- | --- | --- | --- |
+| `bottle_1` | `Bottle` (single-use), `made_of pet_plastic` | `RecyclingCandidate` | `recycling_area` |
+| `mug_1` | `Mug` (reusable), `IntactItem`, `made_of stoneware` | `DishStorageCandidate` | `cupboard` |
+| `broken_glass_1` | `DrinkingGlass` (reusable), `BrokenItem`, `made_of ordinary_glass` | `WasteCandidate` | `waste_bin` |
+
+`glass_1` and `broken_glass_1` have the same kind and the same material. Only the condition differs, and it leads to another place.
+
+This goes beyond the PDDL, which has no condition, no material, no cupboard and no waste bin. Tiago does not move these objects.
+
+## Reasons in words
+
+`scripts/ontology_reasoning.py` turns each result into a sentence. It takes the definition of the inferred class and puts in the facts of the object:
+
+```text
+RecyclingCandidate ≡ SingleUseItem   and (made_of some RecyclableMaterial)
+                     a single-use item    aluminium, which is a recyclable material
+```
+
+> The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.
+
+No sentence is written by hand. If a definition changes, the sentence changes with it, and a test checks this.
+
+`scripts/ask_ontology.py` does the same for any object, with HermiT running live. It needs about a second in the course image:
+
+```bash
+python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
+python3 scripts/ask_ontology.py reusable glass
+```
+
+The second one answers "I do not know", because it was not told whether the glass is broken.
+
 ## Classes, properties and individuals
 
 ```text
@@ -53,23 +96,33 @@ owl:Thing
 │   └── HandEmptyRobot *
 ├── MovableObject
 │   ├── SingleUseItem
-│   │   └── Can
+│   │   ├── Can
+│   │   └── Bottle
 │   ├── ReusableItem
-│   │   └── DrinkingGlass
-│   │       └── EmptyGlass
+│   │   ├── DrinkingGlass
+│   │   │   └── EmptyGlass
+│   │   └── Mug
+│   ├── IntactItem
+│   ├── BrokenItem
 │   ├── AwaitingClassification
 │   ├── ContainsLiquid
 │   ├── RecyclingCandidate *
 │   ├── GlassStorageCandidate *
+│   ├── DishStorageCandidate *
+│   ├── WasteCandidate *
 │   └── NeedsEmptying *
 ├── Material
-│   └── RecyclableMaterial
-│       ├── Metal
-│       └── GlassMaterial
+│   ├── RecyclableMaterial
+│   │   ├── Metal
+│   │   ├── Plastic
+│   │   └── GlassMaterial
+│   └── CeramicMaterial
 ├── Location
 │   ├── PickupLocation
 │   ├── RecyclingLocation
 │   ├── GlassStorageLocation
+│   ├── DishStorageLocation
+│   ├── WasteLocation
 │   └── SinkLocation *
 ├── Drive
 └── KitchenFixture
@@ -82,7 +135,7 @@ owl:Thing
 * defined by a condition
 ```
 
-Disjoint: `SingleUseItem` and `ReusableItem`, `Can` and `DrinkingGlass`, `EmptyGlass` and `ContainsLiquid`.
+Disjoint: `SingleUseItem` and `ReusableItem`, `IntactItem` and `BrokenItem`, `Can` and `DrinkingGlass`, `EmptyGlass` and `ContainsLiquid`.
 
 | Individuals | Class | Used by the planner |
 | --- | --- | --- |
@@ -94,6 +147,7 @@ Disjoint: `SingleUseItem` and `ReusableItem`, `Can` and `DrinkingGlass`, `EmptyG
 | `sink` | `Sink` | no, only through the inferred `sink_station` |
 | `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
 | `kitchen`, `recycling_tray`, `glass_storage_tray` | `KitchenFixture` | no |
+| `bottle_1`, `mug_1`, `broken_glass_1`, `pet_plastic`, `stoneware`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
 
 The fridge, oven, hob and sink are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen. The kitchen, trays, objects and robot have a `modelPath` to their model file.
 
@@ -114,7 +168,7 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 | `recycling_candidate`, `glass_storage_candidate` | `RecyclingCandidate`, `GlassStorageCandidate` | **inferred** |
 | `valid_destination` | `valid_destination` | **inferred** |
 
-`marksLocation` (tray to location), `made_of`, `part_of` and `in_front_of` have no PDDL counterpart.
+`marksLocation` (tray to location), `made_of`, `part_of`, `in_front_of`, `IntactItem` and `BrokenItem` have no PDDL counterpart.
 
 `scripts/validate_ontology.py` checks that stated and inferred facts together are exactly the initial state of each PDDL problem:
 
@@ -130,7 +184,7 @@ Problem 1 does not mention the glass. The ontology still knows its destination, 
 
 ## Use by the robot
 
-The Behavior Tree server reads the destinations from `inferred_facts.json`. Nobody writes a sorting table by hand. The file keeps a fingerprint of each OWL file, so if an OWL file changes without new reasoning, the server stops before anything moves.
+The Behavior Tree server reads the destinations from `inferred_facts.json`. Nobody writes a sorting table by hand. When Tiago assigns an object to its place, it says the reason: `TIAGO SAYS: ...` in the terminal, and as text above the robot in RViz. The file keeps a fingerprint of each OWL file, so if an OWL file changes without new reasoning, the server stops before anything moves.
 
 HermiT runs when the files are built, not while the robot moves: the material of an object does not change during the task. What does change, such as positions, is checked in the Kautham scene.
 
@@ -138,4 +192,5 @@ HermiT runs when the files are built, not while the robot moves: the material of
 
 - **Open world:** a missing fact in OWL is unknown, not false. A can of unknown material gets no destination, but this does not prove that it must not be recycled. PDDL treats a missing fact as false.
 - The files describe initial states. They do not follow the task step by step.
-- Material and use are stated by us. No camera recognises them.
+- Material, use and condition are stated by us. No camera recognises them.
+- The reasons cover the classes that decide a destination. `NeedsEmptying` and `SinkLocation` are inferred, but Tiago does not explain them.

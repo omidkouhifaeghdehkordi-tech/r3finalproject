@@ -14,7 +14,8 @@ from types import SimpleNamespace
 from kautham_ros_interfaces.srv import ObsPos
 
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
-from ontology_contract import sorting_routes
+from ontology_contract import sorting_reasons, sorting_routes
+from robot_speech import SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS,
                              SortingMotions)
 from tamp_config import load, number_or_path
@@ -46,7 +47,8 @@ class StageSession:
                      validate(config.domain, config.problem, config.plan)]
         data = sections(read_expr(config.problem))
         self.permissions = {tuple(fact) for fact in data[":init"] if fact[0] != "="}
-        self.routes = sorting_routes()  # found by HermiT from material and use
+        self.routes = sorting_routes()  # found by HermiT from material, use and condition
+        self.reasons = sorting_reasons()  # the same results in words
         goal = data[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
         require(all(fact[0] in ("sorted_at", "robot_at") for fact in goal_atoms),
@@ -60,6 +62,7 @@ class StageSession:
                                     record=None, trace_rviz=False)
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
+        self.bubble = SpeechBubble(self.client.node) if visualize else None
         # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
         self.liquid = self.motions.liquid
         self.liquid.update(fact[1] for fact in self.permissions if fact[0] == "contains_liquid")
@@ -68,6 +71,7 @@ class StageSession:
         self.inject_plan_failure_once = inject_plan_failure_once
         self.action_index = 0
         self.assignments = {}
+        self.remark = ""  # said during the current request
 
     def check_start_places(self):
         """The arm poses are known for one pickup place and one target per object."""
@@ -177,6 +181,13 @@ class StageSession:
         self.assignments[obj] = destination
         self.action_index += 1
         print(f"SORT ASSIGNED: {obj} -> {destination} ({candidate})", flush=True)
+        self.say(self.reasons[obj])
+
+    def say(self, sentence):
+        self.remark = f"TIAGO SAYS: {sentence}"
+        print(self.remark, flush=True)
+        if self.bubble:
+            self.bubble.show(sentence)
 
     def arrange_start(self):
         """Bring the opened scene into the initial state of the PDDL problem."""
@@ -304,7 +315,9 @@ class StageSession:
                 return "TRUE" if result else "FALSE"
             require(len(fields) == 9, "BT request needs stage, robot, object, source, "
                                       "destination, motion, planner, range, max_time")
-            return "PASS\t" + self.execute(*fields)
+            self.remark = ""
+            reply = "PASS\t" + self.execute(*fields)
+            return f"{reply}\t{self.remark}" if self.remark else reply  # shown in the terminal
         except Exception as exc:
             print(f"BT request failed: {fields[0]}: {type(exc).__name__}: {exc}", flush=True)
             return f"FAIL\t{type(exc).__name__}: {exc}"

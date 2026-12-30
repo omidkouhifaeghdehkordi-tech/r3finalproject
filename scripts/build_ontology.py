@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate standalone OWL 2 snapshots from the project's exact PDDL initial states.
 
-The files state what things are: material, use, position. Where an object belongs is
+The files state what things are: material, use, condition, position. Where an object belongs is
 left to the reasoner, so facts that follow from the definitions are not written. HermiT
 then runs on each file, and its results are saved for the Behavior Tree server.
 
@@ -14,9 +14,10 @@ from xml.etree import ElementTree as ET
 from owlready2 import (AllDifferent, AllDisjoint, DataProperty, FunctionalProperty,
                        Imp, ObjectProperty, Thing, Not, World)
 
-from ontology_contract import (BASE, EXPECTED_FUNCTIONS, EXPECTED_SIGNATURES, INFERRED_PREDICATES,
-                               KITCHEN_PARTS, LOCATIONS, MADE_OF, OUT, PDDL, PROBLEMS, ROOT, RULES,
-                               SCENE, SCENE_IDS, UNARY_CLASSES, drive_name)
+from ontology_contract import (BASE, CONDITION, EXPECTED_FUNCTIONS, EXPECTED_SIGNATURES,
+                               INFERRED_PREDICATES, KITCHEN_PARTS, LOCATIONS, MADE_OF,
+                               MORE_OBJECTS, MORE_OBJECTS_FILE, MORE_THINGS, OUT, PDDL, PROBLEMS,
+                               ROOT, RULES, SCENE, SCENE_IDS, UNARY_CLASSES, drive_name)
 from ontology_reasoning import save_inferences
 from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
                                 typed)
@@ -67,15 +68,23 @@ def create_ontology(filename, models, problem=None):
         class SingleUseItem(MovableObject): pass
         class ReusableItem(MovableObject): pass
         class Can(SingleUseItem): pass
+        class Bottle(SingleUseItem): pass
         class DrinkingGlass(ReusableItem): pass
+        class Mug(ReusableItem): pass
+        class IntactItem(MovableObject): pass
+        class BrokenItem(MovableObject): pass
         class Material(Thing): pass
         class RecyclableMaterial(Material): pass
         class Metal(RecyclableMaterial): pass
         class GlassMaterial(RecyclableMaterial): pass
+        class Plastic(RecyclableMaterial): pass
+        class CeramicMaterial(Material): pass
         class Location(Thing): pass
         class PickupLocation(Location): pass
         class RecyclingLocation(Location): pass
         class GlassStorageLocation(Location): pass
+        class DishStorageLocation(Location): pass
+        class WasteLocation(Location): pass
         class Drive(Thing): pass
         class KitchenFixture(Thing): pass
         class Appliance(KitchenFixture): pass
@@ -151,12 +160,18 @@ def create_ontology(filename, models, problem=None):
         class HandEmptyRobot(Robot):
             equivalent_to = [Robot & Not(holding.some(MovableObject))]
 
-        # Both materials are recyclable. The use decides: a drinking glass is kept.
+        # Aluminium, plastic and glass are recyclable. The use decides: a drinking glass is kept.
         class RecyclingCandidate(MovableObject):
             equivalent_to = [SingleUseItem & made_of.some(RecyclableMaterial)]
 
         class GlassStorageCandidate(MovableObject):
-            equivalent_to = [ReusableItem & made_of.some(GlassMaterial)]
+            equivalent_to = [ReusableItem & IntactItem & made_of.some(GlassMaterial)]
+
+        class DishStorageCandidate(MovableObject):
+            equivalent_to = [ReusableItem & IntactItem & made_of.some(CeramicMaterial)]
+
+        class WasteCandidate(MovableObject):
+            equivalent_to = [ReusableItem & BrokenItem]
 
         class SinkLocation(Location):
             equivalent_to = [Location & in_front_of.some(Sink)]
@@ -174,6 +189,7 @@ def create_ontology(filename, models, problem=None):
         for rule in RULES:
             Imp().set_as_rule(rule)
         AllDisjoint([SingleUseItem, ReusableItem])
+        AllDisjoint([IntactItem, BrokenItem])
         Can.is_a.append(Not(DrinkingGlass))
         EmptyGlass.is_a.append(Not(ContainsLiquid))
         # PDDL uses distinct names; OWL does not assume this without an axiom.
@@ -191,6 +207,16 @@ def create_ontology(filename, models, problem=None):
             "aluminium": Metal("aluminium"),
             "ordinary_glass": GlassMaterial("ordinary_glass"),
         }
+        for name, kind in CONDITION.items():
+            individuals[name].is_a.append(onto[kind])
+        materials = dict(MADE_OF)
+        if filename == MORE_OBJECTS_FILE:
+            for name, kind in MORE_THINGS.items():
+                individuals[name] = onto[kind](name)
+            for name, ((kind, *others), material) in MORE_OBJECTS.items():
+                individuals[name] = onto[kind](name)
+                individuals[name].is_a.extend(onto[other] for other in others)
+                materials[name] = material
         # Visible in the kitchen mesh. Only the sink matters for the task.
         for name, kind in KITCHEN_PARTS.items():
             individuals[name] = onto[kind](name)
@@ -203,7 +229,7 @@ def create_ontology(filename, models, problem=None):
                 drives.append(Drive(drive_name(*stations), drive_from=start, drive_to=goal,
                                     distance=number))
         AllDifferent([*individuals.values(), *drives])
-        for name, material in MADE_OF.items():
+        for name, material in materials.items():
             individuals[name].made_of = individuals[material]
         individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
         for name, path in models.items():
@@ -235,9 +261,10 @@ def main():
     models = scene_models()
     data = pddl_data()
     create_ontology("kitchen_sorting.owl", models)
+    create_ontology(MORE_OBJECTS_FILE, models)
     for filename, problem in data.items():
         create_ontology(filename, models, problem)
-    print("Generated schema and three standalone initial-state OWL snapshots")
+    print("Generated schema, more objects and three standalone initial-state OWL snapshots")
     save_inferences()
 
 

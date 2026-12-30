@@ -123,9 +123,9 @@ done
 
 ## OWL and Protégé
 
-The ontology states what things are, and the reasoner HermiT finds where they belong. The can is a single-use item made of aluminium, a recyclable metal, so it goes to the recycling tray. The drinking glass is made of a recyclable material too, but it is reusable, so it goes to storage. The place in front of the sink is inferred to be suitable for emptying a glass. The ontology also contains the fridge, oven and hob, which the planner does not use.
+The ontology states what things are, and the reasoner HermiT finds where they belong. The can is a single-use item made of aluminium, a recyclable metal, so it goes to the recycling tray. The drinking glass is made of a recyclable material too, but it is reusable and intact, so it goes to storage. The place in front of the sink is inferred to be suitable for emptying a glass. The ontology also contains the fridge, oven and hob, which the planner does not use.
 
-The robot takes its sorting table from these results. Reasoning runs when the ontology is built, not during the task, and the server refuses results that are out of date. Stated and inferred facts together match the initial state of each PDDL problem.
+The robot takes its sorting table from these results and says why each object goes to its place, in the terminal and above its head in RViz. Reasoning runs when the ontology is built, not during the task, and the server refuses results that are out of date. Stated and inferred facts together match the initial state of each PDDL problem.
 
 ![The can in Protégé after reasoning](docs/evidence/ontology/protege_can_after_reasoning_20261229.png)
 
@@ -135,6 +135,12 @@ python3 scripts/validate_ontology.py --reason --negative-test
 
 This runs HermiT and needs Java and Owlready2 0.46 or 0.51, which the course image has. To see it in Protégé Desktop, open `ontologies/problem_02_initial.owl`, choose **Reasoner > HermiT**, start the reasoner and select `cokecan_1` or `glass_1` under **Individuals**. The [reasoning tests](docs/ONTOLOGY_REASONING_TESTS.md) have pictures from before and after reasoning, and the [ontology design](docs/ONTOLOGY_DESIGN.md) explains the classes and rules.
 
+The same reasoning works for objects that the robot does not know. This prints the place and the reason:
+
+```bash
+python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
+```
+
 ## Repository guide
 
 | Path | Contents |
@@ -142,7 +148,7 @@ This runs HermiT and needs Java and Owlready2 0.46 or 0.51, which the course ima
 | [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, benchmark problems, motion controls, settings per problem, RViz layout, PDDL plans and BT XML. Its [README](scenarios/kitchen_sorting/README.md) explains each file. |
 | [models/](models/) | Robot and obstacles, with [source attribution](docs/SOURCE_INVENTORY.md). |
 | [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. |
-| [ontologies/](ontologies/) | OWL schema, three initial state snapshots and the saved HermiT results. |
+| [ontologies/](ontologies/) | OWL schema, more objects, three initial state snapshots and the saved HermiT results. |
 | [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
 | [tests/](tests/) | Unit tests for the plans, trees, settings, ontology and file checks. |
 | [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md) and [evidence](docs/evidence/). |

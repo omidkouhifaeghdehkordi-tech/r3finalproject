@@ -1,20 +1,22 @@
-"""Run HermiT on the project's OWL files and collect the facts that it adds.
+"""Run HermiT on the project's OWL files, collect the facts that it adds and explain them.
 
 Needs owlready2 and Java. The course image has both. The results are saved, so the
 Behavior Tree server and the static checks need neither.
 """
 
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile
 
 import owlready2
-from owlready2 import World, sync_reasoner_hermit
+from owlready2 import And, Restriction, World, sync_reasoner_hermit
 
-from ontology_contract import INFERRED, INFERRED_CLASSES, OUT, PROBLEMS, fingerprint
+from ontology_contract import (INFERRED, INFERRED_CLASSES, MORE_OBJECTS_FILE, ONTOLOGY_ONLY, OUT,
+                               PROBLEMS, fingerprint)
 
 TESTED_VERSIONS = ("0.46", "0.51")  # course image, pip install
-FILES = ("kitchen_sorting.owl", *PROBLEMS)
+FILES = ("kitchen_sorting.owl", MORE_OBJECTS_FILE, *PROBLEMS)
 
 
 def reasoner_name():
@@ -32,15 +34,15 @@ def reasoner_name():
 
 def known_facts(onto):
     """Destinations and inferred classes that currently hold, in PDDL notation."""
-    classes = {**INFERRED_CLASSES, "needs_emptying": "NeedsEmptying"}
+    classes = {**INFERRED_CLASSES, **ONTOLOGY_ONLY}
     facts = {("valid_destination", obj.name, place.name)
              for obj in onto.MovableObject.instances() for place in obj.valid_destination}
     return facts | {(fact, thing.name) for fact, name in classes.items()
                     for thing in onto[name].instances()}
 
 
-def infer(path, change=None):
-    """The facts HermiT adds to one file. `change` edits the loaded copy first, for tests."""
+def reasoned(path, change=None):
+    """One file after HermiT. `change` edits the loaded copy first; the file stays as it is."""
     world = World()
     onto = world.get_ontology(Path(path).resolve().as_uri()).load()
     stated = known_facts(onto)
@@ -50,13 +52,75 @@ def infer(path, change=None):
         with onto:
             change(onto)
     sync_reasoner_hermit(world, infer_property_values=True, debug=0)
-    return known_facts(onto)
+    return onto
+
+
+def infer(path, change=None):
+    """The facts HermiT adds to one file."""
+    return known_facts(reasoned(path, change))
+
+
+def words(entity):
+    """Plain words for a name of the ontology: SingleUseItem -> single-use item."""
+    name = re.sub(r"_\d+$", "", entity.name)
+    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).replace("_", " ").lower()
+    return text.replace("single use", "single-use")
+
+
+def an(text):
+    return f"{'an' if text[0] in 'aeiou' else 'a'} {text}"
+
+
+def kind_of(thing):
+    """What to call an object: the most specific kind that the file states."""
+    onto = thing.namespace.ontology
+    kinds = [kind for use in (onto.SingleUseItem, onto.ReusableItem)
+             for kind in thing.is_a if kind in use.descendants(include_self=False)]
+    return words(kinds[0]) if kinds else "object"
+
+
+def reasons(thing, candidate):
+    """The parts of a definition, each with the fact about this object that fulfils it."""
+    definition = candidate.equivalent_to[0]
+    for part in definition.Classes if isinstance(definition, And) else [definition]:
+        if isinstance(part, Restriction):  # property some class
+            values = getattr(thing, part.property.name)
+            value = next(v for v in (values if isinstance(values, list) else [values])
+                         if part.value in v.INDIRECT_is_a)
+            yield (f"it is {words(part.property)} {words(value)}, "
+                   f"which is {an(words(part.value))}")
+        else:
+            yield f"it is {an(words(part))}"
+
+
+def explain(onto, thing, name=None):
+    """One sentence with the inferred destination and why, or None without a destination."""
+    for rule in onto.world.rules():
+        candidate, location = (atom.class_predicate for atom in rule.body)
+        places = [place for place in thing.valid_destination if location in place.INDIRECT_is_a]
+        if candidate in thing.INDIRECT_is_a and places:
+            *first, last = reasons(thing, candidate)
+            return (f"The {name or kind_of(thing)} belongs in the {words(places[0])}, because "
+                    f"{', '.join(first)}, and {last}.")
+    return None
+
+
+def explanations(onto):
+    found = {thing.name: explain(onto, thing) for thing in onto.MovableObject.instances()}
+    return {name: found[name] for name in sorted(found) if found[name]}
+
+
+def results(path):
+    """What is saved for one file."""
+    onto = reasoned(path)
+    return {"facts": sorted(" ".join(fact) for fact in known_facts(onto)),
+            "reasons": explanations(onto)}
 
 
 def save_inferences():
-    files = {name: {"sha256": fingerprint(OUT / name), "facts": sorted(" ".join(fact) for fact in infer(OUT / name))}
-             for name in FILES}
+    files = {name: {"sha256": fingerprint(OUT / name), **results(OUT / name)} for name in FILES}
     (OUT / INFERRED).write_text(json.dumps({
-        "about": "Facts inferred by HermiT from each OWL file. Written by scripts/build_ontology.py.",
+        "about": "Facts inferred by HermiT from each OWL file, and the reasons in words. "
+                 "Written by scripts/build_ontology.py.",
         "reasoner": reasoner_name(), "files": files}, indent=2) + "\n")
     print(f"Saved the HermiT results in {INFERRED}")

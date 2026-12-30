@@ -680,3 +680,27 @@ Windows laptop with WSL2 and the course image, branch `motion-planning`. Run by 
 | --- | --- |
 | `problem_03_recycling_to_pickup_base_empty.xml` in the Kautham GUI | The drive works |
 | `run_glass_benchmark.sh --drives --quick` | Completed. All 16 paths usable. Median of RRTConnect 0.10: 0.02 s for can pickup to glass pickup and 0.08 s for recycling to can pickup |
+
+## More objects and reasons in words — 2026-12-30
+
+Branch `explain-sorting`. What changed:
+
+- The ontology knows whether an object is intact or broken. Two new definitions and rules lead to a cupboard and a waste bin. `more_objects.owl` has a bottle, a mug and a broken glass that Tiago does not move.
+- The reason for each destination is built from the definitions and saved with the HermiT results.
+- Tiago says the reason when it assigns an object to its place: in the terminal, in the stage log, and as text above the robot in RViz.
+- `ask_ontology.py` answers for any object that is described by use, condition and material.
+
+No PDDL, plan, Behavior Tree, scene, arm pose or planner setting changed. The existing OWL files only gained lines.
+
+| Test | Result |
+| --- | --- |
+| `validate_ontology.py --reason --negative-test`, course image (Owlready2 0.46) and version 0.51 | All five files consistent, PDDL facts match, two cases with an unknown fact and five contradictions as expected ([output](evidence/ontology/more_objects_reasoning_20261230.txt)) |
+| `ask_ontology.py` | Right place for four new objects, "I do not know" when a fact is missing, wrong or double words refused with the reason. About 0.7 s in the course image |
+| Problems 1, 2 and 3, fast | BT SUCCESS, one run each with the final version. The sentence is in the terminal |
+| Problem 2 in RViz, smooth | BT SUCCESS, one run. The text stands above Tiago and moves with it ([picture](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)) |
+| Unit tests | 37/37 passed; without Owlready2, 34 passed and 3 were skipped |
+| Static validator | 0 issues |
+
+RViz draws the spaces of such texts far too wide, so the text uses tabs. The gaps are still a little wide.
+
+Not tested yet: this change on the Windows laptop.

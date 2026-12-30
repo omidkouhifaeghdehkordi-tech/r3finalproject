@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b report https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b explain-sorting https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -68,6 +68,7 @@ Terminal 2 runs the Behavior Tree. RViz opens by itself after a few seconds:
 You can start it right after the server: it waits up to 30 s for Kautham. Expect several minutes and `BT RESULT: SUCCESS` at the end. Check by eye:
 
 - Tiago drives to the glass first, although the can is right in front of it at the start.
+- Before it picks an object, a text above Tiago says where the object belongs and why. It stays for 15 seconds, and terminal 2 shows it too, as `TIAGO SAYS`.
 - The glass stays upright from the pick until the sink.
 - At the sink only the wrist turns. The glass tips over the right basin, holds, and turns back.
 - The glass ends upright in the blue tray. Then Tiago drives back to the can and brings it to the orange tray.
@@ -113,7 +114,17 @@ python3 scripts/validate_ontology.py --reason --negative-test
 
 The last line should read `HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent`.
 
-Then the same in Protégé:
+Then ask about an object that no file contains. The first answer is the recycling area, the second "I do not know", because the glass may be broken:
+
+```bash
+python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
+```
+
+```bash
+python3 scripts/ask_ontology.py reusable glass
+```
+
+Then the reasoning in Protégé:
 
 ```bash
 /opt/protege/run.sh /work/ontologies/problem_02_initial.owl

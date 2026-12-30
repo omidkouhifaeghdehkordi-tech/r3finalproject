@@ -26,7 +26,17 @@ Status on 30 December 2026.
 6. **Report:** one complete text with the six parts that the course requires. Working version done, see `REPORT.md`. To be updated when the project changes.
 7. **Final check** on the target laptop, review by both, merge into `main`, GitLab project.
 
-More ambitious extensions come after these steps.
+Step 7 waits until the extra parts are done.
+
+### Extra parts
+
+| Part | Content | Status |
+| --- | --- | --- |
+| A | More kinds of objects in the ontology, and Tiago explains its decisions | Done, see `ONTOLOGY_DESIGN.md` |
+| B | Messy kitchen: a bottle blocks the glass; second domain, second scene, comparison of both | Planned |
+| C | Tiago notices during the task that the way is blocked, plans again and continues | Planned |
+| D | Wipe the counter after sorting | Planned |
+| E | Update the report. If time remains: a second robot, then objects in any position | Planned |
 
 ## Milestone history
 

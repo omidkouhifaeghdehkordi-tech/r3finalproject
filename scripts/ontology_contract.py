@@ -41,11 +41,23 @@ SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1",
 LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
 # Scene knowledge that the PDDL does not have.
 MADE_OF = {"cokecan_1": "aluminium", "glass_1": "ordinary_glass"}
+CONDITION = {"glass_1": "IntactItem"}
 KITCHEN_PARTS = {"fridge": "Fridge", "oven": "Oven", "hob": "Hob", "sink": "Sink"}
 RULES = (
     "RecyclingCandidate(?o), RecyclingLocation(?l) -> valid_destination(?o, ?l)",
     "GlassStorageCandidate(?o), GlassStorageLocation(?l) -> valid_destination(?o, ?l)",
+    "DishStorageCandidate(?o), DishStorageLocation(?l) -> valid_destination(?o, ?l)",
+    "WasteCandidate(?o), WasteLocation(?l) -> valid_destination(?o, ?l)",
 )
+# Objects that are not in the Kautham scene, in a file of their own. Tiago does not move them.
+MORE_OBJECTS_FILE = "more_objects.owl"
+MORE_OBJECTS = {  # object: (classes, material)
+    "bottle_1": (("Bottle",), "pet_plastic"),
+    "mug_1": (("Mug", "IntactItem"), "stoneware"),
+    "broken_glass_1": (("DrinkingGlass", "BrokenItem"), "ordinary_glass"),
+}
+MORE_THINGS = {"pet_plastic": "Plastic", "stoneware": "CeramicMaterial",
+               "cupboard": "DishStorageLocation", "waste_bin": "WasteLocation"}
 UNARY_CLASSES = {
     "hand_empty": "HandEmptyRobot",
     "recycling_station": "RecyclingLocation",
@@ -65,6 +77,12 @@ INFERRED_CLASSES = {
     "sink_station": "SinkLocation",
 }
 INFERRED_PREDICATES = {"valid_destination", *INFERRED_CLASSES}
+# Inferred as well, but without a PDDL fact of the same meaning.
+ONTOLOGY_ONLY = {
+    "needs_emptying": "NeedsEmptying",
+    "dish_storage_candidate": "DishStorageCandidate",
+    "waste_candidate": "WasteCandidate",
+}
 
 
 def drive_name(start, goal):
@@ -76,13 +94,22 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def inferred_facts(filename, folder=None):
+def saved_results(filename, folder=None):
     """Saved HermiT results for one OWL file, refused if that file changed since."""
     folder = folder or OUT
     saved = json.loads((folder / INFERRED).read_text())["files"].get(filename)
     if saved is None or saved["sha256"] != fingerprint(folder / filename):
         raise ValueError(f"{INFERRED} is out of date for {filename}; run scripts/build_ontology.py")
-    return {tuple(fact.split()) for fact in saved["facts"]}
+    return saved
+
+
+def inferred_facts(filename, folder=None):
+    return {tuple(fact.split()) for fact in saved_results(filename, folder)["facts"]}
+
+
+def sorting_reasons(filename="kitchen_sorting.owl", folder=None):
+    """{object: sentence that says where it belongs and why}"""
+    return saved_results(filename, folder)["reasons"]
 
 
 def sorting_routes():
