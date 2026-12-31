@@ -101,6 +101,8 @@ KitchenSortingProblem7      looks into the glass: full
         └── NewPlan3        stores the glass, cleans the place, goal reached
 ```
 
+![Glass full, bottle in the way, new plan; place dirty, emptying, wiping](evidence/behavior_trees/problem_07/rviz_finding_out.png)
+
 The third surprise comes when Tiago holds the glass. A new plan can start with an object in the hand, but not in the middle of an action.
 
 **Own goals.** For a dirty place the server adds two goals to the PDDL problem: the place is clean, and the sponge is back. `VerifyGoal` then checks the new goals too.
@@ -168,7 +170,7 @@ Which joints each motion may use is a separate choice, made by its control file.
 
 ![Tiago sorts, wipes both places and puts the sponge back](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
 
-Problem 6 has three SubTrees that the other problems do not use: `TakeSpongeTask`, `WipePlaceTask` and `PutBackSpongeTask`. Carrying the sponge is the same work as carrying an object, so it uses `TransportObjectTask`.
+Wiping has three SubTrees of its own: `TakeSpongeTask`, `WipePlaceTask` and `PutBackSpongeTask`. Problem 6 uses them, and Problem 7 does if Tiago finds a dirty place. Carrying the sponge is the same work as carrying an object, so it uses `TransportObjectTask`.
 
 ```text
 WipePlaceTask

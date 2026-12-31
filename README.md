@@ -5,7 +5,7 @@ Robotics III · UPC Master in Automatic Control and Robotics
 
 Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. The planner starts with the glass: Tiago picks it up, empties it over the sink and stores it. Then it drives back empty from its actual robot configuration, picks up the can and recycles it. The goal check verifies the sorting records and independently queries both object poses.
 
-A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago takes the bottle away first (Problem 4), notices the bottle itself and plans again if its facts were wrong (Problem 5), and wipes the counter at the end (Problem 6).
+A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago takes the bottle away first (Problem 4), notices the bottle itself and plans again if its facts were wrong (Problem 5), and wipes the counter at the end (Problem 6). In Problem 7 Tiago does not know the kitchen: it looks into the glass and at the places, sets itself new goals and changes its plan.
 
 ![The messy kitchen](docs/evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 
@@ -27,8 +27,11 @@ Fast Downward solves the typed STRIPS domain with action costs, using `astar(lmc
 | `pick_blocking_object`, `recycle_item` | The same work as `pick_for_sorting` and `recycle_can`, for the bottle in the messy kitchen. |
 | `take_sponge`, `carry_sponge`, `put_back_sponge` | Like picking, driving and placing, for a tool that is not sorted. |
 | `wipe_place` | `WipePlaceTask` checks that the place is empty, plans three arm motions and then follows two strokes on the counter. |
+| `look_into_glass`, `look_at_place` | `LookIntoGlassTask` and `LookAtPlaceTask` find out what the plan could only assume. They fail if a fact was wrong. |
 
 Before every pick the tree asks Kautham whether the hand can reach the object. In Problem 5 the answer is no. Then the server corrects the PDDL facts, runs Fast Downward from the present state and builds a new tree, which continues in the same session.
+
+In Problem 7 three more findings lead to a new plan: a full glass, and a dirty place of the can or of the glass. For a dirty place Tiago adds the goal to clean it.
 
 Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
 
@@ -42,6 +45,7 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | 4 · Messy kitchen | 17 actions, bottle first | Independent PDDL replay and live BT SUCCESS |
 | 5 · Wrong belief | 16 actions, glass first | The glass turns out to be blocked after 3 actions. New plan of 15 actions, live BT SUCCESS |
 | 6 · Wipe the counter | 25 actions, wiping at the end | Independent PDDL replay and live BT SUCCESS |
+| 7 · Tiago finds out | 18 actions, can first | Never works as it is. Dirty kitchen: three new plans, 27 actions done. Clean kitchen: one new plan, 20 actions done. Live BT SUCCESS in all eight possible kitchens |
 
 ## Motion planning and evidence
 
@@ -109,6 +113,8 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem4.sh --playback fast
 ./scripts/run_bt_problem5.sh --playback fast
 ./scripts/run_bt_problem6.sh --playback fast
+./scripts/run_bt_problem7.sh --playback fast --kitchen dirty
+./scripts/run_bt_problem7.sh --playback fast --kitchen clean
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup
 
 # Plan now, build the tree from the new plan and run it
@@ -166,6 +172,6 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 
 ## Limits of the demonstration
 
-Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all six problems have been executed in simulation.
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all seven problems have been executed in simulation.
 
 Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.

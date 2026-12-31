@@ -1,5 +1,20 @@
 # Ontology reasoning tests and Protégé evidence
 
+## What Tiago does not know yet — 2026-12-31
+
+New are `problem_07_initial.owl` and the classes `InspectedGlass` and `InspectedPlace`. See [the design](ONTOLOGY_DESIGN.md#the-sponge). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:
+
+| Test | Result |
+| --- | --- |
+| Problem 7: Tiago believes that the glass is empty and can be reached | No `NeedsEmptying` and no `BlockedItem`. The destinations are the same as in the other files |
+| Reasoning on all nine files | Consistent. The destinations did not change |
+| Comparison with the PDDL | Stated and inferred facts together are exactly the initial facts of all seven problems, and the distances match |
+| The two cases with an unknown fact and the eight contradictions | As before |
+
+One text changed. The reasons called the glass "the empty glass" if the file said that it is empty. Tiago then repeated this after it had found the glass full. Now the reasons name only the kind of an object, "the drinking glass", and never a state.
+
+Output: [finding_out_reasoning_20261231.txt](evidence/ontology/finding_out_reasoning_20261231.txt). Version 0.51 of Owlready2 gives the same results.
+
 ## What stands in the way — 2026-12-30
 
 New are the messy kitchen in `problem_04_initial.owl`, the property `blocks`, and the classes `ReachableItem` and `BlockedItem`. See [the design](ONTOLOGY_DESIGN.md#what-stands-in-the-way). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:

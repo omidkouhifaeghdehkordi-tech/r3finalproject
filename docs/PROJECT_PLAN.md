@@ -1,6 +1,6 @@
 # Project plan
 
-Status on 30 December 2026.
+Status on 31 December 2026.
 
 | Milestone | Exit evidence | Status |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ Step 7 waits until the extra parts are done.
 | C | Tiago notices during the task that the way is blocked, plans again and continues | Done, see `BT_ARCHITECTURE.md` |
 | D | Wipe the counter after sorting | Done, see `PDDL_DESIGN.md` and `BT_ARCHITECTURE.md` |
 | E | Update the report, and a second robot in the benchmark | Done, see `REPORT.md`. Not included: objects in any position |
+| F | Tiago finds out by itself what the kitchen looks like, sets itself goals and plans again | Done on the branch `finds-out`, see [below](#part-f-tiago-finds-out-by-itself). Not yet tested on the laptop |
 
 ### Comparison with the assignment and the feedback, 30 December
 
@@ -53,9 +54,13 @@ Still open: the presentation, the GitLab project, and the review by both.
 
 The branch **`complete-a-to-e`** is the project with parts A to E, all tests passed and the report finished. **It can be submitted as it is.** Nobody commits to this branch any more. Later work is done on a new branch. If a new part is not ready and tested on **9 January**, it is left out and the final check starts from `complete-a-to-e`.
 
-### Proposal: part F, Tiago finds out by itself
+### Part F, Tiago finds out by itself
 
-Not decided and not started. In the messy kitchen Tiago would not know everything at the start. It would look at the objects and places when it reaches them, add what it finds to its facts, set itself new goals, for example to clean a dirty place, and plan again. It would reuse the motions of Problems 4 to 6.
+Approved on 31 December, and made on the branch `finds-out`. The safe version does not have it.
+
+In Problem 7 Tiago does not know everything at the start. It looks at the glass and the places when it reaches them, corrects its facts, sets itself a new goal if a place is dirty, and plans again. The same start leads to different behaviour in different kitchens. All motions are those of Problems 4 to 6. See [PDDL_DESIGN.md](PDDL_DESIGN.md#tiago-finds-out-problem-7) and [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#tiago-finds-out).
+
+Not included: a camera (a file says what Tiago sees), and a new attempt after a failed grasp.
 
 ## Milestone history
 

@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b extra-report https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b finds-out https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -225,9 +225,9 @@ Close RViz, restart the server in terminal 1, then in terminal 2:
 
 It prints the new plan with 10 steps and no `empty_glass`. Tiago puts the glass into the blue tray without tipping it over the sink. The new tree is in `build/plan_and_go/tree.xml`.
 
-## 10. Messy kitchen, new plan and wiping
+## 10. Messy kitchen, new plan, wiping and finding out
 
-Three problems in the second scene. Each needs a fresh server in terminal 1 and no old RViz window, as in step 4. They take longer than Problem 2: with `--playback fast` expect about five minutes each.
+Four problems in the second scene. Each needs a fresh server in terminal 1 and no old RViz window, as in step 4. They take longer than Problem 2: with `--playback fast` expect about five minutes each.
 
 Problem 4, the bottle in the way:
 
@@ -252,6 +252,22 @@ Problem 6, wiping:
 ```
 
 Check by eye: two brown spots show the dirty places. After sorting, Tiago takes the yellow sponge, wipes both places with two strokes each, and puts the sponge back. Each spot disappears after its place was wiped.
+
+Problem 7, Tiago finds out by itself. The start is always the same, but the kitchen is not. First the dirty one:
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen dirty
+```
+
+Check by eye: Tiago takes the can first and looks at its place, which is clean. At the glass it says that the glass is full, and then that the bottle is in the way. After the bottle it takes the glass, says that its place is dirty, and gives itself the goal to clean it. At the end it fetches the sponge. Terminal 2 shows `NEW TREE:` three times.
+
+Then the clean one, with a fresh server in terminal 1 and no old RViz window:
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen clean
+```
+
+Check by eye: only the bottle surprises Tiago. It does not go to the sink to empty the glass, and it leaves the sponge alone. Terminal 2 shows `NEW TREE:` once.
 
 ## If something fails
 

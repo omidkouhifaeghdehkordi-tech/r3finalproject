@@ -840,3 +840,34 @@ Branch `extra-report`. The project was compared with the course page and with Or
 Not tested: the new query in the Kautham window of the Windows laptop.
 
 This state is kept on the branch `complete-a-to-e`. It is the version to submit if later parts are not ready.
+
+## Tiago finds out by itself — 2026-12-31
+
+Branch `finds-out`, made from the safe version `complete-a-to-e`, which did not change. What changed:
+
+- Problem 7 in the messy kitchen. Tiago does not know the bottle in the way, what is in the glass, or whether the places of the can and the glass are dirty.
+- A fourth PDDL domain adds two actions, `look_into_glass` and `look_at_place`. The plan assumes the best about everything that Tiago has not seen.
+- If a fact turns out to be wrong, Tiago corrects it and plans again, as often as needed in one run. A dirty place becomes a new goal.
+- What is really there is in `config/kitchens/`. The server reads it only when Tiago looks, and once at the end to check the result.
+- The condition `WayIsBlocked` of Problem 5 is now called `FoundSurprise`, because it stands for every finding.
+
+| Test | Result |
+| --- | --- |
+| Problem 7, fast, in all eight possible kitchens | BT SUCCESS in all eight, 50 to 112 s. The number of new plans is the same as in the simulation: one for the bottle, one for a full glass, and one for each dirty place, so one to four |
+| `--kitchen dirty` | Three new plans: glass full, bottle in the way, place of the glass dirty. 27 steps done. The third plan was made with the glass in the hand |
+| `--kitchen clean` | One new plan, for the bottle. 20 steps done, the sponge was not used ([log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20261231T132701Z_6060.server.txt)) |
+| Problem 7 with the dirty kitchen in RViz | BT SUCCESS in 256 s with `--playback fast` ([picture](evidence/behavior_trees/problem_07/rviz_finding_out.png), [log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20261231T133051Z_8564.server.txt)). Two earlier recordings had no pictures, because the software graphics of the test computer crashed. The laptop does not use them |
+| Problems 1 to 6, fast, with the changed program | BT SUCCESS, one run each |
+| All eight kitchens played through without the robot, with the real planner | All objects sorted, all places clean, and the steps and drives of the [table](PDDL_DESIGN.md#tiago-finds-out-problem-7) |
+| A kitchen that does not exist, and `--kitchen` with another problem | Refused with a clear message before anything moves |
+| Reasoning in the course image | All nine files consistent, PDDL facts of all seven problems match, ten negative tests as expected ([output](evidence/ontology/finding_out_reasoning_20261231.txt)) |
+| Fresh clone as a normal user in the course image | @CLONE@ |
+| Unit tests, also in the course image | 57/57 passed |
+| Static validator and scene checks | 0 issues |
+
+Two mistakes found on the way:
+
+- Tiago said "The empty glass belongs in the glass storage" after it had found the glass full. The reasons now name only the kind of an object.
+- The first two runs failed, because two old test scripts were still waiting and used the same servers. Repeated alone, both kitchens worked.
+
+Not tested: this change on the Windows laptop.
