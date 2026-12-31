@@ -856,12 +856,12 @@ Branch `finds-out`, made from the safe version `complete-a-to-e`, which did not 
 | Problem 7, fast, in all eight possible kitchens | BT SUCCESS in all eight, 50 to 112 s. The number of new plans is the same as in the simulation: one for the bottle, one for a full glass, and one for each dirty place, so one to four |
 | `--kitchen dirty` | Three new plans: glass full, bottle in the way, place of the glass dirty. 27 steps done. The third plan was made with the glass in the hand |
 | `--kitchen clean` | One new plan, for the bottle. 20 steps done, the sponge was not used ([log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20261231T132701Z_6060.server.txt)) |
-| Problem 7 with the dirty kitchen in RViz | BT SUCCESS in 256 s with `--playback fast` ([picture](evidence/behavior_trees/problem_07/rviz_finding_out.png), [log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20261231T133051Z_8564.server.txt)). Two earlier recordings had no pictures, because the software graphics of the test computer crashed. The laptop does not use them |
+| Problem 7 with the dirty kitchen in RViz | BT SUCCESS in 256 s with `--playback fast` ([picture](evidence/behavior_trees/problem_07/rviz_finding_out.png), [log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20261231T133051Z_8564.server.txt)). In two earlier attempts RViz closed after a few seconds, because the software graphics used a processor instruction that the test computer does not have. `GALLIUM_OVERRIDE_CPU_CAPS=avx` solved it. The laptop uses software graphics too, but this never happened there |
 | Problems 1 to 6, fast, with the changed program | BT SUCCESS, one run each |
 | All eight kitchens played through without the robot, with the real planner | All objects sorted, all places clean, and the steps and drives of the [table](PDDL_DESIGN.md#tiago-finds-out-problem-7) |
 | A kitchen that does not exist, and `--kitchen` with another problem | Refused with a clear message before anything moves |
 | Reasoning in the course image | All nine files consistent, PDDL facts of all seven problems match, ten negative tests as expected ([output](evidence/ontology/finding_out_reasoning_20261231.txt)) |
-| Fresh clone as a normal user in the course image | @CLONE@ |
+| Fresh clone as a normal user in the course image | BT SUCCESS for all seven problems, one after the other (Problem 7 with the dirty kitchen) |
 | Unit tests, also in the course image | 57/57 passed |
 | Static validator and scene checks | 0 issues |
 

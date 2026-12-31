@@ -275,6 +275,7 @@ Check by eye: only the bottle surprises Tiago. It does not go to the sink to emp
 | --- | --- |
 | `cannot connect to X server` or no window | Run `wsl --update` in PowerShell, then `wsl --shutdown`, and reopen Ubuntu. `echo $DISPLAY` in Ubuntu should print `:0`. |
 | `Missing service: /kautham_node/...` | Kautham was not reachable within 30 s. Check that the server in terminal 1 is still running, start it again if needed, and repeat the command. |
+| RViz closes by itself after a few seconds | Run `export GALLIUM_OVERRIDE_CPU_CAPS=avx` in terminal 2 and start the problem again. This happened on one test computer, not on the laptop. |
 | `docker: command not found` or no answer from Docker | Start Docker Desktop, check **WSL integration** as in step 1, and open a new Ubuntu window. |
 | `Kautham ROS server is already running` | Use Ctrl+C in the terminal that runs it. If you have just stopped it, wait ten seconds and start it again. |
 | CMake complains about a different source folder | `rm -rf build` in the project, then run again. |
