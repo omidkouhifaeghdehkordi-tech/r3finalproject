@@ -20,7 +20,7 @@ The custom scene is intentionally the **basic** configuration. A cluttered varia
 | --- | --- | --- |
 | A green plastic bottle | `(1.1, 0.4)` on the counter, 12 cm in front of the glass | Tiago's grasp of the glass touches it, so it has to go first |
 | The orange tray is 31 cm long instead of 18 cm | Its left edge stays, the right edge moves by 13 cm | Can and bottle stand side by side, 6 cm apart |
-| A yellow sponge | `(1.1, -0.35)` on the counter, 35 cm beside the can | Tiago wipes the counter with it in Problem 6. In Problems 4 and 5 it only stands there |
+| A yellow sponge | `(1.1, -0.35)` on the counter, 35 cm beside the can | Tiago wipes the counter with it in Problem 6, and in Problem 7 if it finds a dirty place. In Problems 4 and 5 it only stands there |
 
 ![Problem 4 in the messy kitchen](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 

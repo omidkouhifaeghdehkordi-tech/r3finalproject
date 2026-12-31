@@ -65,6 +65,7 @@ def create_ontology(filename):
         class ClearedPlace(Location): pass
         class DirtyPlace(Location): pass
         class CleanPlace(Location): pass
+        class InspectedPlace(Location): pass
         class CleaningTool(Thing): pass
         class Sponge(CleaningTool): pass
         class Drive(Thing): pass
@@ -176,6 +177,9 @@ def create_ontology(filename):
 
         class EmptyGlass(DrinkingGlass):
             pass
+
+        class InspectedGlass(DrinkingGlass):
+            comment = ["Tiago has looked into it"]
 
         # Built on another inferred class: HermiT must first find the storage candidate.
         class NeedsEmptying(MovableObject):

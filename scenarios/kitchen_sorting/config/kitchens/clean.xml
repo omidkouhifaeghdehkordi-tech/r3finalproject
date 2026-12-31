@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- What is really in the kitchen of Problem 7. Tiago does not know this file. It stands in for a
+     camera: the program reads one line of it when Tiago looks at that thing. To try another
+     kitchen, change a word: contents is "liquid" or "nothing", surface is "dirty" or "clean".
+     That the bottle stands in front of the glass is not written here, because Kautham sees it. -->
+<Kitchen>
+    <Glass name="glass_1" contents="nothing" />
+    <Place name="glass_pickup_area" surface="clean" />
+    <Place name="pickup_area" surface="clean" />
+</Kitchen>

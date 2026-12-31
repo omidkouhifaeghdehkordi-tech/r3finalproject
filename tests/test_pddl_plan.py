@@ -29,6 +29,9 @@ class PddlPlanTests(unittest.TestCase):
             ("problem_05_wrong_belief.pddl", "problem_05_plan.txt", 16,
              ["pickup_area", "glass_pickup_area", "glass_storage", "bottle_pickup_area", "recycling_area",
               "pickup_area", "recycling_area"]),
+            ("problem_07_finding_out.pddl", "problem_07_plan.txt", 18,
+             ["pickup_area", "recycling_area", "sponge_area", "glass_pickup_area", "glass_storage",
+              "bottle_pickup_area", "recycling_area"]),
         )
         length_of = distances()
         for problem, plan, length, route in cases:

@@ -15,10 +15,10 @@ from build_tree import SAME_WORK, SUBTREE_OF_ACTION, main_tree, with_main_tree
 from validate_pddl_plan import domain_data, read_expr
 
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
-CONTROL = {"Sequence", "Fallback", "IfThenElse", "SubTree"}
+CONTROL = {"Sequence", "Fallback", "IfThenElse", "Inverter", "SubTree"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-              "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked", "IsClean",
-              "PlaceIsEmpty", "ToolAt"}
+              "ContainsLiquid", "IsEmpty", "CanReach", "FoundSurprise", "IsClean",
+              "PlaceIsEmpty", "ToolAt", "WasSeen"}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
                  "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge"}
 
@@ -106,7 +106,7 @@ class BehaviorTreeStructureTest(unittest.TestCase):
         tags = [node.tag for node in self.shared["PickForSortingTask"].find("Fallback/Sequence")]
         self.assertLess(tags.index("CanReach"), tags.index("SubTree"))  # the first one plans the approach
 
-    def test_only_a_blocked_way_leads_to_a_new_plan(self):
+    def test_only_a_surprise_leads_to_a_new_plan(self):
         for number in tamp_config.available():
             config = tamp_config.load(number)
             tree = trees(config.tree_file.name)[config.tree_id]
@@ -114,7 +114,18 @@ class BehaviorTreeStructureTest(unittest.TestCase):
             if config.plan_again:
                 first, second = tree.find("Fallback")
                 self.assertEqual(first[-1].tag, "VerifyGoal")
-                self.assertEqual([node.tag for node in second], ["WayIsBlocked", "PlanAgain", "RunNewPlan"])
+                self.assertEqual([node.tag for node in second], ["FoundSurprise", "PlanAgain", "RunNewPlan"])
+
+    def test_a_surprise_while_looking_stops_the_plan(self):
+        """A plan with looking needs the branch for a new plan, and a kitchen to look at."""
+        for name in ("LookIntoGlassTask", "LookAtPlaceTask"):
+            look, surprise = self.shared[name].find("Sequence")
+            self.assertEqual((look.tag, surprise.tag, surprise[0].tag), ("Fallback", "Inverter", "FoundSurprise"))
+        for number in tamp_config.available():
+            config = tamp_config.load(number)
+            looks = "(look_" in config.plan.read_text()
+            self.assertEqual(looks, config.kitchen is not None)
+            self.assertLessEqual(looks, config.plan_again)
 
     def test_a_tree_that_takes_over_does_not_open_the_scene_again(self):
         config = tamp_config.load(5)

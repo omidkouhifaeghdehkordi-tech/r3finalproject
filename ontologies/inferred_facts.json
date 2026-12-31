@@ -3,7 +3,7 @@
   "reasoner": "HermiT 1.3.8.1099, called through Owlready2 0.51",
   "files": {
     "kitchen_sorting.owl": {
-      "sha256": "f6a03cd4ad64046a845f16f4922c9a00159bfb6c66fd0c1b0eaf49e23e12b9d4",
+      "sha256": "174fe3ca3ffd41998111a53beebce77653c20c5d8a40dca88657ec134f774e95",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",
@@ -17,7 +17,7 @@
       }
     },
     "more_objects.owl": {
-      "sha256": "8f39726db028b24c428df921220f3c778b6b9d8215d2311d4454a1737bc33557",
+      "sha256": "e902d26bc4aa392957bbde10acffdc405e17b31f145306dd855016ab552650a3",
       "facts": [
         "dish_storage_candidate mug_1",
         "glass_storage_candidate glass_1",
@@ -40,7 +40,7 @@
       }
     },
     "problem_01_initial.owl": {
-      "sha256": "8345aac16157c3c40485741c0ac47c51f627ac5c62f7a68aecde21cc41212853",
+      "sha256": "a2447a4256f556bf16c2d38a575237f194d96c790c9f452ec0f8c3cad7b171c0",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",
@@ -54,7 +54,7 @@
       }
     },
     "problem_02_initial.owl": {
-      "sha256": "64c0b474f29a937caa4d436c97bd2c44c89d5432688f93c072f1558e69832434",
+      "sha256": "f6add373109f81c97112971beaf0bf0794a8e1cc1dd16d9634d5db20635690dd",
       "facts": [
         "glass_storage_candidate glass_1",
         "needs_emptying glass_1",
@@ -69,7 +69,7 @@
       }
     },
     "problem_03_initial.owl": {
-      "sha256": "c7c2792f4bbdff485fd114c425f713781983095b276e48b756cc105afd176f5b",
+      "sha256": "67c5383db9c605b5b128796acd26c100a04b83b30297a97d7a10e1b710eb6d21",
       "facts": [
         "glass_storage_candidate glass_1",
         "recycling_candidate cokecan_1",
@@ -79,11 +79,11 @@
       ],
       "reasons": {
         "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.",
-        "glass_1": "The empty glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
+        "glass_1": "The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
       }
     },
     "problem_04_initial.owl": {
-      "sha256": "782150808a1f0e152bb4933b65db1b6827133016cf22ca99eb9edee691cc90f3",
+      "sha256": "db9abb13f89ff8f60c5f378ce486029b9e6b685af592d2375bb16b5e5026abaa",
       "facts": [
         "blocked glass_1",
         "glass_storage_candidate glass_1",
@@ -102,7 +102,7 @@
       }
     },
     "problem_05_initial.owl": {
-      "sha256": "99ed5f7702e4b5fe5aa627fdbb585153aaa11fb728dbbeeb1e8a0f54b0e4eda3",
+      "sha256": "6cb98d287136d2b71317b9fc447853463176bfaa71c6e85ad878ec8d684310a2",
       "facts": [
         "glass_storage_candidate glass_1",
         "needs_emptying glass_1",
@@ -120,11 +120,28 @@
       }
     },
     "problem_06_initial.owl": {
-      "sha256": "59aa2103186871ab82669260c6a1e728f560281d4bb2108b67a839b060b9ef5f",
+      "sha256": "e831ebf7f5cf367dac8c70186ae539587e1ce1aec95881cf4671ae5b7076b1ef",
       "facts": [
         "blocked glass_1",
         "glass_storage_candidate glass_1",
         "needs_emptying glass_1",
+        "recycling_candidate bottle_1",
+        "recycling_candidate cokecan_1",
+        "sink_station glass_storage",
+        "valid_destination bottle_1 recycling_area",
+        "valid_destination cokecan_1 recycling_area",
+        "valid_destination glass_1 glass_storage"
+      ],
+      "reasons": {
+        "bottle_1": "The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material.",
+        "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.",
+        "glass_1": "The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
+      }
+    },
+    "problem_07_initial.owl": {
+      "sha256": "53d2422f87c1c2e7402e0284562b2987ef2950345c7fd170c701af4bd8caa100",
+      "facts": [
+        "glass_storage_candidate glass_1",
         "recycling_candidate bottle_1",
         "recycling_candidate cokecan_1",
         "sink_station glass_storage",

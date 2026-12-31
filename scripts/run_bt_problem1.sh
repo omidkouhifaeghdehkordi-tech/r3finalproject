@@ -5,6 +5,7 @@ tree_id=""  # empty: the tree named in the settings file of the problem
 problem="1"
 replan=0
 problem_file=""
+kitchen=""
 visualize=0
 inject_plan_failure=0
 delay="0"
@@ -15,11 +16,12 @@ while [[ "$#" -gt 0 ]]; do
     --problem) problem="${2:?missing problem number}"; shift 2 ;;
     --replan) replan=1; shift ;;
     --problem-file) replan=1; problem_file="${2:?missing PDDL problem file}"; shift 2 ;;
+    --kitchen) kitchen="${2:?missing kitchen}"; shift 2 ;;
     --visualize) visualize=1; shift ;;
     --inject-place-plan-failure-once) inject_plan_failure=1; shift ;;
     --delay) delay="${2:?missing delay}"; shift 2 ;;
     --playback) playback="${2:?missing playback mode}"; shift 2 ;;
-    *) echo "usage: $0 [--problem NUMBER] [--tree TREE_ID] [--replan] [--problem-file FILE] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--problem NUMBER] [--tree TREE_ID] [--replan] [--problem-file FILE] [--kitchen dirty|clean|FILE] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
   esac
 done
 [[ "$playback" == fast || "$playback" == smooth ]] || { echo "unknown playback mode: $playback" >&2; exit 2; }
@@ -53,6 +55,7 @@ stage_socket="$socket_dir/stage.sock"
 server_log="$evidence/${tree_id}_${run_id}.server.txt"
 trace_log="$evidence/${tree_id}_${run_id}.bt.txt"
 server_args=(--socket "$stage_socket" --delay "$delay" --playback "$playback" --problem "$config")
+if [[ -n "$kitchen" ]]; then server_args+=(--kitchen "$kitchen"); fi
 if [[ "$visualize" == 1 ]]; then server_args+=(--visualize); fi
 if [[ "$inject_plan_failure" == 1 ]]; then server_args+=(--inject-place-plan-failure-once); fi
 python3 "$project_root/scripts/bt_stage_server.py" "${server_args[@]}" > "$server_log" 2>&1 &

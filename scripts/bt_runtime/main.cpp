@@ -134,7 +134,8 @@ private:
 };
 
 // Runs the tree of a plan that was made during the run. The server says which file it is.
-// The old tree stays alive around it, and Kautham and the server keep their state.
+// The old tree stays alive around it, and Kautham and the server keep their state. The new
+// tree can have such a node as well, so every further surprise leads to one more tree inside.
 class RunNewPlan : public BT::StatefulActionNode {
 public:
   RunNewPlan(const std::string& name, const BT::NodeConfig& config,
@@ -184,11 +185,11 @@ int main(int argc, char** argv) {
                                  "GraspObject", "RetreatWithObject", "TransportObject",
                                  "EmptyGlass", "RecycleCan", "StoreGlass", "ClearPlacement",
                                  "ReturnEmpty", "VerifyGoal", "PlanAgain",
-                                 "WipePlace", "PutBackSponge"})
+                                 "WipePlace", "PutBackSponge", "LookIntoGlass", "LookAtPlace"})
       factory.registerNodeType<StageAction>(id, id, socket);
     for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
-                                 "ContainsLiquid", "IsEmpty", "CanReach", "WayIsBlocked",
-                                 "IsClean", "PlaceIsEmpty", "ToolAt"})
+                                 "ContainsLiquid", "IsEmpty", "CanReach", "FoundSurprise",
+                                 "IsClean", "PlaceIsEmpty", "ToolAt", "WasSeen"})
       factory.registerNodeType<StageCondition>(id, id, socket);
     factory.registerNodeType<RunNewPlan>("RunNewPlan", &factory, socket);
     factory.registerBehaviorTreeFromFile(argv[1]);

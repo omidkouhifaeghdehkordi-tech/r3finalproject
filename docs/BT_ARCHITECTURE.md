@@ -43,7 +43,7 @@ The trees built from the plans of Problems 1 and 2 have the same steps as the tr
 - **Planner settings are ports in the XML**, so the results of the benchmarks are visible in the tree and can be changed without changing code.
 - **Every step is checked twice.** The Conditions check the measured state, and the server checks that the step is the next one of the plan.
 
-Limits: Tiago makes a new plan for one kind of surprise, an object in the way of another one, see [the next section](#a-new-plan-during-the-run). If all settings of a planning Fallback fail for another reason, the tree ends with FAILURE.
+Limits: Tiago makes a new plan when a fact turns out to be wrong: an object is in the way, a glass is full, or a place is dirty. See [the next section](#a-new-plan-during-the-run). If all settings of a planning Fallback fail for another reason, the tree ends with FAILURE.
 
 ## A new plan during the run
 
@@ -56,22 +56,63 @@ In Problem 5 Tiago believes that nothing stands in front of the glass. The bottl
 **The main tree of Problem 5** has a second branch:
 
 ```text
-Fallback plan_again_if_blocked
+Fallback plan_again_if_surprised
 ├── Sequence                  the first plan, like in every other main tree
 │   ├── InitializeScenario
 │   ├── one SubTree per step
 │   └── VerifyGoal
 └── Sequence
-    ├── WayIsBlocked          only this failure leads to a new plan
+    ├── FoundSurprise         only wrong facts lead to a new plan, no other failure
     ├── PlanAgain             correct the facts, plan, build a new tree
     └── RunNewPlan            tick the new tree inside this one
 ```
 
 **What `PlanAgain` does.** The server follows the PDDL facts along the finished steps. It removes `(reachable glass_1)` and adds `(blocks bottle_1 glass_1)`, writes the problem with the facts of this moment, and calls Fast Downward and `build_tree.py`. So Tiago plans from where it stands, and nothing that is done is done again. Problem, plan and tree of the last run are in `build/new_plans/`.
 
-**What `RunNewPlan` does.** It loads the new tree file and ticks it as a tree inside the running one. Kautham, the server and the scene stay open. The new tree uses the same SubTrees and has the same second branch, so Tiago could be surprised again. Each surprise makes one fact true that was wrong, so this ends.
+**What `RunNewPlan` does.** It loads the new tree file and ticks it as a tree inside the running one. Kautham, the server and the scene stay open. The new tree uses the same SubTrees and has the same second branch, so Tiago can be surprised again, see [Problem 7](#tiago-finds-out). Each surprise makes one fact true that was wrong, so this ends.
 
 A settings file asks for the second branch with `plan_again="yes"`. In the other problems a blocked object ends the run with FAILURE and the reason, because there the facts should be right.
+
+## Tiago finds out
+
+In Problem 7 Tiago gets only the task to sort the objects and to look at two places. It does not know the bottle in the way, what is in the glass, or whether the places are dirty. [PDDL_DESIGN.md](PDDL_DESIGN.md#tiago-finds-out-problem-7) explains the plan.
+
+**Looking.** Two SubTrees do this, `LookIntoGlassTask` and `LookAtPlaceTask`:
+
+```text
+Sequence
+├── Fallback
+│   ├── WasSeen                   already looked? then nothing to do
+│   └── Sequence
+│       ├── RobotAt, HandEmpty or PlaceIsEmpty
+│       └── LookIntoGlass or LookAtPlace      see, correct the own facts, say it
+└── Inverter
+    └── FoundSurprise             the facts of the plan are wrong: this SubTree fails
+```
+
+If Tiago sees what the plan expects, the plan goes on. If not, the SubTree fails, the first branch of the main tree fails with it, and the second branch plans again. `CanReach` leads to the same branch.
+
+**Several new plans in one run.** Every new tree has its own second branch, so the trees sit inside each other. In the dirty kitchen Tiago goes through three of them:
+
+```text
+KitchenSortingProblem7      looks into the glass: full
+└── NewPlan1                cannot reach the glass: the bottle is in the way
+    └── NewPlan2            looks at the place of the glass: dirty
+        └── NewPlan3        stores the glass, cleans the place, goal reached
+```
+
+The third surprise comes when Tiago holds the glass. A new plan can start with an object in the hand, but not in the middle of an action.
+
+**Own goals.** For a dirty place the server adds two goals to the PDDL problem: the place is clean, and the sponge is back. `VerifyGoal` then checks the new goals too.
+
+**How Tiago sees.** There is no camera in this project, and Kautham knows neither liquid nor dirt. The files in `config/kitchens/` say what is really there. The server reads one line when Tiago looks at that thing, and compares the end with the whole file. The bottle in the way is not in these files: Kautham finds it with a collision check. In RViz the brown spots are there from the start, for the person who watches.
+
+```bash
+./scripts/run_bt_problem7.sh --kitchen dirty
+./scripts/run_bt_problem7.sh --kitchen clean
+```
+
+What Tiago does with a finding is in `scripts/finding_out.py`. It needs no robot, so the tests can play it through.
 
 ## Task structure
 
@@ -110,10 +151,11 @@ EmptyGlassTask
 
 | Node type | Nodes | Role |
 | --- | --- | --- |
-| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `WayIsBlocked`, `IsClean`, `PlaceIsEmpty`, `ToolAt` | Yes/no questions. `RobotAt`, `IsSorted`, `PlaceIsEmpty` and `ToolAt` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
+| Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `FoundSurprise`, `WasSeen`, `IsClean`, `PlaceIsEmpty`, `ToolAt` | Yes/no questions. `RobotAt`, `IsSorted`, `PlaceIsEmpty` and `ToolAt` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
 | Planning action | `PlanMotion` | Plans one named motion (`approach`, `retreat`, `transport`, `place`, `clear`, `return`, `tip`) with the planner, Range and time limit given in its ports. It never moves the robot. |
 | Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty`, `WipePlace`, `PutBackSponge` | Replays the stored path once with collision and grasp checks. |
 | Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene in the initial state of the problem, record the assignment, check the goal. |
+| Looking | `LookIntoGlass`, `LookAtPlace` | See what is really there, and correct the facts. Only in Problem 7. |
 | New plan | `PlanAgain`, `RunNewPlan` | Correct the facts and plan again, tick the new tree. |
 
 `PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.

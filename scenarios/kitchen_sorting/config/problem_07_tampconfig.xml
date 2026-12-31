@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- What the start script runs for Problem 7, read by scripts/tamp_config.py.
+     Paths are relative to scenarios/kitchen_sorting/. Kitchen: what Tiago finds when it looks;
+     the start script can take another file. plan_again: a new plan after every surprise. -->
+<TampConfig name="kitchen_sorting_problem_07">
+    <Scene file="kitchen_sorting_messy_kautham_problem.xml" rviz="rviz/kautham_tiago_messy_kitchen.rviz" />
+    <Kitchen file="config/kitchens/dirty.xml" />
+    <Ontology file="../../ontologies/problem_07_initial.owl" />
+    <Domain file="pddl/domain_finding_out.pddl" />
+    <Problem file="pddl/problem_07_finding_out.pddl" />
+    <Plan file="pddl/solutions/problem_07_plan.txt" />
+    <BehaviorTree file="BTs/problem_07_finding_out.xml" id="KitchenSortingProblem7" plan_again="yes" />
+</TampConfig>

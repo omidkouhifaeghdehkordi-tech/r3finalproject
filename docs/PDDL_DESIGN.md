@@ -1,6 +1,6 @@
 # PDDL design
 
-The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6), and a fourth one, `domain_finding_out.pddl`, adds looking for [Problem 7](#tiago-finds-out-problem-7). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -136,6 +136,76 @@ Problem 6 is Problem 4 with three more goals: both places are clean, and the spo
 
 The sponge has actions of its own for picking and carrying, although the arm does the same as with the can. `transport_object` needs an assigned destination, and a tool has none.
 
+## Tiago finds out: Problem 7
+
+In Problems 1 to 6 the facts and the goals are given. In Problem 7 Tiago shall sort the three objects and look at the places of the can and the glass, but it does not know the kitchen:
+
+| About | What the problem file says | What Tiago may find |
+| --- | --- | --- |
+| The way to the glass | `(reachable glass_1)`, which is wrong | The bottle blocks it |
+| The glass | `(is_empty glass_1)`, only assumed | It holds liquid |
+| The two places | Nothing: neither `dirty` nor `clean` | They are dirty or clean |
+
+`domain_finding_out.pddl` is `domain_cleaning.pddl` with this:
+
+| New | Meaning |
+| --- | --- |
+| `look_into_glass` | The robot stands at the glass with an empty hand. Afterwards `(contents_seen ?o)` holds, and `store_glass` needs that |
+| `look_at_place` | The robot stands at a place whose object is gone. Afterwards `(place_seen ?l)` holds |
+
+**A plan cannot say what Tiago will see.** Classical planning needs facts that are known and actions with one result. So the plan assumes the best: the glass is as the facts say, and the places are clean. The planner decides when Tiago looks. It puts both looks where Tiago stands anyway, so they cost no extra drive:
+
+```text
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(look_at_place tiago pickup_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(look_into_glass tiago glass_1 glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(look_at_place tiago glass_pickup_area)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+```
+
+These 18 steps and 8.29 m are a correct plan for the facts, and they never work as they are, because the bottle is in the way.
+
+**What follows from a surprise.** Tiago corrects the facts and plans again from there:
+
+| Tiago finds | Facts | Goals | The new plan |
+| --- | --- | --- | --- |
+| The bottle blocks the glass | `reachable` becomes `blocks` | The same | Takes the bottle first |
+| The glass is full | `is_empty` becomes `contains_liquid` | The same | Has `empty_glass` |
+| A place is dirty | `dirty` is new | **New:** the place is clean, and the sponge is back | Has the four sponge actions |
+| A place is clean, or the glass is empty | `clean` is new, or nothing | The same | No new plan needed |
+
+The third row is the only place in the project where Tiago sets itself a goal. Nobody asked it to clean.
+
+**What it costs not to know.** There are eight kitchens of this kind. Two of them have a file in `config/kitchens/`, called `dirty` and `clean`. The last column is the plan if all facts were known from the start:
+
+| Glass | Its place | Place of the can | New plans | Steps | Driving | All known |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Full | Dirty | Dirty | 4 | 32 | 14.34 m | 12.62 m |
+| **Full** | **Dirty** | **Clean** (`dirty`) | 3 | 27 | 13.44 m | 11.57 m |
+| Full | Clean | Dirty | 3 | 26 | 11.74 m | 11.44 m |
+| Full | Clean | Clean | 2 | 21 | 10.84 m | 9.11 m |
+| Empty | Dirty | Dirty | 3 | 31 | 14.34 m | 12.62 m |
+| Empty | Dirty | Clean | 2 | 26 | 13.44 m | 11.57 m |
+| Empty | Clean | Dirty | 2 | 25 | 11.74 m | 11.44 m |
+| **Empty** | **Clean** | **Clean** (`clean`) | 1 | 20 | 10.84 m | 9.11 m |
+
+Each new plan is the shortest one for what Tiago knows at that moment. The whole way is not: Tiago drives to the glass before it knows about the bottle, and with two dirty places it fetches the sponge twice, because it cannot know that the second one is dirty too. A test plays all eight kitchens through with the real planner (`tests/test_finding_out.py`).
+
+**It always ends.** Every new plan needs a new finding. A wrong fact is corrected once, and each thing is looked at once.
+
 ## Driving costs
 
 Tiago can drive between all stations in both directions. `scripts/measure_drives.py` planned every drive in Kautham, ten times in each direction, with the first base setting of the Behavior Trees. The distance is the median length of the usable paths, over both directions.
@@ -160,7 +230,7 @@ Tiago can drive between all stations in both directions. `scripts/measure_drives
 
 Of the 120 paths between the first four stations 118 were usable, 78 of the 80 paths from and to the bottle, and all 100 paths from and to the sponge. The others touched the kitchen and were refused, as they would be during the task. The single paths are in `benchmarking/drive_lengths.csv`, `drive_lengths_bottle.csv` and `drive_lengths_sponge.csv`.
 
-The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The plans of Problems 1 to 3 do not depend on such small differences. In other situations the planner may stop on the way because of it. Problems 4 and 6 do so between the recycling station and the glass: in Problem 6 Tiago passes the sponge on this way and takes it only later.
+The paths are longer than the straight line, because Tiago drives around the furniture and because the motion planner takes the first path that it finds. This also makes the medians uncertain by some centimetres. For example, recycling → can pickup → glass pickup adds up to 280 cm, a little less than the 289 cm of the direct drive. The plans of Problems 1 to 3 do not depend on such small differences. In other situations the planner may stop on the way because of it. Problems 4, 6 and 7 do so between the recycling station and the glass: in Problem 6 Tiago passes the sponge on this way and takes it only later.
 
 ## Who decides the order in Problem 2?
 

@@ -3,7 +3,7 @@
   <include path="sorting_subtrees.xml"/>
   <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->
   <BehaviorTree ID="KitchenSortingProblem5">
-    <Fallback name="plan_again_if_blocked">
+    <Fallback name="plan_again_if_surprised">
       <Sequence>
         <InitializeScenario/>
         <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
@@ -25,7 +25,7 @@
         <VerifyGoal/>
       </Sequence>
       <Sequence>
-        <WayIsBlocked/>
+        <FoundSurprise/>
         <PlanAgain/>
         <RunNewPlan/>
       </Sequence>

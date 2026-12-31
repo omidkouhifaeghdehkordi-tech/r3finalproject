@@ -225,6 +225,10 @@
   <rdfs:subClassOf rdf:resource="#Location"/>
 </owl:Class>
 
+<owl:Class rdf:about="#InspectedPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
 <owl:Class rdf:about="#CleaningTool">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
@@ -377,6 +381,11 @@
       <owl:complementOf rdf:resource="#ContainsLiquid"/>
     </owl:Class>
   </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#InspectedGlass">
+  <rdfs:subClassOf rdf:resource="#DrinkingGlass"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tiago has looked into it</rdfs:comment>
 </owl:Class>
 
 <owl:Class rdf:about="#NeedsEmptying">

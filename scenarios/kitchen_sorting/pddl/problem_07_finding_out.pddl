@@ -1,0 +1,76 @@
+; Tiago shall sort the three objects and look at the places of the can and the glass. It does not
+; know that the bottle is in the way, it only assumes that the glass is empty, and no fact says
+; whether the places are dirty. It finds out, and sets itself the goal to clean a dirty place.
+(define (problem kitchen_sorting_finding_out)
+  (:domain kitchen_sorting_finding_out)
+  (:objects
+    tiago - robot
+    cokecan_1 glass_1 bottle_1 - movable_object
+    sponge_1 - tool
+    pickup_area glass_pickup_area bottle_pickup_area recycling_area glass_storage sponge_area
+      - location)
+  (:init
+    (robot_at tiago pickup_area)
+    (object_at cokecan_1 pickup_area)
+    (object_at glass_1 glass_pickup_area)
+    (object_at bottle_1 bottle_pickup_area)
+    (hand_empty tiago)
+    (reachable glass_1)   ; wrong: the bottle is in the way
+    (reachable cokecan_1)
+    (reachable bottle_1)
+    (valid_destination cokecan_1 recycling_area)
+    (valid_destination glass_1 glass_storage)
+    (valid_destination bottle_1 recycling_area)
+    (recycling_station recycling_area)
+    (glass_storage_station glass_storage)
+    (sink_station glass_storage)
+    (recycling_candidate cokecan_1)
+    (awaiting_classification cokecan_1)
+    (glass_storage_candidate glass_1)
+    (awaiting_classification glass_1)
+    (is_empty glass_1)    ; only assumed
+    (recycling_candidate bottle_1)
+    (awaiting_classification bottle_1)
+    (tool_at sponge_1 sponge_area)
+    (tool_place sponge_area)
+    ; Tiago can drive between all stations, both ways. Lengths in cm, from
+    ; benchmarking/drive_lengths.csv, drive_lengths_bottle.csv and drive_lengths_sponge.csv.
+    (connected pickup_area glass_pickup_area) (= (distance pickup_area glass_pickup_area) 51)
+    (connected pickup_area bottle_pickup_area) (= (distance pickup_area bottle_pickup_area) 49)
+    (connected pickup_area recycling_area) (= (distance pickup_area recycling_area) 229)
+    (connected pickup_area glass_storage) (= (distance pickup_area glass_storage) 59)
+    (connected pickup_area sponge_area) (= (distance pickup_area sponge_area) 45)
+    (connected glass_pickup_area pickup_area) (= (distance glass_pickup_area pickup_area) 51)
+    (connected glass_pickup_area bottle_pickup_area) (= (distance glass_pickup_area bottle_pickup_area) 26)
+    (connected glass_pickup_area recycling_area) (= (distance glass_pickup_area recycling_area) 289)
+    (connected glass_pickup_area glass_storage) (= (distance glass_pickup_area glass_storage) 28)
+    (connected glass_pickup_area sponge_area) (= (distance glass_pickup_area sponge_area) 83)
+    (connected bottle_pickup_area pickup_area) (= (distance bottle_pickup_area pickup_area) 49)
+    (connected bottle_pickup_area glass_pickup_area) (= (distance bottle_pickup_area glass_pickup_area) 26)
+    (connected bottle_pickup_area recycling_area) (= (distance bottle_pickup_area recycling_area) 291)
+    (connected bottle_pickup_area glass_storage) (= (distance bottle_pickup_area glass_storage) 26)
+    (connected bottle_pickup_area sponge_area) (= (distance bottle_pickup_area sponge_area) 79)
+    (connected recycling_area pickup_area) (= (distance recycling_area pickup_area) 229)
+    (connected recycling_area glass_pickup_area) (= (distance recycling_area glass_pickup_area) 289)
+    (connected recycling_area bottle_pickup_area) (= (distance recycling_area bottle_pickup_area) 291)
+    (connected recycling_area glass_storage) (= (distance recycling_area glass_storage) 328)
+    (connected recycling_area sponge_area) (= (distance recycling_area sponge_area) 172)
+    (connected glass_storage pickup_area) (= (distance glass_storage pickup_area) 59)
+    (connected glass_storage glass_pickup_area) (= (distance glass_storage glass_pickup_area) 28)
+    (connected glass_storage bottle_pickup_area) (= (distance glass_storage bottle_pickup_area) 26)
+    (connected glass_storage recycling_area) (= (distance glass_storage recycling_area) 328)
+    (connected glass_storage sponge_area) (= (distance glass_storage sponge_area) 94)
+    (connected sponge_area pickup_area) (= (distance sponge_area pickup_area) 45)
+    (connected sponge_area glass_pickup_area) (= (distance sponge_area glass_pickup_area) 83)
+    (connected sponge_area bottle_pickup_area) (= (distance sponge_area bottle_pickup_area) 79)
+    (connected sponge_area recycling_area) (= (distance sponge_area recycling_area) 172)
+    (connected sponge_area glass_storage) (= (distance sponge_area glass_storage) 94)
+    (= (total-cost) 0))
+  (:goal (and
+    (sorted_at cokecan_1 recycling_area)
+    (sorted_at glass_1 glass_storage)
+    (sorted_at bottle_1 recycling_area)
+    (place_seen pickup_area)
+    (place_seen glass_pickup_area)))
+  (:metric minimize (total-cost))
+)

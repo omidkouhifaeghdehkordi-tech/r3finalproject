@@ -70,6 +70,10 @@ In `problem_04_initial.owl` the bottle is an object of the scene like the can an
 
 `CleaningTool` is a class beside `MovableObject`, so the sponge gets no destination and needs no reason. `HandEmptyRobot` now also means that no tool is held. `DirtyPlace` and `CleanPlace` are disjoint. These classes only repeat the PDDL facts of Problem 6. Nothing is inferred from them.
 
+`InspectedGlass` and `InspectedPlace` say in the same way what Tiago has looked at. Problem 7 needs them. No file states them, because at the start Tiago has not looked at anything. The class list in the pictures of 30 December does not have these two yet.
+
+`problem_07_initial.owl` describes what Tiago believes, not what is true. It shows a difference between PDDL and OWL: the PDDL file simply has no fact about dirt, and a planner takes a missing fact as false. For OWL a missing fact is unknown, which is what is meant here.
+
 ## More objects
 
 `more_objects.owl` has three objects that are not in the main scene. Only their facts are written; HermiT finds the place:
@@ -165,8 +169,8 @@ Disjoint: `SingleUseItem` and `ReusableItem`, `IntactItem` and `BrokenItem`, `Ca
 | `sink` | `Sink` | no, only through the inferred `sink_station` |
 | `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
 | `kitchen`, `recycling_tray`, `glass_storage_tray` | `KitchenFixture` | no |
-| `bottle_1` and `bottle_pickup_area`, in the files of the messy kitchen | `Bottle`, `PickupLocation` | yes, in Problems 4 to 6 |
-| `sponge_1`, in the files of the messy kitchen, and `sponge_area`, in the file of Problem 6 | `Sponge`, `ToolPlace` | yes, in Problem 6 |
+| `bottle_1` and `bottle_pickup_area`, in the files of the messy kitchen | `Bottle`, `PickupLocation` | yes, in Problems 4 to 7 |
+| `sponge_1`, in the files of the messy kitchen, and `sponge_area`, in the files of Problems 6 and 7 | `Sponge`, `ToolPlace` | yes, in Problems 6 and 7 |
 | `mug_1`, `broken_glass_1`, `stoneware`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
 
 The fridge, oven, hob and sink are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen. The kitchen, trays, objects and robot have a `modelPath` to their model file.
@@ -188,8 +192,9 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 | `recycling_candidate`, `glass_storage_candidate` | `RecyclingCandidate`, `GlassStorageCandidate` | **inferred** |
 | `valid_destination` | `valid_destination` | **inferred** |
 | `blocks`, `reachable`, only in the messy kitchen | `blocks`, `ReachableItem`. The opposite, `BlockedItem`, is inferred | stated |
-| Type `tool`, `tool_at`, `holding_tool`, only in Problem 6 | `CleaningTool`, and properties with the same names | stated |
-| `tool_place`, `place_empty`, `dirty`, `clean`, only in Problem 6 | `ToolPlace`, `ClearedPlace`, `DirtyPlace`, `CleanPlace` | stated |
+| Type `tool`, `tool_at`, `holding_tool`, only in Problems 6 and 7 | `CleaningTool`, and properties with the same names | stated |
+| `tool_place`, `place_empty`, `dirty`, `clean`, only in Problems 6 and 7 | `ToolPlace`, `ClearedPlace`, `DirtyPlace`, `CleanPlace` | stated |
+| `contents_seen`, `place_seen`, only in Problem 7 | `InspectedGlass`, `InspectedPlace` | true only after Tiago has looked, so in no file |
 
 `marksLocation` (tray to location), `made_of`, `part_of`, `in_front_of`, `IntactItem` and `BrokenItem` have no PDDL counterpart.
 

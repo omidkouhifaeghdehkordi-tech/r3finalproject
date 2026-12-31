@@ -207,6 +207,40 @@
     </Fallback>
   </BehaviorTree>
 
+  <!-- PDDL look_into_glass and look_at_place. Looking always succeeds, but it can show that the
+       facts of the plan are wrong. Then the SubTree fails, and the main tree plans again. -->
+  <BehaviorTree ID="LookIntoGlassTask">
+    <Sequence>
+      <Fallback>
+        <WasSeen object_id="{object_id}"/>
+        <Sequence>
+          <HandEmpty robot="{robot}"/>
+          <RobotAt robot="{robot}" location="{destination}"/>
+          <LookIntoGlass robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        </Sequence>
+      </Fallback>
+      <Inverter>
+        <FoundSurprise/>
+      </Inverter>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="LookAtPlaceTask">
+    <Sequence>
+      <Fallback>
+        <WasSeen location="{destination}"/>
+        <Sequence>
+          <RobotAt robot="{robot}" location="{destination}"/>
+          <PlaceIsEmpty location="{destination}"/>
+          <LookAtPlace robot="{robot}" destination="{destination}"/>
+        </Sequence>
+      </Fallback>
+      <Inverter>
+        <FoundSurprise/>
+      </Inverter>
+    </Sequence>
+  </BehaviorTree>
+
   <!-- PDDL put_back_sponge -->
   <BehaviorTree ID="PutBackSpongeTask">
     <Fallback>

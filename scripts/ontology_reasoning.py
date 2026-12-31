@@ -12,7 +12,7 @@ import owlready2
 from owlready2 import And, Restriction, World, sync_reasoner_hermit
 
 from ontology_contract import (INFERRED, INFERRED_CLASSES, MORE_OBJECTS_FILE, ONTOLOGY_ONLY, OUT,
-                               PROBLEMS, SCHEMA_FILE, fingerprint, plain_words)
+                               PROBLEMS, SCHEMA_FILE, UNARY_CLASSES, fingerprint, plain_words)
 
 TESTED_VERSIONS = ("0.46", "0.51")  # course image, pip install
 FILES = (SCHEMA_FILE, MORE_OBJECTS_FILE, *PROBLEMS)
@@ -69,11 +69,17 @@ def an(text):
 
 
 def kind_of(thing):
-    """What to call an object: the most specific kind that the file states."""
+    """What to call an object: its most specific kind.
+
+    A state, such as empty, can change, and an inferred class is what the sentence explains.
+    """
     onto = thing.namespace.ontology
-    kinds = [kind for use in (onto.SingleUseItem, onto.ReusableItem)
-             for kind in thing.is_a if kind in use.descendants(include_self=False)]
-    return words(kinds[0]) if kinds else "object"
+    not_a_kind = {*UNARY_CLASSES.values(), *INFERRED_CLASSES.values(), *ONTOLOGY_ONLY.values()}
+    kinds = {kind for use in (onto.SingleUseItem, onto.ReusableItem)
+             for kind in use.descendants(include_self=False).intersection(thing.INDIRECT_is_a)
+             if kind.name not in not_a_kind}
+    most_specific = [kind for kind in kinds if not kinds & kind.descendants(include_self=False)]
+    return words(min(most_specific, key=words)) if kinds else "object"
 
 
 def reasons(thing, candidate):

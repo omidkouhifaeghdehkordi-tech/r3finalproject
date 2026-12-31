@@ -12,8 +12,8 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import validate_ontology as validator  # noqa: E402
 from ask_ontology import answer  # noqa: E402
-from ontology_contract import (INFERRED, MORE_OBJECTS_FILE, inferred_facts,  # noqa: E402
-                               sorting_reasons, sorting_routes)
+from ontology_contract import (INFERRED, MORE_OBJECTS_FILE, PROBLEMS, SCHEMA_FILE,  # noqa: E402
+                               inferred_facts, sorting_reasons, sorting_routes)
 from robot_speech import rviz_text  # noqa: E402
 
 HERMIT = importlib.util.find_spec("owlready2") and shutil.which("java")
@@ -137,6 +137,14 @@ class ExplanationTests(unittest.TestCase):
                          "The can belongs in the recycling area, because it is a single-use item, "
                          "and it is made of aluminium, which is a recyclable material.")
         self.assertIn("it is an intact item", reasons["glass_1"])
+
+    def test_a_reason_names_the_kind_of_the_object(self):
+        """Not a state: Tiago may find out that the "empty glass" is full. And not an inferred class."""
+        kinds = {"bottle_1": "bottle", "broken_glass_1": "drinking glass", "cokecan_1": "can",
+                 "glass_1": "drinking glass", "mug_1": "mug"}
+        for name in (SCHEMA_FILE, MORE_OBJECTS_FILE, *PROBLEMS):
+            for obj, reason in sorting_reasons(name).items():
+                self.assertTrue(reason.startswith(f"The {kinds[obj]} belongs in the "), f"{name}: {reason}")
 
     def test_text_for_rviz_keeps_every_word(self):
         sentence = sorting_reasons()["glass_1"]

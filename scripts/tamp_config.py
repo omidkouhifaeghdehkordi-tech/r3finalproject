@@ -25,7 +25,8 @@ class TampConfig:
     scene: Path
     rviz: Path
     ontology: Path
-    plan_again: bool  # the main tree makes a new plan if an object turns out to be blocked
+    plan_again: bool  # the main tree makes a new plan if the facts turn out to be wrong
+    kitchen: Path | None = None  # what Tiago finds when it looks, only in Problem 7
 
     def tree_ids(self):
         """Every tree of the file: the full task and any single-action tests."""
@@ -57,7 +58,8 @@ def load(which, tree_exists=True):
                         file_of("BehaviorTree", tree_exists), root.find("BehaviorTree").get("id"),
                         file_of("Scene"), file_of("Scene", attribute="rviz"),
                         file_of("Ontology", must_exist=False),
-                        root.find("BehaviorTree").get("plan_again") == "yes")
+                        root.find("BehaviorTree").get("plan_again") == "yes",
+                        file_of("Kitchen") if root.find("Kitchen") is not None else None)
     if tree_exists and config.tree_id not in config.tree_ids():
         raise ValueError(f"{path.name}: tree {config.tree_id} is not in {config.tree_file.name}")
     return config

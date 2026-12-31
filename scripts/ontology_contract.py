@@ -49,11 +49,17 @@ CLEANING_SIGNATURES = {
     "holding_tool": ["robot", "tool"],
     "tool_place": ["location"],
 }
-ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES}
+# What the domain in which Tiago finds things out adds to that.
+FINDING_OUT_SIGNATURES = {
+    "contents_seen": ["movable_object"],
+    "place_seen": ["location"],
+}
+ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES, **FINDING_OUT_SIGNATURES}
 DOMAINS = {  # {name of the domain: its predicates}
     "kitchen_sorting": EXPECTED_SIGNATURES,
     "kitchen_sorting_messy": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES},
-    "kitchen_sorting_cleaning": ALL_SIGNATURES,
+    "kitchen_sorting_cleaning": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES},
+    "kitchen_sorting_finding_out": ALL_SIGNATURES,
 }
 # The distances become individuals of the class Drive: OWL properties join two things,
 # but a distance belongs to a start, an end and a number.
@@ -113,6 +119,8 @@ UNARY_CLASSES = {
     "dirty": "DirtyPlace",
     "clean": "CleanPlace",
     "tool_place": "ToolPlace",
+    "contents_seen": "InspectedGlass",
+    "place_seen": "InspectedPlace",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",

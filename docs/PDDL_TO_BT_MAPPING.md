@@ -1,6 +1,6 @@
 # Sorting PDDL to Behavior Tree mapping
 
-The main tree of each problem is built from its plan by `scripts/build_tree.py`. All six trees include `sorting_subtrees.xml` and use the same ROS stage session. The stage server compares each action's ports with the independently validated saved plan at the current cursor. A successful action advances the cursor after its runtime checks complete.
+The main tree of each problem is built from its plan by `scripts/build_tree.py`. All seven trees include `sorting_subtrees.xml` and use the same ROS stage session. The stage server compares each action's ports with the independently validated saved plan at the current cursor. A successful action advances the cursor after its runtime checks complete.
 
 | Saved action | BT entry | Runtime checks |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ The main tree of each problem is built from its plan by `scripts/build_tree.py`.
 | `carry_sponge` | `TransportObjectTask` | The same work as carrying an object. |
 | `wipe_place` | `WipePlaceTask` | Require the sponge in the hand and an empty place. Plan the way to the counter, the strokes and the way back before anything moves. Refuse strokes that leave the counter by more than 1 cm. |
 | `put_back_sponge` | `PutBackSpongeTask` | Place the sponge where it stood, detach it and check that it stays there. |
+| `look_into_glass` | `LookIntoGlassTask` | Require the glass at its place, an empty hand and the robot in front of it. Read what is in the glass. Fail if the plan expected something else, so that the main tree plans again. |
+| `look_at_place` | `LookAtPlaceTask` | Require the robot at the place and the object gone. Read whether it is dirty. A dirty place is a new goal, so the SubTree fails and the main tree plans again. |
 
 Both placement subtrees use `PrepareSortingPlacement` for preconditions and planning, and `LeavePlacement` for the retreat. Conditions and planner recovery are visible in the XML; see [BT architecture](BT_ARCHITECTURE.md). The low-level collision, rigid attachment, restoration after planning queries and path replay are shared with the existing runners. Placement consumes the session assignment and records completion only after a detached pose check. `VerifyGoal` checks the completed sorting goals, no remaining assignments, an empty gripper and independently queried final object poses.
 

@@ -270,8 +270,8 @@ def replay(domain_path: Path, problem_path: Path, plan_path: Path):
     return steps, cost
 
 
-def with_new_state(problem_path: Path, state):
-    """The text of a problem with other facts in its :init. The distances stay."""
+def with_new_state(problem_path: Path, state, more_goals=()):
+    """The text of a problem with other facts in its :init, and with more goals. The distances stay."""
     def text(part):
         return f"({' '.join(map(text, part))})" if isinstance(part, list) else part
 
@@ -280,6 +280,10 @@ def with_new_state(problem_path: Path, state):
         if part[0] == ":init":
             facts = [list(fact) for fact in sorted(state)] + [form for form in part[1:] if form[0] == "="]
             lines += ["  (:init", *(f"    {text(fact)}" for fact in facts), "  )"]
+        elif part[0] == ":goal" and more_goals:
+            old = part[1][1:] if part[1][0] == "and" else [part[1]]
+            goals = old + [list(goal) for goal in sorted(more_goals) if list(goal) not in old]
+            lines += ["  (:goal (and", *(f"    {text(goal)}" for goal in goals), "  ))"]
         else:
             lines.append(f"  {text(part)}")
     return "\n".join(["(define", *lines, ")"]) + "\n"

@@ -9,8 +9,8 @@
 The main tree is a chain: open the scene, one SubTree per step of the plan, check the
 goal. Everything the robot decides while it moves is inside these SubTrees, which are
 written by hand in sorting_subtrees.xml. With plan_again="yes" in the settings file the
-chain gets a second branch: if an object turns out to be blocked, plan again and go on
-with the new tree.
+chain gets a second branch: if the facts of the plan turn out to be wrong, plan again and
+go on with the new tree. That tree has the same branch, for the next surprise.
 """
 
 import argparse
@@ -32,6 +32,7 @@ SUBTREE_OF_ACTION = {
     "pick_blocking_object": "PickForSortingTask", "recycle_item": "RecycleCanTask",
     "take_sponge": "TakeSpongeTask", "carry_sponge": "TransportObjectTask",
     "wipe_place": "WipePlaceTask", "put_back_sponge": "PutBackSpongeTask",
+    "look_into_glass": "LookIntoGlassTask", "look_at_place": "LookAtPlaceTask",
 }
 # Actions that mean more in the PDDL, but are the same work for the robot.
 SAME_WORK = {"pick_blocking_object": "pick_for_sorting", "recycle_item": "recycle_can"}
@@ -61,8 +62,8 @@ def main_tree(domain, steps, tree_id, plan_again=False, open_scene=True):
         lines.append(f'      <SubTree ID="{SUBTREE_OF_ACTION[action]}"{ports}/>\n')
     chain = f'    <Sequence>\n{"".join(lines)}      <VerifyGoal/>\n    </Sequence>\n'
     if plan_again:
-        chain = (f'    <Fallback name="plan_again_if_blocked">\n{indent(chain, "  ")}'
-                 '      <Sequence>\n        <WayIsBlocked/>\n        <PlanAgain/>\n        <RunNewPlan/>\n'
+        chain = (f'    <Fallback name="plan_again_if_surprised">\n{indent(chain, "  ")}'
+                 '      <Sequence>\n        <FoundSurprise/>\n        <PlanAgain/>\n        <RunNewPlan/>\n'
                  '      </Sequence>\n    </Fallback>\n')
     return f'{NOTE}  <BehaviorTree ID="{tree_id}">\n{chain}  </BehaviorTree>\n'
 
@@ -100,8 +101,9 @@ def plan_and_build(config, problem, folder, open_scene=True):
     chain = main_tree(config.domain, steps, config.tree_id, config.plan_again, open_scene)
     tree.write_text(tree_file(chain, config.tree_id, SUBTREES))
     plan_again = ' plan_again="yes"' if config.plan_again else ""
+    kitchen = f'    <Kitchen file={quoteattr(str(config.kitchen))} />\n' if config.kitchen else ""
     settings.write_text(f'<?xml version="1.0"?>\n<TampConfig name="plan_and_go">\n'
-                        f'    <Scene file={quoteattr(str(config.scene))} rviz={quoteattr(str(config.rviz))} />\n'
+                        f'    <Scene file={quoteattr(str(config.scene))} rviz={quoteattr(str(config.rviz))} />\n{kitchen}'
                         f'    <Ontology file={quoteattr(str(config.ontology))} />\n'
                         f'    <Domain file={quoteattr(str(config.domain))} />\n'
                         f'    <Problem file={quoteattr(str(problem.resolve()))} />\n'

@@ -17,6 +17,7 @@ from kautham_ros_interfaces.srv import ObsPos
 
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
+from finding_out import Findings, Kitchen
 from ontology_contract import sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
@@ -54,20 +55,15 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False):
+                 inject_plan_failure_once=False, kitchen=None):
         config = load(problem)
+        require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
+        # What is really there. Tiago gets an answer only when it looks at a thing.
+        self.kitchen = Kitchen(kitchen or config.kitchen) if config.kitchen else None
         self.follow(config)
         # Found by HermiT from material, use and condition, and the same results in words.
         self.routes = sorting_routes(config.ontology.name)
         self.reasons = sorting_reasons(config.ontology.name)
-        goal = sections(read_expr(config.problem))[":goal"][0]
-        goal_atoms = goal[1:] if goal[0] == "and" else [goal]
-        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at") for fact in goal_atoms),
-                "the robot can only check goals about sorted objects, clean places, tools and its own place")
-        self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
-        self.goal_clean = {fact[1] for fact in goal_atoms if fact[0] == "clean"}
-        self.goal_tools = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "tool_at"}
-        self.final_station = next((fact[2] for fact in goal_atoms if fact[0] == "robot_at"), None)
         self.start_station = next(fact[2] for fact in self.permissions if fact[0] == "robot_at")
         self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
         # Kautham knows no dirt. Which places are dirty comes from the PDDL facts.
@@ -89,12 +85,13 @@ class StageSession:
         self.phase = "new"
         self.inject_plan_failure_once = inject_plan_failure_once
         self.assignments = {}
-        self.blocked = None  # (object in the way, object behind it), found by the last reach check
+        self.seen = set()  # the glass and the places that Tiago has looked at
+        self.findings = Findings()  # since the last plan
         self.new_plans = 0
         self.remark = ""  # said during the current request
 
     def follow(self, config):
-        """Take over the plan and the facts of a settings file, from the first step."""
+        """Take over the plan, the facts and the goals of a settings file, from the first step."""
         self.config = config
         self.steps = validate(config.domain, config.problem, config.plan)
         self.plan = [(action, *(values[port] for port in PLAN_ORDER if port in values))
@@ -102,6 +99,15 @@ class StageSession:
         self.permissions = {tuple(fact) for fact in sections(read_expr(config.problem))[":init"]
                             if fact[0] != "="}
         self.action_index = 0
+        goal = sections(read_expr(config.problem))[":goal"][0]
+        goal_atoms = goal[1:] if goal[0] == "and" else [goal]
+        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at", "place_seen") for fact in goal_atoms),
+                "the robot can only check goals about sorted objects, places, tools and its own place")
+        self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
+        self.goal_clean = {fact[1] for fact in goal_atoms if fact[0] == "clean"}
+        self.goal_seen = {fact[1] for fact in goal_atoms if fact[0] == "place_seen"}
+        self.goal_tools = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "tool_at"}
+        self.final_station = next((fact[2] for fact in goal_atoms if fact[0] == "robot_at"), None)
 
     def check_start_places(self):
         """The arm poses are known for one pickup place and one target per object."""
@@ -112,7 +118,7 @@ class StageSession:
                                        f"{OBJECTS[obj].pickup_station} or already sorted in its tray")
         for tool, place in self.tools.items():
             require(tool in TOOLS and place == OBJECTS[tool].pickup_station, f"{tool} cannot start at {place}")
-        for place in self.dirty:
+        for place in self.dirty | (self.kitchen.names("Place") if self.kitchen else set()):
             require(place in (OBJECTS["cokecan_1"].pickup_station, OBJECTS["glass_1"].pickup_station),
                     f"the arm poses for wiping do not fit {place}")
 
@@ -146,6 +152,8 @@ class StageSession:
     # --- BT conditions ------------------------------------------------------
 
     def condition(self, name, robot, obj, location):
+        if name == "FoundSurprise":
+            return self.findings.surprise
         require(self.phase != "new", "scenario is not initialized")
         c = self.client
         if name == "IsHolding":
@@ -164,8 +172,8 @@ class StageSession:
             return self.sorted.get(obj) == location and self.object_at_target(obj)
         if name == "CanReach":
             return self.can_reach(obj, location)
-        if name == "WayIsBlocked":
-            return self.blocked is not None
+        if name == "WasSeen":
+            return (obj or location) in self.seen
         if name == "IsClean":
             return location in self.clean
         if name == "PlaceIsEmpty":
@@ -180,35 +188,66 @@ class StageSession:
         require(self.phase == "ready" and not self.client.attached and
                 self.robot_at(OBJECTS[obj].pickup_station) and location == OBJECTS[obj].pickup_station,
                 f"reach check of {obj} needs an empty hand at its pickup station")
-        self.blocked = None
         touched = self.motions.blocker(obj)
         if touched is None:
             return True
         require(touched in OBJECTS and touched != obj, f"the hand would touch {touched} at {obj}")
-        self.blocked = (touched, obj)
+        self.findings.blocked(touched, obj)
         self.say(f"I cannot reach the {spoken_name(obj)}, because the {spoken_name(touched)} is in the way.")
         return False
 
+    def look_into_glass(self, obj):
+        self.verify_source(obj)
+        full = self.kitchen.is_full(obj)
+        self.findings.glass(obj, full, expected_full=obj in self.liquid)
+        if full:
+            self.liquid.add(obj)
+            self.empty.discard(obj)
+        else:
+            self.liquid.discard(obj)
+            self.empty.add(obj)
+        as_expected = "" if self.findings.surprise else ", as I thought"
+        self.say(f"I look into the {spoken_name(obj)}: it is {'full' if full else 'empty'}{as_expected}."
+                 + (" I have to empty it before I store it." if full else ""))
+
+    def look_at_place(self, location):
+        dirty = self.kitchen.is_dirty(location)
+        self.findings.place(location, dirty, {tool: OBJECTS[tool].pickup_station for tool in TOOLS})
+        (self.dirty if dirty else self.clean).add(location)
+        self.say(f"I look at {self.place_name(location)}: it is {'dirty' if dirty else 'clean'}. "
+                 + ("I set myself a new goal: to clean it." if dirty else "I do not have to clean it."))
+
+    @staticmethod
+    def place_name(location):
+        return f"the place of the {spoken_name(object_at(location).name)}"
+
+    def plan_in_words(self):
+        """The order of the work, for example: first the bottle, then the can."""
+        order = [f"the {spoken_name(step[2])}" for step in self.plan if step[0] in ("recycle_can", "store_glass")]
+        order += [f"I clean {self.place_name(step[-1])}" for step in self.plan if step[0] == "wipe_place"]
+        return ("first " if len(order) > 1 else "") + ", then ".join(order)
+
     def plan_again(self):
-        """Correct the facts, plan from the present state, and build the tree for the new plan."""
-        require(self.blocked, "nothing new was found, so a new plan would not help")
-        require(self.phase == "ready" and not self.client.attached, "a new plan needs an empty hand")
-        front, behind = self.blocked
+        """Correct the facts, plan from the present state, and build the tree for the new plan.
+
+        Every new plan needs something new: a fact is only corrected once, and each thing is
+        only looked at once. So this comes to an end.
+        """
+        require(self.findings.surprise, "nothing new was found, so a new plan would not help")
+        # An object in the hand is no problem, but a started action must be finished first.
+        require(self.phase in ("ready", "picked"), f"no new plan in phase {self.phase}")
         config, done = self.config, self.steps[:self.action_index]
         *_, facts, _ = run_steps(config.domain, config.problem, done)
-        require(("reachable", behind) in facts, f"the facts already say that {behind} is blocked")
-        facts = facts - {("reachable", behind)} | {("blocks", front, behind)}
+        facts, goals = self.findings.corrected(facts), self.findings.goals
         self.new_plans += 1
         folder = NEW_PLANS / str(self.new_plans)
         folder.mkdir(parents=True, exist_ok=True)
         problem = folder / "problem.pddl"
-        problem.write_text(with_new_state(config.problem, facts))
+        problem.write_text(with_new_state(config.problem, facts, goals))
         self.follow(load(plan_and_build(replace(config, tree_id=f"NewPlan{self.new_plans}"),
                                         problem, folder, open_scene=False)))
-        self.blocked = None
-        order = [f"the {spoken_name(obj)}" for action, _, obj, *_ in self.plan if action == "pick_for_sorting"]
-        self.say(f"I corrected my facts and made a new plan with {len(self.plan)} steps: "
-                 f"first {', then '.join(order)}.")
+        self.findings = Findings()
+        self.say(f"I corrected my facts and made a new plan with {len(self.plan)} steps: {self.plan_in_words()}.")
 
     # --- plan bookkeeping ---------------------------------------------------
 
@@ -333,7 +372,8 @@ class StageSession:
             self.arrange_start()
             if self.args.visualize:
                 self.wait_for_rviz()
-                for place in sorted(self.dirty):
+                # Only for the person who watches: Tiago does not see the spots.
+                for place in sorted(self.kitchen.names("Place") if self.kitchen else self.dirty):
                     self.spots.show(object_at(place).source, place)
             self.phase = "ready"
         elif stage == "ClassifyForSorting":
@@ -396,6 +436,18 @@ class StageSession:
             self.motions.return_empty(self.verify_sorted)
             require(self.robot_at(destination), f"empty return missed {destination}")
             self.complete("ready")
+        elif stage in ("LookIntoGlass", "LookAtPlace"):
+            require(self.kitchen, "there is nothing to see: the settings file names no kitchen")
+            require(self.phase in ("ready", "picked") and self.robot_at(destination),
+                    f"Tiago cannot look at {obj or destination} from here")
+            if stage == "LookIntoGlass":
+                self.require_plan("look_into_glass", robot, obj, destination)
+                self.look_into_glass(obj)
+            else:
+                self.require_plan("look_at_place", robot, destination)
+                self.look_at_place(destination)
+            self.seen.add(obj or destination)
+            self.action_index += 1
         elif stage == "PlanAgain":
             self.pause_to_read()  # the reason is still above the robot
             self.plan_again()
@@ -406,6 +458,10 @@ class StageSession:
                     self.goals.items() <= self.sorted.items(),
                     "sorting goals incomplete, active assignment or attached payload remains")
             require(self.goal_clean <= self.clean, f"still dirty: {sorted(self.goal_clean - self.clean)}")
+            require(self.goal_seen <= self.seen, f"not looked at: {sorted(self.goal_seen - self.seen)}")
+            if self.kitchen:  # compare with what is really there
+                left = self.kitchen.names("Place") - self.clean | self.kitchen.names("Glass") - self.empty
+                require(not left, f"still dirty or full: {sorted(left)}")
             require(self.goal_tools.items() <= self.tools.items() and all(map(self.object_at_target, self.tools)),
                     "a tool is not back at its place")
             require(self.final_station is None or self.robot_at(self.final_station),
@@ -450,12 +506,14 @@ def main():
                         help="controlled BT retry test; fails before planning or movement")
     parser.add_argument("--problem", type=number_or_path, default=1,
                         help="number, or path of a settings file")
+    parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
     args = parser.parse_args()
     if args.delay < 0:
         parser.error("--delay must be nonnegative")
     session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
-                           inject_plan_failure_once=args.inject_place_plan_failure_once)
+                           inject_plan_failure_once=args.inject_place_plan_failure_once,
+                           kitchen=args.kitchen)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
