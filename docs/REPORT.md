@@ -84,14 +84,14 @@ The task goes further than Move, Pick and Place. Sorting is a decision of its ow
 
 Details: [PDDL_DESIGN.md](PDDL_DESIGN.md). Files: `scenarios/kitchen_sorting/pddl/`.
 
-**Domains.** There are three. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, and `domain_cleaning.pddl` adds the sponge to that. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
+**Domains.** There are four. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, `domain_cleaning.pddl` adds the sponge to that, and `domain_finding_out.pddl` adds looking. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
 
 - where things are: `robot_at`, `object_at`, `holding`, `hand_empty`, `connected`
 - what things are: `recycling_candidate`, `glass_storage_candidate`, `valid_destination`, `recycling_station`, `glass_storage_station`, `sink_station`
 - how far the sorting is: `awaiting_classification`, `assigned_destination`, `sorted_at`
 - what is in the glass: `contains_liquid`, `is_empty`
 
-The messy kitchen needs two more, `blocks` and `reachable`. Wiping needs a new type `tool` and predicates for the sponge and for dirty, clean and empty places.
+The messy kitchen needs two more, `blocks` and `reachable`. Wiping needs a new type `tool` and predicates for the sponge and for dirty, clean and empty places. Finding out needs `contents_seen` and `place_seen`.
 
 **Costs.** Only driving costs something. Each distance is the median of up to 20 paths planned in Kautham, so the planner compares real detours and not straight lines.
 
