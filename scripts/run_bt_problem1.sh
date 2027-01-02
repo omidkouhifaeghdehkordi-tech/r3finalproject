@@ -53,6 +53,7 @@ case "$problem" in
   2) evidence="$project_root/docs/evidence/behavior_trees/milestone8c" ;;
   *) evidence="$project_root/docs/evidence/behavior_trees/problem_0$problem" ;;
 esac
+evidence="${BT_LOGS:-$evidence}"  # a test of many runs keeps its logs in a folder of its own
 mkdir -p "$evidence"
 socket_dir="$(mktemp -d /tmp/rob3_bt_XXXXXX)"
 stage_socket="$socket_dir/stage.sock"
