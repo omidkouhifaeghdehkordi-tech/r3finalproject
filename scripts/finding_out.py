@@ -74,9 +74,9 @@ class Findings:
             self.surprise = True
 
     def place(self, place, dirty, tools):
-        """A dirty place is always a surprise. `tools`: {tool: where it belongs}."""
+        """A dirty place is a surprise, if there is a tool to clean it. `tools`: {tool: where it belongs}."""
         self.true.add(("dirty" if dirty else "clean", place))
-        if dirty:
+        if dirty and tools:
             self.goals |= {("clean", place), *(("tool_at", tool, home) for tool, home in tools.items())}
             self.surprise = True
 
@@ -89,7 +89,9 @@ class Findings:
             raise ValueError(f"this was already known: {sorted(self.false - facts)}")
         # No new plan may use an object that was given up. Where the facts say what can be
         # reached, it no longer can. In the simple kitchen it is enough to drop its goal.
-        return facts - self.false - {("reachable", obj) for obj in self.given_up} | self.true
+        # A tool is as good as gone: then the planner finds that nothing can be cleaned.
+        useless = {fact for fact in facts if fact[0] in ("reachable", "tool_at") and fact[1] in self.given_up}
+        return facts - self.false - useless | self.true
 
     def write_problem(self, problem, facts, path):
         """Write the task from now on to `path`. Return the goals that are out of reach.

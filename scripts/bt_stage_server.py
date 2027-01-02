@@ -224,10 +224,12 @@ class StageSession:
 
     def look_at_place(self, location):
         dirty = self.kitchen.is_dirty(location)
-        self.findings.place(location, dirty, {tool: OBJECTS[tool].pickup_station for tool in TOOLS})
+        tools = {tool: OBJECTS[tool].pickup_station for tool in TOOLS - self.left}
+        self.findings.place(location, dirty, tools)
         (self.dirty if dirty else self.clean).add(location)
         self.say(f"I look at {self.place_name(location)}: it is {'dirty' if dirty else 'clean'}. "
-                 + ("I set myself a new goal: to clean it." if dirty else "I do not have to clean it."))
+                 + ("I do not have to clean it." if not dirty else
+                    "I set myself a new goal: to clean it." if tools else "But I have nothing to clean it with."))
 
     @staticmethod
     def place_name(location):
@@ -255,14 +257,16 @@ class StageSession:
         folder.mkdir(parents=True, exist_ok=True)
         problem = folder / "problem.pddl"
         gave_up = self.findings.given_up
-        lost = {goal[1] for goal in self.findings.write_problem(config.problem, facts, problem)
-                if goal[0] == "sorted_at"}
-        also = [f"the {spoken_name(obj)}" for obj in sorted(lost - self.left)]
+        lost_goals = self.findings.write_problem(config.problem, facts, problem)
+        lost = {goal[1] for goal in lost_goals if goal[0] == "sorted_at"}
+        also = {"sort": [f"the {spoken_name(obj)}" for obj in sorted(lost - self.left)],
+                "clean": [self.place_name(goal[1]) for goal in sorted(lost_goals) if goal[0] == "clean"]}
+        also = " or ".join(f"{what} {' and '.join(things)}" for what, things in also.items() if things)
         self.left |= lost
         self.follow(load(plan_and_build(replace(config, tree_id=f"NewPlan{self.new_plans}"),
                                         problem, folder, open_scene=False)))
         self.findings = Findings()
-        self.say((f"Then I cannot sort {' and '.join(also)} either. " if also else "") +
+        self.say((f"Then I cannot {also} either. " if also else "") +
                  ("Nothing else is left to do." if not self.plan else
                   f"{'I made' if gave_up else 'I corrected my facts and made'} a new plan"
                   f"{' for the rest' if gave_up else ''} with {len(self.plan)} steps: {self.plan_in_words()}."))
@@ -542,8 +546,9 @@ class StageSession:
             self.verify_sorted("final goal")
             self.phase = "done"
             if self.left:
-                things = " and ".join(f"the {spoken_name(obj)}" for obj in sorted(self.left))
-                self.say(f"I did what I could. Please help me with {things}.")
+                things = [f"the {spoken_name(obj)}" for obj in sorted(self.left)]
+                things += [self.place_name(place).replace("the", "the dirty", 1) for place in sorted(self.dirty)]
+                self.say(f"I did what I could. Please help me with {' and '.join(things)}.")
                 self.pause_to_read()
         else:
             raise ValueError("unknown BT stage " + stage)

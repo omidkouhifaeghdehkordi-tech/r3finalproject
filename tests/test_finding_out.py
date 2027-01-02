@@ -36,12 +36,14 @@ def surprise_at(step, facts, kitchen, findings, slippery=()):
     if action.startswith("pick") and names[0] == "glass_1" and \
             ("object_at", "bottle_1", "bottle_pickup_area") in facts:
         findings.blocked("bottle_1", "glass_1")
-    elif action.startswith("pick") and names[0] in slippery:
+    elif action.startswith(("pick", "take")) and names[0] in slippery:
         findings.give_up(names[0])
     elif action == "look_into_glass":
         findings.glass(names[0], kitchen.is_full(names[0]), ("contains_liquid", names[0]) in facts)
     elif action == "look_at_place":
-        findings.place(names[0], kitchen.is_dirty(names[0]), SPONGE)
+        # After Tiago gave the sponge up, no fact says any more where it is.
+        findings.place(names[0], kitchen.is_dirty(names[0]),
+                       SPONGE if any(fact[0] == "tool_at" for fact in facts) else {})
     return findings.surprise
 
 
@@ -177,6 +179,20 @@ class GivingUpTests(unittest.TestCase):
                     self.assertEqual(looked, {place for thing, place in (("cokecan_1", "pickup_area"),
                                                                          ("glass_1", "glass_pickup_area"))
                                               if thing in sorted_objects})
+
+    @unittest.skipUnless(PLANNER, "needs Fast Downward")
+    def test_without_the_sponge_everything_is_still_sorted(self):
+        """Found by the reliability test: three misses of the sponge ended the whole work."""
+        for glass_place, can_place in ((True, False), (False, True), (True, True)):
+            with self.subTest(glass_place=glass_place, can_place=can_place), TemporaryDirectory() as folder:
+                kitchen = Kitchen(write_kitchen(folder, True, glass_place, can_place))
+                steps, new_plans, (_, _, facts, reached) = work(kitchen, folder, slippery=("sponge_1",))
+                self.assertTrue(reached)
+                # The bottle in the way, the full glass, the first dirty place, the sponge.
+                self.assertEqual(new_plans, 4)
+                self.assertEqual(len([fact for fact in facts if fact[0] == "sorted_at"]), 3)
+                self.assertTrue([fact for fact in facts if fact[0] == "dirty"])  # it knows what it left
+                self.assertFalse([step for step in steps if "sponge_1" in step])
 
 
 if __name__ == "__main__":

@@ -167,9 +167,10 @@ def invariants(state, objects):
         if len(positions) != 1 or len(held) > 1 or (("hand_empty", robot) in state) != (len(held) == 0):
             raise ValueError(f"robot position or gripper invariant failed for {robot}")
     for tool in (name for name, kind in objects.items() if kind == "tool"):
+        # At no place: Tiago could not pick it up, see finding_out.py.
         if sum(fact[:2] == ("tool_at", tool) or (fact[0] == "holding_tool" and fact[2] == tool)
-               for fact in state) != 1:
-            raise ValueError(f"tool must be at one location or held once: {tool}")
+               for fact in state) > 1:
+            raise ValueError(f"a tool cannot be at two places: {tool}")
     for place in (name for name, kind in objects.items() if kind == "location"):
         if {("dirty", place), ("clean", place)} <= state:
             raise ValueError(f"a place cannot be dirty and clean: {place}")

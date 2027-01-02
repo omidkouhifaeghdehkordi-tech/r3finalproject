@@ -226,7 +226,8 @@
     </Fallback>
   </BehaviorTree>
 
-  <!-- PDDL take_sponge. Like PickForSortingTask, but a tool has no destination to check. -->
+  <!-- PDDL take_sponge. Like PickForSortingTask, but a tool has no destination to check. Without
+       the sponge Tiago cannot clean, but it can still sort: GiveUpObject leads to a plan for that. -->
   <BehaviorTree ID="TakeSpongeTask">
     <Fallback>
       <IsHolding robot="{robot}" object_id="{object_id}"/>
@@ -234,7 +235,12 @@
         <HandEmpty robot="{robot}"/>
         <RobotAt robot="{robot}" location="{source}"/>
         <CanReach robot="{robot}" object_id="{object_id}" location="{source}"/>
-        <SubTree ID="GraspWithRetries" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
+        <Fallback>
+          <SubTree ID="GraspWithRetries" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
+          <ForceFailure>
+            <GiveUpObject robot="{robot}" object_id="{object_id}" source="{source}"/>
+          </ForceFailure>
+        </Fallback>
         <SubTree ID="PlanArmMotion" motion="retreat" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
         <RetreatWithObject robot="{robot}" object_id="{object_id}" source="{source}"/>
       </Sequence>
