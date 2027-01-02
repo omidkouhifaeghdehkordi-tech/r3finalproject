@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b final-report https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b live-view https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -379,6 +379,37 @@ First everything as in step 13. Then check by eye:
 4. It drives back and closes the fridge. Terminal 2 shows `BT RESULT: SUCCESS`.
 
 The door and the drawer move in small steps, because the program moves them together with the hand.
+
+## 15. Live view
+
+It runs outside the container. Open a third Ubuntu window:
+
+```bash
+cd ~/r3finalproject && python3 scripts/live_view.py
+```
+
+Open `http://localhost:8765` in the browser of Windows, and put the window beside RViz. Then start any problem as usual, for example:
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen dirty
+```
+
+Check by eye:
+
+1. The page changes to the new run by itself, a few seconds after the start.
+2. The large sentence is the same as the text above Tiago in RViz.
+3. In the plan the present step is blue, and the steps before have a check mark. After a surprise the plan changes, and a red line says so.
+4. Below "What Tiago believes now" the new facts are yellow.
+5. On the map Tiago moves as in RViz, and the object in its hand moves with it.
+6. After the run, move the slider or press **Play**: the run is shown again.
+
+If port 8765 is in use, add `--port 8770` and open that address. Ctrl+C ends the program.
+
+**One run as a file.** This makes a page that opens with a double click, also on another computer:
+
+```bash
+python3 scripts/live_view.py --save-page my_run.html
+```
 
 ## If something fails
 

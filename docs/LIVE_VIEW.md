@@ -32,7 +32,7 @@ Then open `http://localhost:8765` in the browser of Windows. Start any problem a
 python3 scripts/live_view.py --save-page my_run.html
 ```
 
-[`evidence/live_view/problem_09.html`](evidence/live_view/problem_09.html) is such a file, @SAVED@. It is also the reserve for the presentation.
+[`evidence/live_view/problem_09.html`](evidence/live_view/problem_09.html) is such a file, a complete run of Problem 9 in RViz, five minutes long. It is also the reserve for the presentation.
 
 ## How it works
 

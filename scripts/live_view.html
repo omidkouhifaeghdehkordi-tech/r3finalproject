@@ -258,7 +258,7 @@ function drawMap(s) {
   const out = [], doors = s.pose.doors || {}, rect = (x, y, w, h, fill, more = "") => out.push(`<rect x="${x}" y="${-y - h}" width="${w}" height="${h}" fill="${fill}" ${more}/>`);
   for (const f of FURNITURE) rect(...f, "var(--furniture)");
   rect(.2, 1.07, .28, .3, "var(--floor)", 'rx=".03"'); out.push('<text x=".34" y="-1.19" text-anchor="middle" class="place">sink</text>');
-  rect(-1.32, -1.56, .58, .64, "var(--metal)"); out.push('<text x="-1.03" y="1.27" text-anchor="middle">fridge</text>');
+  rect(-1.32, -1.56, .58, .64, "var(--metal)"); out.push('<text x="-1.03" y="1.07" text-anchor="middle">fridge</text>');
   const turn = (90 - 80 * (doors.fridge || 0)) * Math.PI / 180;
   out.push(`<line x1="-.73" y1="1.553" x2="${-.73 + .63 * Math.cos(turn)}" y2="${1.553 - .63 * Math.sin(turn)}" stroke="var(--ink)" stroke-width=".03"/>`);
   if ("dishwasher" in doors) { const front = .9 - .28 * doors.dishwasher; rect(.53, front, .42, .92 - front + .02, "var(--metal)", 'stroke="var(--ink)" stroke-width=".012"'); }

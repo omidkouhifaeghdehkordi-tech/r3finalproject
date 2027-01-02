@@ -8,6 +8,7 @@ Status on 2 January 2027. This is material for the final report, not the final r
 - [Part 4](#part-4-how-often-does-it-work): 210 complete runs with random trouble.
 - [Part 5](#part-5-the-dishwasher-problem-8): the dishwasher.
 - [Part 6](#part-6-a-cold-drink-problem-9): the cold drink.
+- [Part 7](#part-7-the-live-view): the live view.
 - [Still open](#still-open).
 
 Only for our preparation, and not for the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, everything from Part 4 on, and the open points.
@@ -535,6 +536,24 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 - **Why does the door open 80 degrees and not 90?** Further the arm does not reach without touching something. 80 degrees are enough to take the drink out.
 - **Is the same program used for a drawer and a door?** Yes. An appliance is described by a few numbers: does it slide or turn, how far, where is the handle. The program is the same.
 - **How does the robot hold the drink?** From the side, with the fingers 26 degrees downwards. The hand that takes the empty can from above does not fit between the shelves.
+
+## Part 7: the live view
+
+**In short.** A page beside RViz that shows what Tiago thinks: the step of the plan, the Behavior Tree of this step, what it believes, what it says, and a map from above. It can also play a saved run again. All details: [LIVE_VIEW.md](LIVE_VIEW.md).
+
+**To say it in one sentence:** "RViz shows what the robot does, and this page shows why."
+
+**How it works**
+
+- The program of the trees writes every change of a node into a file, and the program of the robot writes what it plans, believes, says and where it is. One line for each event.
+- `scripts/live_view.py` reads these files and gives them to a page in the browser. It sends nothing to the robot, so it cannot disturb a run.
+- Everything on the page is calculated from the events before one moment. So the page can show any moment of a run, and live is only the newest one.
+
+**Questions that may come**
+
+- **Is this the same as Groot?** Groot shows the tree. This page also shows the plan, the facts and the reasons, and it needs no other program.
+- **Does it need the internet?** No. One file, no libraries, and it only answers this computer.
+- **What if something fails during the presentation?** A saved run is one HTML file that opens without Kautham, ROS or Docker.
 
 ## Still open
 

@@ -78,6 +78,19 @@ Approved on 2 January, after a review of the course pages, the slides and the fe
 | B4 | Something stands in the way of a drive | `obstacle` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#something-in-the-way-of-a-drive). Ran on the laptop on 2 January |
 | Report | New plans of Problem 7, pictures of trees, tables of the ontology, README files | `final-report` | Done. Only documents and `scripts/draw_tree.py`, the robot program is that of `obstacle` |
 
+### New abilities, January
+
+Approved on 2 January, after the version until then was frozen as `frozen-2027-01-02`. Again each part has its own branch and contains the one before.
+
+| Part | Content | Branch | Status |
+| --- | --- | --- | --- |
+| 1 | 210 complete runs with random trouble, and how many end as they should | `reliability` | Done, see [RELIABILITY.md](RELIABILITY.md) |
+| 2 | Problem 8: Tiago opens the dishwasher, loads the glass and closes it | `dishwasher` | Done, see [APPLIANCES.md](APPLIANCES.md) |
+| 3 | Problem 9: then it serves a cold drink from the fridge | `cold-drink` | Done, see [APPLIANCES.md](APPLIANCES.md#the-fridge-problem-9) |
+| 4 | A page that shows what Tiago thinks, live or later | `live-view` | Done, see [LIVE_VIEW.md](LIVE_VIEW.md) |
+
+None of them ran on the laptop yet. The steps are in [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#12-reliability-test).
+
 ## Milestone history
 
 These notes were written during each milestone and are kept as a record. Many of their open points are solved since; the table above is current.
