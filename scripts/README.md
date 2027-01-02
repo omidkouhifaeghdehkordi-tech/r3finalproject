@@ -7,7 +7,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | File | What it does |
 | --- | --- |
 | `run_kautham_ros_server.sh` | Starts Kautham as a ROS server. Every robot run needs it in a second terminal |
-| `run_bt_problem1.sh` to `run_bt_problem8.sh` | Run a problem with its Behavior Tree. All use `run_bt_problem1.sh`, which has the options `--visualize`, `--playback`, `--replan`, `--problem-file`, `--kitchen`, `--slips` and `--box` |
+| `run_bt_problem1.sh` to `run_bt_problem9.sh` | Run a problem with its Behavior Tree. All use `run_bt_problem1.sh`, which has the options `--visualize`, `--playback`, `--replan`, `--problem-file`, `--kitchen`, `--slips` and `--box` |
 | `run_kitchen_sorting.sh` | Opens the scene in the Kautham window |
 
 ## Robot
@@ -17,7 +17,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | `bt_runtime/main.cpp` | Loads a tree with BehaviorTree.CPP and sends each condition and action to the server |
 | `bt_stage_server.py` | Answers the tree: checks the scene and the plan, and calls the motions |
 | `sorting_motions.py` | The motions: planning and moving are separate steps, and every path is checked again in small steps |
-| `appliances.py` | Opens and closes the dishwasher: the arm follows the handle with inverse kinematics |
+| `appliances.py` | Opens and closes the dishwasher and the fridge: the arm follows the handle with inverse kinematics |
 | `can_transfer_runtime.py`, `arm_path_runtime.py` | Connection to Kautham, and playback of arm and base paths |
 | `test_can1_attachment.py` | The ROS client with the services of Kautham, used by all motions. Started alone, it tests the attachment of the can |
 | `tiago_gripper_fk.py` | Position of the gripper from the robot model, as an independent check |

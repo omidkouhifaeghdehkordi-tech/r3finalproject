@@ -34,6 +34,8 @@ The main scene did not change. Problems 1 to 3 use it, the others use the messy 
 
 `kitchen_sorting_serving_kautham_problem.xml` is used by Problem 8. The can, both trays and Tiago are as in the main scene. The glass stands 20 cm nearer to the edge of the counter, the front of the dishwasher is a drawer that can slide, and the fridge is a model of its own. [APPLIANCES.md](APPLIANCES.md#the-scene) explains how it was made.
 
+`kitchen_sorting_drink_kautham_problem.xml` is the same kitchen with a full can of drink in the fridge, for Problem 9.
+
 ## Milestone 5A isolated queries
 
 `problem_01_reference_arm_approach.xml` reverses the existing custom retract, using the original can-2 TAMP arm endpoint as a reference-derived raised pose. `problem_01_reference_base_route.xml` uses the upstream `tiago_only_mobile.cntr` and its TAMP counter-to-counter controls, with the arm fixed at the upstream home tuple. Both solved in Kautham console on this custom two-object scene. Neither alters the known-good scene or proves the can-1 PICK/PLACE. The standalone mobile control was copied unchanged from the university Tiago_BT example. See `PROBLEM_01_MOTION_TEST.md` and `GEOMETRIC_FEASIBILITY.md`.

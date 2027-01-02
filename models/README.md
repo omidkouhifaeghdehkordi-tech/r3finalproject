@@ -12,6 +12,7 @@ Later additions:
 | `obstacles/kitchen_stuff/bottle/bottle.urdf` | Our own, two cylinders | Plastic bottle in front of the glass, Problems 4 to 7 |
 | `obstacles/kitchen_stuff/sponge/sponge.urdf` | Our own, one box | Tool for wiping the counter, Problems 6 and 7 |
 | `obstacles/kitchen_stuff/box/box.urdf` | Our own, one box of 35 cm | Appears in the way of a drive with the option `--box`. It is in no scene file: the program adds it while the scene runs |
-| `obstacles/3D-environments/kitchen_without_doors/` | The course kitchen without the front of the dishwasher and without the fridge, made by `scripts/make_kitchen_without_doors.py`. Nothing else is changed | Problem 8 |
-| `obstacles/kitchen_stuff/appliances/` | Our own, simple boxes: a drawer for the dishwasher, a hollow fridge and its door | Problem 8. The fridge stays closed there |
+| `obstacles/3D-environments/kitchen_without_doors/` | The course kitchen without the front of the dishwasher and without the fridge, made by `scripts/make_kitchen_without_doors.py`. Nothing else is changed | Problems 8 and 9 |
+| `obstacles/kitchen_stuff/appliances/` | Our own, simple boxes: a drawer for the dishwasher, a hollow fridge and its door | Problems 8 and 9. Tiago opens the fridge only in Problem 9 |
+| `obstacles/kitchen_stuff/drink/drink.urdf` | Our own, simple shapes | The full can in the fridge, Problem 9 |
 | `robots/robot_instances/tiago_dual_robot/`, `robots/robot_descriptions/tiago_dual_description/` | Unchanged, from the Kautham demos of the course image | Tiago with two arms, only to compare the drives |

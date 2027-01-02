@@ -1,6 +1,6 @@
 # PDDL design
 
-The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6), and a fourth one, `domain_finding_out.pddl`, adds looking for [Problem 7](#tiago-finds-out-problem-7). A fifth one, `domain_dishwasher.pddl`, adds things that open and close for [Problem 8](#a-used-glass-problem-8). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6), and a fourth one, `domain_finding_out.pddl`, adds looking for [Problem 7](#tiago-finds-out-problem-7). A fifth one, `domain_dishwasher.pddl`, adds things that open and close for [Problem 8](#a-used-glass-problem-8), and a sixth one, `domain_serving.pddl`, adds the drink for [Problem 9](#a-cold-drink-problem-9). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -211,6 +211,10 @@ Each new plan is the shortest one for what Tiago knows at that moment. The whole
 `domain_dishwasher.pddl` is the basic domain with the type `appliance` and the actions `open_appliance`, `close_appliance` and `load_dishwasher`. The goal also says that the dishwasher is closed at the end. The plan has 15 steps and 4.02 m. The dishwasher is opened first, because opening needs an empty hand. All conditions and the plan are in [APPLIANCES.md](APPLIANCES.md#the-plan).
 
 `store_glass` and the blue tray are not in this domain, because nothing in Problem 8 goes there.
+
+## A cold drink: Problem 9
+
+`domain_serving.pddl` adds `take_out_drink` and `serve_drink`. `pick_for_sorting` needs a `counter_place` here. Without this condition the planner takes the drink through the closed door. The plan is in [APPLIANCES.md](APPLIANCES.md#the-plan-with-the-drink).
 
 ## Driving costs
 

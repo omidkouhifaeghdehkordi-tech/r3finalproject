@@ -7,11 +7,12 @@ One Tiago robot sorts a can, a glass and sometimes a bottle in a kitchen, and ca
 | `kitchen_sorting_kautham_problem.xml` | **Main scene**: robot, kitchen, can, glass and both trays. The Behavior Trees and the Kautham GUI open this file. Its own query is an arm retract, for a quick look in the GUI. |
 | `kitchen_sorting_messy_kautham_problem.xml` | **Messy kitchen** of Problems 4 to 7: a bottle in front of the glass, a sponge, and a longer recycling tray. See [SCENARIO_DESIGN.md](../../docs/SCENARIO_DESIGN.md#messy-kitchen--30-december-2026). |
 | `kitchen_sorting_serving_kautham_problem.xml` | **Kitchen with a dishwasher that opens**, for Problem 8. See [APPLIANCES.md](../../docs/APPLIANCES.md). |
+| `kitchen_sorting_drink_kautham_problem.xml` | The same with a drink in the fridge, for Problem 9. |
 | `kitchen_sorting_tiago_dual_kautham_problem.xml` | The main scene with Tiago Dual, a robot with two arms. Only `scripts/compare_robots.py` uses it, to compare empty drives. |
 | `kitchen_sorting_benchmarking.xml` | **Main benchmark**: the can approach with RRT and two RRTConnect settings, 10 runs each. The results are in [BENCHMARK_RESULTS.md](../../docs/BENCHMARK_RESULTS.md). |
 | `config/kitchens/` | What Tiago finds in Problem 7 when it looks. Tiago does not know these files. |
 | `config/` | One settings file per task problem. It names the scene, the ontology file, the PDDL files, the saved plan and the Behavior Tree. `scripts/tamp_config.py` reads it for the start scripts. |
-| `pddl/` | Five domains, eight problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
+| `pddl/` | Six domains, nine problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
 | `BTs/` | One main tree per problem, built from its plan by `scripts/build_tree.py`, and the shared subtrees, one for each PDDL action. |
 | `controls/` | Control modes: which joints each motion plans, and where the others stay. |
 | `rviz/`, `initial_robot_config/`, `robot_joint_limits/` | RViz layout and robot settings. |

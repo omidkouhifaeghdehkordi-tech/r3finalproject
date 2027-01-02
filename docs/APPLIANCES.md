@@ -1,3 +1,14 @@
+# The dishwasher and the fridge: Problems 8 and 9
+
+| | Problem 8 | Problem 9 |
+| --- | --- | --- |
+| Task | A used glass goes into the dishwasher | The same, and then a cold drink for the guest |
+| Opens and closes | The dishwasher, a drawer | The dishwasher and the fridge, a door |
+| Plan | 15 steps | 24 steps |
+| Start | `run_bt_problem8.sh` | `run_bt_problem9.sh` |
+
+Problem 8 comes first. [The fridge](#the-fridge-problem-9) explains what Problem 9 adds.
+
 # The dishwasher: Problem 8
 
 Somebody used the glass, and it is still half full. Now it does not belong on the blue tray but in the dishwasher. Tiago opens the dishwasher, empties the glass over the sink, puts it into the rack, closes the dishwasher and recycles the can.
@@ -19,7 +30,7 @@ In the course model the whole kitchen is one mesh, so nothing in it can move. `s
 | Model in `models/obstacles/kitchen_stuff/appliances/` | What it is |
 | --- | --- |
 | `dishwasher_drawer.urdf` | Front with a handle, a rack and low sides, as one drawer. It slides out by 28 cm |
-| `fridge.urdf`, `fridge_door.urdf` | A hollow fridge with a door. In Problem 8 it stays closed |
+| `fridge.urdf`, `fridge_door.urdf` | A hollow fridge with a shelf and a door. In Problem 8 it stays closed |
 
 Tiago has three new stations:
 
@@ -125,9 +136,93 @@ In the course environment, `--playback fast`:
 | `--slips can=3` | SUCCESS: loads the glass, asks for help with the can |
 | `--box` | SUCCESS: drives round the box |
 
+# The fridge: Problem 9
+
+The same kitchen, and a full can of drink in the fridge. Tiago does everything from Problem 8, and serves the drink on the island. At the end the dishwasher and the fridge have to be closed.
+
+```bash
+./scripts/run_bt_problem9.sh --visualize --delay 0.02 --playback fast
+```
+
+![Tiago opens the fridge, takes the drink out, serves it and closes the fridge](evidence/behavior_trees/problem_09/rviz_cold_drink.png)
+
+## The plan with the drink
+
+`domain_serving.pddl` is `domain_dishwasher.pddl` with two more actions:
+
+| New | Meaning |
+| --- | --- |
+| `take_out_drink` | Like picking, but the place is in an appliance, which has to be open |
+| `serve_drink` | Puts the drink in front of the guest |
+| `(counter_place ?l)` | `pick_for_sorting` works only here. Otherwise the planner could take the drink through the closed door |
+| `(serving_candidate ?o)`, `(serving_station ?l)` | What may be served, and where |
+
+Fast Downward finds 24 steps with 7.54 m of driving. The first 15 are the plan of Problem 8. Then:
+
+```text
+(return_empty tiago recycling_area fridge_front)
+(open_appliance tiago fridge fridge_front)
+(return_empty tiago fridge_front fridge_shelf)
+(classify_for_sorting tiago drink_1 fridge_shelf serving_area)
+(take_out_drink tiago drink_1 fridge_shelf serving_area fridge)
+(transport_object tiago drink_1 fridge_shelf serving_area)
+(serve_drink tiago drink_1 serving_area)
+(return_empty tiago serving_area fridge_front)
+(close_appliance tiago fridge fridge_front)
+```
+
+**The planner chooses the order here too.** The drink comes last, because this is the shortest drive, not because it is written down. Only one thing is fixed: Tiago cannot open the fridge with the drink, the glass or the can in its hand.
+
+The distances come from 360 more paths with the dishwasher and the fridge open (`benchmarking/drive_lengths_drink.csv`). 359 of them were usable.
+
+## A door instead of a drawer
+
+The program is the same. An appliance is described by a few numbers:
+
+| | Dishwasher | Fridge |
+| --- | --- | --- |
+| Moves | Along a line, 28 cm | Around the hinge, 80 degrees |
+| Way of the handle | 28 cm | 82 cm |
+| Bar of the handle | Horizontal | Vertical |
+| The hand may turn | Around the bar | Around the bar. On the arc it has to, because the door turns |
+
+Two things were harder than with the drawer:
+
+- **The arm chose different ways.** With steps of 5 mm and of 2 mm inverse kinematics ended in different arm poses at the open door, and some of them left no room to let go. Now steps of 2 cm decide the way, and the finer ones lie between them. Closing is the same way backwards.
+- **Little room behind the open door.** There the hand cannot go back 12 cm in a straight line. It goes back as far as it is free, at least 5 cm, and then past two known arm poses home.
+
+**Taking the drink.** The hand that takes the empty can comes steeply from above, which does not fit between the shelves. So the drink is taken from the side, with the fingers 26 degrees downwards. It goes up by 5 mm and straight out. In the normal pose for driving it would touch Tiago, so it is carried upright in front of the robot.
+
+## What the ontology knows about the drink
+
+Two cans stand in this kitchen, and they belong in different places:
+
+| | Empty can | Drink |
+| --- | --- | --- |
+| Stated | A can of aluminium, used, on the island | A drink in a can of aluminium, unused, on the shelf of the fridge |
+| Inferred | `RecyclingCandidate` | `ColdDrink`, because its place is inside a fridge, and `ServingCandidate` |
+| Destination | Recycling tray | The guest |
+
+```text
+ColdDrink        ≡ Drink and (object_at some (inside some Fridge))
+ServingCandidate ≡ ColdDrink and UnusedItem
+```
+
+Tiago says: "The drink belongs in the serving area, because it is a cold drink, and it is an unused item." A drink that stands on the counter is not served, and one that was opened goes to recycling. Both are checked with the reasoner.
+
+With Problem 9 the table of the dishwasher is complete: used and single-use goes to recycling, used and reusable into the dishwasher, unused and reusable to the blue tray, and unused, single-use and cold to the guest.
+
+## Results with the drink
+
+In the course environment, `--playback fast`, with other tests running at the same time:
+
+@RESULTS9@
+
 ## Limits
 
 - The force on the handle, the weight of the drawer and a catch are not simulated.
 - The rack has no pins. The glass stands upright on a flat surface.
-- The arm poses for the rack and the handle were found once with inverse kinematics. A dishwasher in another place needs new ones.
+- The fridge does not get warmer while it is open, and the plan does not know how long it is open. The drink is cold because of where it stands.
+- The door opens by 80 degrees. Further the arm does not reach without touching something.
+- The arm poses for the rack, the handles and the drink were found once with inverse kinematics. An appliance in another place needs new ones.
 - In the plan, driving is the only cost. Opening and closing are free, although they take time.

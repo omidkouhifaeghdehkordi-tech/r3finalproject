@@ -38,7 +38,7 @@ Kautham plans only the joints that a control file (`.cntr`) leaves free. All oth
 
 The can is held with open fingers, as in the Tiago example of the course, so its motions never need the ninth joint.
 
-Problem 8 adds three control modes for the dishwasher: torso, arm and fingers from `dishwasher_front` and from `dishwasher_rack`, and the three wrist joints for the pour over the right basin. While the hand moves the handle, all eight joints of torso and arm follow it together, and the fingers stay closed.
+Problem 8 adds three control modes for the dishwasher: torso, arm and fingers from `dishwasher_front` and from `dishwasher_rack`, and the three wrist joints for the pour over the right basin. Problem 9 adds the same for `fridge_front` and `fridge_shelf`, and a mode for the drives in which the arm holds the drink upright in front of the robot. While the hand moves the handle, all eight joints of torso and arm follow it together, and the fingers stay closed.
 
 ## Why these joints
 

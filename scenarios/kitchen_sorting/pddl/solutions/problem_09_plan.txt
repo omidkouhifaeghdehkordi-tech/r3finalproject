@@ -22,4 +22,4 @@
 (serve_drink tiago drink_1 serving_area)
 (return_empty tiago serving_area fridge_front)
 (close_appliance tiago fridge fridge_front)
-; cost = 728 (general cost)
+; cost = 754 (general cost)
