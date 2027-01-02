@@ -209,7 +209,8 @@ def invariants(state, objects):
                              for candidate, station in (
                                  ("recycling_candidate", "recycling_station"),
                                  ("glass_storage_candidate", "glass_storage_station"),
-                                 ("dishwasher_candidate", "dishwasher_station")))
+                                 ("dishwasher_candidate", "dishwasher_station"),
+                                 ("serving_candidate", "serving_station")))
             if ("valid_destination", obj, loc) not in state or not valid_role:
                 raise ValueError(f"invalid sorting destination for {obj}: {loc}")
         if completed and ("object_at", obj, completed[0]) not in state:

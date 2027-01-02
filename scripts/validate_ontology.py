@@ -14,8 +14,8 @@ from xml.etree import ElementTree as ET
 from ontology_contract import (ALL_SIGNATURES, APPLIANCE_SIGNATURES, BASE, DOMAINS, EXPECTED_FUNCTIONS,
                                INFERRED_CLASSES, INFERRED_PREDICATES, MADE_OF, MORE_OBJECTS_FILE,
                                ON_COUNTER, ONTOLOGY_ONLY, OUT, PAYLOAD, PROBLEMS, ROOT, SCHEMA_FILE,
-                               UNARY_CLASSES, drive_name, expected_types, has_appliances, individuals_of,
-                               inferred_facts, mass_of, parts_of, rules_of, saved_results, scene_models,
+                               UNARY_CLASSES, drive_name, expected_types, has_appliances, has_drinks,
+                               individuals_of, inferred_facts, mass_of, parts_of, rules_of, saved_results, scene_models,
                                scene_of, sorting_reasons, sorting_routes)
 from validate_pddl_plan import (domain_data, function_data, initial_state, invariants, read_expr,
                                 sections, typed)
@@ -54,6 +54,9 @@ MORE_SUBCLASS = {"UsedItem": "MovableObject", "UnusedItem": "MovableObject", "Us
                  "DishwasherLocation": "Location", "Dishwasher": "Appliance",
                  "OpenAppliance": "Appliance", "ClosedAppliance": "Appliance",
                  "GlassMaterial": "DishwasherSafeMaterial", "CeramicMaterial": "DishwasherSafeMaterial"}
+# Only in the files with a drink for a guest.
+DRINK_SUBCLASS = {"Drink": "SingleUseItem", "ColdDrink": "Drink", "ServingLocation": "Location",
+                  "CounterPlace": "Location", "ServingCandidate": "MovableObject"}
 MORE_PROPERTIES = set(APPLIANCE_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
 OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
@@ -106,6 +109,10 @@ MORE_DEFINITIONS = {
     "RecyclingCandidate": ({"SingleUseItem", "UsedItem"}, {"made_of"}, {"RecyclableMaterial"}),
     "GlassStorageCandidate": ({"ReusableItem", "UnusedItem", "IntactItem"}, {"made_of"}, {"GlassMaterial"}),
     "NeedsEmptying": ({"DishwasherCandidate", "ContainsLiquid"}, set(), set())}
+DRINK_DEFINITIONS = {
+    "ColdDrink": ({"Drink"}, {"object_at", "inside"}, {"Fridge"}),
+    "CounterPlace": ({"Location"}, {"on_counter"}, {"Counter"}),
+    "ServingCandidate": ({"ColdDrink", "UnusedItem"}, set(), set())}
 # Never stated in the files; HermiT has to find them.
 INFERRED = {*INFERRED_CLASSES.values(), *ONTOLOGY_ONLY.values()}
 
@@ -175,13 +182,15 @@ def parse_owl(path):
     classes = {local_ref(e, "about"): e for e in root.findall("{" + OWL + "}Class")}
     obj_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}ObjectProperty")}
     data_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}DatatypeProperty")}
-    more = has_appliances(path.name)
+    more, drinks = has_appliances(path.name), has_drinks(path.name)
+    subclass = [*SUBCLASS.items(), *(MORE_SUBCLASS.items() if more else ()), *(DRINK_SUBCLASS.items() if drinks else ())]
+    definitions = DEFINITIONS | (MORE_DEFINITIONS if more else {}) | (DRINK_DEFINITIONS if drinks else {})
     properties = PROPERTIES | MORE_PROPERTIES if more else PROPERTIES
-    if (set(classes) != (CLASSES | MORE_SUBCLASS.keys() if more else CLASSES) or
+    if (set(classes) != CLASSES | {name for name, _ in subclass} or
             obj_props != properties | SCENE_PROPERTIES | DRIVE_PROPERTIES | {"located_at"}
             or data_props != {"modelPath", "distance", "mass"}):
         raise ValueError(f"{path.name}: missing or unexpected classes/properties")
-    for name, parent in (*SUBCLASS.items(), *(MORE_SUBCLASS.items() if more else ())):
+    for name, parent in subclass:
         parents = {local_ref(e, "resource") for e in classes[name].findall("{" + RDFS + "}subClassOf")}
         if parent not in parents:
             raise ValueError(f"{path.name}: {name} lacks {parent} superclass")
@@ -210,7 +219,7 @@ def parse_owl(path):
             or {local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}someValuesFrom")} != {"MovableObject", "CleaningTool"}
             or len(empty_axiom.findall(".//{" + OWL + "}complementOf")) != 2):
         raise ValueError(f"{path.name}: hand_empty class no longer means no held object")
-    for name, expected in (DEFINITIONS | MORE_DEFINITIONS if more else DEFINITIONS).items():
+    for name, expected in definitions.items():
         definition = classes[name].find("{" + OWL + "}equivalentClass")
         found = () if definition is None else (
             {local_ref(e, "about") for e in definition.iter("{" + RDF + "}Description")} - {""},
@@ -313,8 +322,9 @@ def static_check():
                               ("blocked", {fact[2] for fact in expected if fact[0] == "blocks"})):
             if {found[1] for found in inferred if found[0] == fact} != meaning:
                 raise ValueError(f"{filename}: {ONTOLOGY_ONLY[fact]} should hold for {sorted(meaning)}")
-        where = {(fact[1], counter) for fact in expected if fact[0] == "object_at"
-                 for counter in (ON_COUNTER[fact[2]], "kitchen")}
+        holder = ON_COUNTER | {fact[1]: fact[2] for fact in expected if fact[0] == "inside"}
+        where = {(fact[1], thing) for fact in expected if fact[0] == "object_at"
+                 for thing in (holder[fact[2]], "kitchen")}
         if {fact[1:] for fact in inferred if fact[0] == "located_at"} != where:
             raise ValueError(f"{filename}: the objects should be located at {sorted(where)}")
         invariants(actual, objects)
@@ -385,6 +395,14 @@ def reasoning_check(negative_test=False):
     for label, change in (("used + unused glass", lambda onto: onto.glass_1.is_a.append(onto.UnusedItem)),
                           ("open + closed dishwasher", lambda onto: onto.dishwasher.is_a.append(onto.OpenAppliance))):
         contradictions[label], files[change] = change, with_dishwasher
+    with_drink = OUT / "problem_09_initial.owl"
+    for label, change in (("not in the fridge", lambda onto: setattr(onto.drink_1, "object_at", onto.pickup_area)),
+                          ("already used", lambda onto: (onto.drink_1.is_a.remove(onto.UnusedItem),
+                                                         onto.drink_1.is_a.append(onto.UsedItem)))):
+        found = {fact[2] for fact in infer(with_drink, change) if fact[:2] == ("valid_destination", "drink_1")}
+        if found != ({"recycling_area"} if label == "already used" else set()):
+            raise ValueError(f"a drink that is {label} should not be served: {sorted(found)}")
+        print(f"HERMIT PASS the drink, but {label}: {' '.join(found) or 'no destination'}, and not for the guest")
     for label, change in contradictions.items():
         try:
             infer(files.get(change, problem), change)

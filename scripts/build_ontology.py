@@ -14,7 +14,7 @@ from owlready2 import (AllDifferent, AllDisjoint, ConstrainedDatatype, DataPrope
 
 from ontology_contract import (BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_PREDICATES,
                                MADE_OF, MORE_OBJECTS_FILE, ON_COUNTER, OUT, PAYLOAD, PROBLEMS,
-                               SCHEMA_FILE, UNARY_CLASSES, drive_name, expected_types, has_appliances,
+                               SCHEMA_FILE, UNARY_CLASSES, drive_name, expected_types, has_appliances, has_drinks,
                                individuals_of, mass_of, parts_of, rules_of, scene_models, scene_of)
 from ontology_reasoning import save_inferences
 from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
@@ -75,6 +75,25 @@ def add_appliances(onto):
     onto.GlassStorageCandidate.equivalent_to = [onto.ReusableItem & UnusedItem & onto.IntactItem &
                                                 onto.made_of.some(onto.GlassMaterial)]
     onto.NeedsEmptying.equivalent_to = [DishwasherCandidate & onto.ContainsLiquid]
+
+
+def add_drinks(onto):
+    """What a file with a drink for a guest needs on top of that."""
+    class Drink(onto.SingleUseItem):
+        comment = ["A can or a bottle with something to drink in it, still closed"]
+
+    class ServingLocation(onto.Location): pass
+
+    class CounterPlace(onto.Location):
+        equivalent_to = [onto.Location & onto.on_counter.some(onto.Counter)]
+        comment = ["Things stand in the open here: no door has to be opened first"]
+
+    class ColdDrink(Drink):
+        equivalent_to = [Drink & onto.object_at.some(onto.inside.some(onto.Fridge))]
+        comment = ["Nobody has to say that it is cold: it stands in the fridge"]
+
+    class ServingCandidate(onto.MovableObject):
+        equivalent_to = [ColdDrink & onto.UnusedItem]
 
 
 def create_ontology(filename):
@@ -265,6 +284,8 @@ def create_ontology(filename):
 
         if has_appliances(filename):
             add_appliances(onto)
+        if has_drinks(filename):
+            add_drinks(onto)
         for rule in rules_of(filename):
             Imp().set_as_rule(rule)
         AllDisjoint([SingleUseItem, ReusableItem])

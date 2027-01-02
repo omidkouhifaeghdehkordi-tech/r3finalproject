@@ -35,6 +35,7 @@ SUBTREE_OF_ACTION = {
     "look_into_glass": "LookIntoGlassTask", "look_at_place": "LookAtPlaceTask",
     "open_appliance": "OpenApplianceTask", "close_appliance": "CloseApplianceTask",
     "load_dishwasher": "LoadDishwasherTask",
+    "take_out_drink": "TakeOutDrinkTask", "serve_drink": "ServeDrinkTask",
 }
 # Actions that mean more in the PDDL, but are the same work for the robot.
 SAME_WORK = {"pick_blocking_object": "pick_for_sorting", "recycle_item": "recycle_can"}

@@ -1,4 +1,4 @@
-"""Open and close things with a handle: the drawer of the dishwasher, and later a door.
+"""Open and close things with a handle: the drawer of the dishwasher and the door of the fridge.
 
 When the hand holds a handle, it can only go where the handle goes: along a line or a circle. A
 planner that tries random arm poses never finds such a path, because nearly every random pose
@@ -84,6 +84,13 @@ APPLIANCES = {
         open_controls="controls/tiago_torso_arm_open_gripper_dishwasher_front.cntr",
         grasp=[.81103, .26552, .61452, .56509, .57943, .66528, .725, .84657],
         evidence=ROOT / "docs/evidence/kautham/dishwasher"),
+    "fridge": Appliance(
+        name="fridge", part="fridge_door", closed_at=(-.735, -1.553, 0.), slides=None, turns=-1.,
+        opening=math.radians(80), handle=(.0575, .586, .9), bar=(0., 0., 1.), station="fridge_front",
+        controls="controls/tiago_torso_arm_gripper_fridge_front.cntr",
+        open_controls="controls/tiago_torso_arm_open_gripper_fridge_front.cntr",
+        grasp=[.50231, .09059, .66154, .88959, .36778, .83581, .62881, .77105],
+        evidence=ROOT / "docs/evidence/kautham/fridge"),
 }
 
 

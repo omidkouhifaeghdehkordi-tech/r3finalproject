@@ -49,6 +49,7 @@ HANDLE_MOTIONS = {"reach_handle": "ready", "move_handle": "handle", "leave_handl
 PLACEMENTS = {"recycling_area": ("RecycleCan", "recycle_can"),
               "glass_storage": ("StoreGlass", "store_glass"),
               "dishwasher_rack": ("LoadDishwasher", "load_dishwasher"),
+              "serving_area": ("ServeDrink", "serve_drink"),
               "sponge_area": ("PutBackSponge", "put_back_sponge")}
 # A tool has its own PDDL actions for the same work, and no destination to be assigned.
 TOOL_ACTIONS = {"pick_for_sorting": "take_sponge", "transport_object": "carry_sponge",
@@ -259,7 +260,7 @@ class StageSession:
     def plan_in_words(self):
         """The order of the work, for example: first the bottle, then the can."""
         order = [f"the {spoken_name(step[2])}" for step in self.plan
-                 if step[0] in ("recycle_can", "store_glass", "load_dishwasher")]
+                 if step[0] in ("recycle_can", "store_glass", "load_dishwasher", "serve_drink")]
         order += [f"I clean {self.place_name(step[-1])}" for step in self.plan if step[0] == "wipe_place"]
         return ("first " if len(order) > 1 else "") + ", then ".join(order)
 
@@ -319,9 +320,17 @@ class StageSession:
             require(("sink_station", destination) in self.permissions, f"no sink at {destination}")
             require(obj in self.liquid, f"{obj} holds no liquid")
         else:
+            door = self.behind_door(source)
+            if action == "pick_for_sorting" and door:  # the same work, but something has to be open
+                require(self.opened[door], f"{obj} is behind the closed door of the {door}")
+                action = "take_out_drink"
             self.require_plan(action, robot, obj, source, destination)
         require(self.assignments.get(obj) == destination,
                 f"no matching active sorting assignment: {obj} -> {destination}")
+
+    def behind_door(self, place):
+        """The appliance in which a place is, or None."""
+        return next((fact[2] for fact in self.permissions if fact[:2] == ("inside", place)), None)
 
     def enter_handle(self, phase, robot, name, station):
         """The same checks for a step with the handle of an appliance."""
@@ -376,7 +385,8 @@ class StageSession:
 
     def put_inside(self, obj, place):
         """From now on an object in a drawer moves with it."""
-        for name in (fact[2] for fact in self.permissions if fact[:2] == ("inside", place)):
+        name = self.behind_door(place)
+        if name:
             self.appliances.inside[obj] = name, self.appliances.opening[name]
 
     def say(self, sentence):
@@ -575,7 +585,7 @@ class StageSession:
             self.empty.add(obj)
             self.verify_sorted("after emptying")
             self.complete("moved")
-        elif stage in ("RecycleCan", "StoreGlass", "PutBackSponge", "LoadDishwasher"):
+        elif stage in ("RecycleCan", "StoreGlass", "PutBackSponge", "LoadDishwasher", "ServeDrink"):
             self.enter("placement", "moved", *action)
             require(stage == PLACEMENTS[OBJECTS[obj].place_station][0], f"{stage} cannot place {obj}")
             require(obj not in self.liquid, f"{obj} still holds liquid")
@@ -594,6 +604,8 @@ class StageSession:
                 self.sorted[obj] = self.assignments.pop(obj)
             self.verify_sorted("after placement")
             self.complete("ready")
+            if PLACEMENTS[OBJECTS[obj].place_station][0] == "ServeDrink":
+                self.say(f"Here is your {spoken_name(obj)}, nice and cold.")
             print(f"{'TOOL BACK' if obj in TOOLS else 'SORT COMPLETE'}: {obj} -> {destination}; "
                   f"pose={pose_position(self.object_pose(obj))}; upright and detached", flush=True)
         elif stage == "ReturnEmpty":

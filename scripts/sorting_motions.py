@@ -49,6 +49,9 @@ STATIONS = {
     "dishwasher_front": (.45, 0., math.pi / 2),  # to open and close it
     # Beside it, turned 15 degrees to the right: over the right basin, and into the rack.
     "dishwasher_rack": (.1, .42, math.radians(75)),
+    "fridge_front": (.24, -1.3, math.radians(241)),  # to open and close it
+    "fridge_shelf": (0., -1.25, math.radians(142)),  # beside the open door, to reach in
+    "serving_area": (.3, -.38, 0.),  # the place of the sponge in the other problems
 }
 # The same stations as normalized base controls, for planning.
 STATION_BASES = {
@@ -61,6 +64,9 @@ STATION_BASES = {
     "used_glass_area": [.55, (.37 + 3) / 6, 0.],
     "dishwasher_front": [.575, .5, .25],
     "dishwasher_rack": [3.1 / 6, 3.42 / 6, 75 / 360],
+    "fridge_front": [3.24 / 6, 1.7 / 6, 241 / 360],
+    "fridge_shelf": [.5, 1.75 / 6, 142 / 360],
+    "serving_area": [.55, (-.38 + 3) / 6, 0.],
 }
 
 # The glass is carried upright. The same arm pose is collision-free at the pickup
@@ -120,6 +126,18 @@ BESIDE_GLASS_IN_RACK = [0.65212, 0.40948, 0.94899, 0.77383, 0.84379, 0.72559, 0.
 # From there the arm folds between the open drawer and the edge of the counter.
 FOLD_AT_RACK = [[.5588, .459, .98, .8545, .7075, .7738, .4679, .7673],
                 [.4848, .0933, .98, .8322, .6655, .496, .7145, .8796]]
+# The drink is held from the side, with the fingers 26 degrees downwards. The open hand comes in
+# beside it, 12 cm away. Then the drink goes up 5 mm and straight out of the fridge. At arm home it
+# would touch Tiago, so it is carried upright in front of the robot. Found with inverse kinematics.
+INTO_FRIDGE = [.13879, .20154, .85404, .23685, .76269, .81079, .15601, .40487]
+BESIDE_DRINK = [.57016, .49475, .74827, .37302, .53626, .75603, .16988, .31002]
+DRINK_GRASP = [.71738, .58911, .71497, .39366, .4731, .74226, .20045, .30538]
+DRINK_LIFT = [.73055, .58921, .71519, .39362, .4728, .74229, .20017, .30543]
+DRINK_OUT = [.10928, .26104, .91769, .23133, .73489, .79371, .1833, .45544]
+DRINK_CARRY = [.28942, .09852, .76016, .19111, .84585, .69696, .13056, .52511]
+ABOVE_SERVED_DRINK = [.72016, .25388, .76145, .31374, .70346, .49837, .18436, .62142]  # 12 cm
+DRINK_SERVED = [.39001, .25369, .7567, .31359, .70763, .49433, .18424, .62342]
+BEHIND_SERVED_DRINK = [.29195, .1413, .77303, .26612, .80093, .53019, .15546, .63396]  # 14 cm
 FOLD_AT_SINK = [GLASS_CARRY[:8],
                 [.98, .98, .3114, .1082, .5765, .4839, .4062, .6886],
                 [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
@@ -252,6 +270,21 @@ OBJECTS["sponge_1"] = replace(
     base_start=None, base_goal=None,  # a tool is carried between any two stations
     place=can.PICKUP, place_open=can.PICKUP, evidence=ROOT / "docs/evidence/kautham/sponge")
 TOOLS = {"sponge_1"}
+# As wide as the bottle, so the fingers close in the same way.
+OBJECTS["drink_1"] = replace(
+    OBJECTS["bottle_1"], name="drink_1", source=(-.89, -1.25, .927), target=(1.1, -.35, .905),
+    pickup_station="fridge_shelf", place_station="serving_area",
+    pickup_controls="controls/tiago_torso_arm_gripper_fridge_shelf.cntr",
+    open_pickup_controls="controls/tiago_torso_arm_open_gripper_fridge_shelf.cntr",
+    place_controls="controls/tiago_torso_arm_gripper_sponge.cntr",
+    open_place_controls="controls/tiago_torso_arm_open_gripper_sponge.cntr",
+    base_controls="controls/tiago_only_mobile_drink_upright.cntr",
+    base_start=STATION_BASES["fridge_shelf"], base_goal=STATION_BASES["serving_area"],
+    grasp_open=DRINK_GRASP + [1.], finger_check=DRINK_GRASP + [.95], grasp_attached=DRINK_GRASP + [1.],
+    lift=DRINK_LIFT + [1.], carry=DRINK_CARRY + [1.], place=DRINK_SERVED + [1.], place_open=DRINK_SERVED + [1.],
+    approach_via=(INTO_FRIDGE, BESIDE_DRINK), retreat_via=(DRINK_OUT,),
+    place_via=(ABOVE_SERVED_DRINK,), clear_via=(BEHIND_SERVED_DRINK, DRINK_CARRY),
+    evidence=ROOT / "docs/evidence/kautham/fridge")
 # The way of an object depends on where it belongs, and HermiT finds that. OBJECTS has the ways of
 # Problems 1 to 7. A used glass stands 20 cm nearer to the edge, and goes into the open dishwasher:
 # the hand comes from the left, puts the foot on the upper rack and leaves backwards.

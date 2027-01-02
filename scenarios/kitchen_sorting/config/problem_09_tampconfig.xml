@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- What the start script runs for Problem 9, read by scripts/tamp_config.py.
+     Paths are relative to scenarios/kitchen_sorting/. plan_again: if Tiago cannot open the
+     dishwasher or the fridge, it makes a new plan for the rest. -->
+<TampConfig name="kitchen_sorting_problem_09">
+    <Scene file="kitchen_sorting_drink_kautham_problem.xml" rviz="rviz/kautham_tiago_drink_kitchen.rviz" />
+    <Ontology file="../../ontologies/problem_09_initial.owl" />
+    <Domain file="pddl/domain_serving.pddl" />
+    <Problem file="pddl/problem_09_cold_drink.pddl" />
+    <Plan file="pddl/solutions/problem_09_plan.txt" />
+    <BehaviorTree file="BTs/problem_09_cold_drink.xml" id="KitchenSortingProblem9" plan_again="yes" />
+</TampConfig>

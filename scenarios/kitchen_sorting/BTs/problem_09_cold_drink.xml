@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4" main_tree_to_execute="KitchenSortingProblem9">
+  <include path="sorting_subtrees.xml"/>
+  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->
+  <BehaviorTree ID="KitchenSortingProblem9">
+    <Fallback name="plan_again_if_surprised">
+      <Sequence>
+        <InitializeScenario/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="dishwasher_front" source="pickup_area"/>
+        <SubTree ID="OpenApplianceTask" robot="tiago" object_id="dishwasher" destination="dishwasher_front"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="used_glass_area" source="dishwasher_front"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="dishwasher_rack" source="used_glass_area"/>
+        <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="dishwasher_rack" source="used_glass_area"/>
+        <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="dishwasher_rack" source="used_glass_area"/>
+        <SubTree ID="EmptyGlassTask" robot="tiago" object_id="glass_1" destination="dishwasher_rack"/>
+        <SubTree ID="LoadDishwasherTask" robot="tiago" object_id="glass_1" destination="dishwasher_rack" appliance="dishwasher"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="dishwasher_front" source="dishwasher_rack"/>
+        <SubTree ID="CloseApplianceTask" robot="tiago" object_id="dishwasher" destination="dishwasher_front"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="dishwasher_front"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="fridge_front" source="recycling_area"/>
+        <SubTree ID="OpenApplianceTask" robot="tiago" object_id="fridge" destination="fridge_front"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="fridge_shelf" source="fridge_front"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="drink_1" destination="serving_area" source="fridge_shelf"/>
+        <SubTree ID="TakeOutDrinkTask" robot="tiago" object_id="drink_1" destination="serving_area" source="fridge_shelf" appliance="fridge"/>
+        <SubTree ID="TransportObjectTask" robot="tiago" object_id="drink_1" destination="serving_area" source="fridge_shelf"/>
+        <SubTree ID="ServeDrinkTask" robot="tiago" object_id="drink_1" destination="serving_area"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="fridge_front" source="serving_area"/>
+        <SubTree ID="CloseApplianceTask" robot="tiago" object_id="fridge" destination="fridge_front"/>
+        <VerifyGoal/>
+      </Sequence>
+      <Sequence>
+        <FoundSurprise/>
+        <PlanAgain/>
+        <RunNewPlan/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+</root>

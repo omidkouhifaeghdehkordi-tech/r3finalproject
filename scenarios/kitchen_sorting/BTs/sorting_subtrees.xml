@@ -380,6 +380,29 @@
     </Fallback>
   </BehaviorTree>
 
+  <!-- PDDL take_out_drink: the same work as picking up, but behind a door that has to be open -->
+  <BehaviorTree ID="TakeOutDrinkTask">
+    <Fallback>
+      <IsHolding robot="{robot}" object_id="{object_id}"/>
+      <Sequence>
+        <IsOpen object_id="{appliance}"/>
+        <SubTree ID="PickForSortingTask" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- PDDL serve_drink -->
+  <BehaviorTree ID="ServeDrinkTask">
+    <Fallback>
+      <IsSorted object_id="{object_id}" location="{destination}"/>
+      <Sequence>
+        <SubTree ID="PrepareSortingPlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <ServeDrink robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <SubTree ID="LeavePlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
   <!-- PDDL put_back_sponge -->
   <BehaviorTree ID="PutBackSpongeTask">
     <Fallback>

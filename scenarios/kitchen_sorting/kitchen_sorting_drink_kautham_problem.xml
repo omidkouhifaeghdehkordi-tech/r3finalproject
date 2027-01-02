@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+
+<!-- The kitchen of Problem 8, with a cold drink in the fridge. Used by Problem 9. -->
+<Problem name="kitchen_sorting_drink">
+
+    <Robot robot="/robots/robot_instances/tiago_robot/tiago.urdf.xacro" scale="1.0">
+        <KauthamName name="tiago" />
+        <Limits name="X" min="-3.0" max="3.0" />
+        <Limits name="Y" min="-3.0" max="3.0" />
+        <Limits name="Z" min="0.001" max="0.010" />
+        <!-- Link that will be drawn in Kautham -->
+        <ViewLink name="arm_7_link" />
+    </Robot>
+
+    <!-- KITCHEN ENVIRONMENT -->
+    <Obstacle obstacle="/obstacles/3D-environments/kitchen_without_doors/kitchen_without_doors.urdf" scale="1">
+        <KauthamName name="kitchen" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.0" Y="0.0" X="0.0" />
+    </Obstacle>
+
+    <!-- <Obstacle obstacle="/obstacles/3D-environments/kitchen/kitchenfloor.urdf" scale="1"> <KauthamName name="kitchenfloor" /> <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="-0.001" Y="0.0" X="0.0" /> </Obstacle> -->
+
+    <!-- KITCHEN STUFF -->
+    <Obstacle obstacle="/obstacles/kitchen_stuff/glass/glass.urdf" scale="1">
+        <KauthamName name="glass_1" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.90" Y="0.4" X="1.1" />
+    </Obstacle>
+
+    <Obstacle obstacle="/obstacles/kitchen_stuff/cokecan/cokecan.urdf" scale="1">
+        <KauthamName name="cokecan_1" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.905" Y="0.0" X="1.1" />
+    </Obstacle>
+    <Obstacle obstacle="/obstacles/kitchen_stuff/sorting_containers/recycling_tray_long.urdf" scale="1">
+        <KauthamName name="recycling_tray" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.9038" Y="-0.58" X="1.535" />
+    </Obstacle>
+    <Obstacle obstacle="/obstacles/kitchen_stuff/sorting_containers/glass_storage_tray.urdf" scale="1">
+        <KauthamName name="glass_storage_tray" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.9038" Y="1.2" X="0.75" />
+    </Obstacle>
+
+    <!-- On the middle shelf, behind the closed door. -->
+    <Obstacle obstacle="/obstacles/kitchen_stuff/drink/drink.urdf" scale="1">
+        <KauthamName name="drink_1" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0.927" Y="-1.25" X="-0.89" />
+    </Obstacle>
+
+    <!-- The moving parts are closed here. The robot program moves them with the hand. -->
+    <Obstacle obstacle="/obstacles/kitchen_stuff/appliances/dishwasher_drawer.urdf" scale="1">
+        <KauthamName name="dishwasher" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0" Y="0.932" X="0.734" />
+    </Obstacle>
+    <Obstacle obstacle="/obstacles/kitchen_stuff/appliances/fridge.urdf" scale="1">
+        <KauthamName name="fridge" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0" Y="-1.553" X="-0.751" />
+    </Obstacle>
+    <Obstacle obstacle="/obstacles/kitchen_stuff/appliances/fridge_door.urdf" scale="1">
+        <KauthamName name="fridge_door" />
+        <Home TH="0.0" WZ="0.0" WY="0.0" WX="0.0" Z="0" Y="-1.553" X="-0.735" />
+    </Obstacle>
+
+    <!-- The orange recycling tray surrounds the target of the can. The blue glass
+         storage tray beside the sink surrounds the glass target. -->
+    <Controls robot="/controls/tiago_torso_arm.cntr" />
+
+    <Planner>
+        <Parameters>
+            <Name>omplRRTConnect</Name>
+            <Parameter name="_Max Planning Time">15</Parameter>
+            <Parameter name="Range">0.1</Parameter>
+            <Parameter name="_Path Drawn (0/1)">0</Parameter>
+            <Parameter name="_Simplify Solution">2</Parameter>
+            <Parameter name="_Incremental (0/1)">0</Parameter>
+            <Parameter name="_Speed Factor">5</Parameter>
+
+        </Parameters>
+        <Queries>
+            <Query>
+                <!-- <RobotControl name="tiago_x" init="0.700" goal="0.475" /> <RobotControl name="tiago_y" init="0.300" goal="0.550" /> <RobotControl name="tiago_rz" init="0.250" goal="0.500" /> <RobotControl name="wheel_right_joint" init="0.500" goal="0.500" /> <RobotControl name="wheel_left_joint" init="0.500" goal="0.500" /> -->
+
+                <!-- Retract from the baseline's reached goal to its proven start.
+                     This is an arm reset, not a grasp or placement. -->
+                <RobotControl name="torso_lift_joint" init="0.900" goal="0.200" />
+
+                <RobotControl name="arm_1_joint" init="0.500" goal="0.020" />
+                <RobotControl name="arm_2_joint" init="0.930" goal="0.590" />
+                <RobotControl name="arm_3_joint" init="0.620" goal="0.690" />
+                <RobotControl name="arm_4_joint" init="0.570" goal="0.750" />
+                <RobotControl name="arm_5_joint" init="0.825" goal="0.150" />
+                <RobotControl name="arm_6_joint" init="0.110" goal="0.960" />
+                <RobotControl name="arm_7_joint" init="0.550" goal="0.500" />
+                <!-- <RobotControl name="gripper_left_finger_joint" init="1.000" goal="1.000" /> <RobotControl name="gripper_right_finger_joint" init="1.000" goal="1.000" /> <RobotControl name="head_1_joint" init="0.500" goal="0.800" /> <RobotControl name="head_2_joint" init="0.500" goal="0.800" /> -->
+            </Query>
+        </Queries>
+    </Planner>
+
+</Problem>

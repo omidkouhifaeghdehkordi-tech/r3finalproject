@@ -249,6 +249,43 @@
         "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, it is a used item, and it is made of aluminium, which is a recyclable material.",
         "glass_1": "The drinking glass belongs in the dishwasher rack, because it is a reusable item, it is a used item, it is an intact item, and it is made of ordinary glass, which is a dishwasher safe material."
       }
+    },
+    "problem_09_initial.owl": {
+      "sha256": "9a4b532b38c36cfd273e7ecec9bb854a3e2fc39f7fbe8b27769fca60b2bc7e8d",
+      "facts": [
+        "cold_drink drink_1",
+        "counter_place glass_pickup_area",
+        "counter_place glass_storage",
+        "counter_place pickup_area",
+        "counter_place recycling_area",
+        "counter_place serving_area",
+        "counter_place used_glass_area",
+        "dishwasher_candidate glass_1",
+        "fragile glass_1",
+        "liftable cokecan_1",
+        "liftable drink_1",
+        "liftable glass_1",
+        "located_at cokecan_1 island",
+        "located_at cokecan_1 kitchen",
+        "located_at drink_1 fridge",
+        "located_at drink_1 kitchen",
+        "located_at glass_1 island",
+        "located_at glass_1 kitchen",
+        "needs_emptying glass_1",
+        "recycling_candidate cokecan_1",
+        "serving_candidate drink_1",
+        "sink_station dishwasher_rack",
+        "sink_station glass_storage",
+        "used_glass glass_1",
+        "valid_destination cokecan_1 recycling_area",
+        "valid_destination drink_1 serving_area",
+        "valid_destination glass_1 dishwasher_rack"
+      ],
+      "reasons": {
+        "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, it is a used item, and it is made of aluminium, which is a recyclable material.",
+        "drink_1": "The drink belongs in the serving area, because it is a cold drink, and it is an unused item.",
+        "glass_1": "The drinking glass belongs in the dishwasher rack, because it is a reusable item, it is a used item, it is an intact item, and it is made of ordinary glass, which is a dishwasher safe material."
+      }
     }
   }
 }

@@ -187,7 +187,7 @@ int main(int argc, char** argv) {
                                  "ReturnEmpty", "VerifyGoal", "PlanAgain",
                                  "WipePlace", "PutBackSponge", "LookIntoGlass", "LookAtPlace",
                                  "StepBack", "GiveUpObject", "GraspHandle", "MoveHandle",
-                                 "LeaveHandle", "LoadDishwasher"})
+                                 "LeaveHandle", "LoadDishwasher", "ServeDrink"})
       factory.registerNodeType<StageAction>(id, id, socket);
     for (const std::string id : {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
                                  "ContainsLiquid", "IsEmpty", "CanReach", "FoundSurprise",
