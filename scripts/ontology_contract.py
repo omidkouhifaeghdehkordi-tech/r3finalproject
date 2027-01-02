@@ -78,6 +78,7 @@ DOMAINS = {  # {name of the domain: its predicates}
     "kitchen_sorting_messy": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES},
     "kitchen_sorting_cleaning": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES},
     "kitchen_sorting_finding_out": ALL_SIGNATURES,
+    "kitchen_sorting_remembering": ALL_SIGNATURES,
     "kitchen_sorting_dishwasher": DISHWASHER_SIGNATURES,
     "kitchen_sorting_serving": {**DISHWASHER_SIGNATURES, **SERVING_SIGNATURES},
 }

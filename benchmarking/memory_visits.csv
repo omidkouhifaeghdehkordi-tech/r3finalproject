@@ -1,0 +1,61 @@
+visit,memory,mean_new_plans,mean_metres
+1,no memory,2.801,13.090
+2,no memory,2.806,13.111
+3,no memory,2.790,13.095
+4,no memory,2.789,13.089
+5,no memory,2.822,13.119
+6,no memory,2.804,13.116
+7,no memory,2.790,13.085
+8,no memory,2.815,13.114
+9,no memory,2.807,13.118
+10,no memory,2.799,13.108
+11,no memory,2.807,13.112
+12,no memory,2.798,13.092
+13,no memory,2.784,13.092
+14,no memory,2.793,13.115
+15,no memory,2.783,13.091
+16,no memory,2.801,13.092
+17,no memory,2.785,13.087
+18,no memory,2.821,13.131
+19,no memory,2.790,13.084
+20,no memory,2.805,13.121
+1,what was found last,2.801,13.090
+2,what was found last,0.960,11.714
+3,what was found last,0.976,11.702
+4,what was found last,0.965,11.683
+5,what was found last,0.948,11.731
+6,what was found last,0.947,11.716
+7,what was found last,0.954,11.686
+8,what was found last,0.961,11.724
+9,what was found last,0.961,11.732
+10,what was found last,0.975,11.722
+11,what was found last,0.961,11.714
+12,what was found last,0.956,11.694
+13,what was found last,0.978,11.700
+14,what was found last,0.965,11.721
+15,what was found last,0.959,11.679
+16,what was found last,0.945,11.682
+17,what was found last,0.982,11.699
+18,what was found last,0.957,11.733
+19,what was found last,0.940,11.672
+20,what was found last,0.944,11.724
+1,what was found most often,2.801,13.090
+2,what was found most often,0.960,11.714
+3,what was found most often,0.976,11.702
+4,what was found most often,0.791,11.619
+5,what was found most often,0.779,11.675
+6,what was found most often,0.694,11.633
+7,what was found most often,0.707,11.606
+8,what was found most often,0.641,11.623
+9,what was found most often,0.659,11.639
+10,what was found most often,0.637,11.620
+11,what was found most often,0.630,11.620
+12,what was found most often,0.624,11.603
+13,what was found most often,0.639,11.599
+14,what was found most often,0.618,11.619
+15,what was found most often,0.598,11.566
+16,what was found most often,0.601,11.591
+17,what was found most often,0.629,11.597
+18,what was found most often,0.586,11.633
+19,what was found most often,0.597,11.570
+20,what was found most often,0.609,11.632

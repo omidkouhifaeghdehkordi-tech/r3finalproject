@@ -19,6 +19,7 @@ from appliances import APPLIANCES, ApplianceMotions
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
 from finding_out import Findings, Kitchen, read_slips
+from kitchen_memory import Memory, in_words
 from live_events import Recorder, WatchedClient
 from ontology_contract import inferred_facts, sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, FloorBox, SpeechBubble
@@ -61,12 +62,16 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None):
+                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None, memory=None):
         config = load(problem)
         self.events = Recorder(events)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
         # What is really there. Tiago gets an answer only when it looks at a thing.
         self.kitchen = Kitchen(kitchen or config.kitchen) if config.kitchen else None
+        require(self.kitchen or not memory, "in this problem there is nothing to find out and to remember")
+        self.memory = Memory(memory) if memory else None
+        # What Tiago found in earlier visits. The first plan already counts on it.
+        self.remembered = set(self.memory.expected()) if memory else set()
         self.follow(config)
         # The appliances of this problem, and whether each is open at the start.
         self.opened = {fact[1]: fact[0] == "open" for fact in self.permissions if fact[0] in ("open", "closed")}
@@ -235,13 +240,33 @@ class StageSession:
         if touched is None:
             return True
         require(touched in OBJECTS and touched != obj, f"the hand would touch {touched} at {obj}")
+        self.remember("blocks", touched, obj)
         self.findings.blocked(touched, obj)
         self.say(f"I cannot reach the {spoken_name(obj)}, because the {spoken_name(touched)} is in the way.")
         return False
 
+    def remember(self, *fact):
+        if self.memory:
+            self.memory.add(*fact)
+
+    def compared(self, fact, opposite):
+        """What a fact that Tiago just found has to do with its memory, as the end of a sentence."""
+        return (", as I remembered" if fact in self.remembered else
+                ", not as I remembered" if opposite in self.remembered else "")
+
+    def say_what_is_remembered(self):
+        if not self.remembered:
+            self.say("I do not know this kitchen yet. I will remember what I find.")
+            return
+        facts = in_words(self.remembered,
+                         lambda name: f"the {spoken_name(name)}" if name in OBJECTS else self.place_name(name))
+        self.say(f"I was here before. I expect that {facts}. So my plan is: {self.plan_in_words()}.")
+
     def look_into_glass(self, obj):
         self.verify_source(obj)
         full = self.kitchen.is_full(obj)
+        state = ("is_empty", obj), ("contains_liquid", obj)
+        self.remember(*state[full])
         self.findings.glass(obj, full, expected_full=obj in self.liquid)
         if full:
             self.liquid.add(obj)
@@ -249,18 +274,25 @@ class StageSession:
         else:
             self.liquid.discard(obj)
             self.empty.add(obj)
-        as_expected = "" if self.findings.surprise else ", as I thought"
+        as_expected = self.compared(state[full], state[not full]) or (
+            "" if self.findings.surprise else ", as I thought")
         self.say(f"I look into the {spoken_name(obj)}: it is {'full' if full else 'empty'}{as_expected}."
                  + (" I have to empty it before I store it." if full else ""))
 
     def look_at_place(self, location):
         dirty = self.kitchen.is_dirty(location)
         tools = {tool: OBJECTS[tool].pickup_station for tool in TOOLS - self.left}
-        self.findings.place(location, dirty, tools)
+        expected = True if location in self.dirty else False if location in self.clean else None
+        self.findings.place(location, dirty, tools, expected)
+        state = ("clean", location), ("dirty", location)
+        self.remember(*state[dirty])
+        (self.clean if dirty else self.dirty).discard(location)
         (self.dirty if dirty else self.clean).add(location)
-        self.say(f"I look at {self.place_name(location)}: it is {'dirty' if dirty else 'clean'}. "
+        self.say(f"I look at {self.place_name(location)}: it is {'dirty' if dirty else 'clean'}"
+                 f"{self.compared(state[dirty], state[not dirty])}. "
                  + ("I do not have to clean it." if not dirty else
-                    "I set myself a new goal: to clean it." if tools else "But I have nothing to clean it with."))
+                    "But I have nothing to clean it with." if not tools else
+                    "I will clean it." if expected else "I set myself a new goal: to clean it."))
 
     @staticmethod
     def place_name(location):
@@ -528,6 +560,9 @@ class StageSession:
                 # Only for the person who watches: Tiago does not see the spots.
                 for place in sorted(self.kitchen.names("Place") if self.kitchen else self.dirty):
                     self.spots.show(object_at(place).source, place)
+            if self.memory:
+                self.say_what_is_remembered()
+                self.pause_to_read()
             self.phase = "ready"
         elif stage == "ClassifyForSorting":
             self.classify(*action)
@@ -716,6 +751,7 @@ def main():
     parser.add_argument("--problem", type=number_or_path, default=1,
                         help="number, or path of a settings file")
     parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
+    parser.add_argument("--memory", metavar="FILE", help="what Tiago found in earlier visits; new findings are added")
     parser.add_argument("--box", action="store_true", help="a box appears in the way of the first long drive")
     parser.add_argument("--events", metavar="FILE", help="write what happens to this new file, for live_view.py")
     parser.add_argument("--slips", default="", metavar="OBJECT=TIMES",
@@ -726,7 +762,8 @@ def main():
     session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once,
-                           kitchen=args.kitchen, slips=args.slips, box=args.box, events=args.events)
+                           kitchen=args.kitchen, slips=args.slips, box=args.box, events=args.events,
+                           memory=args.memory)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):

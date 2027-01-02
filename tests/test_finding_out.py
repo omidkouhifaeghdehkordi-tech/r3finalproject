@@ -11,64 +11,12 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
+from compare_memory import SPONGE, work, write_kitchen
 from finding_out import KITCHENS, Findings, Kitchen, read_slips
-from plan_tasks import SHORTEST, solve
 from validate_pddl_plan import read_expr, run_steps, sections, with_new_state
 
 PLANNER = os.environ.get("FAST_DOWNWARD") or shutil.which("fast-downward") or shutil.which("fast-downward.py")
 CONFIG = tamp_config.load(7)
-SPONGE = {"sponge_1": "sponge_area"}
-
-
-def write_kitchen(folder, full, glass_place, can_place):
-    path = Path(folder) / "kitchen.xml"
-    path.write_text(f'''<Kitchen>
-    <Glass name="glass_1" contents="{'liquid' if full else 'nothing'}" />
-    <Place name="glass_pickup_area" surface="{'dirty' if glass_place else 'clean'}" />
-    <Place name="pickup_area" surface="{'dirty' if can_place else 'clean'}" />
-</Kitchen>''')
-    return path
-
-
-def surprise_at(step, facts, kitchen, findings, slippery=()):
-    """The world of this test: what happens when Tiago tries this step."""
-    action, _, *names = step[1:-1].split()
-    if action.startswith("pick") and names[0] == "glass_1" and \
-            ("object_at", "bottle_1", "bottle_pickup_area") in facts:
-        findings.blocked("bottle_1", "glass_1")
-    elif action.startswith(("pick", "take")) and names[0] in slippery:
-        findings.give_up(names[0])
-    elif action == "look_into_glass":
-        findings.glass(names[0], kitchen.is_full(names[0]), ("contains_liquid", names[0]) in facts)
-    elif action == "look_at_place":
-        # After Tiago gave the sponge up, no fact says any more where it is.
-        findings.place(names[0], kitchen.is_dirty(names[0]),
-                       SPONGE if any(fact[0] == "tool_at" for fact in facts) else {})
-    return findings.surprise
-
-
-def work(kitchen, folder, config=CONFIG, slippery=()):
-    """Follow the plans to the end. Return all steps that were done and the number of new plans.
-
-    `slippery`: objects that Tiago never gets hold of. The goals it loses are printed nowhere:
-    they are missing in the last problem.
-    """
-    problem, steps = config.problem, solve(config.problem, SHORTEST)[1]
-    done, findings, new_plans = [], Findings(), 0
-    while True:
-        for index, step in enumerate(steps):
-            facts = run_steps(config.domain, problem, steps[:index])[2]
-            if surprise_at(step, facts, kitchen, findings, slippery):
-                finished = steps[:index + step.startswith("(look")]  # a look is done, a pick is not
-                break
-        else:
-            return done + steps, new_plans, run_steps(config.domain, problem, steps)
-        done += finished
-        new_plans += 1
-        new_problem = Path(folder) / f"problem_{new_plans}.pddl"
-        findings.write_problem(problem, run_steps(config.domain, problem, finished)[2], new_problem)
-        problem = new_problem
-        steps, findings = solve(problem, SHORTEST)[1], Findings()
 
 
 class KitchenTests(unittest.TestCase):

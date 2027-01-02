@@ -73,12 +73,22 @@ class Findings:
             self.true.add(state[full])
             self.surprise = True
 
-    def place(self, place, dirty, tools):
-        """A dirty place is a surprise, if there is a tool to clean it. `tools`: {tool: where it belongs}."""
-        self.true.add(("dirty" if dirty else "clean", place))
+    def place(self, place, dirty, tools, expected=None):
+        """A dirty place is a surprise, if there is a tool to clean it. `tools`: {tool: where it belongs}.
+
+        `expected`: whether the facts say that it is dirty, or None if they say nothing.
+        """
+        if dirty == expected:
+            return
+        state = ("clean", place), ("dirty", place)
+        self.true.add(state[dirty])
+        if expected is not None:
+            self.false.add(state[expected])
         if dirty and tools:
             self.goals |= {("clean", place), *(("tool_at", tool, home) for tool, home in tools.items())}
             self.surprise = True
+        elif expected:
+            self.surprise = True  # there is nothing to clean
 
     def give_up(self, obj):
         self.given_up.add(obj)
