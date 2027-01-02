@@ -18,7 +18,7 @@ The number of the problem only says which kitchen Tiago is in. **There is no lan
 | Things as a class | `MovableObject and FragileItem` | The same table |
 | Which objects are that? | `glass_1`, because glass is a fragile material | Ontology, HermiT |
 | Where do they belong? | `dishwasher_rack`, because the glass is used and dishwasher safe | Ontology, HermiT |
-| Goal | `(sorted_at glass_1 dishwasher_rack)`, and both doors closed at the end | `understand_request.py` |
+| Goal | `(sorted_at glass_1 dishwasher_rack)`, both doors closed and the hand empty at the end | `understand_request.py` |
 | Plan | 10 steps, opens the dishwasher first | Fast Downward |
 | Tree and run | Built from the plan | `build_tree.py`, the same SubTrees as always |
 
@@ -55,7 +55,7 @@ The words of a description are connected with "and" of the ontology: "used thing
   > "recycle everything made of aluminium": I understand. I take the can to the recycling area. I do not recycle the drink. The drink belongs in the serving area, because it is a cold drink, and it is an unused item.
 
 - **The planner adds what else is needed.** "Put away the glass" in Problem 6 also moves the bottle, because it stands in front of the glass. Tiago says so before it starts: "For that I also have to take the bottle to the recycling area." In the same kitchen "wipe the place of the can" also recycles the can.
-- **Everything else stays as it is.** Nobody asked for the can, so it stays on the counter. The only goal that Tiago adds is that the doors are closed at the end.
+- **Everything else stays as it is.** Nobody asked for the can, so it stays on the counter. Tiago only adds that the doors are closed and its hand is empty at the end.
 - **In Problem 7 it still has to look.** "Clean the place of the glass" becomes `(place_seen glass_pickup_area)`. If Tiago finds it dirty, it cleans it. `--request` can be used together with `--memory`.
 
 ## If Tiago does not understand

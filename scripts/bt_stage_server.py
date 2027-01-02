@@ -138,9 +138,9 @@ class StageSession:
         self.action_index = 0
         goal = sections(read_expr(config.problem))[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
-        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at", "place_seen", "closed")
+        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at", "place_seen", "closed", "hand_empty")
                     for fact in goal_atoms),
-                "the robot can only check goals about sorted objects, places, tools, appliances and its own place")
+                "the robot can only check goals about sorted objects, places, tools, appliances, its hand and its place")
         self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
         self.goal_clean = {fact[1] for fact in goal_atoms if fact[0] == "clean"}
         self.goal_seen = {fact[1] for fact in goal_atoms if fact[0] == "place_seen"}
