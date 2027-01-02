@@ -9,6 +9,7 @@ kitchen=""
 slips=""
 box=0
 memory=0
+request=""
 visualize=0
 inject_plan_failure=0
 delay="0"
@@ -23,11 +24,12 @@ while [[ "$#" -gt 0 ]]; do
     --slips) slips="${2:?missing object and number, for example glass=1}"; shift 2 ;;
     --box) box=1; shift ;;
     --memory) memory=1; shift ;;
+    --request) request="${2:?missing request, for example \"bring me a cold drink\"}"; shift 2 ;;
     --visualize) visualize=1; shift ;;
     --inject-place-plan-failure-once) inject_plan_failure=1; shift ;;
     --delay) delay="${2:?missing delay}"; shift 2 ;;
     --playback) playback="${2:?missing playback mode}"; shift 2 ;;
-    *) echo "usage: $0 [--problem NUMBER] [--tree TREE_ID] [--replan] [--problem-file FILE] [--kitchen dirty|clean|FILE] [--slips OBJECT=TIMES] [--box] [--memory] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--problem NUMBER] [--tree TREE_ID] [--replan] [--problem-file FILE] [--kitchen dirty|clean|FILE] [--slips OBJECT=TIMES] [--box] [--memory] [--request "WORDS"] [--visualize] [--delay SECONDS] [--playback fast|smooth] [--inject-place-plan-failure-once]" >&2; exit 2 ;;
   esac
 done
 [[ "$playback" == fast || "$playback" == smooth ]] || { echo "unknown playback mode: $playback" >&2; exit 2; }
@@ -44,6 +46,12 @@ if [[ "$memory" == 1 ]]; then
   [[ "$problem" == 7 && "$replan" == 0 ]] || { echo "--memory is for Problem 7, without --replan" >&2; exit 2; }
   python3 "$project_root/scripts/kitchen_memory.py" --plan || exit 2
   config="$project_root/build/memory/plan/tampconfig.xml"
+fi
+if [[ -n "$request" ]]; then
+  # Plan only for what was asked. Tiago says so if it does not understand the words.
+  [[ "$replan" == 0 ]] || { echo "--request makes its own problem file: use it without --replan" >&2; exit 2; }
+  python3 "$project_root/scripts/understand_request.py" "$config" "$request" --plan || exit 2
+  config="$project_root/build/request/tampconfig.xml"
 fi
 settings="$(python3 "$project_root/scripts/tamp_config.py" "$config" --tree "$tree_id")" || exit 2
 { read -r domain_file; read -r problem_file; read -r plan_file; read -r tree_file; read -r tree_id; } <<< "$settings"
@@ -74,6 +82,7 @@ server_args=(--socket "$stage_socket" --delay "$delay" --playback "$playback" --
 if [[ -n "$kitchen" ]]; then server_args+=(--kitchen "$kitchen"); fi
 if [[ -n "$slips" ]]; then server_args+=(--slips "$slips"); fi
 if [[ "$box" == 1 ]]; then server_args+=(--box); fi
+if [[ -n "$request" ]]; then server_args+=(--introduction "$(cat "$project_root/build/request/sentence.txt")"); fi
 if [[ "$memory" == 1 ]]; then server_args+=(--memory "$project_root/build/memory/kitchen.jsonl"); fi
 if [[ "$visualize" == 1 ]]; then server_args+=(--visualize); fi
 if [[ "$inject_plan_failure" == 1 ]]; then server_args+=(--inject-place-plan-failure-once); fi

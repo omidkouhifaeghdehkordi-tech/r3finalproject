@@ -62,7 +62,7 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None, memory=None):
+                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None, memory=None, introduction=""):
         config = load(problem)
         self.events = Recorder(events)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
@@ -72,6 +72,7 @@ class StageSession:
         self.memory = Memory(memory) if memory else None
         # What Tiago found in earlier visits. The first plan already counts on it.
         self.remembered = set(self.memory.expected()) if memory else set()
+        self.introduction = introduction  # said first
         self.follow(config)
         # The appliances of this problem, and whether each is open at the start.
         self.opened = {fact[1]: fact[0] == "open" for fact in self.permissions if fact[0] in ("open", "closed")}
@@ -560,6 +561,9 @@ class StageSession:
                 # Only for the person who watches: Tiago does not see the spots.
                 for place in sorted(self.kitchen.names("Place") if self.kitchen else self.dirty):
                     self.spots.show(object_at(place).source, place)
+            if self.introduction:
+                self.say(self.introduction)
+                self.pause_to_read()
             if self.memory:
                 self.say_what_is_remembered()
                 self.pause_to_read()
@@ -686,7 +690,9 @@ class StageSession:
             require(all(map(self.appliances.is_closed, self.goal_closed)), f"not closed: {sorted(self.goal_closed)}")
             require(self.goal_seen <= self.seen, f"not looked at: {sorted(self.goal_seen - self.seen)}")
             if self.kitchen:  # compare with what is really there
-                left = self.kitchen.names("Place") - self.clean | self.kitchen.names("Glass") - self.empty
+                # A request can be for less than the whole kitchen.
+                left = (self.kitchen.names("Place") & self.goal_seen - self.clean |
+                        self.kitchen.names("Glass") & self.goals.keys() - self.empty)
                 require(not left or self.left, f"still dirty or full: {sorted(left)}")
             require(self.goal_tools.items() <= self.tools.items() and all(map(self.object_at_target, self.tools)),
                     "a tool is not back at its place")
@@ -752,6 +758,7 @@ def main():
                         help="number, or path of a settings file")
     parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
     parser.add_argument("--memory", metavar="FILE", help="what Tiago found in earlier visits; new findings are added")
+    parser.add_argument("--introduction", default="", help="what Tiago says first, for example about a request")
     parser.add_argument("--box", action="store_true", help="a box appears in the way of the first long drive")
     parser.add_argument("--events", metavar="FILE", help="write what happens to this new file, for live_view.py")
     parser.add_argument("--slips", default="", metavar="OBJECT=TIMES",
@@ -763,7 +770,7 @@ def main():
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once,
                            kitchen=args.kitchen, slips=args.slips, box=args.box, events=args.events,
-                           memory=args.memory)
+                           memory=args.memory, introduction=args.introduction)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
