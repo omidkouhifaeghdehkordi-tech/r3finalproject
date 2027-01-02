@@ -300,9 +300,9 @@ class StageSession:
 
     def plan_in_words(self):
         """The order of the work, for example: first the bottle, then the can."""
-        order = [f"the {spoken_name(step[2])}" for step in self.plan
-                 if step[0] in ("recycle_can", "store_glass", "load_dishwasher", "serve_drink")]
-        order += [f"I clean {self.place_name(step[-1])}" for step in self.plan if step[0] == "wipe_place"]
+        last_steps = ("recycle_can", "store_glass", "load_dishwasher", "serve_drink", "wipe_place")
+        order = [f"I clean {self.place_name(step[-1])}" if step[0] == "wipe_place" else f"the {spoken_name(step[2])}"
+                 for step in self.plan if step[0] in last_steps]
         order = order or [f"I close the {step[2]}" for step in self.plan if step[0] == "close_appliance"]
         return ("first " if len(order) > 1 else "") + ", then ".join(order)
 

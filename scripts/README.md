@@ -22,6 +22,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | `test_can1_attachment.py` | The ROS client with the services of Kautham, used by all motions. Started alone, it tests the attachment of the can |
 | `tiago_gripper_fk.py` | Position of the gripper from the robot model, as an independent check |
 | `finding_out.py` | What Tiago finds out, and what follows for facts and goals |
+| `kitchen_memory.py` | What Tiago remembers from earlier visits, and the plan with it |
 | `live_view.py`, `live_view.html` | The live view in the browser: plan, tree, beliefs, reasons and a map, live or from a saved run |
 | `live_events.py` | Writes the events of the robot program for the live view |
 | `robot_speech.py` | What Tiago says, the dirty spots and the box in RViz |
@@ -55,6 +56,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | `run_all_benchmarks.sh`, `prepare_benchmark_configs.py`, `analyze_benchmarks.py` | The benchmark in Kautham itself, 60 trials |
 | `run_glass_benchmark.sh`, `benchmark_glass_motions.py`, `analyze_glass_benchmark.py` | The motions of the task through ROS: glass, can, bottle and drives, with `--star` also RRT* |
 | `run_reliability.sh`, `reliability_test.py` | Many complete runs with random trouble: how often does the whole system end as it should? |
+| `compare_memory.py` | What a right or wrong memory is worth in all kitchens, with the planner only |
 | `compare_robots.py` | Empty drives of Tiago and Tiago Dual |
 
 ## Checks and report
