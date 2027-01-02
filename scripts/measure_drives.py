@@ -28,8 +28,8 @@ from validate_pddl_plan import read_expr, sections, typed
 BENCHMARKING = Path(__file__).resolve().parents[1] / "benchmarking"
 # The four stations of the main scene, then the drives from and to the bottle and the sponge.
 DRIVES = tuple(BENCHMARKING / f"drive_lengths{name}.csv" for name in ("", "_bottle", "_sponge"))
-# The kitchen with the dishwasher, which stood open.
-APPLIANCE_DRIVES = (BENCHMARKING / "drive_lengths_dishwasher.csv",)
+# The kitchen with the dishwasher, and the drives from and to the fridge and the guest. Both stood open.
+APPLIANCE_DRIVES = tuple(BENCHMARKING / f"drive_lengths_{name}.csv" for name in ("dishwasher", "drink"))
 FIELDS = ["from", "to", "run", "outcome", "length_m", "time_s", "note"]
 
 
@@ -77,7 +77,7 @@ def measure(output, runs, starts, only=None, problem=None):
                 for name in appliances_of(problem):
                     ApplianceMotions(motions).set(name, APPLIANCES[name].opening)
             for start, goal in permutations(starts, 2):
-                if (only and only not in (start, goal)):
+                if (only and only.isdisjoint((start, goal))):
                     continue
                 client.switch(EMPTY_BASE_CONTROLS)
                 motions._restore(STATION_BASES[start], f"stand at {start}")
@@ -134,13 +134,13 @@ def main():
                                                           "glass_storage", "bottle_pickup_area", "sponge_area"],
                         help="only drives between these")
     parser.add_argument("--problem", type=int, help="the scene and the stations of this problem, from 8 on")
-    parser.add_argument("--station", help="only drives from or to this station")
+    parser.add_argument("--station", nargs="+", default=[], help="only drives from or to one of these stations")
     args = parser.parse_args()
     if not args.show:
         if args.output is None:
             parser.error("--output is needed for a new measurement")
         measure(args.output, args.runs, objects_of(args.problem, "location") if args.problem else args.stations,
-                args.station, args.problem)
+                set(args.station), args.problem)
     show([args.output] if not args.show else APPLIANCE_DRIVES if args.problem else DRIVES)
 
 

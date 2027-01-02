@@ -228,6 +228,20 @@ class PddlPlanTests(unittest.TestCase):
             run_steps(domain, problem, without)
         self.assertFalse(run_steps(domain, problem, steps[:names.index("close_appliance")])[3])
 
+    def test_the_fridge_is_closed_after_serving(self):
+        """A hand with the drink in it cannot close the door, so Tiago has to come back."""
+        problem = self.pddl / "problem_09_cold_drink.pddl"
+        domain, steps = domain_of(problem), replay(domain_of(problem), problem,
+                                                   self.pddl / "solutions/problem_09_plan.txt")[0]
+        drink = [step[1:].split()[0] for step in steps if "fridge" in step or "drink" in step]
+        self.assertEqual([name for name in drink if name not in ("return_empty", "classify_for_sorting")],
+                         ["open_appliance", "take_out_drink", "transport_object", "serve_drink", "close_appliance"])
+        taken = next(i for i, step in enumerate(steps) if "take_out_drink" in step)
+        with self.assertRaisesRegex(ValueError, "precondition false"):
+            run_steps(domain, problem, [step for step in steps if "open_appliance tiago fridge" not in step])
+        with self.assertRaisesRegex(ValueError, "precondition false"):  # not through the closed door
+            run_steps(domain, problem, steps[:taken] + ["(pick_for_sorting tiago drink_1 fridge_shelf serving_area)"])
+
     def test_rejects_empty_return_while_holding(self):
         with TemporaryDirectory() as tmp:
             invalid = Path(tmp) / "invalid_plan.txt"

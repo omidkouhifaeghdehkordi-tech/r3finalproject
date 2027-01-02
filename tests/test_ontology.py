@@ -121,6 +121,15 @@ class OntologyRegressionTests(unittest.TestCase):
                          {"cokecan_1": "recycling_area", "glass_1": "dishwasher_rack"})
         self.assertIn("used", sorting_reasons(name)["glass_1"])
 
+    def test_a_cold_drink_is_for_the_guest(self):
+        """Nobody states that it is cold: it stands in the fridge."""
+        name = "problem_09_initial.owl"
+        self.assertEqual(sorting_routes(name)["drink_1"], ("serving_area", "serving_candidate", "serving_station"))
+        self.assertIn(("cold_drink", "drink_1"), inferred_facts(name))
+        self.assertIn(("located_at", "drink_1", "fridge"), inferred_facts(name))
+        self.assertEqual(sorting_reasons(name)["drink_1"], "The drink belongs in the serving area, because it is a "
+                                                           "cold drink, and it is an unused item.")
+
     def test_a_changed_definition_is_rejected(self):
         def without_condition(root):
             candidate = next(e for e in root.findall("{" + OWL + "}Class")
@@ -225,7 +234,7 @@ class ExplanationTests(unittest.TestCase):
     def test_a_reason_names_the_kind_of_the_object(self):
         """Not a state: Tiago may find out that the "empty glass" is full. And not an inferred class."""
         kinds = {"bottle_1": "bottle", "broken_glass_1": "drinking glass", "cokecan_1": "can",
-                 "glass_1": "drinking glass", "mug_1": "mug"}
+                 "drink_1": "drink", "glass_1": "drinking glass", "mug_1": "mug"}
         for name in (SCHEMA_FILE, MORE_OBJECTS_FILE, *PROBLEMS):
             for obj, reason in sorting_reasons(name).items():
                 self.assertTrue(reason.startswith(f"The {kinds[obj]} belongs in the "), f"{name}: {reason}")

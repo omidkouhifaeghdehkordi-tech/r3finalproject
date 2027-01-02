@@ -35,9 +35,12 @@ GRIP = np.array([0., 0., -.195])  # between the finger pads, seen from gripper_l
 ARM = ARM_NAMES[:-1]  # torso and arm, without the fingers
 OPEN, ON_HANDLE = 1., .2  # finger positions, as a share of their range. At .15 they would press into the bar
 BASE_HEIGHT = .0055  # m, of Tiago's base link above the floor in our scenes
-AWAY = .12  # m that the open hand goes straight back before the arm turns away
+# m that the open hand goes straight back before the arm turns away. At the open door of the fridge
+# the arm is folded, and has less room: there it goes back as far as it can.
+AWAY, LEAST_AWAY = .12, .05
 HAND_ERROR = .003  # m that the handle may be away from the middle of the fingers
 LARGEST_STEP = .10  # of a joint's range, between two states on the way of the handle
+COARSE = .02  # m that the handle moves between two arm poses that decide the whole way
 EDGE = .01  # of a joint's range that stays free at both ends
 
 
@@ -57,6 +60,7 @@ class Appliance:
     open_controls: str  # the same with the fingers always open
     grasp: list        # the arm at the closed handle, found once with inverse kinematics
     evidence: Path
+    open_via: tuple = ()  # arm poses on the way from the handle to arm home, while it is open
 
     def pose(self, opening):
         """Position and yaw of the moving part."""
@@ -90,7 +94,9 @@ APPLIANCES = {
         controls="controls/tiago_torso_arm_gripper_fridge_front.cntr",
         open_controls="controls/tiago_torso_arm_open_gripper_fridge_front.cntr",
         grasp=[.50231, .09059, .66154, .88959, .36778, .83581, .62881, .77105],
-        evidence=ROOT / "docs/evidence/kautham/fridge"),
+        evidence=ROOT / "docs/evidence/kautham/fridge",
+        open_via=([.3458, .5372, .4059, .5944, .5241, .7071, .3304, .644],
+                  [.1551, .1789, .0327, .3204, .5822, .415, .6428, .5642])),
 }
 
 
@@ -219,28 +225,63 @@ class ApplianceMotions:
 
     # --- planning ------------------------------------------------------------
 
-    def _way_of_handle(self, a, arm, start, goal, step):
-        """[(opening, arm pose)] from one opening to another, in steps of the given length."""
-        reach, way = ArmReach(self.c.fk, a.station), []
-        for opening in np.linspace(start, goal, math.ceil(a.way(abs(goal - start)) / step) + 1):
+    def _way_of_handle(self, a, step):
+        """[(opening, arm pose)] from closed to open, in steps of the given length. Closing is the way back.
+
+        First in steps of 2 cm, each from the pose before, and the first from the known one. The
+        finer steps lie between these poses. So the arm always moves in the same way.
+        """
+        reach, length, arm = ArmReach(self.c.fk, a.station), a.way(a.opening), a.grasp
+        openings, coarse = np.linspace(0., a.opening, math.ceil(length / COARSE) + 1), []
+        for opening in openings:
             arm = reach.solve(arm, *a.handle_at(opening))
-            way.append((float(opening), arm))
+            coarse.append(arm)
+        way = []
+        for place in np.linspace(0, len(coarse) - 1, math.ceil(length / step) + 1):
+            before = min(int(place), max(0, len(coarse) - 2))
+            nearby = coarse[before] + (place - before) * np.subtract(coarse[min(before + 1, len(coarse) - 1)], coarse[before])
+            opening = float(np.interp(place, range(len(coarse)), openings))
+            way.append((opening, reach.solve(nearby, *a.handle_at(opening))))
         return way
 
-    def _away(self, a, arm, opening):
+    def _away(self, a, arm, opening, label):
         """The open hand goes straight back from the handle, against the direction of its fingers."""
         reach = ArmReach(self.c.fk, a.station)
-        fingers, (point, bar), states = -reach.hand(arm)[1][:, 2], a.handle_at(opening), [[*arm, OPEN]]
+        fingers, (point, bar) = -reach.hand(arm)[1][:, 2], a.handle_at(opening)
+        parts, trouble = [[[*arm, OPEN]]], None  # the start, then the states of every centimetre
         for back in np.arange(.01, AWAY + .001, .01):
-            states.append([*reach.solve(states[-1][:-1], point - back * fingers, bar, fingers), OPEN])
-        return spaced_arm_controls(states, ARM_CHECK_STEP)
+            try:
+                there = [*reach.solve(parts[-1][-1][:-1], point - back * fingers, bar, fingers), OPEN]
+                parts.append(spaced_arm_controls([parts[-1][-1], there], ARM_CHECK_STEP)[1:])
+                trouble = next(filter(None, map(self._touches, parts[-1])), None)
+            except PlannerUnsolved as error:
+                trouble = str(error)
+            if trouble:
+                break
+        if trouble:  # leave a centimetre of room before it
+            parts = parts[:round(100 * back) - 1]
+        room = len(parts) - 1
+        if room < round(100 * LEAST_AWAY):
+            raise PlannerUnsolved(f"{label}: only {room} cm are free; {trouble}")
+        print(f"{label}: {room} cm straight, touching nothing{f'; then {trouble}' if trouble else ''}", flush=True)
+        return [state for part in parts for state in part]
 
-    def _free(self, a, start, goal, label, settings):
-        """An ordinary arm motion with the open hand, as the states that are shown."""
+    def _touches(self, controls):
+        """What Tiago would touch in this pose, or None."""
+        result = self.c.call("CheckCollision", CheckCollision, CheckCollision.Request(config=controls))
+        return None if result.response and result.collisionfree else " ".join(result.msg.split()) or "no answer"
+
+    def _free(self, a, start, goal, label, settings, via=()):
+        """An ordinary arm motion with the open hand, past `via`, as the states that are shown."""
+        poses, states = [start[:-1], *via, goal[:-1]], []
         self.c.switch(a.open_controls)
         try:
-            path = self.m._plan_arm(list(start[:-1]), list(goal[:-1]), label, settings, names=ARM)
-            return spaced_arm_controls(self.m._arm_controls(path))
+            for leg, (here, there) in enumerate(zip(poses, poses[1:]), 1):
+                path = self.m._plan_arm(list(here), list(there), f"{label} leg {leg}/{len(poses) - 1}" if via else label,
+                                        settings, names=ARM)
+                part = spaced_arm_controls(self.m._arm_controls(path))
+                states += part[1:] if states else part
+            return states
         finally:
             self.c.switch(a.controls)
             self.m._restore(start, f"restore {label} start after planning")
@@ -258,25 +299,25 @@ class ApplianceMotions:
 
     def _plan_reach(self, a, settings):
         opening = self.opening[a.name]
-        arm = self._way_of_handle(a, a.grasp, 0., opening, .01)[-1][1]  # from the known pose at the closed handle
-        away = self._away(a, arm, opening)
-        self.m._require_touch_free(away, f"{a.name} last {100 * AWAY:.0f} cm to the handle")
+        arm = self._way_of_handle(a, COARSE)[-1 if opening else 0][1]
+        away = self._away(a, arm, opening, f"{a.name} last centimetres to the handle")
         self.c.collisionfree([*arm, ON_HANDLE], f"{a.name} fingers on the handle")
         self.m._restore(ARM_HOME, "restore arm home")
-        free = self._free(a, ARM_HOME, away[-1], f"{a.name} way to the handle", settings)
+        free = self._free(a, ARM_HOME, away[-1], f"{a.name} way to the handle", settings,
+                          a.open_via[::-1] if opening else ())
         return free + away[::-1][1:]
 
     def _plan_move(self, a, settings):
         require(self.held == a.name, f"the handle of {a.name} is not in the hand")
         opening, here = self.opening[a.name], self.arm
-        way = self._way_of_handle(a, here, opening, 0. if opening else a.opening, float(settings[1]))
+        way = self._way_of_handle(a, float(settings[1]))[::-1 if opening else 1]
+        require(max(map(abs, np.subtract(way[0][1], here))) < .002, "the way does not start at the hand")
         try:
             for index, (at, arm) in enumerate(way):
                 self.set(a.name, at)
-                result = self.c.call("CheckCollision", CheckCollision, CheckCollision.Request(config=[*arm, ON_HANDLE]))
-                if not result.response or not result.collisionfree:
-                    raise PlannerUnsolved(f"moving the {a.name} touches something at state {index}/{len(way)}: "
-                                          f"{' '.join(result.msg.split())}")
+                touched = self._touches([*arm, ON_HANDLE])
+                if touched:
+                    raise PlannerUnsolved(f"moving the {a.name} touches something at state {index}/{len(way)}: {touched}")
         finally:
             self.set(a.name, opening)
             self.m._restore([*here, ON_HANDLE], "restore the hand on the handle")
@@ -285,10 +326,10 @@ class ApplianceMotions:
         return way
 
     def _plan_leave(self, a, settings):
-        away = self._away(a, self.arm, self.opening[a.name])
-        self.m._require_touch_free(away, f"{a.name} first {100 * AWAY:.0f} cm from the handle")
+        away = self._away(a, self.arm, self.opening[a.name], f"{a.name} first centimetres from the handle")
         try:
-            return away + self._free(a, away[-1], ARM_HOME, f"{a.name} way home", settings)[1:]
+            return away + self._free(a, away[-1], ARM_HOME, f"{a.name} way home", settings,
+                                     a.open_via if self.opening[a.name] else ())[1:]
         finally:
             self.m._restore([*self.arm, ON_HANDLE], "restore the hand on the handle")
 
@@ -312,8 +353,8 @@ class ApplianceMotions:
         print(f"PASS {label}: {len(states)} states", flush=True)
 
     def _require_free(self, controls, label):
-        result = self.c.call("CheckCollision", CheckCollision, CheckCollision.Request(config=controls))
-        require(result.response and result.collisionfree, f"{label} collides: {result.msg}")
+        touched = self._touches(controls)
+        require(not touched, f"{label} collides: {touched}")
 
     def grasp(self, name, slips=False):
         """Go to the handle and close the fingers. `slips`: they close beside it."""
