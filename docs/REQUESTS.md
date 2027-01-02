@@ -79,7 +79,17 @@ A language model would understand more sentences. But it can also invent an obje
 
 ## Results
 
-@REQ@
+16 different requests in Problems 2, 4, 5, 6, 7 and 9, in the course environment with `--playback fast`:
+
+| | Result |
+| --- | --- |
+| 13 requests that Tiago can do, 17 runs | All BT SUCCESS, one of them only after the correction below |
+| A drink that slips out of the hand three times | BT SUCCESS: Tiago gives up, closes the fridge and asks for help, as intended |
+| An unknown word, and a can that does not belong to the guest | Refused before the robot moves, as intended |
+
+The list of all runs is in the [validation log](VALIDATION_LOG.md#requests-in-words--2027-01-02). One request failed at first: after "clean the place of the glass" Tiago had the glass in its hand and no goal to put it down. So every request now asks for an empty hand at the end. A test plays such requests through in all eight kitchens of Problem 7.
+
+![Put away everything fragile: what Tiago understood, why the glass goes into the dishwasher, and how it puts it in](evidence/behavior_trees/problem_09/rviz_request.png)
 
 ## Limits
 
