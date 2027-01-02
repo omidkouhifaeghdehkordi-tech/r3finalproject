@@ -252,7 +252,6 @@ class World:
     def wipe(self, part, named):
         tools = {("tool_at", *fact[1:]) for fact in self.facts if fact[0] == "tool_at"}
         dirty = {fact[1] for fact in self.facts if fact[0] == "dirty"}
-        known = dirty | {fact[1] for fact in self.facts if fact[0] == "clean"}
         under = {place: obj for obj, place in self.place_of.items()}
         places = {self.place_of[obj] for obj in named(part.places_of)}
         if part.all_places:
@@ -265,7 +264,7 @@ class World:
             name = f"the place of the {spoken_name(under[place])}"
             if place in dirty:
                 self.add("wipe {}", name, ("clean", place), *tools)
-            elif place in self.to_look_at - known:  # if it is dirty, Tiago sets itself the goal to clean it
+            elif place in self.to_look_at:  # if it is dirty, Tiago sets itself the goal to clean it
                 self.add("look at {} and wipe what is dirty", name, ("place_seen", place), *tools)
             else:
                 self.remarks.append(f"{name[0].upper()}{name[1:]} is not dirty.")

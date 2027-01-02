@@ -1,5 +1,6 @@
 """Requests in words, without ROS or Kautham. The reasoner is only needed for the last tests."""
 
+from dataclasses import replace
 import importlib.util
 import os
 from pathlib import Path
@@ -11,6 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
+from kitchen_memory import remembered_problem
 from understand_request import ACTIONS, SAME_AS, THINGS, NotUnderstood, expression, parse, plan, understand
 
 PLANNER = os.environ.get("FAST_DOWNWARD") or shutil.which("fast-downward") or shutil.which("fast-downward.py")
@@ -115,6 +117,17 @@ class MeaningTests(unittest.TestCase):
             CLASSES.setdefault("MovableObject and Bottle", {"bottle_1"})
             with self.subTest(request=request), self.assertRaisesRegex(NotUnderstood, answer):
                 self.goals(problem, request)
+
+    def test_what_tiago_remembers_is_checked(self):
+        """In Problem 7 with a memory, a place that should be clean is looked at as well."""
+        config = tamp_config.load(7)
+        with TemporaryDirectory() as folder:
+            problem = Path(folder) / "problem.pddl"
+            remembered_problem(config.problem, {("clean", "pickup_area"): (1, 1),
+                                                ("dirty", "glass_pickup_area"): (1, 1)}, problem)
+            goals = understand(replace(config, problem=problem), "wipe the counter", found).goals
+        self.assertEqual(goals, {("place_seen", "pickup_area"), ("clean", "glass_pickup_area"),
+                                 ("tool_at", "sponge_1", "sponge_area")})
 
     @unittest.skipUnless(PLANNER, "needs Fast Downward")
     def test_the_planner_adds_what_else_is_needed(self):
