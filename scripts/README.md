@@ -21,6 +21,8 @@ Start everything from the main folder of the project. The main [README](../READM
 | `test_can1_attachment.py` | The ROS client with the services of Kautham, used by all motions. Started alone, it tests the attachment of the can |
 | `tiago_gripper_fk.py` | Position of the gripper from the robot model, as an independent check |
 | `finding_out.py` | What Tiago finds out, and what follows for facts and goals |
+| `live_view.py`, `live_view.html` | The live view in the browser: plan, tree, beliefs, reasons and a map, live or from a saved run |
+| `live_events.py` | Writes the events of the robot program for the live view |
 | `robot_speech.py` | What Tiago says, the dirty spots and the box in RViz |
 | `tamp_config.py` | Reads the settings files in `scenarios/kitchen_sorting/config/` |
 

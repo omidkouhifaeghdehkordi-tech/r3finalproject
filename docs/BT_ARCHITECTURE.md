@@ -36,6 +36,10 @@ The trees built from the plans of Problems 1 and 2 have the same steps as the tr
 
 `InitializeScenario` brings the scene into the initial state of the PDDL problem: Tiago stands at the station of `robot_at`, and objects that are already sorted stand in their trays. `VerifyGoal` checks the sorted objects and, if the goal has one, the final station of the robot. A problem can change the start station, which objects are already sorted, whether the glass holds liquid, and the goals. An unsorted object has to stand at its own pickup station, because the arm poses are known only there. Otherwise the run stops before anything moves.
 
+## Watching the tree
+
+`TreeRecorder` in `scripts/bt_runtime/main.cpp` is an observer of BehaviorTree.CPP (`StatusChangeLogger`). It writes the nodes of a tree once and then every change of a node, for the [live view](LIVE_VIEW.md). A new tree during the run is recorded in the same way.
+
 ## Design choices
 
 - **The order comes from the planner, reactions come from the tree.** The plan is a sequence, so the main tree is a Sequence of its steps. Everything that can go differently during the run is decided inside the SubTrees, with Conditions and Fallbacks.

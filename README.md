@@ -61,6 +61,12 @@ Kautham has no friction and no camera. So the options `--slips` and `--box` deci
 
 ![Tiago stops in front of a box and drives round it](docs/evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
 
+## Live view
+
+`python3 scripts/live_view.py` shows in the browser what Tiago thinks while it works: the plan, the Behavior Tree of the present step, what it believes, what it says, and a map from above. It can also play a saved run again. It needs only Python, and it only reads the event files that every run writes. [More about it](docs/LIVE_VIEW.md).
+
+![The live view after a surprise in Problem 7](docs/evidence/live_view/problem_07_new_plan.png)
+
 ## Motion planning and evidence
 
 Kautham uses OMPL to plan arm and mobile-base paths. The shared runtime checks every planned path in small steps and refuses one that touches something, verifies the rigid gripper-to-object transform, and restores the verified robot state after planning queries. Near the can and the glass the arm passes fixed poses, and each leg is planned separately. Arm motions start with RRTConnect at Range 0.05/30 s, then 0.02/60 s, then 0.05/90 s. Smooth playback interpolates the checked path and paces the visual updates. Fast playback uses the planner's own states. Both skip nearly identical states and retain the collision, attachment and final goal checks.

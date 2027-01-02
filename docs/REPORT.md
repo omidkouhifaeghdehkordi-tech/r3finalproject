@@ -541,6 +541,12 @@ Everything after that is real: the decision in the tree, the corrected facts, th
 
 ![Tiago wipes the counter](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
 
+**Live view.** RViz shows what the robot does. A page beside it shows why: the plan, the SubTree of the present step, what Tiago believes, what it says, and a map. Both programs write their events into files, and the page only reads them. So it can also play a saved run again. Here Tiago has just found the bottle in front of the glass in Problem 7. The yellow fact is new, and the plan changed:
+
+![The live view after a surprise in Problem 7](evidence/live_view/problem_07_new_plan.png)
+
+Details: [LIVE_VIEW.md](LIVE_VIEW.md).
+
 **Design choices:**
 
 - The planner decides the order, and the tree decides how to react during the run.
@@ -736,6 +742,7 @@ For the supplementary part, the project already has:
 - a new task with a tool, wiping the counter
 - a benchmark with a second robot, Tiago Dual
 - trees built from the plan, also for a changed problem
+- a live view of plan, tree, beliefs and reasons in the browser, which can also play a saved run
 - driving costs measured in Kautham, and a comparison of five search methods
 - an extra action, `empty_glass`, with conditions of its own
 - ontology knowledge that the PDDL does not have, such as condition, material, mass and the layout of the room, with more objects, reasons in words, and questions in SPARQL
@@ -760,6 +767,12 @@ Problem 7 with everything that can go wrong in one run:
 
 ```bash
 ./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --box --slips glass=1,can=2
+```
+
+The live view, in a normal terminal outside the container, then `http://localhost:8765` in the browser:
+
+```bash
+python3 scripts/live_view.py
 ```
 
 The scene, the robot and the example files come from the course repository `kautham_demos`; see the [source inventory](SOURCE_INVENTORY.md).
