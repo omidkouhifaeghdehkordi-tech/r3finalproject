@@ -295,7 +295,7 @@ def create_ontology(filename):
             individuals[name].mass = mass_of(name)
         individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
         if "dishwasher_rack" in individuals:
-            individuals["dishwasher_rack"].in_front_of.append(individuals["sink"])  # left basin
+            individuals["dishwasher_rack"].in_front_of.append(individuals["sink"])  # right basin too
         for name, path in scene_models(scene_of(filename)).items():
             individuals[name].modelPath = path
         individuals["recycling_tray"].marksLocation.append(individuals["recycling_area"])
