@@ -1,13 +1,16 @@
 # Write-up for the final report
 
-Status on 2 January 2027, branch `final-report`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
+Status on 2 January 2027. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
 
 - [Part 1](#part-1-problem-7-in-full): Problem 7, "Tiago finds out by itself", with every detail.
 - [Part 2](#part-2-where-everything-is): where the details, pictures and results of all other parts are.
 - [Part 3](#part-3-what-changed-after-finds-out): the four improvements after branch `finds-out`.
-- [Part 4](#part-4-what-is-still-open): what is still open.
+- [Part 4](#part-4-how-often-does-it-work): 210 complete runs with random trouble.
+- [Part 5](#part-5-the-dishwasher-problem-8): the dishwasher.
+- [Part 6](#part-6-a-cold-drink-problem-9): the cold drink.
+- [Still open](#still-open).
 
-Three things are only for our preparation and do not belong in the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, and Part 4.
+Only for our preparation, and not for the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, everything from Part 4 on, and the open points.
 
 ## Part 1: Problem 7 in full
 
@@ -399,7 +402,7 @@ Another kitchen needs a copy of `dirty.xml` with other words, and its path after
 | Limits and simplifications | [Section 7](REPORT.md#7-limits) | The design documents above | |
 | Supplementary tasks | [Section 8](REPORT.md#8-beyond-the-minimum) | [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) | [VALIDATION_LOG.md](VALIDATION_LOG.md) |
 
-### 2.2 The seven problems
+### 2.2 The problems
 
 | Problem | Shows | First plan | Driving | Ran on the laptop |
 | --- | --- | ---: | ---: | --- |
@@ -410,6 +413,8 @@ Another kitchen needs a copy of `dirty.xml` with other words, and its path after
 | 5 · Wrong belief | A new plan during the run | 16 steps | 8.54 m | Yes, in RViz |
 | 6 · Wipe the counter | A tool, and a task that is not pick and place | 25 steps | 12.62 m | Yes, in RViz |
 | 7 · Tiago finds out | Looking, own goals, several new plans | 18 steps | 8.29 m | Yes, in RViz, both kitchens, also with missed grasps and the box together |
+| 8 · Dishwasher | Something that opens and closes; the planner finds out what has to be open before | 15 steps | 4.02 m | Not yet |
+| 9 · Cold drink | The same SubTrees for a drawer and a door; two cans that belong in different places | 24 steps | 7.54 m | Not yet |
 
 Only in the course environment, not on the laptop: the full benchmarks (the quick versions ran there), the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
 
@@ -462,9 +467,78 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 - **Why not RRT\*, if its ways are shorter?** 30 s of planning save 0.3 m, which is less than a second of driving at an assumed 0.5 m/s.
 - **What does the property chain add?** Nobody writes that the glass is in the kitchen. It follows from two facts about places, for every object.
 
-## Part 4: what is still open
+## Part 4: how often does it work?
 
-1. **Decide the version.** `final-report` has everything: the program of `obstacle` and the newest documents. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
+**In short.** 210 complete runs of Problems 1 to 7, with missed grasps, boxes and kitchens drawn at random. 205 ended as they should, 97.6%, with a 95% interval from 95 to 99%. All details: [RELIABILITY.md](RELIABILITY.md).
+
+**To say it in one sentence:** "We did not only show that it works once. We ran it 210 times with random trouble, found a bug that way, and repaired it."
+
+**How it works**
+
+- `scripts/reliability_test.py` draws a case from a start number and the number of the run. The same numbers always give the same case, so a failure can be looked at again.
+- It starts the same script as we do by hand, with options such as `--slips glass=2 --box`, and reads the result from the log.
+- SUCCESS alone is not enough. If something was left behind without a reason, or a run failed for another reason than the planned one, it counts as wrong.
+
+**What it found.** If the sponge slipped three times, the run ended with FAILURE instead of a new plan: the SubTree of the sponge had no `GiveUpObject`. Now Tiago gives the sponge up, sorts the rest and asks for help with the dirty place.
+
+**Questions that may come**
+
+- **Why not 100%?** Five runs were wrong. In four the sponge slipped three times, and that was a fault in our tree. It is corrected, and the four cases end right now. In one a box stood beside the sponge, and the planner found no free path in three tries. Tiago stopped without touching anything.
+- **What does the interval mean?** With so many runs the true rate is, with 95% confidence, inside it. 30 of 30 good runs of one problem still allow a true rate of 89%, so single problems have wide intervals.
+- **Is this a benchmark?** Not of the planner. The benchmarks in `BENCHMARK_RESULTS.md` measure single motions. This one measures the whole system, from the plan to the last check.
+- **Why are so many things going wrong in the test?** On purpose. Without trouble every run ended with SUCCESS, which says little about the reactions.
+
+## Part 5: the dishwasher, Problem 8
+
+**In short.** Somebody used the glass, so it belongs in the dishwasher and not on the blue tray. Tiago opens the dishwasher, empties the glass, loads it, closes the dishwasher and recycles the can. All details: [APPLIANCES.md](APPLIANCES.md).
+
+**To say it in one sentence:** "The ontology decides that a used glass belongs in the dishwasher, the planner finds out that it has to be opened before the hand is full, and the arm follows the handle."
+
+**What is new in each part**
+
+| Part | New |
+| --- | --- |
+| Scene | Our copy of the kitchen, in which the front of the dishwasher is a drawer with a handle and a rack |
+| Ontology | Used or unused decides together with the kind and the material. A glass with something in it is a used glass |
+| PDDL | Type `appliance`, `open`, `closed`, and the actions open, close and load |
+| Motion | A path that follows a handle, computed with inverse kinematics and checked state by state |
+| Behavior Tree | `OpenApplianceTask` and `CloseApplianceTask` for any appliance, `LoadDishwasherTask`. A handle that was missed is tried again, up to three times |
+
+**Questions that may come**
+
+- **Why does Tiago open the dishwasher first?** Nobody wrote this order down. Opening needs an empty hand, and loading needs an open dishwasher. The planner concludes the rest.
+- **Why not RRTConnect for opening?** It tries random arm poses, and nearly every random pose lets go of the handle. The path has to lie on a thin surface in the space of the joints. So we compute it: 5 mm along the line, inverse kinematics from the pose before, collision check, next step.
+- **Does the hand really pull the drawer?** No. Kautham knows no joints between obstacles. The program moves the drawer together with the hand, and measures in every state that the handle is still between the fingers, within 3 mm.
+- **Why an own copy of the kitchen?** In the course file the kitchen is one mesh, so nothing in it can move. A script leaves out the dishwasher front and the fridge and changes nothing else. Problems 1 to 7 still use the course file.
+- **What if the handle cannot be grasped?** After three tries Tiago gives the dishwasher up. Then there is no place for the glass, so it drops this goal too, recycles the can and asks for help.
+
+## Part 6: a cold drink, Problem 9
+
+**In short.** After Problem 8 Tiago opens the fridge, takes out a drink, serves it on the island and closes the fridge. All details: [APPLIANCES.md](APPLIANCES.md#the-fridge-problem-9).
+
+**To say it in one sentence:** "The same subtrees that open the dishwasher also open the fridge, although one is a drawer and the other a door."
+
+**What is new in each part**
+
+| Part | New |
+| --- | --- |
+| Scene | A hollow fridge with a shelf, a door that turns, and a full can of drink in it |
+| Ontology | The drink and the empty can are both cans. Only the drink is unused and cold, because it is in the fridge. So it belongs to the guest |
+| PDDL | `take_out_drink` and `serve_drink`. 24 steps |
+| Motion | The handle of the door goes along an arc of 80 degrees while the hand turns around it. The drink is taken from the side and carried upright |
+| Behavior Tree | Two small SubTrees. Opening and closing are the ones of the dishwasher |
+
+**Questions that may come**
+
+- **Why is the drink served last?** It is the shortest drive. Nobody wrote it down as a rule. With other distances the planner could serve it first.
+- **How does the robot know which can to throw away?** From two facts. The empty can stands on the counter and is used. The drink is in the fridge and unused. HermiT concludes the rest, and a drink that was opened would go to recycling.
+- **Why does the door open 80 degrees and not 90?** Further the arm does not reach without touching something. 80 degrees are enough to take the drink out.
+- **Is the same program used for a drawer and a door?** Yes. An appliance is described by a few numbers: does it slide or turn, how far, where is the handle. The program is the same.
+- **How does the robot hold the drink?** From the side, with the fingers 26 degrees downwards. The hand that takes the empty can from above does not fit between the shelves.
+
+## Still open
+
+1. **Decide the version.** `frozen-2027-01-02` is the version before the new parts from Part 4 on. Each new part has a branch of its own that contains the ones before. `final-report` is the same as the frozen one: the program of `obstacle` and its documents. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
 2. **Review by both,** so that both can explain every part.
 3. **Presentation** on 12 January, 15:00.
 4. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.

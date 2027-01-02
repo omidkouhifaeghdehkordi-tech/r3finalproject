@@ -990,3 +990,70 @@ Corrected: the first text about RRT* said that it never improves its first path 
 | Problem 3, `--box --playback fast`, course environment | BT SUCCESS in 53 s |
 | Static validator, links in all Markdown files | 0 issues; 357 links, 0 broken |
 | `report.pdf` | 28 pages, built from `docs/REPORT.md` and looked through page by page |
+
+## Reliability test — 2027-01-02
+
+Branch `reliability`, which contains `final-report`. Course environment, no laptop. Method, table and figure: [RELIABILITY.md](RELIABILITY.md).
+
+| Test | Result |
+| --- | --- |
+| 210 complete runs of Problems 1 to 7 with the program of `frozen-2027-01-02`, `--seed 2027` | 205 ended as they should, 97.6%, 95% interval 95 to 99% (`benchmarking/reliability.csv`) |
+| Cases 27, 28, 133 and 160 with the correction for the sponge | All four end as they should (`benchmarking/reliability_repeat.csv`) |
+| Case 126 with the same version, five times | SUCCESS each time, 171 to 282 s (the same file) |
+| Unit tests on the host | 74 tests OK, 10 of them skipped because HermiT is not there |
+| Static validator | 0 issues |
+
+Found and corrected: after three misses at the sponge the run ended with FAILURE, because `TakeSpongeTask` had no `GiveUpObject`. Now Tiago gives the sponge up, sorts the rest and asks for help with the dirty place.
+
+Three runs were disturbed when the computer had no memory left. The Kautham server grows by about 90 MB in every run. These runs were taken out and repeated, and the server is now started again after 12 runs.
+
+Not tested: this branch on the Windows laptop.
+
+## Problem 8, the dishwasher — 2027-01-02
+
+Branch `dishwasher`, course environment, no laptop. `--playback fast`, with up to four other tests at the same time, so the times are longer than alone.
+
+| Test | Result |
+| --- | --- |
+| Problem 8 | BT SUCCESS in 10 of 10 runs, 75 to 110 s |
+| `--slips dishwasher=3` | BT SUCCESS in 52 s: gives up the dishwasher and the glass, recycles the can, asks for help |
+| `--slips dishwasher=1,glass=1` | BT SUCCESS in 121 s, each at the second try |
+| `--slips glass=3` | BT SUCCESS in 85 s: closes the dishwasher, recycles the can, asks for help with the glass |
+| `--slips can=3` | BT SUCCESS in 106 s: asks for help with the can |
+| `--box` | BT SUCCESS in 104 s |
+| In RViz, `--visualize --delay 0.02` | BT SUCCESS twice, in 271 and 277 s ([pictures](evidence/behavior_trees/problem_08/rviz_dishwasher.png)) |
+| Opening and closing without a tree, with the drawer measured in Kautham | The handle stayed in the middle of the fingers, 0.0 mm away |
+| Problems 1 to 7 | BT SUCCESS, one run each, 30 to 133 s, Problem 7 with the dirty kitchen |
+| `measure_drives.py --problem 8` | 200 paths between the five stations, 194 usable |
+| Unit tests on the host, without HermiT | 77 tests OK, 10 of them skipped |
+| HermiT, `validate_ontology.py --reason --negative-test` | All ten files consistent. The same glass, stated as unused, gets the blue tray. Used and unused, open and closed are contradictions |
+
+Found on the way: the first way home from the rack did not exist, because the open hand was caught between the drawer and the counter. Two fixed arm poses solved it.
+
+The server logs of the ten runs were deleted by mistake when a test copy was renewed. Their results are from the console output.
+
+## Problem 9, a cold drink — 2027-01-02
+
+Branch `cold-drink`, which contains `dishwasher`. Course environment, no laptop, `--playback fast`, with up to four other tests at the same time.
+
+| Test | Result |
+| --- | --- |
+| Problem 9 | BT SUCCESS in 10 of 10 runs, 146 to 282 s, and once more with the final version, 103 s |
+| `--slips drink=3` | BT SUCCESS in 212 and 106 s: gives up the drink, closes the fridge, asks for help with the drink |
+| `--slips fridge=3` | BT SUCCESS in 116 s: gives up the fridge and the drink, asks for help with both. The dishwasher and the can were done before |
+| `--slips fridge=1,drink=1` | BT SUCCESS in 187 s, each at the second try |
+| `--box` | BT SUCCESS in 172 s |
+| In RViz, `--visualize --delay 0.02` | BT SUCCESS twice, in 413 and 492 s with other tests running ([pictures](evidence/behavior_trees/problem_09/rviz_cold_drink.png)) |
+| Problems 1 to 7, and Problem 8 three times | BT SUCCESS, 39 to 195 s, Problem 8 in 105, 104 and 86 s |
+| `measure_drives.py --problem 9` | 360 paths from and to the three new stations, 359 usable |
+| Plan with measured and with estimated distances | The same 24 steps, now with 7.54 m |
+| HermiT, `validate_ontology.py --reason --negative-test` | All eleven files consistent. On the counter the drink has no destination. Already used, it goes to recycling ([output](evidence/ontology/drink_reasoning_20270102.txt)) |
+
+The ten runs used the same steps and tree as the final version, but the plan file still had estimated distances. They only change the cost, not what the robot does.
+
+Two faults were found and corrected on the way:
+
+- With finer steps the arm reached the open door in another pose, in which the hand could not leave the handle. Now steps of 2 cm decide the way, and closing is the same way backwards. This also changed how the dishwasher is closed, so Problem 8 ran three more times.
+- At arm home the held drink touched Tiago. It is carried in front of the robot now.
+
+In the second run in RViz the text above Tiago did not appear: RViz had not connected to this topic while five tests ran at the same time. In all other runs it did. The sentences are also in the terminal.

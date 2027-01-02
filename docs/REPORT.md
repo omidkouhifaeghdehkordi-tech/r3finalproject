@@ -624,6 +624,14 @@ The pour, seen closer:
 
 **Results.** All nine problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens, and Problems 8 and 9 in 10 of 10 runs each. Problems 2 to 7 also ran in RViz on the Windows laptop: Problem 2 with the glass first, once with a clean glass and with one and three missed grasps, Problem 3 also with the box, and Problem 7 with the dirty and the clean kitchen. Problem 7 also ran there with three missed grasps, the box and the dirty kitchen in one run. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
 
+**How often does it work?** 210 complete runs of Problems 1 to 7, with missed grasps, boxes and kitchens drawn at random. A run counts as right only if it ends as it should: with SUCCESS and nothing forgotten, or, where a tree cannot plan again, with FAILURE for the planned reason.
+
+205 of 210 runs did, 97.6%, with a 95% interval from 95 to 99%. Without trouble it was 49 of 49. Four of the five wrong runs had the same cause, which no test by hand had found: Tiago could not give up the sponge. This is corrected, and the four cases ended right when they were repeated. In the fifth a box stood so close to the sponge that three paths in a row touched it.
+
+![Share of the runs that ended as they should](../benchmarking/reliability.png)
+
+Method, table and every failure: [RELIABILITY.md](RELIABILITY.md).
+
 ## 6. Ontology
 
 Details: [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md) and [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md). Files: `ontologies/`.
@@ -819,6 +827,7 @@ For the supplementary part, the project already has:
 - a robot that looks, corrects its facts, sets itself new goals and plans again, up to four times in one run
 - a new task with a tool, wiping the counter
 - a benchmark with a second robot, Tiago Dual
+- a reliability test of the whole system: 210 complete runs with random trouble, which can be repeated
 - trees built from the plan, also for a changed problem
 - driving costs measured in Kautham, and a comparison of five search methods
 - an extra action, `empty_glass`, with conditions of its own

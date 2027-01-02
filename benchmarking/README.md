@@ -17,6 +17,10 @@ Milestone 5B contains two completed real Kautham experiments: ten runs each for 
 
 `robot_comparison.csv` holds 240 empty drives of Tiago and of Tiago Dual (`scripts/compare_robots.py`).
 
+## Complete runs
+
+`reliability.csv` holds 210 complete runs of Problems 1 to 7 with random trouble, one line for each run, and `reliability.png` shows them. `reliability_repeat.csv` holds the wrong ones again after the correction (`scripts/run_reliability.sh`). See [RELIABILITY.md](../docs/RELIABILITY.md).
+
 ## Drives and search methods for the PDDL
 
 `drive_lengths.csv` holds 120 planned base paths between the four stations, `drive_lengths_bottle.csv` 80 paths from and to the station of the bottle, `drive_lengths_sponge.csv` 100 paths from and to the sponge, and `drive_lengths_dishwasher.csv` 200 paths between the stations of Problem 8, with the dishwasher open. `drive_lengths_drink.csv` holds 360 paths to and from the three new stations of Problem 9, with the dishwasher and the fridge open. Their medians are the driving distances in the PDDL problems (`scripts/measure_drives.py`). `planner_comparison.csv` compares five search methods of Fast Downward (`scripts/plan_tasks.py --compare --save`). Both are explained in [PDDL_DESIGN.md](../docs/PDDL_DESIGN.md).
