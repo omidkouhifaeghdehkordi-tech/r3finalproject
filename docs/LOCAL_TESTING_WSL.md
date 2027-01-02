@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b live-view https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b memory https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -409,6 +409,43 @@ If the run gets slow, close the page and end the program with Ctrl+C. The run is
 
 ```bash
 python3 scripts/live_view.py --save-page my_run.html
+```
+
+## 16. Memory
+
+Fresh server in terminal 1 and no old RViz window for each run. First an empty memory:
+
+```bash
+python3 scripts/kitchen_memory.py --forget
+```
+
+**First visit:**
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen dirty --memory
+```
+
+Tiago says "I do not know this kitchen yet. I will remember what I find." Then everything is as in step 10: `NEW TREE:` appears three times.
+
+**Second visit,** the same command again. Check by eye:
+
+1. Tiago says "I was here before. I expect that the bottle stands in front of the drinking glass, …" and its plan.
+2. It drives to the bottle first, and not to the glass.
+3. It looks into the glass and at the places, and says "as I remembered".
+4. Terminal 2 shows no `NEW TREE:`, and at the end `BT RESULT: SUCCESS`.
+
+**Third visit, but the kitchen is clean now:**
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen clean --memory
+```
+
+Tiago still expects a full glass and a dirty place. It says "it is empty, not as I remembered", and later the same about the place. `NEW TREE:` appears twice. It does not take the sponge.
+
+What it remembers now:
+
+```bash
+python3 scripts/kitchen_memory.py
 ```
 
 ## If something fails

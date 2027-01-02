@@ -1,6 +1,6 @@
 # Plan for the new features, 2 January 2027
 
-**The user approved parts 1 to 4 on 2 January, and they are built.** See the last column. Parts 5 to 7 are not started and wait for the user. The camera comes last, as the user decided. Never commit to `frozen-2027-01-02`, `final-report`, `obstacle` or an older branch.
+**The user approved parts 1 to 4 on 2 January, and then parts 5 and 6.** See the last column. Part 7 is not started and waits for the user. The camera comes last, as the user decided. Never commit to `frozen-2027-01-02`, `final-report`, `obstacle` or an older branch.
 
 ## Rules for every part
 
@@ -17,7 +17,7 @@
 | 2 | Dishwasher | `dishwasher` | Problem 8: a used glass is emptied and goes into the dishwasher | PDDL, motion planning, BT, ontology | 4 January | Done, 2 January, also ran on the laptop |
 | 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January | Done, 2 January, also ran on the laptop |
 | 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January | Done, 2 January, also ran on the laptop |
-| 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January | Not started |
+| 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January | Done, 2 January. Not yet on the laptop |
 | 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January | Not started |
 | 7 | Camera | `camera` | Tiago finds the objects in a picture, not in a file | Extra: observing | 8 January | Not started |
 

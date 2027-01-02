@@ -4,7 +4,7 @@
 
 This report describes the whole project. It follows the parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
-**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. If its hand misses an object, it tries again, and if something stands in its way, it drives round it. A glass that somebody used goes into the dishwasher, which Tiago opens and closes by its handle, and at the end Tiago serves a cold drink from the fridge. Nine problems run from start to end, in four scenes.
+**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. It can remember what it found, and plan with that the next time. If its hand misses an object, it tries again, and if something stands in its way, it drives round it. A glass that somebody used goes into the dishwasher, which Tiago opens and closes by its handle, and at the end Tiago serves a cold drink from the fridge. Nine problems run from start to end, in four scenes.
 
 | Part | Tool |
 | --- | --- |
@@ -102,7 +102,7 @@ The task goes further than Move, Pick and Place. Sorting is a decision of its ow
 
 Details: [PDDL_DESIGN.md](PDDL_DESIGN.md). Files: `scenarios/kitchen_sorting/pddl/`.
 
-**Domains.** There are six. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, `domain_cleaning.pddl` adds the sponge to that, and `domain_finding_out.pddl` adds looking. `domain_dishwasher.pddl` adds things that open and close to the basic one, and `domain_serving.pddl` adds the drink to that. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
+**Domains.** There are seven. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, `domain_cleaning.pddl` adds the sponge to that, and `domain_finding_out.pddl` adds looking. `domain_dishwasher.pddl` adds things that open and close to the basic one, and `domain_serving.pddl` adds the drink to that. `domain_remembering.pddl` is for Problem 7 with a memory: Tiago must look before it wipes. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
 
 - where things are: `robot_at`, `object_at`, `holding`, `hand_empty`, `connected`
 - what things are: `recycling_candidate`, `glass_storage_candidate`, `valid_destination`, `recycling_station`, `glass_storage_station`, `sink_station`
@@ -288,7 +288,17 @@ Problem 7, the first plan, 18 steps, 8.29 m. It assumes the best about everythin
 | A place is dirty | Sets itself a new goal, to clean it, and makes a new plan with the sponge |
 | A place is clean, or the glass is empty | Goes on. It saves the drive to the sponge |
 
-Not knowing has a price. In the dirty kitchen Tiago drives 13.44 m, and 11.57 m would be enough if it knew everything from the start. [PDDL_DESIGN.md](PDDL_DESIGN.md#tiago-finds-out-problem-7) compares all eight kitchens.
+Not knowing has a price. In the dirty kitchen Tiago drives 13.44 m, and 11.57 m would be enough if it knew everything from the start.
+
+**Tiago remembers.** With `--memory` it writes down every fact that it finds, and the next time it expects what it found most often. These facts correct the problem before the first plan, in the same way as a surprise does during a run. On its second visit to the dirty kitchen Tiago needs no new plan, and it drives the 11.57 m. It still looks, because its memory may be wrong:
+
+| Mean of all eight kitchens | New plans | Driving |
+| --- | ---: | ---: |
+| Without memory | 2.50 | 12.59 m |
+| With the right memory | 0 | 11.18 m |
+| With a wrong memory | 1.71 | 11.85 m |
+
+[MEMORY.md](MEMORY.md) has the details, and shows how the memory gets better from visit to visit. [PDDL_DESIGN.md](PDDL_DESIGN.md#tiago-finds-out-problem-7) compares all eight kitchens.
 
 **The new plans in the dirty kitchen.** Tiago does a part of each plan, until the next surprise:
 
@@ -831,6 +841,7 @@ For the supplementary part, the project already has:
 - the same Behavior Trees in both kitchens, and a benchmark of both
 - a new plan during the run, when the facts turn out to be wrong
 - a robot that looks, corrects its facts, sets itself new goals and plans again, up to four times in one run
+- a memory: Tiago plans with what it found in earlier visits, and still checks it
 - a new task with a tool, wiping the counter
 - a benchmark with a second robot, Tiago Dual
 - a reliability test of the whole system: 210 complete runs with random trouble, which can be repeated
@@ -860,6 +871,12 @@ Problem 7 with everything that can go wrong in one run:
 
 ```bash
 ./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --box --slips glass=1,can=2
+```
+
+Problem 7 with a memory. Run it twice:
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --memory
 ```
 
 The dishwasher, and the same with a cold drink at the end:

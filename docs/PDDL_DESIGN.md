@@ -1,6 +1,6 @@
 # PDDL design
 
-The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6), and a fourth one, `domain_finding_out.pddl`, adds looking for [Problem 7](#tiago-finds-out-problem-7). A fifth one, `domain_dishwasher.pddl`, adds things that open and close for [Problem 8](#a-used-glass-problem-8), and a sixth one, `domain_serving.pddl`, adds the drink for [Problem 9](#a-cold-drink-problem-9). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
+The domain `domain.pddl` describes the sorting task, and Problems 1 to 3 describe three situations. A second domain, `domain_messy.pddl`, adds objects that stand in the way of others. Problems 4 and 5 use it, see [Messy kitchen](#messy-kitchen-problem-4). A third one, `domain_cleaning.pddl`, adds wiping for [Problem 6](#wiping-the-counter-problem-6), and a fourth one, `domain_finding_out.pddl`, adds looking for [Problem 7](#tiago-finds-out-problem-7). A fifth one, `domain_dishwasher.pddl`, adds things that open and close for [Problem 8](#a-used-glass-problem-8), and a sixth one, `domain_serving.pddl`, adds the drink for [Problem 9](#a-cold-drink-problem-9). The seventh, `domain_remembering.pddl`, is for [Problem 7 with a memory](#problem-7-with-a-memory). Fast Downward finds the plans. `scripts/validate_pddl_plan.py` replays every plan independently, and the Behavior Trees execute the plans of all problems.
 
 ## Domain
 
@@ -205,6 +205,10 @@ The third row is the only place in the project where Tiago sets itself a goal. N
 Each new plan is the shortest one for what Tiago knows at that moment. The whole way is not: Tiago drives to the glass before it knows about the bottle, and with two dirty places it fetches the sponge twice, because it cannot know that the second one is dirty too. A test plays all eight kitchens through with the real planner (`tests/test_finding_out.py`).
 
 **It always ends.** Every new plan needs a new finding. A wrong fact is corrected once, and each thing is looked at once.
+
+### Problem 7 with a memory
+
+With `--memory` Tiago corrects the facts before the first plan, with what it found in earlier visits. `domain_remembering.pddl` is `domain_finding_out.pddl` with one more condition: `wipe_place` needs `(place_seen ?at)`. A memory may be wrong, so Tiago looks before it wipes. With the right memory it needs no new plan and drives the distance in the last column of the table. See [MEMORY.md](MEMORY.md).
 
 ## A used glass: Problem 8
 
