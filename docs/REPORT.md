@@ -427,6 +427,22 @@ Kautham has no friction, so a grasp there always works. A start option says whic
 
 ![Three misses at the glass, then a new plan for the can](evidence/behavior_trees/problem_02/rviz_failed_grasp.png)
 
+**Something in the way of a drive.** Both driving SubTrees follow the same pattern: drive, ask whether Tiago has arrived, and if not plan on from the place where it stands. If a box appears on the way, Tiago stops with the object in its hand and drives round the box. The PDDL plan stays the same, because the task has not changed.
+
+```text
+RetryUntilSuccessful, 3 tries
+└── Sequence
+    ├── TransportObject or ReturnEmpty    drive, and stop in front of an obstacle
+    └── Fallback
+        ├── RobotAt destination           did Tiago arrive?
+        └── ForceFailure
+            └── PlanBaseMotion            plan on from here
+```
+
+Kautham has no sensors. With the start option `--box`, here in Problem 3, the program itself puts the box there during the first long drive, and checks the rest of the way at that moment:
+
+![Tiago stops in front of a box and drives round it](evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
+
 **Wiping.** The arm follows two strokes of 20 cm across the place where the object stood. A stroke is refused if the sponge would leave the counter by more than 1 cm.
 
 ![Tiago wipes the counter](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
@@ -560,7 +576,7 @@ Why it is blocked. Protégé shows several explanations; this is the first one:
 
 - **Kautham checks geometry only.** There is no gravity, grip force or real liquid. An object is attached to the gripper, and emptying means the right angle at the right place.
 - **Tiago has no camera here.** The positions of the objects are known. In Problem 7 a file says what Tiago sees when it looks. An object in another place would need a new station and new arm poses.
-- **Tiago reacts only to facts that turn out to be wrong:** an object in the way, a full glass, a dirty place, an object that it cannot pick up. If every setting of another motion fails, the run stops. A grasp misses only if a start option says so, and every try uses the same grasp.
+- **Tiago reacts only to what we prepared:** an object in the way, a full glass, a dirty place, an object that it cannot pick up, something on the way of a drive. If every setting of another motion fails, the run stops. A grasp misses, or a box appears, only if a start option says so, and every grasp of an object is the same.
 - **Dirt is only a fact in the PDDL.** Kautham knows no dirt, and the sponge stays a few millimetres above the counter, because real contact would count as a collision.
 - **The base can also move sideways** in Kautham. A real Tiago with two driven wheels cannot.
 - **One robot carries one object at a time.**
@@ -570,7 +586,7 @@ Why it is blocked. Protégé shows several explanations; this is the first one:
 For the supplementary part, the project already has:
 
 - benchmarks for all motions, for different control modes, and for base and arm
-- recoveries for failed actions: other planner settings, up to three tries for a grasp, and a new plan without an object that Tiago cannot pick up
+- recoveries for failed actions: other planner settings, up to three tries for a grasp, a new way round an obstacle, and a new plan without an object that Tiago cannot pick up
 - SubTrees that are shared by seven main trees
 - a second kitchen in which one object blocks another, with its own domain and a longer plan
 - the same Behavior Trees in both kitchens, and a benchmark of both

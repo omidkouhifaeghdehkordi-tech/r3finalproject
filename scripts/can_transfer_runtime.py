@@ -201,7 +201,8 @@ def path_controls(state, x_limits, y_limits):
 
 def replay_loaded_path(c, states, args, start_controls=BASE_START,
                        goal_controls=BASE_GOAL, expected_object_end=None,
-                       evidence_dir=None):
+                       evidence_dir=None, watch=lambda index: None):
+    """Follow a planned drive. watch is called before every state, and can stop the drive."""
     names = c.path_dof_names()
     require(names[:7] == ["x", "y", "z", "qx", "qy", "qz", "qw"],
             "unexpected path base DOF ordering")
@@ -251,6 +252,7 @@ def replay_loaded_path(c, states, args, start_controls=BASE_START,
                          "gripper_orientation_error_rad", "collisionfree"])
         for index, (state, control) in enumerate(zip(states, controls)):
             pacer.wait()
+            watch(index)
             collision = c.call("CheckCollision", CheckCollision,
                                CheckCollision.Request(config=control))
             if not collision.response or not collision.collisionfree:

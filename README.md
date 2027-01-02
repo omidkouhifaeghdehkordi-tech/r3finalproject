@@ -20,7 +20,7 @@ Fast Downward solves the typed STRIPS domain with action costs, using `astar(lmc
 | `classify_for_sorting` | `ClassifyTask` checks the object and destination against known semantic permissions and records an assignment. |
 | `pick_for_sorting` | `PickForSortingTask` requires the assignment, source poses and an empty gripper, follows a planned approach, then verifies attachment. |
 | `transport_object` | `TransportObjectTask` follows a loaded path to the recorded destination while checking the grasp. |
-| `return_empty` | `ReturnEmptyTask` checks that the hand is empty and plans the drive from the actual robot state. |
+| `return_empty` | `ReturnEmptyTask` checks that the hand is empty and plans the drive from the actual robot state. Like the loaded drive, it stops if something stands in the way, and plans on from there. |
 | `recycle_can` | `RecycleCanTask` uses the recycling approach and verifies the can after release and retreat. |
 | `empty_glass` | `EmptyGlassTask` tips a glass that holds liquid over the sink with the wrist joints only, then turns it upright. An empty glass skips this step. |
 | `store_glass` | `StoreGlassTask` requires an empty glass, uses the glass approach, verifies upright placement, releases the glass and opens the fingers. |

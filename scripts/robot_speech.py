@@ -1,6 +1,7 @@
-"""Show what Tiago says as text above it in RViz, and the places that are dirty."""
+"""Show what Tiago says as text above it in RViz, the places that are dirty, and a box in the way."""
 
 import textwrap
+import xml.etree.ElementTree as ET
 
 TOPIC = "/tiago_says"  # the display "Tiago says" in the RViz configuration
 ROBOT_FRAME = "kthm_robot0_base_footprint"
@@ -29,6 +30,24 @@ class SpeechBubble:
         bubble.color.r = bubble.color.g = bubble.color.b = bubble.color.a = 1.0
         bubble.lifetime.sec = seconds
         self.publisher.publish(bubble)
+
+
+class FloorBox:
+    """The box in the way. Kautham shows RViz only the objects that a scene had at the start."""
+
+    def __init__(self, node, model):
+        from visualization_msgs.msg import Marker
+        self.marker, self.model = Marker, model
+        self.publisher = node.create_publisher(Marker, TOPIC, 10)
+
+    def show(self, x, y):
+        box = self.marker(type=self.marker.CUBE, ns="box")
+        box.header.frame_id = WORLD_FRAME
+        box.scale.x, box.scale.y, box.scale.z = map(float, ET.parse(self.model).find(".//visual//box").get("size").split())
+        box.pose.position.x, box.pose.position.y, box.pose.position.z = x, y, box.scale.z / 2
+        box.pose.orientation.w = 1.0
+        box.color.r, box.color.g, box.color.b, box.color.a = .72, .53, .32, 1.0
+        self.publisher.publish(box)
 
 
 class DirtySpots:

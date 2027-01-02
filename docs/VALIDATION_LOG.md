@@ -939,3 +939,22 @@ Branch `rrt-star`, course environment, no laptop. No Behavior Tree and no motion
 | Links in all Markdown files | 292 links, 0 broken |
 
 Not yet tested: the quick version on the Windows laptop.
+
+## A box in the way of a drive — 2027-01-02
+
+Branch `obstacle`, course environment, no laptop. With `--box` a cardboard box appears 85 cm in front of Tiago during the first long drive.
+
+| Test | Result |
+| --- | --- |
+| Problem 3, `--box`, in RViz | BT SUCCESS twice, in 168 s and in 291 s with smooth playback ([picture](evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)). The camera stood further back for the picture |
+| Problems 1, 2, 3, 4, 6 and 7, `--box --playback fast` | BT SUCCESS, 20 to 135 s, Problem 3 three times and the others at least once. In each one Tiago stopped once, planned on from there, and all later drives went round the box ([log of Problem 3](evidence/behavior_trees/problem_03/KitchenSortingProblem3_20270102T122556Z_17834.server.txt)) |
+| Problem 6, `--box --replan` | BT SUCCESS in 114 s, with a tree that was built from a new plan |
+| Problem 7, dirty kitchen, `--box --slips glass=1,can=2` | BT SUCCESS twice, in 150 and 92 s: three missed grasps, the box, the full glass, the bottle in the way and the dirty place in one run, with three new plans ([log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20270102T122558Z_17921.server.txt)) |
+| Planted fault: a technical error during a drive | BT FAILURE after 10 s. Tiago does not plan or drive again, because nobody knows where it is |
+| Planted fault: a box of 1.3 m that closes every way | BT FAILURE after 8 s. All planner settings fail, and nothing is driven |
+| Problems 1 to 7 without the option | BT SUCCESS, one run each, 22 to 90 s. Also Problem 7 with the clean kitchen, Problem 2 with `--slips glass=3`, and Problem 1 with the older option for one failed plan |
+| `python3 -m unittest discover -s tests` in the course image | 68 tests OK |
+| Static validator and scene checks | 0 issues |
+| Links in all Markdown files | 299 links, 0 broken |
+
+Not yet tested: this change on the Windows laptop. Not handled: when every way is closed, Tiago does not wait for the box to go away.

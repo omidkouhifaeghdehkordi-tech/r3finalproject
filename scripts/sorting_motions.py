@@ -3,14 +3,16 @@
 A plan step never moves the robot: it queries Kautham with the planner settings
 chosen by the BT, restores the committed state and stores the path. An execute
 step replays a stored path once. A failed plan can therefore be retried by a BT
-Fallback, while a motion that has started is never repeated. The one exception is a
-grasp that missed: the hand goes back on its own path, and may then come again.
+Fallback, while a motion that has started is never repeated. There are two exceptions.
+After a grasp that missed, the hand goes back on its own path, and may then come again.
+And a drive that stopped in front of something goes on from there, with a new plan.
 
 Kautham can call a path solved although it touches something between two of its
 states. Every plan is therefore checked in small steps, and refused if it does.
 """
 
 from dataclasses import dataclass, replace
+from itertools import accumulate
 import math
 from pathlib import Path
 import re
@@ -18,7 +20,7 @@ import time
 import xml.etree.ElementTree as ET
 
 from geometry_msgs.msg import Pose
-from kautham_ros_interfaces.srv import (AttachObstacle2RobotLink, CheckCollision,
+from kautham_ros_interfaces.srv import (AddObstacle, AttachObstacle2RobotLink, CheckCollision,
                                         DetachObstacle, SetControlQuery, SetPlannerByName)
 
 import can_transfer_runtime as can
@@ -63,6 +65,9 @@ WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
 REPLAY_STEP = .012  # of a joint's range, between two states of the arm in RViz
 POUR_STEP = .004  # a third of the usual playback step, to tip the glass slowly
 GENTLE_STEP = .006  # half of it, to put down something fragile
+BOX = ROOT / "models/obstacles/kitchen_stuff/box/box.urdf"
+BOX_AHEAD = .85  # m from Tiago to the box that appears on its way, centre to centre
+BOX_TO_STATION = .65  # m that the box keeps at least from every station
 
 # Arm poses on the way between arm home and an object. The way past the counter and the
 # last centimetres next to the object are narrow: a single search took up to 46 s, or
@@ -240,6 +245,10 @@ def object_at(station):
     return next(o for o in OBJECTS.values() if o.pickup_station == station)
 
 
+class Stopped(RuntimeError):
+    """Tiago stopped on the way, because something stands there. Another way may exist."""
+
+
 class SortingMotions:
     def __init__(self, client, args):
         self.c = client
@@ -249,6 +258,9 @@ class SortingMotions:
         self.missed = None  # the approach path of a grasp that missed
         self.liquid = set()  # objects that must stay upright until emptied
         self.fragile = set()  # objects to put down slowly
+        self.box_apart_from = set()  # a box will appear on a long drive, away from these stations
+        self.show_box = lambda x, y: None  # draws it in RViz
+        self.stopped = None  # base controls of the place where a drive stopped
         self.planner = "omplRRTConnect"  # set by the opened Kautham problem
         root = ET.parse(can.SCENE_FILE).getroot()
         self.limits = {e.get("name"): (float(e.get("min")), float(e.get("max")))
@@ -462,6 +474,7 @@ class SortingMotions:
                    controls=EMPTY_BASE_CONTROLS):
         c = self.c
         before = c.obstacle_pose()
+        start = self.stopped or start
         c.switch(controls)
         c.collisionfree(start, f"{label} start")
         c.collisionfree(goal, f"{label} goal")
@@ -472,13 +485,19 @@ class SortingMotions:
         self.configure_planner(*settings, query=(BASE_NAMES, start, goal))
         try:
             states = c.plan(BASE_NAMES, start, goal, label, get_path=True,
-                            expected_base_start=STATIONS[start_station][:2],
+                            expected_base_start=self._position(start) if self.stopped else
+                            STATIONS[start_station][:2],
                             expected_base_goal=STATIONS[goal_station][:2])
             self._require_touch_free(spaced_base_controls(
                 [self._base_controls(state) for state in states], BASE_CHECK_STEP), label)
         finally:
             self._restore(start, f"restore {label} start after planning")
         return states
+
+    def _position(self, controls):
+        """Where the base stands, in metres."""
+        return [low + value * (high - low) for value, (low, high) in
+                zip(controls, (self.limits["X"], self.limits["Y"]))]
 
     def _base_controls(self, state):
         return path_controls(list(state.v), self.limits["X"], self.limits["Y"])
@@ -612,11 +631,49 @@ class SortingMotions:
                              station, loaded=True)
         print(f"PASS WIPE at {station}", flush=True)
 
+    def _put_box(self, x, y):
+        """Leave a box on the floor. Nobody tells Tiago; the next collision check finds it."""
+        response = self.c.call("AddObstacle", AddObstacle,
+                               AddObstacle.Request(obsname=str(BOX), scale=1., home=[x, y, 0., 0., 0., 1., 0.]))
+        require(response.response >= 0, "Kautham did not add the box")
+        self.show_box(x, y)
+        print(f"BOX: someone leaves a box at ({x:.2f}, {y:.2f}) m", flush=True)
+
+    def _watch(self, states):
+        """For every state of a drive: stop if something new stands on the rest of the way.
+
+        Kautham has no sensors, so the program itself puts the box there, and looks once at that
+        moment. The box is far enough from Tiago and from the stations of this problem.
+        """
+        points = [list(state.v)[:2] for state in states]
+        driven = [0., *accumulate(map(math.dist, points, points[1:]))]
+        there = next((i for i, point in enumerate(points) if driven[i] > BOX_AHEAD + .2 and
+                      all(math.dist(point, STATIONS[name][:2]) > BOX_TO_STATION for name in self.box_apart_from)), None)
+        here = there and next(i for i, way in enumerate(driven) if way > driven[there] - BOX_AHEAD)
+
+        def watch(index):
+            if not self.box_apart_from or index != here:
+                return
+            self.box_apart_from = set()
+            self._put_box(*points[there])
+            controls = [self._base_controls(state) for state in states[index - 1:]]
+            try:
+                self._require_touch_free(controls, "the rest of the way")
+            except PlannerUnsolved as error:
+                self.stopped = controls[0]
+                raise Stopped(str(error)) from error
+            finally:
+                self._restore(controls[0], "stand still after looking ahead")
+        return watch
+
     def transport(self, obj, route=None):
         o = self._on_route(obj, route)
-        replay_loaded_path(self.c, self.take_path("transport"), self.args,
-                           start_controls=o.base_start, goal_controls=o.base_goal,
-                           expected_object_end=o.carried_to, evidence_dir=o.evidence)
+        states = self.take_path("transport")
+        replay_loaded_path(self.c, states, self.args,
+                           start_controls=self.stopped or o.base_start, goal_controls=o.base_goal,
+                           expected_object_end=o.carried_to, evidence_dir=o.evidence,
+                           watch=self._watch(states))
+        self.stopped = None
         if obj in self.liquid:
             tilt = math.degrees(can_upright_error(self.c.obstacle_pose()))
             require(tilt < UPRIGHT_LIMIT, f"{obj} arrived tilted {tilt:.1f} deg with liquid in it")
@@ -680,11 +737,14 @@ class SortingMotions:
         """Replay the empty-gripper route, calling verify after every state."""
         c = self.c
         states = self.take_path("return")
+        watch = self._watch(states)
         pacer = MotionPacer(self.args.delay, self.args.visualize and
                             self.args.playback == "smooth")
         for index, state in enumerate(states):
             pacer.wait()
+            watch(index)
             c.move(self._base_controls(state), f"empty return state {index}", quiet=True)
             pacer.moved()
             verify(f"empty return state {index}")
+        self.stopped = None
         print(f"PASS EMPTY RETURN: {len(states)} states", flush=True)

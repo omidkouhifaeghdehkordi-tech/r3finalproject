@@ -126,7 +126,18 @@
         <Sequence>
           <RobotAt robot="{robot}" location="{source}"/>
           <SubTree ID="PlanBaseMotion" motion="transport" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
-          <TransportObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+          <RetryUntilSuccessful num_attempts="3">
+            <Sequence>
+              <TransportObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+              <Fallback>
+                <RobotAt robot="{robot}" location="{destination}"/>
+                <!-- Something stood in the way, and Tiago stopped. Plan on from there. -->
+                <ForceFailure>
+                  <SubTree ID="PlanBaseMotion" motion="transport" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+                </ForceFailure>
+              </Fallback>
+            </Sequence>
+          </RetryUntilSuccessful>
         </Sequence>
       </Fallback>
     </Sequence>
@@ -141,7 +152,18 @@
         <Sequence>
           <RobotAt robot="{robot}" location="{source}"/>
           <SubTree ID="PlanBaseMotion" motion="return" robot="{robot}" object_id="" source="{source}" destination="{destination}"/>
-          <ReturnEmpty robot="{robot}" source="{source}" destination="{destination}"/>
+          <RetryUntilSuccessful num_attempts="3">
+            <Sequence>
+              <ReturnEmpty robot="{robot}" source="{source}" destination="{destination}"/>
+              <Fallback>
+                <RobotAt robot="{robot}" location="{destination}"/>
+                <!-- Something stood in the way, and Tiago stopped. Plan on from there. -->
+                <ForceFailure>
+                  <SubTree ID="PlanBaseMotion" motion="return" robot="{robot}" object_id="" source="{source}" destination="{destination}"/>
+                </ForceFailure>
+              </Fallback>
+            </Sequence>
+          </RetryUntilSuccessful>
         </Sequence>
       </Fallback>
     </Sequence>

@@ -19,9 +19,9 @@ from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
 from finding_out import Findings, Kitchen, read_slips
 from ontology_contract import inferred_facts, sorting_reasons, sorting_routes, spoken_name
-from robot_speech import DirtySpots, SpeechBubble
-from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
-                             SortingMotions, object_at)
+from robot_speech import DirtySpots, FloorBox, SpeechBubble
+from sorting_motions import (ARM_HOME, BOX, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
+                             SortingMotions, Stopped, object_at)
 from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, run_steps, sections, validate
@@ -55,7 +55,7 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None, slips=""):
+                 inject_plan_failure_once=False, kitchen=None, slips="", box=False):
         config = load(problem)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
         # What is really there. Tiago gets an answer only when it looks at a thing.
@@ -80,6 +80,10 @@ class StageSession:
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
         self.motions.fragile.update(fact[1] for fact in known if fact[0] == "fragile")
+        if box:
+            self.motions.box_apart_from = {name for fact in self.permissions for name in fact} & STATIONS.keys()
+            if visualize:
+                self.motions.show_box = FloorBox(self.client.node, BOX).show
         self.bubble = SpeechBubble(self.client.node) if visualize else None
         self.spots = DirtySpots(self.client.node) if visualize else None
         # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
@@ -274,7 +278,8 @@ class StageSession:
         """Match the current saved PDDL action, its assignment and its payload."""
         if action == "return_empty":
             self.require_plan(action, robot, source, destination)
-            require(self.robot_at(source), f"empty drive from {source}, but the robot is elsewhere")
+            require(self.robot_at(source) or self.motions.stopped,
+                    f"empty drive from {source}, but the robot is elsewhere")
             require(not self.client.attached, "empty return requested with attached object")
             return
         require(obj in OBJECTS, f"unknown object {obj}")
@@ -380,6 +385,19 @@ class StageSession:
                 self.no_way.add(obj)
             raise
 
+    def drive(self, motion, *args):
+        """Drive, and tell whether Tiago arrived. The tree asks for the place afterwards."""
+        phase = self.phase
+        # As with a grasp: after any other error the tree can neither plan nor drive again.
+        self.phase = "driving"
+        try:
+            motion(*args)
+        except Stopped as stop:
+            print(f"STOPPED: {stop}", flush=True)
+            self.say("Stop. Something stands in my way. I look for a way round it.")
+        self.phase = phase
+        return not self.motions.stopped
+
     def grasp(self, obj):
         """One try. The tree asks afterwards whether the object is in the hand."""
         self.verify_source(obj)
@@ -443,7 +461,8 @@ class StageSession:
             self.complete("picked")
         elif stage == "TransportObject":
             self.enter("transport_object", "picked", *action)
-            self.motions.transport(obj, (source, destination))
+            if not self.drive(self.motions.transport, obj, (source, destination)):
+                return self.phase
             require(self.robot_at(destination), f"transport missed {destination}")
             self.verify_sorted("after loaded transport")
             self.complete("picked" if obj in TOOLS else "moved")
@@ -486,7 +505,8 @@ class StageSession:
                   f"pose={pose_position(self.object_pose(obj))}; upright and detached", flush=True)
         elif stage == "ReturnEmpty":
             self.enter("return_empty", "ready", *action)
-            self.motions.return_empty(self.verify_sorted)
+            if not self.drive(self.motions.return_empty, self.verify_sorted):
+                return self.phase
             require(self.robot_at(destination), f"empty return missed {destination}")
             self.complete("ready")
         elif stage in ("LookIntoGlass", "LookAtPlace"):
@@ -564,6 +584,7 @@ def main():
     parser.add_argument("--problem", type=number_or_path, default=1,
                         help="number, or path of a settings file")
     parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
+    parser.add_argument("--box", action="store_true", help="a box appears in the way of the first long drive")
     parser.add_argument("--slips", default="", metavar="OBJECT=TIMES",
                         help="how often the hand misses an object first, for example glass=1,can=3")
     args = parser.parse_args()
@@ -572,7 +593,7 @@ def main():
     session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once,
-                           kitchen=args.kitchen, slips=args.slips)
+                           kitchen=args.kitchen, slips=args.slips, box=args.box)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):

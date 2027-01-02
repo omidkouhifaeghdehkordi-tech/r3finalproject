@@ -65,20 +65,30 @@ class BehaviorTreeStructureTest(unittest.TestCase):
             settings = [(a.get("planner"), a.get("range"), a.get("max_time")) for a in attempts]
             self.assertEqual(len(set(settings)), len(settings), "repeated planner settings")
         for tree in self.shared.values():
-            self.assertEqual(len(list(tree.iter("RetryUntilSuccessful"))), tree.get("ID") == "GraspWithRetries")
+            self.assertEqual(len(list(tree.iter("RetryUntilSuccessful"))), tree.get("ID") in self.REPEATED)
             for fallback in tree.iter("Fallback"):
                 children = {node.tag for node in fallback}
                 self.assertFalse(children & MOTION_STAGES, tree.get("ID"))
 
-    def test_a_grasp_is_only_repeated_after_going_back(self):
-        """Grasp, ask whether the object is in the hand, and if not go back. Nothing else is repeated."""
-        plan, retry = self.shared["GraspWithRetries"].find("Sequence")
-        self.assertEqual((plan.get("ID"), plan.get("motion")), ("PlanArmMotion", "approach"))
-        self.assertEqual(retry.get("num_attempts"), "3")
-        grasp, check = retry.find("Sequence")
-        self.assertEqual((grasp.tag, check.tag), ("GraspObject", "Fallback"))
-        self.assertEqual([node.tag for node in check], ["IsHolding", "ForceFailure"])
-        self.assertEqual([node.tag for node in check[1]], ["StepBack"])
+    # SubTree: (its planning, the motion, the question afterwards, what makes another try possible)
+    REPEATED = {"GraspWithRetries": (("PlanArmMotion", "approach"), "GraspObject", "IsHolding", "StepBack"),
+                "TransportObjectTask": (("PlanBaseMotion", "transport"), "TransportObject", "RobotAt", "SubTree"),
+                "ReturnEmptyTask": (("PlanBaseMotion", "return"), "ReturnEmpty", "RobotAt", "SubTree")}
+
+    def test_a_motion_is_only_repeated_after_a_repair(self):
+        """Move, ask whether it worked, and if not step back or plan a new way. Nothing else is repeated."""
+        for name, (planning, motion, question, repair) in self.REPEATED.items():
+            around = next(node for node in self.shared[name].iter("Sequence")
+                          if node.find("RetryUntilSuccessful") is not None)
+            plan, retry = list(around)[-2:]
+            self.assertEqual((plan.get("ID"), plan.get("motion")), planning)
+            self.assertEqual(retry.get("num_attempts"), "3")
+            move, check = retry.find("Sequence")
+            self.assertEqual((move.tag, check.tag), (motion, "Fallback"))
+            self.assertEqual([node.tag for node in check], [question, "ForceFailure"])
+            self.assertEqual([node.tag for node in check[1]], [repair])
+            if repair == "SubTree":  # the same planning as at the start
+                self.assertEqual(check[1][0].attrib, plan.attrib)
 
     def test_giving_up_never_counts_as_a_success(self):
         """Only the main tree can go on, with a new plan."""

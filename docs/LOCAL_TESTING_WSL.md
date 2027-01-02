@@ -289,6 +289,16 @@ Then three times:
 
 Check by eye: after the third miss Tiago says that it leaves the glass, and makes a new plan. It sorts the can. At the end the glass is still on the counter, and Tiago asks for help with it. Terminal 2 shows `NEW TREE: NewPlan1` and `BT RESULT: SUCCESS`.
 
+**A box in the way of a drive:**
+
+```bash
+./scripts/run_bt_problem3.sh --visualize --delay 0.02 --playback fast --box
+```
+
+Zoom out a little with the mouse wheel before the drive starts: Tiago comes from the left edge of the picture.
+
+Check by eye: on the first drive a brown box appears in front of Tiago. Tiago rushes ahead and back once, which is the check of the rest of the way. Tiago stops, says "Stop. Something stands in my way. I look for a way round it.", and drives round the box. The box stays there, and the later drives go round it as well. At the end the can is in the orange tray and terminal 2 shows `BT RESULT: SUCCESS`.
+
 **Questions to the ontology.** This needs no server and takes a few seconds:
 
 ```bash

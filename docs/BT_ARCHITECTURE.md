@@ -39,11 +39,11 @@ The trees built from the plans of Problems 1 and 2 have the same steps as the tr
 - **The order comes from the planner, reactions come from the tree.** The plan is a sequence, so the main tree is a Sequence of its steps. Everything that can go differently during the run is decided inside the SubTrees, with Conditions and Fallbacks.
 - **One SubTree per PDDL action.** A plan can then be translated step by step, a new plan needs no new tree, and each action can be tested alone (`--tree TestPick`).
 - **The SubTrees are written by hand, the main trees are not.** How to pick up a glass needs engineering. The order of the steps does not, and copying it by hand is a source of mistakes.
-- **Planning and moving are separate nodes.** Planning may fail and be repeated, because it does not move the robot. A motion that has started is never repeated. The one exception is a grasp that missed, see [below](#a-grasp-that-misses).
+- **Planning and moving are separate nodes.** Planning may fail and be repeated, because it does not move the robot. A motion that has started is not repeated, with two exceptions: [a grasp that missed](#a-grasp-that-misses), and [a drive that stopped in front of something](#something-in-the-way-of-a-drive).
 - **Planner settings are ports in the XML**, so the results of the benchmarks are visible in the tree and can be changed without changing code.
 - **Every step is checked twice.** The Conditions check the measured state, and the server checks that the step is the next one of the plan.
 
-Limits: Tiago makes a new plan when a fact turns out to be wrong: an object is in the way, a glass is full, or a place is dirty. It also does if it cannot pick up an object. See the next sections. If all settings of any other planning Fallback fail, the tree ends with FAILURE.
+Limits: Tiago makes a new plan when a fact turns out to be wrong: an object is in the way, a glass is full, or a place is dirty. It also does if it cannot pick up an object. If something stands on its way, it plans only the drive again. See the next sections. If all settings of any other planning Fallback fail, the tree ends with FAILURE.
 
 ## A new plan during the run
 
@@ -112,6 +112,42 @@ So trying again is only used where it can help. An object in the way is still th
 ```
 
 **Why going back is safe.** The hand takes the path it came on, which was already checked. Nothing was moved, so the same path also serves the next try. If a technical error stops a grasp halfway, nobody knows where the arm is. Then the tree may neither try again nor give up, and the run ends with FAILURE.
+
+## Something in the way of a drive
+
+A drive is planned before it starts. If something appears on the way afterwards, the plan is no longer good. `TransportObjectTask` and `ReturnEmptyTask` answer this with the same pattern as a grasp that misses: move, ask whether it worked, repair, try again.
+
+```text
+Sequence
+├── PlanBaseMotion                        plan the whole drive
+└── RetryUntilSuccessful, 3 tries
+    └── Sequence
+        ├── TransportObject or ReturnEmpty    drive, and stop in front of an obstacle
+        └── Fallback
+            ├── RobotAt destination           did Tiago arrive?
+            └── ForceFailure
+                └── PlanBaseMotion            plan on from the place where Tiago stands
+```
+
+| | After a grasp that missed | After a stop on the way |
+| --- | --- | --- |
+| The question | `IsHolding` | `RobotAt` |
+| The repair | `StepBack`: go back, and use the same path again | `PlanBaseMotion`: stay there, and find another path |
+| Why | The object has not moved, so the path is still good | The old path ends at the box |
+
+The new plan needs nothing special. The box is in the Kautham scene, so RRTConnect goes round it, and so does every later drive. The object stays in the hand, and the PDDL plan stays the same, because the task has not changed.
+
+![Tiago stops in front of a box and drives round it](evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
+
+**What is simulated.** With `--box` the program itself leaves a cardboard box on the way of the first long drive, 85 cm in front of Tiago, while Tiago is driving. Kautham has no sensors. So the program checks the rest of the way once, at the moment when the box appears, as if a laser scanner had seen it. No scene file changes: the box is added while the scene runs, with Kautham's service `AddObstacle`. Kautham shows RViz only the objects that a scene had at the start, so our program draws the box there itself.
+
+```bash
+./scripts/run_bt_problem3.sh --box
+```
+
+Course example 5 moves its obstacle before the drive, and the tree then tries a second goal that was written by hand. Here the box comes during the drive, the goal stays the same, and the planner finds the way.
+
+After any other error during a drive nobody knows where Tiago is. Then the tree may neither plan nor drive again, and the run ends with FAILURE.
 
 ## Tiago finds out
 
