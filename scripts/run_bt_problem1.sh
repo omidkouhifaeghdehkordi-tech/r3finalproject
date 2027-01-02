@@ -59,7 +59,10 @@ socket_dir="$(mktemp -d /tmp/rob3_bt_XXXXXX)"
 stage_socket="$socket_dir/stage.sock"
 server_log="$evidence/${tree_id}_${run_id}.server.txt"
 trace_log="$evidence/${tree_id}_${run_id}.bt.txt"
-server_args=(--socket "$stage_socket" --delay "$delay" --playback "$playback" --problem "$config")
+# The same run as a list of events, for scripts/live_view.py: one file from each of the two programs.
+events="$evidence/${tree_id}_${run_id}"
+server_args=(--socket "$stage_socket" --delay "$delay" --playback "$playback" --problem "$config"
+  --events "$events.events.jsonl")
 if [[ -n "$kitchen" ]]; then server_args+=(--kitchen "$kitchen"); fi
 if [[ -n "$slips" ]]; then server_args+=(--slips "$slips"); fi
 if [[ "$box" == 1 ]]; then server_args+=(--box); fi
@@ -94,7 +97,7 @@ done
 set +e
 "$project_root/build/bt_runtime/rob3_bt_problem1" \
   "$tree_file" \
-  "$stage_socket" "$tree_id" 2>&1 | tee "$trace_log"
+  "$stage_socket" "$tree_id" "$events.tree.jsonl" 2>&1 | tee "$trace_log"
 result="${PIPESTATUS[0]}"
 set -e
 echo "BT trace: $trace_log"

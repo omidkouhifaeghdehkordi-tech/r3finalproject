@@ -1,4 +1,5 @@
 #include <behaviortree_cpp/bt_factory.h>
+#include <behaviortree_cpp/loggers/abstract_logger.h>
 #include <behaviortree_cpp/loggers/bt_cout_logger.h>
 
 #include <sys/socket.h>
@@ -7,6 +8,7 @@
 
 #include <chrono>
 #include <cstring>
+#include <fstream>
 #include <future>
 #include <iostream>
 #include <memory>
@@ -133,14 +135,76 @@ private:
   std::string condition_, socket_;
 };
 
+// Writes the shape of a tree, and then every change of a node, for scripts/live_view.py: one JSON
+// object in each line. It only watches. Without a file name nothing is written.
+class TreeRecorder : public BT::StatusChangeLogger {
+public:
+  TreeRecorder(const BT::Tree& tree, const std::string& name, const std::string& file)
+      : BT::StatusChangeLogger(tree.rootNode()), name_(name) {
+    enableTransitionToIdle(false);
+    setEnabled(!file.empty());
+    if (file.empty()) return;
+    out_.open(file, std::ios::app);
+    out_ << start() << ",\"nodes\":[";
+    describe(tree.rootNode(), 0);
+    out_ << "]}" << std::endl;
+  }
+
+  void callback(BT::Duration, const BT::TreeNode& node, BT::NodeStatus, BT::NodeStatus status) override {
+    out_ << start() << ",\"uid\":" << node.UID() << ",\"is\":" << text(BT::toStr(status)) << "}" << std::endl;
+  }
+
+  void flush() override { out_.flush(); }
+
+private:
+  std::string start() const {
+    const std::chrono::duration<double> now = std::chrono::system_clock::now().time_since_epoch();
+    return "{\"t\":" + std::to_string(now.count()) + ",\"tree\":" + text(name_);
+  }
+
+  static std::string text(const std::string& value) {
+    std::string quoted = "\"";
+    for (const char c : value) {
+      if (c == '"' || c == '\\') quoted += '\\';
+      quoted += static_cast<unsigned char>(c) < 0x20 ? ' ' : c;
+    }
+    return quoted + "\"";
+  }
+
+  // [number, number of the parent, type, name, {port: value}] for a node and everything below it.
+  void describe(const BT::TreeNode* node, unsigned parent) {
+    const auto* subtree = dynamic_cast<const BT::SubTreeNode*>(node);
+    out_ << (parent ? "," : "") << "[" << node->UID() << "," << parent << "," << text(node->registrationName())
+         << "," << text(subtree ? subtree->subtreeID() : node->name()) << ",{";
+    std::string comma;
+    for (const auto& [key, written] : node->config().input_ports) {
+      std::string value = written;
+      if (written.size() > 2 && written.front() == '{' && node->config().blackboard)
+        node->config().blackboard->get(written.substr(1, written.size() - 2), value);
+      if (value.empty() || key.front() == '_') continue;
+      out_ << comma << text(key) << ":" << text(value);
+      comma = ",";
+    }
+    out_ << "}]";
+    if (const auto* control = dynamic_cast<const BT::ControlNode*>(node))
+      for (const BT::TreeNode* child : control->children()) describe(child, node->UID());
+    if (const auto* decorator = dynamic_cast<const BT::DecoratorNode*>(node))
+      if (decorator->child()) describe(decorator->child(), node->UID());
+  }
+
+  std::string name_;
+  std::ofstream out_;
+};
+
 // Runs the tree of a plan that was made during the run. The server says which file it is.
 // The old tree stays alive around it, and Kautham and the server keep their state. The new
 // tree can have such a node as well, so every further surprise leads to one more tree inside.
 class RunNewPlan : public BT::StatefulActionNode {
 public:
   RunNewPlan(const std::string& name, const BT::NodeConfig& config,
-             BT::BehaviorTreeFactory* factory, std::string socket_path)
-      : BT::StatefulActionNode(name, config), factory_(factory), socket_(std::move(socket_path)) {}
+             BT::BehaviorTreeFactory* factory, std::string socket_path, std::string events)
+      : BT::StatefulActionNode(name, config), factory_(factory), socket_(std::move(socket_path)),
+        events_(std::move(events)) {}
 
   static BT::PortsList providedPorts() { return {}; }
 
@@ -153,8 +217,10 @@ public:
     }
     factory_->registerBehaviorTreeFromFile(reply.substr(file + 1, id - file - 1));
     logger_.reset();
+    recorder_.reset();
     tree_ = std::make_unique<BT::Tree>(factory_->createTree(reply.substr(id + 1)));
     logger_ = std::make_unique<BT::StdCoutLogger>(*tree_);
+    recorder_ = std::make_unique<TreeRecorder>(*tree_, reply.substr(id + 1), events_);
     std::cout << "NEW TREE: " << reply.substr(id + 1) << std::endl;
     return tree_->tickOnce();
   }
@@ -167,20 +233,23 @@ public:
 
 private:
   BT::BehaviorTreeFactory* factory_;
-  std::string socket_;
+  std::string socket_, events_;
   std::unique_ptr<BT::Tree> tree_;
   std::unique_ptr<BT::StdCoutLogger> logger_;  // destroyed before the tree it watches
+  std::unique_ptr<TreeRecorder> recorder_;
 };
 }  // namespace
 
 int main(int argc, char** argv) {
-  if (argc < 3 || argc > 4) {
-    std::cerr << "usage: rob3_bt_problem1 TREE_XML STAGE_SOCKET [TREE_ID]\n";
+  if (argc < 3 || argc > 5) {
+    std::cerr << "usage: rob3_bt_problem1 TREE_XML STAGE_SOCKET [TREE_ID] [EVENTS_FILE]\n";
     return 2;
   }
   try {
     BT::BehaviorTreeFactory factory;
     const std::string socket = argv[2];
+    const std::string tree_id = argc > 3 ? argv[3] : "KitchenSortingProblem1";
+    const std::string events = argc > 4 ? argv[4] : "";
     for (const std::string id : {"InitializeScenario", "ClassifyForSorting", "PlanMotion",
                                  "GraspObject", "RetreatWithObject", "TransportObject",
                                  "EmptyGlass", "RecycleCan", "StoreGlass", "ClearPlacement",
@@ -194,10 +263,11 @@ int main(int argc, char** argv) {
                                  "IsClean", "PlaceIsEmpty", "ToolAt", "WasSeen", "IsOpen",
                                  "IsClosed", "HoldsHandle"})
       factory.registerNodeType<StageCondition>(id, id, socket);
-    factory.registerNodeType<RunNewPlan>("RunNewPlan", &factory, socket);
+    factory.registerNodeType<RunNewPlan>("RunNewPlan", &factory, socket, events);
     factory.registerBehaviorTreeFromFile(argv[1]);
-    BT::Tree tree = factory.createTree(argc == 4 ? argv[3] : "KitchenSortingProblem1");
+    BT::Tree tree = factory.createTree(tree_id);
     BT::StdCoutLogger logger(tree);
+    TreeRecorder recorder(tree, tree_id, events);
     auto status = tree.tickWhileRunning(std::chrono::milliseconds(50));
     std::cout << "BT RESULT: " << BT::toStr(status) << std::endl;
     return status == BT::NodeStatus::SUCCESS ? 0 : 1;

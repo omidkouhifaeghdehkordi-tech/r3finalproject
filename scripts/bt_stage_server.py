@@ -19,12 +19,13 @@ from appliances import APPLIANCES, ApplianceMotions
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
 from finding_out import Findings, Kitchen, read_slips
+from live_events import Recorder, WatchedClient
 from ontology_contract import inferred_facts, sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, FloorBox, SpeechBubble
 from sorting_motions import (ARM_HOME, BOX, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
                              SortingMotions, Stopped, choose_way, object_at)
 from tamp_config import load, number_or_path
-from test_can1_attachment import Client, distance, require
+from test_can1_attachment import distance, require
 from validate_pddl_plan import read_expr, run_steps, sections, validate
 
 NEW_PLANS = Path(__file__).resolve().parents[1] / "build/new_plans"  # made while the robot works
@@ -60,8 +61,9 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None, slips="", box=False):
+                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None):
         config = load(problem)
+        self.events = Recorder(events)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
         # What is really there. Tiago gets an answer only when it looks at a thing.
         self.kitchen = Kitchen(kitchen or config.kitchen) if config.kitchen else None
@@ -86,14 +88,15 @@ class StageSession:
         self.args = SimpleNamespace(visualize=visualize, delay=delay, playback=playback,
                                     record=None, trace_rviz=False, scene=config.scene,
                                     rviz=config.rviz)
-        self.client = Client()
+        self.client = WatchedClient()
         self.motions = SortingMotions(self.client, self.args)
         self.appliances = ApplianceMotions(self.motions)
         self.motions.fragile.update(fact[1] for fact in known if fact[0] == "fragile")
         if box:
             self.motions.box_apart_from = {name for fact in self.permissions for name in fact} & STATIONS.keys()
-            if visualize:
-                self.motions.show_box = FloorBox(self.client.node, BOX).show
+            floor_box = FloorBox(self.client.node, BOX) if visualize else None
+            self.motions.show_box = lambda x, y: (self.events.write("box", at=[x, y]),
+                                                  floor_box and floor_box.show(x, y))
         self.bubble = SpeechBubble(self.client.node) if visualize else None
         self.spots = DirtySpots(self.client.node) if visualize else None
         # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
@@ -111,6 +114,12 @@ class StageSession:
         self.no_way = set()  # objects to which the last search found no path for the arm
         self.left = set()  # objects that Tiago cannot sort in this run
         self.remark = ""  # said during the current request
+        # For the live view: who watches Tiago, and what it knows at the start.
+        self.things = {fact[1] for fact in self.permissions if fact[0] in ("object_at", "tool_at")}
+        self.client.moved = lambda state: self.events.robot(
+            self.client, state, {name: self.appliances.opening[name] / APPLIANCES[name].opening for name in self.opened})
+        self.events.start(self, {"slips": slips, "box": box, "kitchen": kitchen or ""})
+        self.events.plan(0, config, self.steps)
 
     def follow(self, config):
         """Take over the plan, the facts and the goals of a settings file, from the first step."""
@@ -289,6 +298,7 @@ class StageSession:
         self.follow(load(plan_and_build(replace(config, tree_id=f"NewPlan{self.new_plans}"),
                                         problem, folder, open_scene=False)))
         self.findings = Findings()
+        self.events.plan(self.new_plans, self.config, self.steps)
         self.say((f"Then I cannot {also} either. " if also else "") +
                  ("Nothing else is left to do." if not self.plan else
                   f"{'I made' if gave_up else 'I corrected my facts and made'} a new plan"
@@ -391,6 +401,7 @@ class StageSession:
 
     def say(self, sentence):
         self.remark = f"TIAGO SAYS: {sentence}"
+        self.events.write("say", text=sentence)
         print(self.remark, flush=True)
         if self.bubble:
             self.bubble.show(sentence)
@@ -658,6 +669,12 @@ class StageSession:
               f"action={self.action_index}/{len(self.plan)}; phase={self.phase}", flush=True)
         return self.phase
 
+    def tell_progress(self, stage, trouble):
+        """For the live view: how far the plan is, and where the objects are now."""
+        if self.events.out and self.phase != "new":
+            places = {obj: [round(x, 3) for x in pose_position(self.object_pose(obj))] for obj in sorted(self.things)}
+            self.events.write("end", stage=stage, trouble=trouble, step=self.action_index, phase=self.phase, things=places)
+
     def handle(self, line):
         """Answer one tab-separated BT request."""
         fields = line.split("\t")
@@ -673,9 +690,12 @@ class StageSession:
                 return f"PASS\t{self.config.tree_file}\t{self.config.tree_id}"
             require(len(fields) == 9, "BT request needs stage, robot, object, source, "
                                       "destination, motion, planner, range, max_time")
+            self.events.write("begin", stage=fields[0], motion=fields[5])
             reply = "PASS\t" + self.execute(*fields)
+            self.tell_progress(fields[0], "")
             return f"{reply}\t{self.remark}" if self.remark else reply  # shown in the terminal
         except Exception as exc:
+            self.tell_progress(fields[0], str(exc))
             print(f"BT request failed: {fields[0]}: {type(exc).__name__}: {exc}", flush=True)
             return f"FAIL\t{type(exc).__name__}: {exc}"
 
@@ -692,6 +712,7 @@ def main():
                         help="number, or path of a settings file")
     parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
     parser.add_argument("--box", action="store_true", help="a box appears in the way of the first long drive")
+    parser.add_argument("--events", metavar="FILE", help="write what happens to this new file, for live_view.py")
     parser.add_argument("--slips", default="", metavar="OBJECT=TIMES",
                         help="how often the hand misses an object first, for example glass=1,can=3")
     args = parser.parse_args()
@@ -700,7 +721,7 @@ def main():
     session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once,
-                           kitchen=args.kitchen, slips=args.slips, box=args.box)
+                           kitchen=args.kitchen, slips=args.slips, box=args.box, events=args.events)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<!-- The page of scripts/live_view.py. It reads the events of a run and shows them, live or as a replay.
+     Everything on the page follows from the events before one moment, so every moment can be shown again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiago, live</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f4f4f2; --card: #ffffff; --line: #dddcd8; --ink: #191919; --soft: #666666; --faint: #a3a29c;
+  --good: #0aac23; --good-ink: #006c10; --bad: #dc3c3d; --bad-ink: #a51f22; --now: #2a78d6; --now-wash: #e6f0fc;
+  --new: #fff3c9; --floor: #ecebe7; --furniture: #cfcdc6; --metal: #a9b2bb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121212; --card: #191919; --line: #343434; --ink: #efefef; --soft: #9c9c9c; --faint: #6d6d6d;
+    --good: #0aac23; --good-ink: #53c556; --bad: #dc3c3d; --bad-ink: #f08080; --now: #5b9ef0; --now-wash: #182a41;
+    --new: #453a12; --floor: #242424; --furniture: #3d3c39; --metal: #66707a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 13px; margin: 0 0 8px; color: var(--soft); font-weight: 600; }
+select, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; min-height: 32px; }
+button { cursor: pointer; } button:hover { border-color: var(--now); } button[aria-pressed=true] { background: var(--now); border-color: var(--now); color: #fff; }
+select { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--now); outline-offset: 2px; }
+.chip { border-radius: 99px; padding: 2px 10px; font-weight: 600; font-size: 13px; border: 1px solid currentColor; }
+.chip.good { color: var(--good-ink); } .chip.bad { color: var(--bad-ink); } .chip.now { color: var(--now); } .chip.off { color: var(--soft); }
+#time { position: relative; flex: 1 1 260px; display: flex; align-items: center; gap: 8px; }
+#track { position: relative; flex: 1; }
+#slider { width: 100%; margin: 0; display: block; accent-color: var(--now); }
+#marks { position: relative; height: 7px; margin: 0 8px; }
+#marks i { position: absolute; width: 2px; height: 7px; background: var(--faint); } #marks i.surprise { background: var(--bad); width: 4px; }
+#clock { font-variant-numeric: tabular-nums; color: var(--soft); min-width: 92px; text-align: right; }
+main { padding: 14px 16px 40px; display: grid; gap: 14px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; max-width: 1500px; margin: auto; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); } }
+.column { display: grid; gap: 14px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+#says { font-size: 19px; line-height: 1.35; margin: 0; text-wrap: pretty; }
+#earlier { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); max-height: 132px; overflow-y: auto; color: var(--soft); font-size: 14px; }
+#earlier li { padding: 2px 0; } #earlier:empty { display: none; }
+#plan { margin: 0; padding: 0; list-style: none; }
+#plan li { display: grid; grid-template-columns: 22px 1fr; padding: 3px 6px; border-radius: 6px; color: var(--soft); }
+#plan li.done .mark { color: var(--good-ink); } #plan li.now { background: var(--now-wash); color: var(--ink); font-weight: 600; } #plan li.now .mark { color: var(--now); }
+#plan li.failed { color: var(--bad-ink); } .note { color: var(--soft); font-size: 14px; margin: 0 0 8px; } .note.surprise { color: var(--bad-ink); font-weight: 600; }
+#tree { font-size: 14px; overflow-x: auto; max-height: 460px; overflow-y: auto; }
+.node { display: flex; gap: 7px; align-items: baseline; padding: 1px 4px; border-radius: 5px; white-space: nowrap; width: max-content; min-width: 100%; border: 0; background: none; min-height: 0; text-align: left; }
+.node .state { width: 16px; text-align: center; flex: none; font-weight: 700; color: var(--faint); }
+.node.SUCCESS .state { color: var(--good-ink); } .node.FAILURE .state { color: var(--bad-ink); } .node.RUNNING .state { color: var(--now); }
+.node.RUNNING { background: var(--now-wash); } .node.waiting .what { color: var(--faint); } .node .with { color: var(--soft); }
+.node .kind { color: var(--soft); font-style: italic; } button.node:hover { text-decoration: underline; }
+#map { width: 100%; height: auto; display: block; background: var(--floor); border-radius: 6px; }
+#map text { font-size: .088px; fill: var(--ink); paint-order: stroke; stroke: var(--floor); stroke-width: .025px; } #map .place { fill: var(--soft); font-size: .075px; }
+#facts { display: grid; gap: 6px; } .thing { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+.thing b { font-weight: 600; } .fact { display: inline-block; margin: 0 6px 2px 0; padding: 0 7px; border: 1px solid var(--line); border-radius: 5px; }
+.fact.new { background: var(--new); } .fact.reasoned { border-style: dashed; } .legend { color: var(--soft); font-size: 13px; margin: 8px 0 0; }
+#empty { max-width: 620px; margin: 60px auto; padding: 0 16px; } code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1 id="title">Tiago, live</h1>
+    <span id="result" class="chip off">waiting</span>
+    <span id="busy" class="note" style="margin:0"></span>
+  </div>
+  <div class="bar" style="margin-top:8px">
+    <select id="runs" aria-label="Run"></select>
+    <button id="live" aria-pressed="true" title="Follow the newest run">Live</button>
+    <button id="back" title="One step of the plan back" aria-label="One step back">&#8676;</button>
+    <button id="play" title="Play or stop">Play</button>
+    <button id="next" title="One step of the plan further" aria-label="One step further">&#8677;</button>
+    <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="10">10×</option></select>
+    <div id="time"><div id="track"><input id="slider" type="range" min="0" max="1" step="0.1" value="0" aria-label="Time"><div id="marks"></div></div><span id="clock"></span></div>
+  </div>
+</header>
+<div id="empty"><p>No run has been recorded yet. Start one in the container, for example:</p>
+  <p><code>./scripts/run_bt_problem9.sh --visualize</code></p><p>This page shows it as soon as it begins.</p></div>
+<main hidden>
+  <div class="column">
+    <section aria-live="polite"><h2>Tiago says</h2><p id="says"></p><ul id="earlier"></ul></section>
+    <section><h2 id="planhead">Plan</h2><p id="plannote" class="note"></p><ol id="plan"></ol></section>
+    <section><h2>What Tiago believes now</h2><div id="facts"></div>
+      <p class="legend">These are the facts of the plan. Yellow: changed by the last step or by a surprise. Dashed: nobody stated it, the reasoner HermiT found it.</p></section>
+  </div>
+  <div class="column">
+    <section><h2 id="treehead">Behavior Tree of this step</h2><div id="tree"></div>
+      <p class="legend">✓ worked or yes &nbsp; ✗ did not work or no &nbsp; ▶ running &nbsp; · not needed yet. An ✗ is often normal: a Fallback (?) then tries its next child.</p></section>
+    <section><h2>From above</h2><svg id="map" viewBox="-1.5 -1.75 3.6 3.5" role="img" aria-label="Map of the kitchen with Tiago and the objects"></svg></section>
+  </div>
+</main>
+<script>
+"use strict";
+const SAVED = null;  // live_view.py --save-page puts a run here
+const $ = id => document.getElementById(id);
+const esc = text => String(text).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+// --- the run ---------------------------------------------------------------
+let run = null, now = 0, playing = false, follow = true, opened = {}, lastFrame = 0, drawn = "";
+
+const emptyRun = name => ({name, title: name, events: [], at: {robot: 0, tree: 0}, start: {names: {}, reasons: {}, stations: {}}, t0: 0, t1: 0, quiet: false});
+
+function add(events) {
+  for (const e of events) {
+    if (!run.events.length) run.t0 = e.t;
+    run.events.push(e);
+    run.t1 = Math.max(run.t1, e.t);
+    if (e.kind === "start") run.start = e;
+  }
+  run.events.sort((a, b) => a.t - b.t);  // the two programs write at the same time
+}
+
+// Everything that is known at one moment.
+function stateAt(time) {
+  const s = {plan: null, step: 0, said: [], trees: {}, tree: "", pose: null, trail: [], things: {}, box: null, busy: "", result: "", earlier: 0, phase: "", before: null};
+  for (const e of run.events) {
+    if (e.t > time) break;
+    if (e.nodes) {
+      s.trees[e.tree] = {nodes: e.nodes, is: {}, since: {}}; s.tree = e.tree;
+    } else if (e.uid) {
+      const tree = s.trees[e.tree];
+      tree.is[e.uid] = e.is; tree.since[e.uid] = e.t;
+      if (e.uid === 1 && e.tree === Object.keys(s.trees)[0] && e.is !== "RUNNING") s.result = e.is;
+    } else if (e.kind === "plan") {
+      if (s.plan) { s.earlier += s.step; s.before = factsOf(s.plan, s.step)[0]; }
+      s.plan = e; s.step = 0;
+    } else if (e.kind === "say") s.said.push(e.text);
+    else if (e.kind === "begin") s.busy = doing(e);
+    else if (e.kind === "end") { s.busy = ""; if (e.step !== s.step) s.trail = []; s.step = e.step; s.things = e.things; s.phase = e.phase; }
+    else if (e.kind === "pose") { s.pose = e; s.trail.push(e.robot); }
+    else if (e.kind === "box") s.box = e.at;
+  }
+  return s;
+}
+
+// The facts after a number of steps, and which of them the last step has changed.
+function factsOf(plan, step) {
+  const facts = new Map(plan.facts.map(f => [f.join(" "), f])), fresh = new Set();
+  plan.changes.slice(0, step).forEach(([more, less], i) => {
+    for (const f of less) facts.delete(f.join(" "));
+    for (const f of more) { facts.set(f.join(" "), f); if (i === step - 1) fresh.add(f.join(" ")); }
+  });
+  return [facts, fresh];
+}
+
+// --- words -----------------------------------------------------------------
+const name = id => id === "tiago" ? "Tiago" : run.start.names[id] || id.replace(/_\d+$/, "").replace(/_/g, " ");
+const the = id => id === "tiago" ? "Tiago" : "the " + name(id);
+const STEPS = {  // the parameters of a PDDL action without the robot
+  classify_for_sorting: o => `Find out where ${the(o)} belongs`, pick_for_sorting: o => `Pick up ${the(o)}`,
+  pick_blocking_object: (o, a, b, behind) => `Pick up ${the(o)}, which is in the way`, transport_object: (o, a, b) => `Carry ${the(o)} to ${the(b)}`,
+  return_empty: (a, b) => `Drive to ${the(b)}`, empty_glass: o => `Empty ${the(o)} over the sink`, recycle_can: o => `Put ${the(o)} into the recycling tray`,
+  recycle_item: o => `Put ${the(o)} into the recycling tray`, store_glass: o => `Put ${the(o)} into the glass tray`, take_sponge: o => `Take ${the(o)}`,
+  carry_sponge: (o, a, b) => `Carry ${the(o)} to ${the(b)}`, wipe_place: (o, a) => `Wipe ${the(a)}`, put_back_sponge: o => `Put ${the(o)} back`,
+  look_into_glass: o => `Look into ${the(o)}`, look_at_place: a => `Look at ${the(a)}`, open_appliance: a => `Open ${the(a)}`, close_appliance: a => `Close ${the(a)}`,
+  load_dishwasher: o => `Put ${the(o)} into the dishwasher`, take_out_drink: o => `Take ${the(o)} out of the fridge`, serve_drink: o => `Serve ${the(o)}`};
+const stepText = step => { const [action, , ...rest] = step.slice(1, -1).split(" "); return (STEPS[action] || ((...x) => action.replace(/_/g, " ") + " " + x.map(name).join(", ")))(...rest); };
+const PLANNED = {approach: "the way of the arm to the object", retreat: "the way back with the object", transport: "the drive with the object", return: "the drive", place: "how to put it down",
+  clear: "the way back from the placed object", tip: "how to pour", reach_handle: "the way to the handle", move_handle: "how the hand follows the handle", leave_handle: "the way back from the handle",
+  reach_counter: "the way of the sponge to the counter", wipe: "the strokes of the sponge", leave_counter: "the way back from the counter"};
+const doing = e => e.stage === "PlanMotion" ? `Kautham plans ${PLANNED[e.motion] || e.motion}` : {PlanAgain: "Fast Downward makes a new plan", InitializeScenario: "opening the scene", VerifyGoal: "checking the goal"}[e.stage] || "moving: " + e.stage.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+const FACTS = {  // text for the thing named first; null: not worth showing
+  robot_at: l => `is at ${the(l)}`, hand_empty: () => "has an empty hand", holding: o => `holds ${the(o)}`, holding_tool: o => `holds ${the(o)}`, object_at: l => `is at ${the(l)}`,
+  tool_at: l => `is at ${the(l)}`, valid_destination: l => `belongs in ${the(l)}`, awaiting_classification: () => "not decided yet", assigned_destination: l => `will go to ${the(l)}`,
+  sorted_at: l => `is sorted`, contains_liquid: () => "is full", is_empty: () => "is empty", blocks: o => `stands in front of ${the(o)}`, reachable: () => "can be reached",
+  dirty: () => "is dirty", clean: () => "is clean", contents_seen: () => "looked into", place_seen: () => "looked at", open: () => "is open", closed: () => "is closed"};
+const REASONED = new Set(["valid_destination"]);
+
+// --- drawing ---------------------------------------------------------------
+function draw() {
+  const s = stateAt(now), total = run.t1 - run.t0, past = Math.max(0, now - run.t0);
+  const clock = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+  $("slider").max = total.toFixed(1); $("slider").value = past.toFixed(1);
+  $("clock").textContent = `${clock(past)} / ${clock(total)}`;
+  drawMap(s);
+  const key = [run.name, run.events.length && s.plan && s.plan.number, s.step, s.said.length, s.busy, s.result, JSON.stringify(s.trees[s.tree] && s.trees[s.tree].is), JSON.stringify(opened)].join("|");
+  if (key === drawn) return;  // only the map moves between two events
+  drawn = key;
+  const broken = !s.result && run.quiet && now >= run.t1;
+  $("title").textContent = run.title; document.title = run.title;
+  $("result").textContent = s.result ? (s.result === "SUCCESS" ? "✓ SUCCESS" : "✗ FAILURE") : broken ? "broken off" : "▶ running";
+  $("result").className = "chip " + (s.result ? (s.result === "SUCCESS" ? "good" : "bad") : broken ? "off" : "now");
+  $("busy").textContent = s.result ? "" : s.busy;
+  $("says").textContent = s.said.at(-1) || "Nothing yet.";
+  $("earlier").innerHTML = s.said.slice(0, -1).reverse().map(x => `<li>${esc(x)}</li>`).join("");
+  drawPlan(s); drawTree(s); drawFacts(s);
+}
+
+function drawPlan(s) {
+  if (!s.plan) return;
+  const {steps, number} = s.plan, trouble = run.start.trouble || {};
+  $("planhead").textContent = number ? `New plan ${number}: ${steps.length} steps` : `Plan: ${steps.length} steps`;
+  const planned = [trouble.slips && `the hand will miss (${trouble.slips})`, trouble.box && "a box will appear in the way"].filter(Boolean);
+  $("plannote").className = "note" + (number ? " surprise" : "");
+  $("plannote").textContent = number ? `After a surprise Tiago planned again. ${s.earlier} steps were done before.` : planned.length ? `Trouble in this run: ${planned.join(", and ")}.` : "Made by Fast Downward: the shortest drive.";
+  $("plan").innerHTML = steps.map((step, i) => {
+    const done = i < s.step, current = i === s.step && !s.result, failed = i === s.step && s.result === "FAILURE";
+    return `<li class="${done ? "done" : current ? "now" : failed ? "failed" : ""}" title="${esc(step)}"><span class="mark">${done ? "✓" : current ? "▶" : failed ? "✗" : ""}</span><span>${esc(stepText(step))}</span></li>`;
+  }).join("");
+}
+
+const SIGNS = {Sequence: ["→", "Sequence: every child has to work, one after the other"], Fallback: ["?", "Fallback: the children are tried until one works"], IfThenElse: ["if", "IfThenElse: the first child decides which of the others runs"],
+  Inverter: ["not", "Inverter: yes becomes no"], RetryUntilSuccessful: ["repeat", "RetryUntilSuccessful: again after a failure, a few times"], ForceFailure: ["✗ after", "ForceFailure: does its work, and then reports a failure, so that nobody takes giving up for a success"]};
+const MARKS = {SUCCESS: "✓", FAILURE: "✗", RUNNING: "▶"};
+
+function drawTree(s) {
+  const tree = s.trees[s.tree];
+  if (!tree) { $("tree").textContent = ""; return; }
+  const kids = {}, parent = {};
+  for (const node of tree.nodes) { (kids[node[1]] ||= []).push(node); parent[node[0]] = node[1]; }
+  // The chain of steps: the first sequence that has SubTrees below it.
+  const chain = tree.nodes.find(n => n[2] === "Sequence" && (kids[n[0]] || []).some(k => k[2] === "SubTree")) || tree.nodes[0];
+  const steps = (kids[chain[0]] || []).filter(k => k[2] === "SubTree");
+  const active = (kids[chain[0]] || []).find(k => tree.is[k[0]] === "RUNNING") || steps[Math.max(0, s.step - 1)] || chain;
+  const index = steps.indexOf(active);
+  $("treehead").textContent = index >= 0 ? `Behavior Tree of step ${index + 1}: ${active[3]}` : `Behavior Tree: ${active[3]}`;
+  const rows = [];
+  // `around`: the values of the SubTree around a node, which need not be said again.
+  const show = (node, depth, around) => {
+    const [uid, , type, title, ports] = node, children = kids[uid] || [], state = tree.is[uid], key = s.tree + uid;
+    const unfold = key in opened ? opened[key] : state === "RUNNING" || depth < 2;
+    const text = type === "SubTree" ? `<b>${esc(title)}</b>` : SIGNS[type] ? `<span class="kind" title="${esc(SIGNS[type][1])}">${SIGNS[type][0]} ${esc(title === type ? type : title)}${type === "RetryUntilSuccessful" ? " " + esc(ports.num_attempts || "") + " times" : ""}</span>` : esc(title);
+    const shown = SIGNS[type] ? "" : ["motion", "object_id", "source", "destination", "location", "planner", "range", "max_time"].map(k => ports[k] && ports[k] !== around[k] && !String(ports[k]).startsWith("{") && ({object_id: name, source: x => "from " + name(x), destination: x => "→ " + name(x), location: x => "at " + name(x), range: x => "range " + x, max_time: x => x + " s", planner: x => x.replace("ompl", "")}[k] || (x => x))(ports[k])).filter(Boolean).join(", ");
+    const inner = `<span class="state">${MARKS[state] || "·"}</span><span class="what">${text}</span><span class="with">${esc(shown)}</span>${children.length && !unfold ? '<span class="with">…</span>' : ""}`;
+    const style = `style="padding-left:${4 + depth * 17}px"`, cls = `node ${state || "waiting"}`;
+    rows.push(children.length ? `<button class="${cls}" ${style} data-key="${esc(key)}" data-open="${unfold ? 1 : 0}" aria-expanded="${!!unfold}">${inner}</button>` : `<div class="${cls}" ${style}>${inner}</div>`);
+    if (unfold) for (const child of children) show(child, depth + 1, type === "SubTree" ? ports : around);
+  };
+  show(active, 0, {});
+  $("tree").innerHTML = rows.join("");
+  const running = [...$("tree").querySelectorAll(".RUNNING")].at(-1);
+  if (running) { const box = $("tree"), y = running.offsetTop - box.offsetTop; if (y < box.scrollTop || y > box.scrollTop + box.clientHeight - 24) box.scrollTop = y - box.clientHeight / 2; }
+}
+$("tree").addEventListener("click", event => { const node = event.target.closest("[data-key]"); if (node) { opened[node.dataset.key] = node.dataset.open !== "1"; draw(); } });
+
+function drawFacts(s) {
+  if (!s.plan) return;
+  const [facts, fresh] = factsOf(s.plan, s.step);
+  if (!s.step && s.before) for (const key of facts.keys()) if (!s.before.has(key)) fresh.add(key);  // what Tiago found out
+  const about = {};
+  for (const [key, [fact, thing, ...rest]] of facts) if (FACTS[fact]) (about[thing] ||= []).push([FACTS[fact](...rest), fresh.has(key), REASONED.has(fact), fact]);
+  const order = Object.keys(about).sort((a, b) => (b === "tiago") - (a === "tiago") || (a in s.things ? 0 : 1) - (b in s.things ? 0 : 1) || a.localeCompare(b));
+  $("facts").innerHTML = order.map(thing => `<div class="thing"><b>${esc(name(thing))}</b><span>${about[thing].map(([text, isNew, reasoned, fact]) => `<span class="fact${isNew ? " new" : ""}${reasoned ? " reasoned" : ""}"${reasoned && run.start.reasons[thing] ? ` title="${esc(run.start.reasons[thing])}"` : ""}>${esc(text)}</span>`).join("")}</span></div>`).join("");
+}
+
+// In metres, measured in the kitchen model. The map looks from above, with y upwards.
+const FURNITURE = [[-1.35, .9, 3.1, .72], [-1.35, -.9, .7, 1.8], [.95, -.7, .8, 1.62]];
+const COLORS = {cokecan: "#dc3c3d", glass: "#2a9ec9", bottle: "#1f9d4d", sponge: "#d3a400", drink: "#2a5bd7"};
+function drawMap(s) {
+  if (!s.pose) { $("map").innerHTML = ""; return; }
+  const out = [], doors = s.pose.doors || {}, rect = (x, y, w, h, fill, more = "") => out.push(`<rect x="${x}" y="${-y - h}" width="${w}" height="${h}" fill="${fill}" ${more}/>`);
+  for (const f of FURNITURE) rect(...f, "var(--furniture)");
+  rect(.2, 1.07, .28, .3, "var(--floor)", 'rx=".03"'); out.push('<text x=".34" y="-1.19" text-anchor="middle" class="place">sink</text>');
+  rect(-1.32, -1.56, .58, .64, "var(--metal)"); out.push('<text x="-1.03" y="1.27" text-anchor="middle">fridge</text>');
+  const turn = (90 - 80 * (doors.fridge || 0)) * Math.PI / 180;
+  out.push(`<line x1="-.73" y1="1.553" x2="${-.73 + .63 * Math.cos(turn)}" y2="${1.553 - .63 * Math.sin(turn)}" stroke="var(--ink)" stroke-width=".03"/>`);
+  if ("dishwasher" in doors) { const front = .9 - .28 * doors.dishwasher; rect(.53, front, .42, .92 - front + .02, "var(--metal)", 'stroke="var(--ink)" stroke-width=".012"'); }
+  for (const [place, [x, y]] of Object.entries(run.start.stations || {})) out.push(`<circle cx="${x}" cy="${-y}" r=".022" fill="var(--faint)"><title>${esc(name(place))}</title></circle>`);
+  if (s.box) rect(s.box[0] - .15, s.box[1] - .15, .3, .3, "#b88752");
+  if (s.trail.length > 1) out.push(`<polyline points="${s.trail.map(([x, y]) => `${x},${-y}`).join(" ")}" fill="none" stroke="var(--now)" stroke-width=".018" stroke-dasharray=".05 .035"/>`);
+  const [x, y, angle] = s.pose.robot, [hx, hy] = s.pose.hand, c = Math.cos(angle), d = Math.sin(angle);
+  out.push(`<circle cx="${x}" cy="${-y}" r=".27" fill="var(--card)" stroke="var(--now)" stroke-width=".03"/><path d="M${x + .24 * c} ${-(y + .24 * d)} L${x + .1 * c - .1 * d} ${-(y + .1 * d + .1 * c)} L${x + .1 * c + .1 * d} ${-(y + .1 * d - .1 * c)} Z" fill="var(--now)"/>`);
+  out.push(`<line x1="${x}" y1="${-y}" x2="${hx}" y2="${-hy}" stroke="var(--now)" stroke-width=".035" stroke-linecap="round" opacity=".75"/><circle cx="${hx}" cy="${-hy}" r=".035" fill="var(--now)"/>`);
+  out.push(`<text x="${x - .1}" y="${-y + .36}">Tiago</text>`);
+  const labels = [];
+  for (const [thing, place] of Object.entries(s.things).sort((a, b) => b[1][0] - a[1][0])) {  // from right to left
+    const [px, py] = thing === s.pose.held ? [hx, hy] : place, crowded = labels.some(([lx, ly]) => Math.abs(ly - py) < .1 && lx > px && lx - px < .5);
+    labels.push([px, py]);
+    const [tx, ty] = crowded ? [px - .05, -py - .08] : [px + .075, -py + .03], color = COLORS[thing.replace(/_\d+$/, "")] || "var(--ink)";
+    out.push(`<circle cx="${px}" cy="${-py}" r=".05" fill="${color}" stroke="var(--card)" stroke-width=".012"/><text x="${tx}" y="${ty}">${esc(name(thing))}</text>`);
+  }
+  $("map").innerHTML = out.join("");
+}
+
+function drawMarks() {
+  const total = run.t1 - run.t0 || 1, marks = [];
+  let step = 0;
+  for (const e of run.events) {
+    const left = 100 * (e.t - run.t0) / total;
+    if (e.kind === "plan" && e.number) { marks.push(`<i class="surprise" style="left:${left}%" title="New plan"></i>`); step = 0; }
+    if (e.kind === "end" && e.step !== step) { step = e.step; marks.push(`<i style="left:${left}%"></i>`); }
+  }
+  $("marks").innerHTML = marks.join("");
+}
+
+// --- control ---------------------------------------------------------------
+const stepTimes = () => { let step = -1, plan = 0; const times = [run.t0]; for (const e of run.events) { if (e.kind === "plan") plan = e.number; if (e.kind === "end" && (e.step !== step)) { step = e.step; times.push(e.t + .05); } } times.push(run.t1); return times; };
+const jump = time => { follow = false; now = Math.min(run.t1, Math.max(run.t0, time)); buttons(); draw(); };
+function buttons() { $("live").setAttribute("aria-pressed", follow); $("play").textContent = playing ? "Stop" : "Play"; }
+$("slider").oninput = () => { playing = false; jump(run.t0 + Number($("slider").value)); };
+$("next").onclick = () => { playing = false; jump(stepTimes().find(t => t > now + .1) ?? run.t1); };
+$("back").onclick = () => { playing = false; jump(stepTimes().filter(t => t < now - .1).at(-1) ?? run.t0); };
+$("play").onclick = () => { playing = !playing; follow = false; if (playing && now >= run.t1 - .1) now = run.t0; buttons(); draw(); };
+$("live").onclick = () => { follow = true; playing = false; buttons(); if (!SAVED) choose($("runs").options[0] && $("runs").options[0].value); else { now = run.t1; draw(); } };
+$("runs").onchange = () => { follow = $("runs").selectedIndex === 0; playing = false; buttons(); choose($("runs").value, !follow); };
+document.addEventListener("keydown", e => { if (!run || /SELECT|INPUT|BUTTON/.test(e.target.tagName)) return; if (e.key === " ") { e.preventDefault(); $("play").click(); } if (e.key === "ArrowRight") $("next").click(); if (e.key === "ArrowLeft") $("back").click(); });
+
+async function choose(name, fromStart = false) {
+  if (!name || run && run.name === name) { if (run && follow) { now = run.t1; draw(); } return; }
+  run = emptyRun(name); opened = {}; drawn = "";
+  const option = [...$("runs").options].find(o => o.value === name);
+  if (option) run.title = option.textContent;
+  await more();
+  now = fromStart ? run.t0 : run.t1;
+  if (fromStart) { playing = true; buttons(); }
+  if (run.events.length) draw();
+}
+
+async function more() {
+  const mine = run, data = await (await fetch(`/events?run=${encodeURIComponent(mine.name)}&robot=${mine.at.robot}&tree=${mine.at.tree}`)).json();
+  if (run !== mine) return;
+  mine.at = {robot: data.robot, tree: data.tree}; mine.quiet = data.quiet;
+  if (data.events.length) { add(data.events); drawMarks(); }
+  $("empty").hidden = true; document.querySelector("main").hidden = false;
+}
+
+async function look() {  // for new runs, and for new events of this one
+  try {
+    const list = await (await fetch("/runs")).json(), select = $("runs");
+    if (list.map(r => r.name).join() !== [...select.options].map(o => o.value).join()) {
+      select.innerHTML = list.map(r => `<option value="${esc(r.name)}">${esc(r.title)}</option>`).join("");
+      if (run) select.value = run.name;
+    }
+    if (follow && list.length && (!run || run.name !== list[0].name)) { select.value = list[0].name; await choose(list[0].name); }
+    else if (run) await more();
+  } catch (error) { $("busy").textContent = "The live view program was stopped. Start it again."; }
+  setTimeout(look, 400);
+}
+
+function frame(t) {
+  const passed = Math.min(.5, (t - lastFrame) / 1000); lastFrame = t;
+  if (run && run.events.length) {
+    if (follow && !SAVED) { now = run.t1; draw(); }
+    else if (playing) { now += passed * Number($("speed").value); if (now >= run.t1) { now = run.t1; playing = false; buttons(); } draw(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+if (SAVED) {
+  run = {...emptyRun(SAVED.name), title: SAVED.title, quiet: true}; add(SAVED.events); follow = false; now = run.t0;
+  $("runs").hidden = $("live").hidden = true; $("empty").hidden = true; document.querySelector("main").hidden = false; drawMarks(); buttons(); draw();
+} else look();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
