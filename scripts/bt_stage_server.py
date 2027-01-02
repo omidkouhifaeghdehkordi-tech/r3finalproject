@@ -262,6 +262,7 @@ class StageSession:
         order = [f"the {spoken_name(step[2])}" for step in self.plan
                  if step[0] in ("recycle_can", "store_glass", "load_dishwasher", "serve_drink")]
         order += [f"I clean {self.place_name(step[-1])}" for step in self.plan if step[0] == "wipe_place"]
+        order = order or [f"I close the {step[2]}" for step in self.plan if step[0] == "close_appliance"]
         return ("first " if len(order) > 1 else "") + ", then ".join(order)
 
     def plan_again(self):
@@ -292,7 +293,7 @@ class StageSession:
         self.say((f"Then I cannot {also} either. " if also else "") +
                  ("Nothing else is left to do." if not self.plan else
                   f"{'I made' if gave_up else 'I corrected my facts and made'} a new plan"
-                  f"{' for the rest' if gave_up else ''} with {len(self.plan)} steps: {self.plan_in_words()}."))
+                  f"{' for the rest' if gave_up else ''} with {len(self.plan)} step{'s' * (len(self.plan) > 1)}: {self.plan_in_words()}."))
 
     # --- plan bookkeeping ---------------------------------------------------
 
