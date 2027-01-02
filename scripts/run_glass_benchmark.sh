@@ -2,6 +2,8 @@
 # Benchmark the glass, can, bottle or empty-handed motions with private Kautham servers.
 #   run_glass_benchmark.sh [OBJECT] --quick                  a few motions, one to three minutes
 #   run_glass_benchmark.sh [OBJECT] [--runs N] [MOTION...]   default: 10 runs of every motion
+#   run_glass_benchmark.sh --drives --star [--quick] ...     RRT* against RRTConnect, also for
+#                                                            --glass transport and --can transport
 # OBJECT: --can, --can-messy (beside the bottle), --bottle, --drives; default: the glass
 # Glass motions: approach retreat transport tip place clear
 # Can and bottle motions: approach retreat transport place clear
@@ -11,19 +13,22 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 tamp_ws="${TAMP_WS:-$(cd "$project_root/.." && pwd)/ros_tamp_dependency_ws}"
 ros_setup="${ROS_SETUP:-/opt/ros/jazzy/setup.bash}"
 quick=0
+star=0
 object=glass
 runs=10
 motions=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --quick) quick=1; shift ;;
+    --star) star=1; shift ;;
+    --glass) object=glass; shift ;;
     --can) object=can; shift ;;
     --can-messy) object=can_messy; shift ;;
     --bottle) object=bottle; shift ;;
     --drives) object=drives; shift ;;
     --runs) runs="${2:?missing number of runs}"; shift 2 ;;
     approach|retreat|transport|tip|place|clear|to_glass|to_can|back_to_can) motions+=("$1"); shift ;;
-    *) sed -n '2,8p' "$0" >&2; exit 2 ;;
+    *) sed -n '2,10p' "$0" >&2; exit 2 ;;
   esac
 done
 [[ "$runs" =~ ^[1-9][0-9]*$ ]] || { echo "--runs needs a positive number" >&2; exit 2; }
@@ -35,6 +40,12 @@ object_id="${object_ids[$object]}"
 scene=()
 [[ "$object" != can_messy ]] || scene=(--problem 4)
 [[ "${#motions[@]}" -gt 0 ]] || read -ra motions <<< "${available[$object]}"
+settings=()
+if [[ "$star" == 1 ]]; then
+  [[ "$object" == drives || ("${motions[*]}" == transport && "$quick" == 0) ]] ||
+    { echo "--star compares drives only, and with --quick only an empty one" >&2; exit 2; }
+  settings=(--configs connect_r010 star_r010_3s star_3s star_10s star_30s)
+fi
 for motion in "${motions[@]}"; do
   [[ " ${available[$object]} " == *" $motion "* ]] || { echo "$object has no motion $motion" >&2; exit 2; }
 done
@@ -68,7 +79,9 @@ measure() {  # LABEL, then options of benchmark_glass_motions.py
   outputs+=("$output")
 }
 
-if [[ "$quick" == 1 && "$object" == drives ]]; then
+if [[ "$quick" == 1 && "$star" == 1 ]]; then
+  measure quick_star --object empty_hand --motions back_to_can --runs 2 --configs connect_r010 star_r010_3s star_3s star_10s
+elif [[ "$quick" == 1 && "$object" == drives ]]; then
   for motion in to_glass back_to_can; do
     measure "quick_$motion" --object "$object_id" --motions "$motion" --runs 2 --limit 5
   done
@@ -82,9 +95,9 @@ else
     most=10
     [[ "$motion" != tip ]] || most=5
     for ((left = runs, part = 1; left > 0; left -= most, part++)); do
-      measure "${motion}_part$part" --object "$object_id" --motions "$motion" --runs "$((left < most ? left : most))"
+      measure "${motion}_part$part" --object "$object_id" --motions "$motion" --runs "$((left < most ? left : most))" "${settings[@]}"
     done
   done
 fi
-name="${object}_$([[ "$quick" == 1 ]] && echo quick || echo motions)_${run_id}"
+name="${object}_$([[ "$star" == 0 ]] || echo star_)$([[ "$quick" == 1 ]] && echo quick || echo motions)_${run_id}"
 python3 "$project_root/scripts/analyze_glass_benchmark.py" "${outputs[@]}" --folder "$raw" --name "$name"

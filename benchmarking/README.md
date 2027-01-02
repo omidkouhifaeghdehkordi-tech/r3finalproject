@@ -13,6 +13,8 @@ Milestone 5B contains two completed real Kautham experiments: ten runs each for 
 
 `kitchens_*` summarize 1,520 trials of the can in the simple and in the messy kitchen, and of the bottle. The trials are `raw/{simple_can,messy_can,bottle}_*_20261230_?.csv`. `kitchens_new_pose_*` summarize 600 trials after one more arm pose was added for the can and one for the bottle, from `raw/new_pose_*_20261230_?.csv`. In the tables `cokecan_1@messy` is the can in the messy kitchen.
 
+`star_drives_*` compare RRT* with RRTConnect on the five drives, 500 trials. The trials are `raw/star_*_20270102_?.csv`. They also have the turning of the base.
+
 `robot_comparison.csv` holds 240 empty drives of Tiago and of Tiago Dual (`scripts/compare_robots.py`).
 
 ## Drives and search methods for the PDDL

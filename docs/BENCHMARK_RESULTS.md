@@ -443,3 +443,60 @@ python3 scripts/compare_robots.py tiago_dual --output tiago_dual.csv
 ```
 
 `python3 scripts/compare_robots.py --show` prints the saved results, `benchmarking/robot_comparison.csv`.
+
+# RRT* for the drives — 2027-01-02
+
+RRTConnect stops at the first path. RRT* goes on and shortens it until the time is over. This benchmark asks whether that pays for the drives.
+
+## Method
+
+- The five drives of Problems 2 and 3, each in the state of the scene in which the robot plans it, as in the sections above.
+- Five settings, 20 runs each, taking turns: RRTConnect with Range 0.10, as in the Behavior Trees, and RRT* with Range 0.10 for 3 s and with Range 2 for 3, 10 and 30 s. In total 500 trials, three benchmark processes at a time. Other simulations ran on the same computer at low priority, so RRT* could find a little more in the same time on a free one.
+- RRT* in Kautham minimizes the length of the path by default. This length counts metres and turning together.
+- The turning is new in the table: the sum of all changes of the heading.
+
+## Results
+
+![Length of the drives with RRTConnect and RRT*](../benchmarking/star_drives_lengths.png)
+
+![Usable paths with RRTConnect and RRT*](../benchmarking/star_drives_outcomes.png)
+
+| Drive | RRTConnect 0.10 | RRT\* 0.10, 3 s | RRT\* 2, 3 s | RRT\* 2, 10 s | RRT\* 2, 30 s |
+| --- | --- | --- | --- | --- | --- |
+| With the glass | 20/20, 0.27 m, 90°, 0.05 s | 18/20, 0.42 m, 90°, 3 s | 20/20, 0.16 m, 90°, 3 s | 20/20, 0.16 m, 90°, 10 s | 20/20, 0.16 m, 90°, 30 s |
+| With the can, long | 17/20, 2.26 m, 111°, 0.09 s | 20/20, 2.32 m, 111°, 3 s | 19/20, 2.15 m, 90°, 3 s | 19/20, 2.00 m, 90°, 10 s | 18/20, 1.91 m, 90°, 30 s |
+| Empty, can to glass | 20/20, 0.52 m, 5°, 0.01 s | 20/20, 0.52 m, 17°, 3 s | 20/20, 0.45 m, 0°, 3 s | 20/20, 0.45 m, 0°, 10 s | 20/20, 0.45 m, 0°, 30 s |
+| Empty, glass storage to can | 20/20, 0.58 m, 90°, 0.04 s | 19/20, 0.85 m, 97°, 3 s | 20/20, 0.54 m, 90°, 3 s | 20/20, 0.54 m, 90°, 10 s | 20/20, 0.54 m, 90°, 30 s |
+| Empty, recycling to can, long | 15/20, 2.18 m, 110°, 0.08 s | 20/20, 2.69 m, 129°, 3 s | 20/20, 2.11 m, 90°, 3 s | 20/20, 2.01 m, 90°, 10 s | 20/20, 1.90 m, 90°, 30 s |
+
+Usable runs, median length, median turning, median planning time.
+
+**RRT* finds the shortest way.** On the three short drives it returns the straight line in every run with Range 2. On the two long drives around the corner of the counter it gets shorter with time: 1.9 m after 30 s, against 2.2 m with RRTConnect, and it turns only the 90 degrees that are needed.
+
+**With the usual Range RRT* is useless.** Range is the largest step of the tree, but in RRT* it also limits which states are joined to shorten the path. In 3 s the tree gets about 1,500 states for the whole kitchen, so hardly any two are closer than 0.10. The log of OMPL shows it: on the empty long drive not one of 10 first paths was improved with Range 0.10, but all 10 with Range 2 and 10 s. The paths with Range 0.10 are even longer than those of RRTConnect.
+
+**A short path is a close one.** The shortest way leads along the corner of the counter. RRT* with Range 2 touched it in 4 of 120 long drives, RRTConnect with Range 0.10 in 8 of 40. The check after planning refuses all of them.
+
+## Consequence for the Behavior Tree
+
+**No setting was changed.** RRT* saves 0.3 m on a long drive and nothing that matters on a short one. At half a metre per second these are about 0.6 s of driving, for 30 s of planning instead of 0.1 s. It would pay if the same drive were planned once and then repeated many times, or if the robot drove much farther.
+
+## Limits
+
+- RRT* always uses its whole time, so its result depends on the computer. A faster one needs less time for the same path.
+- Only Range 2 was measured with 20 runs. In short trials with 3 or 4 runs 1.5 and 3 were as good, 1 and 5 a little worse.
+- Half a metre per second is our assumption. The simulation has no real speed.
+
+## Reproduction
+
+```bash
+./scripts/run_glass_benchmark.sh --drives --star --runs 20
+./scripts/run_glass_benchmark.sh --glass transport --star --runs 20
+./scripts/run_glass_benchmark.sh --can transport --star --runs 20
+```
+
+`--drives --star --quick` needs about one minute. The figures and the table come from the archived trials:
+
+```bash
+python3 scripts/analyze_glass_benchmark.py benchmarking/raw/star_*_20270102_*.csv --folder benchmarking --name star_drives
+```

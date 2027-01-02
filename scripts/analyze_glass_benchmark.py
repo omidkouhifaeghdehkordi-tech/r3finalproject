@@ -38,7 +38,7 @@ MOTIONS = {(GLASS, "approach"): "Approach the glass", (GLASS, "retreat"): "Lift 
            (HAND, "to_glass"): "Empty drive: can pickup to glass pickup",
            (HAND, "to_can"): "Empty drive: glass storage to can pickup",
            (HAND, "back_to_can"): "Empty drive: recycling to can pickup"}
-PLANNERS = {"omplRRT": "RRT", "omplRRTConnect": "RRTConnect", "omplPRM": "PRM"}
+PLANNERS = {"omplRRT": "RRT", "omplRRTConnect": "RRTConnect", "omplPRM": "PRM", "omplRRTStar": "RRT*"}
 MODES = {"open_fingers": ", no poses on the way", "all_joints": ", fingers planned too"}
 OUTCOMES = {"usable": ("Usable", "#257de0"), "touches": ("Path touches something", "#f47230"),
             "spills": ("Refused: would spill", "#00b894"), "unsolved": ("No path in time", "#d5d5d5")}
@@ -74,6 +74,8 @@ def label(row):
     mode = MODES.get(row["control_mode"], "")
     if mode and row["motion"] == "tip":
         mode = ", all 9 joints"
+    if row["planner"] == "omplRRTStar":  # it always uses its whole time
+        mode = f", {row['limit_s']} s"
     return f"{PLANNERS[row['planner']]} {row['range']}".strip() + mode
 
 
@@ -120,7 +122,7 @@ def summarize(groups, target):
         writer.writerow(["object", "motion", "config", "control_mode", "planner", "range", "limit_s", "used_by_bt",
                          "runs", *OUTCOMES, "usable_rate_low95", "usable_rate_high95",
                          "solved_time_median_s", "solved_time_min_s", "solved_time_max_s",
-                         "travel_median", "travel_unit", "largest_tilt_deg", "distinct_paths"])
+                         "travel_median", "travel_unit", "largest_tilt_deg", "distinct_paths", "turn_median_deg"])
         for (motion, config, mode), rows in groups.items():
             count = {name: sum(outcome(row) == name for row in rows) for name in OUTCOMES}
             solved = [row for row in rows if outcome(row) != "unsolved"]
@@ -134,7 +136,8 @@ def summarize(groups, target):
                              middle([float(row["travel"]) for row in solved]),
                              solved[0]["travel_unit"] if solved else "",
                              f"{max(tilts):.1f}" if tilts else "",
-                             len({row["path_id"] for row in solved})])
+                             len({row["path_id"] for row in solved}),
+                             middle([float(row["turn_deg"]) for row in solved if row.get("turn_deg")], 0)])
             print(f"{MOTIONS[motion]:41}{label(rows[0]):36}" + "  ".join(f"{k} {v:2}" for k, v in count.items()) +
                   (f"  median {statistics.median(times):6.2f} s, max {max(times):6.2f} s" if times else ""))
 

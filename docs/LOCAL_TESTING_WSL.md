@@ -307,6 +307,14 @@ Five questions appear, each with a small table. The last answer is `pot_1  4`. I
 
 In every run with the glass Tiago now also says "I put the drinking glass down slowly, because it is fragile."
 
+**RRT\* against RRTConnect.** One command, about one minute. It starts its own server:
+
+```bash
+./scripts/run_glass_benchmark.sh --drives --star --quick
+```
+
+The last lines give the planning times: RRTConnect below a second, RRT\* always its whole 3 or 10 s. In `benchmarking/raw/` a picture ending in `_lengths.png` shows the lengths. With only two runs the order can differ from the big benchmark.
+
 ## If something fails
 
 | Problem | Try |

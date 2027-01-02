@@ -42,7 +42,7 @@ from test_can1_attachment import ARM_NAMES
 FIELDS = ["object", "motion", "config", "planner", "range", "limit_s", "control_mode", "run", "outcome",
           "time_s", "queries", "states", "travel", "travel_unit", "max_tilt_deg",
           "collision_free", "states_checked", "states_touching", "started_unix", "path_id", "note",
-          "problem"]
+          "problem", "turn_deg"]
 # Planner and Range. The first three are those of the earlier can and base benchmark.
 PLANNERS = {
     "rrt_r010": ("omplRRT", "0.10"),
@@ -53,6 +53,11 @@ PLANNERS = {
     "connect_r002": ("omplRRTConnect", "0.02"),
     "connect_r001": ("omplRRTConnect", "0.01"),
 }
+# RRT* improves its path until the time is over, so each of these has a limit of its own. Two
+# states farther apart than Range are never joined to shorten the path. With the usual 0.10 almost
+# no states are that close, and RRT* keeps the first path that it finds.
+STAR = {"star_r010_3s": ("omplRRTStar", "0.10", "3"), "star_3s": ("omplRRTStar", "2", "3"),
+        "star_10s": ("omplRRTStar", "2", "10"), "star_30s": ("omplRRTStar", "2", "30")}
 ARM = ("rrt_r010", "connect_r010", "connect_r005", "connect_r002", "prm")
 BASE = ("rrt_r010", "connect_r010", "connect_r005", "prm")
 CAREFUL = ("rrt_r002", "connect_r010", "connect_r005", "connect_r002", "connect_r001", "prm")
@@ -67,12 +72,12 @@ BY_POSES = [(GUIDED, p) for p in ARM] + [(ONE, "connect_r010")]
 BASE_MOTIONS = ("transport", *DRIVES)
 PLANS = {
     GLASS: {"approach": BY_POSES, "retreat": [("", p) for p in CAREFUL],
-            "transport": [("", p) for p in BASE],
+            "transport": [("", p) for p in (*BASE, *STAR)],
             "tip": [("", p) for p in CAREFUL] + [(ONE, p) for p in ARM[1:]],
             "place": BY_POSES, "clear": BY_POSES},
-    CAN: {"approach": BY_POSES, "retreat": BY_POSES, "transport": [("", p) for p in BASE],
+    CAN: {"approach": BY_POSES, "retreat": BY_POSES, "transport": [("", p) for p in (*BASE, *STAR)],
           "place": BY_POSES, "clear": BY_POSES},
-    HAND: {drive: [("", p) for p in BASE] for drive in DRIVES},
+    HAND: {drive: [("", p) for p in (*BASE, *STAR)] for drive in DRIVES},
 }
 PLANS[BOTTLE] = PLANS[CAN]
 PROBLEM_3 = "back_to_can"  # the only motion that Problem 2 does not contain
@@ -212,6 +217,9 @@ class Recorder:
                "travel": f"{sum(map(math.dist, points, points[1:])):.4f}",
                "path_id": hashlib.sha1(repr([[round(x, 6) for x in v] for v in values])
                                        .encode()).hexdigest()[:10]}
+        if motion in BASE_MOTIONS:
+            yaw = [control[2] for control in self.controls(motion, states)]  # 1 is a full turn
+            row["turn_deg"] = f"{360 * sum(abs((b - a + .5) % 1. - .5) for a, b in zip(yaw, yaw[1:])):.1f}"
         if motion == "retreat" and self.obj == GLASS:
             row["max_tilt_deg"] = f"{max(tilt_and_rim(p)[0] for p in self.session.motions._object_poses(states)):.2f}"
         return row
@@ -258,7 +266,8 @@ class Benchmark:
                 OBJECTS[self.args.object] = original
 
     def measure(self, motion):
-        configs = [c for c in PLANS[self.args.object][motion] if not self.args.configs or c[1] in self.args.configs]
+        configs = [c for c in PLANS[self.args.object][motion]
+                   if (c[1] in self.args.configs if self.args.configs else c[1] not in STAR)]
         print(f"{motion}: {len(configs)} configurations, {self.args.runs} runs each", flush=True)
         # Would joining the fixed poses with straight joint-space lines already do?
         for mode in dict.fromkeys(mode for mode, _ in configs):
@@ -273,13 +282,13 @@ class Benchmark:
             # One run of every configuration per round: a slow phase of the computer
             # then affects all of them, not just one.
             for mode, config in configs:
-                planner, planner_range = PLANNERS[config]
-                settings = (planner, planner_range, f"{self.args.limit:g}")
+                settings = STAR.get(config) or (*PLANNERS[config], f"{self.args.limit:g}")
+                planner, planner_range, limit = settings
                 with self.controlled(mode), redirect_stdout(self.log):
                     print(f"TRIAL {motion} {mode} {config} run {run}", flush=True)
                     row = self.recorder.trial(motion, mode, settings)
                 row.update(object=self.args.object, motion=motion, config=config, planner=planner, range=planner_range,
-                           limit_s=settings[2], control_mode=mode, run=run,
+                           limit_s=limit, control_mode=mode, run=run,
                            problem=self.args.problem)
                 self.writer.writerow(row)
                 self.handle.flush()
@@ -325,7 +334,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--object", choices=tuple(PLANS), default=GLASS)
     parser.add_argument("--motions", nargs="+", choices=dict.fromkeys(m for _, m in MOTIONS), help="default: all")
-    parser.add_argument("--configs", nargs="+", choices=tuple(PLANNERS), help="default: all")
+    parser.add_argument("--configs", nargs="+", choices=(*PLANNERS, *STAR), help="default: all but RRT*")
     parser.add_argument("--problem", type=int, choices=(2, 3, 4), help="default: the simplest with these motions")
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--limit", type=float, default=15., help="seconds per Kautham query")

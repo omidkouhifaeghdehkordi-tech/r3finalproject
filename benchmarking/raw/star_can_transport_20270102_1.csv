@@ -1,0 +1,52 @@
+object,motion,config,planner,range,limit_s,control_mode,run,outcome,time_s,queries,states,travel,travel_unit,max_tilt_deg,collision_free,states_checked,states_touching,started_unix,path_id,note,problem,turn_deg
+cokecan_1,transport,straight_line,,,,,0,checked,,,,,,,no,251,95,,,Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 1 (base_link) and 0 (base),2,
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,1,solved,0.5201,1,903,2.0966,m,,yes,903,0,1798890145.804,e550c10c98,,2,102.7
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,1,solved,3.0210,1,133,4.2271,m,,yes,784,0,1798890149.295,343a7fe194,,2,162.0
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,1,solved,3.0185,1,52,2.2266,m,,yes,376,0,1798890154.529,8e611caace,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,1,solved,10.0982,1,52,1.9235,m,,yes,308,0,1798890158.634,3f6a99c40c,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,1,solved,30.0387,1,52,1.9023,m,,yes,308,0,1798890169.706,7ec0be9406,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,2,solved,0.0752,1,80,1.9930,m,,yes,395,0,1798890200.652,4c9558de5b,,2,110.0
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,2,solved,3.0351,1,95,2.4149,m,,yes,494,0,1798890201.943,c3a8c34363,,2,120.5
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,2,solved,3.0309,1,62,2.1951,m,,yes,459,0,1798890206.608,63657ca724,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,2,solved,10.1191,1,70,2.4522,m,,yes,536,0,1798890211.010,3c0b0283a4,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,2,rejected,30.0285,1,52,1.9074,m,,no,310,3,1798890222.825,5787529347,cokecan_1 loaded route path touches something at state 166/310: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 5 (base_dock_link) and 0 (base),2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,3,solved,0.0864,1,85,2.7817,m,,yes,428,0,1798890253.569,12e6ff3cdd,,2,111.9
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,3,solved,3.0140,1,75,2.2838,m,,yes,412,0,1798890254.980,2076491346,,2,93.2
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,3,solved,3.0249,1,61,1.9655,m,,yes,405,0,1798890259.415,962aae9469,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,3,solved,10.0536,1,52,2.1160,m,,yes,367,0,1798890263.682,6dc89e98a6,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,3,solved,30.0340,1,52,1.9067,m,,yes,344,0,1798890274.895,c05b4a7f36,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,4,solved,0.0655,1,70,2.4260,m,,yes,361,0,1798890305.966,6f29e470cc,,2,101.7
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,4,solved,3.0375,1,153,2.4441,m,,yes,801,0,1798890307.175,09c78359a0,,2,222.3
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,4,solved,3.0421,1,69,2.7161,m,,yes,517,0,1798890312.660,676a100926,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,4,solved,10.0990,1,52,1.9377,m,,yes,308,0,1798890317.142,b5124df248,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,4,solved,30.0475,1,52,1.9280,m,,yes,336,0,1798890328.176,6a9cd244dd,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,5,solved,0.0911,1,98,2.1852,m,,yes,454,0,1798890359.520,fe66462666,,2,129.5
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,5,solved,3.0161,1,77,2.3130,m,,yes,440,0,1798890361.131,b178bf1dc7,,2,101.4
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,5,solved,3.0196,1,66,2.0248,m,,yes,422,0,1798890365.852,fbb0e359f7,,2,100.1
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,5,solved,10.0801,1,52,2.0781,m,,yes,376,0,1798890370.510,9cbe06aec6,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,5,solved,30.1306,1,52,1.9341,m,,yes,331,0,1798890382.062,246f286a21,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,6,rejected,0.0476,1,71,2.0401,m,,no,349,5,1798890413.534,8d3ad0ef44,cokecan_1 loaded route path touches something at state 161/349: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 5 (base_dock_link) and 0 (base),2,96.1
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,6,solved,3.0359,1,184,2.6289,m,,yes,954,0,1798890414.471,2d14709bdc,,2,270.0
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,6,solved,3.0134,1,52,2.0073,m,,yes,371,0,1798890420.290,cac0e177aa,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,6,solved,10.0929,1,60,1.9093,m,,yes,408,0,1798890424.396,b72ff5c81a,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,6,solved,30.0401,1,52,1.8571,m,,yes,296,0,1798890435.590,65940035a7,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,7,solved,0.0803,1,81,2.1944,m,,yes,409,0,1798890466.840,8692f79f17,,2,108.9
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,7,solved,3.0324,1,83,2.2548,m,,yes,458,0,1798890468.829,64fb1643fd,,2,107.1
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,7,solved,3.0310,1,78,1.9197,m,,yes,498,0,1798890473.699,2ee2c2eea3,,2,127.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,7,solved,10.0998,1,68,2.0811,m,,yes,472,0,1798890478.676,e6fa35ab98,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,7,solved,30.0510,1,52,1.8954,m,,yes,332,0,1798890490.656,b51d15c198,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,8,rejected,0.0737,1,69,2.0435,m,,no,357,1,1798890521.926,f1b6f86eb9,cokecan_1 loaded route path touches something at state 226/357: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 5 (base_dock_link) and 0 (base),2,103.8
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,8,solved,3.0142,1,87,2.3246,m,,yes,458,0,1798890523.104,f5fd31a4ae,,2,111.8
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,8,solved,3.0544,1,60,1.8897,m,,yes,394,0,1798890527.874,c1c685dee4,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,8,solved,10.0384,1,58,2.2599,m,,yes,439,0,1798890532.607,2408afcee1,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,8,rejected,30.0848,1,52,1.9397,m,,no,322,3,1798890543.858,e9497dd9ff,cokecan_1 loaded route path touches something at state 143/322: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 5 (base_dock_link) and 0 (base),2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,9,solved,0.1129,1,105,2.8522,m,,yes,483,0,1798890574.815,538fe9da00,,2,135.2
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,9,solved,3.0310,1,72,2.3712,m,,yes,427,0,1798890576.680,23a9baeed5,,2,92.4
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,9,solved,3.0605,1,63,2.1577,m,,yes,407,0,1798890581.508,44241ec9c4,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,9,rejected,10.0344,1,65,2.1986,m,,no,497,1,1798890586.142,4c7cfe7976,cokecan_1 loaded route path touches something at state 125/497: Robot 0 (tiago) is in collision with obstacle 3 (kitchen) Collision between links 5 (base_dock_link) and 0 (base),2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,9,solved,30.1560,1,53,1.9001,m,,yes,338,0,1798890597.422,4cab362fa6,,2,90.0
+cokecan_1,transport,connect_r010,omplRRTConnect,0.10,15,,10,solved,0.0667,1,69,2.1341,m,,yes,341,0,1798890628.954,34e0b8db5e,,2,107.5
+cokecan_1,transport,star_r010_3s,omplRRTStar,0.10,3,,10,solved,3.0292,1,81,2.2056,m,,yes,427,0,1798890630.421,23f8e92438,,2,105.1
+cokecan_1,transport,star_3s,omplRRTStar,2,3,,10,solved,3.0475,1,52,2.1410,m,,yes,364,0,1798890635.496,30bfe4df5c,,2,90.0
+cokecan_1,transport,star_10s,omplRRTStar,2,10,,10,solved,10.0269,1,52,1.8874,m,,yes,336,0,1798890640.157,25c7a0ed6e,,2,90.0
+cokecan_1,transport,star_30s,omplRRTStar,2,30,,10,solved,30.1579,1,64,1.9764,m,,yes,452,0,1798890651.740,cb9e8a4e76,,2,90.0

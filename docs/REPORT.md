@@ -315,6 +315,7 @@ The approach to the bottle in the messy kitchen. The red line is the way of the 
 | All motions in the order of the present plan, with the empty drives | 1,560 | Arm: 178 of 180 paths usable. Drives: 94 of 100 |
 | Can in the simple and in the messy kitchen, and the bottle | 2,120 | Can beside the bottle: placing 16 of 20 paths usable, leaving 12 of 20. With one more arm pose 20 of 20 each |
 | Drives of Tiago and Tiago Dual | 240 | With Range 0.05 every path of both robots is usable |
+| RRT* against RRTConnect, all drives | 500 | On the long drives 1.9 m instead of 2.2 m, for 30 s of planning instead of 0.1 s |
 
 A path is usable if it touches nothing and spills nothing. Rows 3 to 5 count the first setting that the Behavior Trees use.
 
@@ -325,11 +326,14 @@ What we learned:
 - **How the motion is described matters more than the planner.** With RRTConnect 0.10 the seven motions near the objects gave 127 of 140 usable paths with fixed poses, and 37 of 140 as one search in which the fingers also move.
 - **Fewer joints can be better.** For the pour, the wrist gave a usable path in 20 of 20 runs, and all nine joints in 11 of 20.
 - **One obstacle can make an easy motion hard.** Beside the bottle, placing the can took 10.55 s instead of 0.26 s, and 4 of 20 searches failed. One more arm pose on the way solved it: 20 of 20, in 0.23 s.
+- **The shortest way is not worth the wait.** RRT* shortens its path until the time is over. On a long drive 30 s of it save about 0.3 m and 20 degrees of turning. So the trees keep RRTConnect. RRT* also needs another Range: with 0.10 it has no neighbours to join and never improves its first path, with 2 it does.
 - **The base settings also work for another robot.** Tiago Dual has the same base and a second arm. Its drives are as long as those of Tiago. Planning them takes up to 18% longer, because there are more links to check.
 
 ![Usable paths of the arm motions](../benchmarking/glass_first_arm_outcomes.png)
 
 ![Length of the drives](../benchmarking/glass_first_drives_lengths.png)
+
+![Length of the drives with RRTConnect and RRT*](../benchmarking/star_drives_lengths.png)
 
 ## 5. Task and motion planning with Behavior Trees
 

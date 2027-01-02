@@ -65,6 +65,8 @@ Each motion plans only the joints it needs: three for a drive, eight or nine for
 
 ![First drive of Problem 3 in the Kautham GUI](docs/evidence/kautham/base_drive_gui/sequence.png)
 
+For the drives, RRT* was compared with RRTConnect in 500 trials. On the long ones its way is about 0.3 m shorter, but it needs 30 s instead of 0.1 s, so the trees keep RRTConnect.
+
 See the [benchmark protocol and results](docs/BENCHMARK_RESULTS.md), [raw results, databases and figures](benchmarking/), and [BT execution evidence](docs/BT_EXECUTION_TEST.md).
 
 ## Install and build

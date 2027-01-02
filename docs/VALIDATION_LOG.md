@@ -924,3 +924,18 @@ Branch `ontology-queries`, course environment, no laptop.
 Found on the way: the plugin Snap SPARQL does not accept a query that starts with a comment line. So the questions stand as headings in `ontologies/QUERIES.md`, and only the query is copied.
 
 Not yet tested: this change on the Windows laptop, and installing the plugin through the menu of Protégé. Here the plugin file was put into the Protégé folder, because this environment does not reach the address that the menu uses.
+
+## RRT* against RRTConnect — 2027-01-02
+
+Branch `rrt-star`, course environment, no laptop. No Behavior Tree and no motion setting was changed.
+
+| Test | Result |
+| --- | --- |
+| Five drives, five settings, 20 runs each, 500 trials | Completed. Trials in `benchmarking/raw/star_*_20270102_?.csv`, results in [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02) |
+| `./scripts/run_glass_benchmark.sh --drives --star --quick` | Completed in about 40 s |
+| `--star` with an arm motion | Refused with a message, as intended |
+| `python3 -m unittest discover -s tests` in the course image | 68 tests OK |
+| Static validator and scene checks | 0 issues |
+| Links in all Markdown files | 292 links, 0 broken |
+
+Not yet tested: the quick version on the Windows laptop.
