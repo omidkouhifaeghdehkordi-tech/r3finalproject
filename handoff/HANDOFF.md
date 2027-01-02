@@ -36,7 +36,8 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
   - **B1, `failed-grasp`** (contains `finds-out`): `GraspWithRetries`, `StepBack`, `GiveUpObject`, option `--slips glass=3`. `Findings.write_problem` drops goals without a plan; `impossible_goals` in `plan_tasks.py` asks the planner for each goal alone.
   - **B2, `ontology-queries`**: property chain `located_at` over the transitive `part_of`, `FragileItem`, `LiftableItem`, `TooHeavyItem`, `ontologies/QUERIES.md`, `scripts/query_ontology.py`. The server refuses objects that are not known to be light enough, and `SortingMotions.fragile` are put down slowly.
   - **B3, `rrt-star`**: `run_glass_benchmark.sh --drives --star`. No tree changed.
-  - **B4, `obstacle`**: option `--box`. `SortingMotions._watch` adds the box during the first long drive and raises `Stopped`; `_plan_base` then plans from `self.stopped`.
+  - **B4, `obstacle`** (the newest version): option `--box`. `SortingMotions._watch` adds the box during the first long drive and raises `Stopped`; `_plan_base` then plans from `self.stopped`.
+- All four are done and tested in the course environment and in a fresh clone as a normal user. **Not yet tested on the laptop**; the steps are in section 11 of `docs/LOCAL_TESTING_WSL.md`. What changed since `finds-out`, with questions that may come: Part 3 of `docs/WRITE_UP.md`.
 - After B1 to B4, parts M1 to M4 of the review are still open: report gaps, presentation, rehearsal, final check with merge and GitLab. Only when the user says so.
 - Trap: in OMPL's RRT*, Range also limits which states are joined to shorten a path. With Range 0.10 it keeps the first path that it finds; with Range 2 it works.
 - Trap: Kautham's `AddObstacle` needs the absolute path of the model. The name of the new obstacle is the name of the robot in the URDF. `GetObstaclePos` answers "true" with random numbers for a name that does not exist.

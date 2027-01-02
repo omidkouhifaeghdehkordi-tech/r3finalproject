@@ -1,12 +1,13 @@
 # Write-up for the final report
 
-Status on 2 January 2027, branch `finds-out`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
+Status on 2 January 2027, branch `obstacle`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
 
 - [Part 1](#part-1-problem-7-in-full): Problem 7, "Tiago finds out by itself", with every detail.
 - [Part 2](#part-2-where-everything-is): where the details, pictures and results of all other parts are.
-- [Part 3](#part-3-what-is-still-open): what is still open.
+- [Part 3](#part-3-what-changed-after-finds-out): the four improvements after branch `finds-out`.
+- [Part 4](#part-4-what-is-still-open): what is still open.
 
-Three things are only for our preparation and do not belong in the final report: the spoken text in 1.1, the questions in 1.14, and Part 3.
+Three things are only for our preparation and do not belong in the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, and Part 4.
 
 ## Part 1: Problem 7 in full
 
@@ -412,13 +413,60 @@ Another kitchen needs a copy of `dirty.xml` with other words, and its path after
 
 Only in the course environment, not on the laptop: the full benchmarks, the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
 
-## Part 3: what is still open
+## Part 3: what changed after `finds-out`
+
+### 3.1 In short
+
+| | `finds-out` | Now | Branch |
+| --- | --- | --- | --- |
+| A grasp misses | The run ends with FAILURE | Up to three tries. Then Tiago leaves the object, plans again for the others and asks for help | `failed-grasp` |
+| The ontology knows | Kind, material, condition and destination of each object | Also where it is, what is fragile and what is too heavy. Five questions with answers | `ontology-queries` |
+| RRT* | Not measured | 500 trials against RRTConnect | `rrt-star` |
+| Something appears on the way | The run ends with FAILURE | Tiago stops, plans on from there and drives round it | `obstacle` |
+
+Each branch contains the one before. The PDDL files, the saved plans, the two kitchens and the settings of the planners are the same as before. Without the new options the seven problems run as before, with one difference: fragile objects are put down at half speed, and Tiago says so.
+
+### 3.2 A grasp that misses
+
+- The SubTree `GraspWithRetries` in `sorting_subtrees.xml` is used for every object, also for the sponge. It plans the approach once, then tries up to three times: grasp, ask `IsHolding`, and after a miss `StepBack`.
+- `StepBack` opens the hand and goes back on the same path. So the next try needs no new plan for the arm.
+- After the third miss, or if there is no path at all, `GiveUpObject` takes the object out of the work. `PlanAgain` then asks the planner for each goal alone and drops the goals without a plan. This needs a tree that can plan again, which Problems 2, 5 and 7 have. In the others the run ends with FAILURE, as before.
+- Kautham has no friction, so a grasp always works there. The option `--slips glass=1` says which grasps miss.
+- Details and results: [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses), [VALIDATION_LOG.md](VALIDATION_LOG.md#a-grasp-that-misses--2027-01-02).
+
+### 3.3 The ontology
+
+- **Where.** `part_of` is transitive, and `located_at` follows from a property chain: the glass is on a place, the place is on the island, the island is part of the kitchen. So HermiT infers that the glass is in the kitchen.
+- **Fragile.** An object is fragile if its material is brittle. The robot uses this: it puts the glass down slowly.
+- **Too heavy.** Each object has a mass. Up to 2 kg it is a `LiftableItem`. The pot of 4 kg is a `TooHeavyItem`, and an ontology in which Tiago holds it is a contradiction. The server picks up only objects that are known to be light enough.
+- **Questions.** `ontologies/QUERIES.md` has five SPARQL questions. `scripts/query_ontology.py` answers them, and so does Protégé with the plugin Snap SPARQL. Without the reasoner they have no answers, because they ask for inferred facts.
+- Details and results: [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md#where-things-are), [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md#questions-and-answers--2027-01-02).
+
+### 3.4 RRT*
+
+On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s instead of 0.1 s. So no tree was changed. With the usual Range of 0.10 RRT* never improves its first path, with 2 it does. Details: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02).
+
+### 3.5 A box in the way
+
+- `TransportObjectTask` and `ReturnEmptyTask` use the same pattern as the grasp: drive, ask `RobotAt`, and after a stop plan on from the place where Tiago stands, up to three times. The object stays in the hand, and the PDDL plan stays the same.
+- The option `--box` puts a box 85 cm in front of Tiago during the first long drive. It is added to the running Kautham scene, so all later drives go round it too.
+- After any other error during a drive the run ends, because nobody knows where Tiago is.
+- Details and results: [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#something-in-the-way-of-a-drive), [VALIDATION_LOG.md](VALIDATION_LOG.md#a-box-in-the-way-of-a-drive--2027-01-02).
+
+### 3.6 Questions that may come
+
+- **Is the miss real?** No. Kautham has no friction, so an option decides which grasp misses. The check and the reaction are real: the tree knows only that the hand is empty.
+- **How does Tiago see the box?** It has no sensor here. The program checks the rest of the way once, when the box appears, as a laser scanner would.
+- **Why does the tree not ask the PDDL planner after the box?** The task has not changed, only the way. After a grasp that failed three times the task has changed, so there it does.
+- **Why not RRT\*, if its ways are shorter?** 30 s of planning save 0.3 m, which is less than a second of driving at an assumed 0.5 m/s.
+- **What does the property chain add?** Nobody writes that the glass is in the kitchen. It follows from two facts about places, for every object.
+
+## Part 4: what is still open
 
 Nothing of this is done yet.
 
-1. **Decide the version.** `finds-out` has parts A to F. `complete-a-to-e` is the safe version without Problem 7 and did not change. The project stops changing on 9 January.
+1. **Decide the version.** `obstacle` has everything. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
 2. **Review by both,** so that both can explain every part.
 3. **Report.** `REPORT.md` and `report.pdf` already contain Problem 7 with its first plan. The course page asks for the solutions of every problem, so the new plans of [1.5](#15-the-plans) could be added, as for Problem 5.
-4. **Optional picture.** The class list in Protégé of 30 December does not show `InspectedGlass` and `InspectedPlace`.
-5. **Presentation** on 12 January, 15:00.
-6. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.
+4. **Presentation** on 12 January, 15:00.
+5. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.
