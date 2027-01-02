@@ -39,6 +39,16 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
   - **B4, `obstacle`** (the newest version): option `--box`. `SortingMotions._watch` adds the box during the first long drive and raises `Stopped`; `_plan_base` then plans from `self.stopped`.
 - All four are done and tested in the course environment and in a fresh clone as a normal user. **All ran on the laptop on 2 January** (section 11 of `docs/LOCAL_TESTING_WSL.md`), also Problem 7 with the box and missed grasps together. What changed since `finds-out`, with questions that may come: Part 3 of `docs/WRITE_UP.md`.
 - **M1 (report and README files) is done on branch `final-report`**, which contains `obstacle` and is the newest. Only documents, `scripts/draw_tree.py` and the pictures of trees are new. Do not commit to `obstacle` any more: it is the version that ran on the laptop. Still open: M2 presentation, M3 both can explain everything, M4 final check with merge and GitLab. Only when the user says so.
+- **`frozen-2027-01-02` is the safe version since 2 January** (the same commit as `final-report`). Never commit to it. The plan for the new parts is [NEXT_STEPS.md](NEXT_STEPS.md). Parts 1 to 4 are done, each on a branch that contains the one before:
+  - **Part 1, `reliability`**: `scripts/run_reliability.sh`, results in `docs/RELIABILITY.md`. It found that Tiago could not give up the sponge; that is corrected there.
+  - **Part 2, `dishwasher`**: Problem 8, `scripts/appliances.py`, `pddl/domain_dishwasher.pddl`, `docs/APPLIANCES.md`.
+  - **Part 3, `cold-drink`**: Problem 9, fridge, `pddl/domain_serving.pddl`.
+  - **Part 4, `live-view`** (the newest version): `scripts/live_view.py`, `live_view.html`, `live_events.py`, `TreeRecorder` in `main.cpp`, `docs/LIVE_VIEW.md`.
+- Not done, only when the user says so: parts 5 (memory), 6 (requests in words) and 7 (camera), M2 presentation, M3 practice, M4 final check, merge and GitLab.
+- Trap: in `gripper_link` the fingers point along -z and open along x. The grip point is (0, 0, -.195). The first reach tests for the fridge used the wrong axis.
+- Trap: inverse kinematics in steps of different size can end in different arm poses. `_way_of_handle` lets steps of 2 cm decide and fills in the rest.
+- Trap: `inferred_facts.json` belongs to the exact PDDL and OWL files. After a change of a distance run `plan_tasks.py N --save`, `build_tree.py` and `build_ontology.py`.
+- Trap: two programs on the same ROS domain close each other's scene. Use one `ROS_DOMAIN_ID` for each server.
 - Trap: in OMPL's RRT*, Range also limits which states are joined to shorten a path. With Range 0.10 the first path gets at most 0.7% cheaper in 3 s; with Range 2 it works.
 - Trap: Kautham's `AddObstacle` needs the absolute path of the model. The name of the new obstacle is the name of the robot in the URDF. `GetObstaclePos` answers "true" with random numbers for a name that does not exist.
 - Trap: Kautham shows RViz only the objects that a scene had at the start. A box that is added later is there for the planner, but not in the picture. `FloorBox` in `robot_speech.py` draws it.

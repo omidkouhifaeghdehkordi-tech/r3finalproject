@@ -1,6 +1,6 @@
 # Plan for the new features, 2 January 2027
 
-**Nothing here is built yet. Waiting for the user's approval.** The camera comes last, as the user decided. Never commit to `frozen-2027-01-02`, `final-report`, `obstacle` or an older branch.
+**The user approved parts 1 to 4 on 2 January, and they are built.** See the last column. Parts 5 to 7 are not started and wait for the user. The camera comes last, as the user decided. Never commit to `frozen-2027-01-02`, `final-report`, `obstacle` or an older branch.
 
 ## Rules for every part
 
@@ -11,15 +11,15 @@
 
 ## Parts
 
-| | Part | Branch | Result | Helps with | Ready at the latest |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Reliability test | `reliability` | 200 complete runs of the frozen version with random kitchens, missed grasps and boxes: success rate and the reason of every failure | Trust in TAMP, live demo | 3 January |
-| 2 | Dishwasher | `dishwasher` | Problem 8: a used glass is emptied and goes into the dishwasher | PDDL, motion planning, BT, ontology | 4 January |
-| 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January |
-| 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January |
-| 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January |
-| 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January |
-| 7 | Camera | `camera` | Tiago finds the objects in a picture, not in a file | Extra: observing | 8 January |
+| | Part | Branch | Result | Helps with | Ready at the latest | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Reliability test | `reliability` | 200 complete runs of the frozen version with random kitchens, missed grasps and boxes: success rate and the reason of every failure | Trust in TAMP, live demo | 3 January | Done, 2 January |
+| 2 | Dishwasher | `dishwasher` | Problem 8: a used glass is emptied and goes into the dishwasher | PDDL, motion planning, BT, ontology | 4 January | Done, 2 January |
+| 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January | Done, 2 January |
+| 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January | Done, 2 January |
+| 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January | Not started |
+| 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January | Not started |
+| 7 | Camera | `camera` | Tiago finds the objects in a picture, not in a file | Extra: observing | 8 January | Not started |
 
 Parts 5 and 6 are skipped first if time gets short, so that the camera can start on 6 January. Laptop tests: after part 3, after part 6 and after part 7. On 8 January the reliability test runs again on the final version, and the students choose what to submit. 9 January: no more changes. 10 and 11 January: practice. 12 January, 15:00: presentation.
 
@@ -54,9 +54,11 @@ Parts 5 and 6 are skipped first if time gets short, so that the camera can start
 
 See the last sections. In short: calculated picture, markers as in the lab, depth for the exact position, TF. If time is short, only the simple version: is the object inside the camera's view, and does nothing stand in front of it?
 
-## Dishwasher and fridge: what was checked
+## Dishwasher and fridge: what was checked before building
 
-Only with inverse kinematics, joint limits and distances. **Collisions of the arm are not tested.**
+**Correction.** These first tests used a wrong axis of the hand: in the model of the gripper the fingers point along -z, not along x. So the numbers for the arm below are not reliable. What was built and tested with collisions is in `docs/APPLIANCES.md`: the drawer opens by 28 cm, the door by 80 degrees and not 90, from other stations than below.
+
+The old text, only with inverse kinematics, joint limits and distances:
 
 - The kitchen is one mesh, `kitchen_simple.dae`, but its parts are separate. The dishwasher is at x .52 to .96, y .93 to 1.54, hollow, with its own front panel. The fridge is a closed block at x -1.31 to -.75, y -1.55 to -.92. Its upper door panel covers z .60 to 1.82, and the long vertical handle is on the side of the oven.
 - Pulling the front by up to 35 cm works from (.45 to .60, .15), facing it. Only 25 cm are used: then Tiago still has 4 cm beside the open drawer at the glass station, with a radius of 27 cm.
