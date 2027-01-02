@@ -62,7 +62,8 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None, memory=None, introduction=""):
+                 inject_plan_failure_once=False, kitchen=None, slips="", box=False, events=None, memory=None,
+                 introduction=""):
         config = load(problem)
         self.events = Recorder(events)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
