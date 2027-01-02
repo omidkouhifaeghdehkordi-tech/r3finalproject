@@ -62,7 +62,20 @@ In Problem 7 Tiago does not know everything at the start. It looks at the glass 
 
 Not included: a camera (a file says what Tiago sees), and a new attempt after a failed grasp.
 
+The second of these came with [part B1](#last-improvements-january).
+
 [WRITE_UP.md](WRITE_UP.md) has every detail of Problem 7 for the final report, the sources of all other parts, and a list of what is still open.
+
+### Last improvements, January
+
+Approved on 2 January, after a review of the course pages, the slides and the feedback. Each part has its own branch and contains the one before, so a part that causes trouble can be left out. `finds-out` and `complete-a-to-e` stay as they are.
+
+| Part | Content | Branch | Status |
+| --- | --- | --- | --- |
+| B1 | A grasp that misses is repeated up to three times. Then Tiago leaves the object and plans again for the others | `failed-grasp` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses). Not yet tested on the laptop |
+| B2 | Ontology: property chain, fragile objects, weight limit, queries | `ontology-queries` | Planned |
+| B3 | RRT* for the drives, compared with RRTConnect | `rrt-star` | Planned |
+| B4 | Something stands in the way of a drive | `obstacle` | Planned |
 
 ## Milestone history
 

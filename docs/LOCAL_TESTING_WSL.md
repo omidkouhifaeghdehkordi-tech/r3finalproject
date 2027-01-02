@@ -269,6 +269,26 @@ Then the clean one, with a fresh server in terminal 1 and no old RViz window:
 
 Check by eye: only the bottle surprises Tiago. It does not go to the sink to empty the glass, and it leaves the sponge alone. Terminal 2 shows `NEW TREE:` once.
 
+## 11. Last improvements
+
+Fresh server in terminal 1 and no old RViz window for each run, as in step 4.
+
+A grasp that misses. First once:
+
+```bash
+./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback fast --slips glass=1
+```
+
+Check by eye: the hand closes at the glass, Tiago says that the glass slipped out of its fingers, goes back with an empty hand and comes again. Then everything goes on as in Problem 2.
+
+Then three times:
+
+```bash
+./scripts/run_bt_problem2.sh --visualize --delay 0.02 --playback fast --slips glass=3
+```
+
+Check by eye: after the third miss Tiago says that it leaves the glass, and makes a new plan. It sorts the can. At the end the glass is still on the counter, and Tiago asks for help with it. Terminal 2 shows `NEW TREE: NewPlan1` and `BT RESULT: SUCCESS`.
+
 ## If something fails
 
 | Problem | Try |

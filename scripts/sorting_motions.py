@@ -3,7 +3,8 @@
 A plan step never moves the robot: it queries Kautham with the planner settings
 chosen by the BT, restores the committed state and stores the path. An execute
 step replays a stored path once. A failed plan can therefore be retried by a BT
-Fallback, while a motion that has started is never repeated.
+Fallback, while a motion that has started is never repeated. The one exception is a
+grasp that missed: the hand goes back on its own path, and may then come again.
 
 Kautham can call a path solved although it touches something between two of its
 states. Every plan is therefore checked in small steps, and refused if it does.
@@ -243,6 +244,7 @@ class SortingMotions:
         self.args = args
         self.paths = {}
         self.released = None
+        self.missed = None  # the approach path of a grasp that missed
         self.liquid = set()  # objects that must stay upright until emptied
         self.planner = "omplRRTConnect"  # set by the opened Kautham problem
         root = ET.parse(can.SCENE_FILE).getroot()
@@ -527,8 +529,12 @@ class SortingMotions:
                         delay=self.args.delay, allowed_stations=(STATIONS[station][:2],),
                         evidence_dir=o.evidence, checked=checked, step=step)
 
-    def grasp(self, obj):
-        """Follow the approach, close the fingers, attach the object and lift it 5 mm."""
+    def grasp(self, obj, slips=False):
+        """Follow the approach, close the fingers, attach the object and lift it 5 mm.
+
+        Kautham knows no friction, so it cannot tell that a grasp misses. `slips` says so:
+        the fingers close, and the object stays where it is.
+        """
         c, o = self.c, OBJECTS[obj]
         path = self.take_path("approach")
         c.object_id, c.grasp_relative = obj, None
@@ -541,6 +547,12 @@ class SortingMotions:
         for joint in (-2, -1):
             require(opened.config[0].joints[joint] - closed.config[0].joints[joint] > .002,
                     "gripper joint values did not change")
+        if slips:
+            self.missed = path
+            if self.args.visualize:
+                time.sleep(1.5)  # keep the closed fingers visible
+            print(f"MISSED {obj}: the fingers closed, but it is not in the hand", flush=True)
+            return
         state = c.move(o.grasp_attached, "finger state for attachment", quiet=True)
         response = c.call("AttachObstacle2RobotLink", AttachObstacle2RobotLink,
                           AttachObstacle2RobotLink.Request(obstacle_name=obj, robot_name="tiago",
@@ -561,6 +573,21 @@ class SortingMotions:
         require(abs(c.pose("after lift")[2] - before[2] - .005) < .001,
                 "object did not follow the 5 mm lift")
         print(f"PASS GRASP {obj}", flush=True)
+
+    def step_back(self, obj):
+        """After a grasp that missed: open the hand and take the same path back home.
+
+        The path was already checked and nothing has moved, so it also serves the next try.
+        """
+        c, o = self.c, OBJECTS[obj]
+        require(self.missed is not None and not c.attached, f"no missed grasp of {obj} to step back from")
+        path, self.missed = self.missed, None
+        before = c.pose("before stepping back")
+        c.move(o.grasp_open, "open the hand again")
+        self._replay_arm(path[::-1], o.grasp_open, ARM_HOME, f"{obj} step back", o, o.pickup_station)
+        require(distance(c.pose("after stepping back"), before) < .001, f"{obj} moved without being held")
+        self.paths["approach"] = path
+        print(f"PASS STEP BACK {obj}", flush=True)
 
     def retreat(self, obj):
         c, o = self.c, OBJECTS[obj]

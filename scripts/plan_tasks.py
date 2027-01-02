@@ -21,7 +21,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from tamp_config import SCENE
-from validate_pddl_plan import read_expr, replay, sections
+from validate_pddl_plan import goals_of, read_expr, replay, run_steps, sections, with_new_state
 
 ROOT = Path(__file__).resolve().parents[1]
 PDDL = SCENE / "pddl"
@@ -29,6 +29,7 @@ PROBLEMS = {int(path.name.split("_")[1]): path for path in sorted(PDDL.glob("pro
 LARGER = PDDL / "planner_comparison"
 RESULTS = ROOT / "benchmarking/planner_comparison.csv"
 SHORTEST = "astar(lmcut())"
+ANY_PLAN = "lazy_greedy([ff()])"  # to learn whether there is a plan at all
 FEWEST = "astar(blind(), cost_type=one)"
 # name: (Fast Downward search, does it guarantee the shortest drive?)
 SEARCHES = {
@@ -57,19 +58,25 @@ def domain_of(problem):
     raise RuntimeError(f"{problem.name} needs the domain {wanted}, which is not in {PDDL.name}/")
 
 
+class NoPlan(RuntimeError):
+    """No sequence of actions reaches the goal."""
+
+
 def failure(problem, run):
     """Say in one sentence why Fast Downward wrote no plan."""
     if "translate exit code: 0" not in run.stdout:
         details = run.stdout.split("Parsing...")[-1].split("translate exit code")[0]
-        return f"{problem.name} is not valid PDDL. {' '.join((details + run.stderr).split())}"
+        return RuntimeError(f"{problem.name} is not valid PDDL. {' '.join((details + run.stderr).split())}")
     if "search exit code: 11" in run.stdout or "search exit code: 12" in run.stdout:
-        return f"{problem.name} has no solution: no sequence of actions reaches the goal"
-    return f"Fast Downward failed on {problem.name}:\n{run.stdout[-1500:]}{run.stderr[-1500:]}"
+        return NoPlan(f"{problem.name} has no solution: no sequence of actions reaches the goal")
+    return RuntimeError(f"Fast Downward failed on {problem.name}:\n{run.stdout[-1500:]}{run.stderr[-1500:]}")
 
 
 def solve(problem, search, limit=60):
     """Return (plan text, steps, cost, expanded states, search seconds) of a checked plan."""
     domain = domain_of(problem)
+    if run_steps(domain, problem, [])[3]:  # Fast Downward refuses a task without any goal
+        return "; cost = 0 (nothing to do)\n", [], 0, 0, 0.
     with TemporaryDirectory() as folder:
         plan = Path(folder) / "plan.txt"
         # Works in the temporary folder: Fast Downward leaves its translation behind.
@@ -77,12 +84,27 @@ def solve(problem, search, limit=60):
                               str(domain), str(problem.resolve()), "--search", search],
                              cwd=folder, capture_output=True, text=True)
         if not plan.is_file():
-            raise RuntimeError(failure(problem, run))
+            raise failure(problem, run)
         text = plan.read_text()
         steps, cost = replay(domain, problem, plan)
     expanded = re.search(r"Expanded (\d+) state", run.stdout)
     seconds = re.search(r"Search time: ([\d.e+-]+)s", run.stdout)
     return text, steps, cost, int(expanded[1]), float(seconds[1])
+
+
+def impossible_goals(problem):
+    """The goals of a problem that no plan reaches, each asked on its own."""
+    goals, lost = goals_of(problem), set()
+    facts = run_steps(domain_of(problem), problem, [])[2]
+    with TemporaryDirectory() as folder:
+        for goal in goals:
+            single = Path(folder) / "one_goal.pddl"
+            single.write_text(with_new_state(problem, facts, dropped=set(goals) - {goal}))
+            try:
+                solve(single, ANY_PLAN)
+            except NoPlan:
+                lost.add(goal)
+    return lost
 
 
 def compare(runs):

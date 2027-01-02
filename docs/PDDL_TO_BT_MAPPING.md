@@ -5,7 +5,7 @@ The main tree of each problem is built from its plan by `scripts/build_tree.py`.
 | Saved action | BT entry | Runtime checks |
 | --- | --- | --- |
 | `classify_for_sorting` | `ClassifyTask` | Check the destination that HermiT inferred (`ontologies/inferred_facts.json`), PDDL permissions and station roles, pending status, empty gripper and observed pickup poses. Record the assignment in the scene session. |
-| `pick_for_sorting` | `PickForSortingTask` | Ask Kautham whether the open hand can reach the object. Require the recorded assignment and pick at the object-specific station. Plan the approach from arm home. Verify grasp attachment through lift and retreat. |
+| `pick_for_sorting` | `PickForSortingTask` | Ask Kautham whether the open hand can reach the object. Require the recorded assignment and pick at the object-specific station. Plan the approach from arm home. Check whether the object is in the hand, try a missed grasp up to three times, then give the object up. Verify grasp attachment through lift and retreat. |
 | `transport_object` | `TransportObjectTask` | Check the assignment against the transport destination and verify the actual payload and rigid grasp. Replay the loaded route. |
 | `return_empty` | `ReturnEmptyTask` | Require an empty gripper and the robot at the start station. Plan the drive between any two stations from the actual robot state, and keep checking the objects that are already sorted. |
 | `recycle_can` | `RecycleCanTask` | Use the can recycling approach, validate the orange tray target, detach and verify the released can remains stable during retreat. |

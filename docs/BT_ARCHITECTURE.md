@@ -36,14 +36,14 @@ The trees built from the plans of Problems 1 and 2 have the same steps as the tr
 
 ## Design choices
 
-- **The order comes from the planner, reactions come from the tree.** The plan is a sequence, so the main tree is a plain Sequence. Everything that can go differently during the run is decided inside the SubTrees, with Conditions and Fallbacks.
+- **The order comes from the planner, reactions come from the tree.** The plan is a sequence, so the main tree is a Sequence of its steps. Everything that can go differently during the run is decided inside the SubTrees, with Conditions and Fallbacks.
 - **One SubTree per PDDL action.** A plan can then be translated step by step, a new plan needs no new tree, and each action can be tested alone (`--tree TestPick`).
 - **The SubTrees are written by hand, the main trees are not.** How to pick up a glass needs engineering. The order of the steps does not, and copying it by hand is a source of mistakes.
-- **Planning and moving are separate nodes.** Planning may fail and be repeated, because it does not move the robot. A motion that has started is never repeated.
+- **Planning and moving are separate nodes.** Planning may fail and be repeated, because it does not move the robot. A motion that has started is never repeated. The one exception is a grasp that missed, see [below](#a-grasp-that-misses).
 - **Planner settings are ports in the XML**, so the results of the benchmarks are visible in the tree and can be changed without changing code.
 - **Every step is checked twice.** The Conditions check the measured state, and the server checks that the step is the next one of the plan.
 
-Limits: Tiago makes a new plan when a fact turns out to be wrong: an object is in the way, a glass is full, or a place is dirty. See [the next section](#a-new-plan-during-the-run). If all settings of a planning Fallback fail for another reason, the tree ends with FAILURE.
+Limits: Tiago makes a new plan when a fact turns out to be wrong: an object is in the way, a glass is full, or a place is dirty. It also does if it cannot pick up an object. See the next sections. If all settings of any other planning Fallback fail, the tree ends with FAILURE.
 
 ## A new plan during the run
 
@@ -62,7 +62,7 @@ Fallback plan_again_if_surprised
 │   ├── one SubTree per step
 │   └── VerifyGoal
 └── Sequence
-    ├── FoundSurprise         only wrong facts lead to a new plan, no other failure
+    ├── FoundSurprise         only a finding leads to a new plan, no other failure
     ├── PlanAgain             correct the facts, plan, build a new tree
     └── RunNewPlan            tick the new tree inside this one
 ```
@@ -71,7 +71,47 @@ Fallback plan_again_if_surprised
 
 **What `RunNewPlan` does.** It loads the new tree file and ticks it as a tree inside the running one. Kautham, the server and the scene stay open. The new tree uses the same SubTrees and has the same second branch, so Tiago can be surprised again, see [Problem 7](#tiago-finds-out). Each surprise makes one fact true that was wrong, so this ends.
 
-A settings file asks for the second branch with `plan_again="yes"`. In the other problems a blocked object ends the run with FAILURE and the reason, because there the facts should be right.
+A settings file asks for the second branch with `plan_again="yes"`. Problems 2, 5 and 7 have it. In the other problems a blocked object ends the run with FAILURE and the reason, because there the facts should be right.
+
+## A grasp that misses
+
+The hand can close without getting hold of the object. So the tree asks after every grasp whether the object is really in the hand. This is one SubTree, used for the objects and for the sponge:
+
+```text
+GraspWithRetries
+└── Sequence
+    ├── PlanArmMotion "approach"          no way to the object: no try at all
+    └── RetryUntilSuccessful, 3 tries
+        └── Sequence
+            ├── GraspObject               follow the path, close the fingers, lift
+            └── Fallback
+                ├── IsHolding             is it in the hand?
+                └── ForceFailure
+                    └── StepBack          open the hand, go back on the same path
+```
+
+`PickForSortingTask` calls it. Three things can go wrong there, and each has its own answer:
+
+| What goes wrong | How the tree notices | Answer |
+| --- | --- | --- |
+| Another object is in the way | `CanReach` fails | No try. Correct the facts and plan again |
+| The grasp misses | `IsHolding` fails after `GraspObject` | Open the hand, go back and try again, up to three times |
+| Three misses, or no path for the arm | `GraspWithRetries` fails | `GiveUpObject`: leave the object, and plan again for the others |
+
+So trying again is only used where it can help. An object in the way is still there at the next try.
+
+**Giving up.** `GiveUpObject` never counts as a success. The SubTree fails, and `FoundSurprise` in the main tree starts a new plan, as for every other finding. The goal to sort this object is dropped. Other goals may depend on it: without the bottle, the glass in the messy kitchen stays out of reach. To find out, Tiago asks the planner for every goal on its own, and drops those without any plan. At the end it says which objects need help, and the tree ends with SUCCESS because every remaining goal is reached.
+
+![Three misses at the glass, then the can](evidence/behavior_trees/problem_02/rviz_failed_grasp.png)
+
+**What is simulated.** Kautham has no friction and no weight, so a grasp there always works. `--slips` says which grasps miss. The fingers then close, but the object is not attached. Tiago does not know this option: the tree only sees that the hand is empty.
+
+```bash
+./scripts/run_bt_problem2.sh --slips glass=1      # works at the second try
+./scripts/run_bt_problem2.sh --slips glass=3      # gives the glass up and sorts the can
+```
+
+**Why going back is safe.** The hand takes the path it came on, which was already checked. Nothing was moved, so the same path also serves the next try. If a technical error stops a grasp halfway, nobody knows where the arm is. Then the tree may neither try again nor give up, and the run ends with FAILURE.
 
 ## Tiago finds out
 
@@ -155,12 +195,12 @@ EmptyGlassTask
 | --- | --- | --- |
 | Condition | `IsHolding`, `HandEmpty`, `RobotAt`, `IsAssigned`, `IsSorted`, `ContainsLiquid`, `IsEmpty`, `CanReach`, `FoundSurprise`, `WasSeen`, `IsClean`, `PlaceIsEmpty`, `ToolAt` | Yes/no questions. `RobotAt`, `IsSorted`, `PlaceIsEmpty` and `ToolAt` query poses from Kautham, and `CanReach` queries a collision check; the others read the session state committed by verified stages. A server error stops the tree instead of counting as "no". |
 | Planning action | `PlanMotion` | Plans one named motion (`approach`, `retreat`, `transport`, `place`, `clear`, `return`, `tip`) with the planner, Range and time limit given in its ports. It never moves the robot. |
-| Motion action | `GraspObject`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty`, `WipePlace`, `PutBackSponge` | Replays the stored path once with collision and grasp checks. |
+| Motion action | `GraspObject`, `StepBack`, `RetreatWithObject`, `TransportObject`, `EmptyGlass`, `RecycleCan`, `StoreGlass`, `ClearPlacement`, `ReturnEmpty`, `WipePlace`, `PutBackSponge` | Replays the stored path once with collision and grasp checks. |
 | Bookkeeping | `InitializeScenario`, `ClassifyForSorting`, `VerifyGoal` | Open the scene in the initial state of the problem, record the assignment, check the goal. |
 | Looking | `LookIntoGlass`, `LookAtPlace` | See what is really there, and correct the facts. Only in Problem 7. |
-| New plan | `PlanAgain`, `RunNewPlan` | Correct the facts and plan again, tick the new tree. |
+| New plan | `GiveUpObject`, `PlanAgain`, `RunNewPlan` | Leave an object that cannot be picked up, correct the facts and plan again, tick the new tree. |
 
-`PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. A motion that has started is never retried. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
+`PlanArmMotion` and `PlanBaseMotion` are Fallbacks. They start with the benchmark choice, then try a finer Range, then the first choice with more time. For the arm that is RRTConnect with Range 0.05, 0.02 and 0.05 again; for the base it is 0.10, 0.05 and 0.10. Planning restores the committed robot state, so another attempt is safe. Apart from a grasp that missed, a motion that has started is never repeated. The only planning outside the BT is the 5 mm lift inside `GraspObject`.
 
 Which joints each motion may use is a separate choice, made by its control file. [CONTROL_MODES.md](CONTROL_MODES.md) explains it.
 

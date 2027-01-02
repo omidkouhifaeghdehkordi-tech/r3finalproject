@@ -381,7 +381,7 @@ EmptyGlassTask
 Fallback
 ├── first plan ... CanReach fails at the glass
 └── Sequence
-    ├── FoundSurprise      only wrong facts lead to a new plan, no other failure
+    ├── FoundSurprise      only a finding leads to a new plan, no other failure
     ├── PlanAgain          correct the facts, call Fast Downward, build a new tree
     └── RunNewPlan         tick the new tree inside the running one
 ```
@@ -396,6 +396,33 @@ Tiago plans from where it stands. The three steps that are done are not repeated
 
 The same start in the clean kitchen leads to one new plan, and Tiago never touches the sponge. `scenarios/kitchen_sorting/config/kitchens/` holds what is really there. The robot program reads a line of it only when Tiago looks at that thing.
 
+**A failed grasp is repeated.** After every grasp the tree asks whether the object is really in the hand. What Tiago does depends on what went wrong:
+
+```text
+GraspWithRetries
+└── Sequence
+    ├── PlanArmMotion "approach"          no path: no try at all
+    └── RetryUntilSuccessful, 3 tries
+        └── Sequence
+            ├── GraspObject               follow the path, close the fingers, lift
+            └── Fallback
+                ├── IsHolding             is it in the hand?
+                └── ForceFailure
+                    └── StepBack          open the hand, go back on the same path
+```
+
+| What goes wrong | Answer |
+| --- | --- |
+| Another object is in the way | No try, because it would fail again. New plan that moves the other object first |
+| The grasp misses | Open the hand, go back, try again, up to three times |
+| Three misses, or no path | Leave the object, and make a new plan for the others |
+
+Without one object, others may be out of reach too. Tiago asks the planner for every goal on its own, and drops those without a plan. For example, without the bottle it cannot sort the glass behind it. At the end it says which objects need help.
+
+Kautham has no friction, so a grasp there always works. A start option says which grasps miss, for example `--slips glass=3` in Problem 2:
+
+![Three misses at the glass, then a new plan for the can](evidence/behavior_trees/problem_02/rviz_failed_grasp.png)
+
 **Wiping.** The arm follows two strokes of 20 cm across the place where the object stood. A stroke is refused if the sponge would leave the counter by more than 1 cm.
 
 ![Tiago wipes the counter](evidence/behavior_trees/problem_06/rviz_wipe_counter.png)
@@ -403,7 +430,7 @@ The same start in the clean kitchen leads to one new plan, and Tiago never touch
 **Design choices:**
 
 - The planner decides the order, and the tree decides how to react during the run.
-- Planning and moving are separate nodes. Planning may be repeated, a started motion never is.
+- Planning and moving are separate nodes. Planning may be repeated. A started motion never is, except a grasp that missed, after the hand went back.
 - Every step is checked twice: the conditions look at the scene, and the server checks that the step is the next one of the plan.
 - While the glass holds liquid it may tilt at most 5°. During the pour its rim has to stay over the basin.
 
@@ -498,7 +525,7 @@ Why it is blocked. Protégé shows several explanations; this is the first one:
 
 - **Kautham checks geometry only.** There is no gravity, grip force or real liquid. An object is attached to the gripper, and emptying means the right angle at the right place.
 - **Tiago has no camera here.** The positions of the objects are known. In Problem 7 a file says what Tiago sees when it looks. An object in another place would need a new station and new arm poses.
-- **Tiago reacts only to facts that turn out to be wrong:** an object in the way, a full glass, a dirty place. If every setting of a motion fails, the run stops. A failed grasp is not repeated.
+- **Tiago reacts only to facts that turn out to be wrong:** an object in the way, a full glass, a dirty place, an object that it cannot pick up. If every setting of another motion fails, the run stops. A grasp misses only if a start option says so, and every try uses the same grasp.
 - **Dirt is only a fact in the PDDL.** Kautham knows no dirt, and the sponge stays a few millimetres above the counter, because real contact would count as a collision.
 - **The base can also move sideways** in Kautham. A real Tiago with two driven wheels cannot.
 - **One robot carries one object at a time.**
@@ -508,7 +535,8 @@ Why it is blocked. Protégé shows several explanations; this is the first one:
 For the supplementary part, the project already has:
 
 - benchmarks for all motions, for different control modes, and for base and arm
-- recoveries inside the trees, and SubTrees that are shared by seven main trees
+- recoveries for failed actions: other planner settings, up to three tries for a grasp, and a new plan without an object that Tiago cannot pick up
+- SubTrees that are shared by seven main trees
 - a second kitchen in which one object blocks another, with its own domain and a longer plan
 - the same Behavior Trees in both kitchens, and a benchmark of both
 - a new plan during the run, when the facts turn out to be wrong

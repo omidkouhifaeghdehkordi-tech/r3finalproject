@@ -15,12 +15,12 @@ from build_tree import SAME_WORK, SUBTREE_OF_ACTION, main_tree, with_main_tree
 from validate_pddl_plan import domain_data, read_expr
 
 BTS = ROOT / "scenarios/kitchen_sorting/BTs"
-CONTROL = {"Sequence", "Fallback", "IfThenElse", "Inverter", "SubTree"}
+CONTROL = {"Sequence", "Fallback", "IfThenElse", "Inverter", "SubTree", "RetryUntilSuccessful", "ForceFailure"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
               "ContainsLiquid", "IsEmpty", "CanReach", "FoundSurprise", "IsClean",
               "PlaceIsEmpty", "ToolAt", "WasSeen"}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
-                 "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge"}
+                 "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge", "StepBack"}
 
 
 def trees(name):
@@ -65,10 +65,28 @@ class BehaviorTreeStructureTest(unittest.TestCase):
             settings = [(a.get("planner"), a.get("range"), a.get("max_time")) for a in attempts]
             self.assertEqual(len(set(settings)), len(settings), "repeated planner settings")
         for tree in self.shared.values():
-            self.assertFalse(list(tree.iter("RetryUntilSuccessful")))
+            self.assertEqual(len(list(tree.iter("RetryUntilSuccessful"))), tree.get("ID") == "GraspWithRetries")
             for fallback in tree.iter("Fallback"):
                 children = {node.tag for node in fallback}
                 self.assertFalse(children & MOTION_STAGES, tree.get("ID"))
+
+    def test_a_grasp_is_only_repeated_after_going_back(self):
+        """Grasp, ask whether the object is in the hand, and if not go back. Nothing else is repeated."""
+        plan, retry = self.shared["GraspWithRetries"].find("Sequence")
+        self.assertEqual((plan.get("ID"), plan.get("motion")), ("PlanArmMotion", "approach"))
+        self.assertEqual(retry.get("num_attempts"), "3")
+        grasp, check = retry.find("Sequence")
+        self.assertEqual((grasp.tag, check.tag), ("GraspObject", "Fallback"))
+        self.assertEqual([node.tag for node in check], ["IsHolding", "ForceFailure"])
+        self.assertEqual([node.tag for node in check[1]], ["StepBack"])
+
+    def test_giving_up_never_counts_as_a_success(self):
+        """Only the main tree can go on, with a new plan."""
+        for tree in self.shared.values():
+            failing = {child for node in tree.iter("ForceFailure") for child in node}
+            self.assertLessEqual(set(tree.iter("GiveUpObject")), failing)
+        tags = [node.tag for node in self.shared["PickForSortingTask"].iter()]
+        self.assertEqual(tags.count("GiveUpObject"), 1)
 
     def test_main_trees_follow_the_saved_plans(self):
         for number in tamp_config.available():
@@ -104,7 +122,7 @@ class BehaviorTreeStructureTest(unittest.TestCase):
 
     def test_the_way_is_checked_before_every_pick(self):
         tags = [node.tag for node in self.shared["PickForSortingTask"].find("Fallback/Sequence")]
-        self.assertLess(tags.index("CanReach"), tags.index("SubTree"))  # the first one plans the approach
+        self.assertLess(tags.index("CanReach"), tags.index("Fallback"))  # the approach is planned in there
 
     def test_only_a_surprise_leads_to_a_new_plan(self):
         for number in tamp_config.available():

@@ -142,7 +142,7 @@ def replay_arm_path(client, path, start, goal, label, verify=None, delay=0.0,
     evidence = evidence_dir or ROOT / "docs/evidence/kautham/milestone6b"
     evidence.mkdir(parents=True, exist_ok=True)
     out = evidence / (label.replace(" ", "_") + "_" +
-                      datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") +
+                      datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ") +
                       f"_{os.getpid()}.csv")
     max_translation = max_angle = 0.0
     pacer = MotionPacer(delay, getattr(client, "visualize", False) and smooth)

@@ -33,7 +33,7 @@ Before every pick the tree asks Kautham whether the hand can reach the object. I
 
 In Problem 7 three more findings lead to a new plan: a full glass, and a dirty place of the can or of the glass. For a dirty place Tiago adds the goal to clean it.
 
-Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. Started motions are never retried.
+Each task checks measured conditions first, then plans, then moves. If planning fails, a Fallback in the XML tries other planner settings, starting from the benchmarked choice. After a grasp the tree checks whether the object is in the hand. If not, the hand goes back and tries again, up to three times. Then Tiago leaves the object and plans again for the others. No other started motion is repeated.
 
 The assignment constrains pickup, transport and placement. Verified placement consumes it and records completion. The main tree of each problem is built from its plan (`scripts/build_tree.py`). All trees share the sorting subtrees and use one ROS client per scene. See the [PDDL design](docs/PDDL_DESIGN.md), [BT architecture](docs/BT_ARCHITECTURE.md), and [PDDL-to-BT mapping](docs/PDDL_TO_BT_MAPPING.md).
 

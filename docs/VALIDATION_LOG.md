@@ -882,3 +882,26 @@ Windows laptop with WSL2 and the course image, branch `finds-out`. Run by hand i
 | Problem 7, `--kitchen clean` | Works |
 
 On the same day the details of Problem 7 and a list of all sources for the final report were written down in [WRITE_UP.md](WRITE_UP.md). The program did not change.
+
+## A grasp that misses — 2027-01-02
+
+Branch `failed-grasp`, course environment, no laptop. After every grasp the tree checks whether the object is in the hand. Kautham has no friction, so `--slips` says which grasps miss. All runs with `--playback fast`.
+
+| Test | Result |
+| --- | --- |
+| Problem 2, `--slips glass=1` | BT SUCCESS in 28 s. The second try works, and the plan stays the same ([log](evidence/behavior_trees/problem_02/KitchenSortingProblem2_20270102T111732Z_25790.server.txt)) |
+| Problem 2, `--slips glass=3`, in RViz | BT SUCCESS in 174 s. Three misses, then a new plan of 5 steps for the can. The glass stays on the counter with its liquid, and Tiago asks for help with it ([picture](evidence/behavior_trees/problem_02/rviz_failed_grasp.png), [log](evidence/behavior_trees/problem_02/KitchenSortingProblem2_20270102T111429Z_23983.server.txt)) |
+| Problem 2, `--slips can=3,glass=2` | BT SUCCESS. The glass works at the third try. After the third miss at the can nothing is left to do |
+| Problem 7, dirty kitchen, `--slips bottle=3` | BT SUCCESS. Without the bottle Tiago cannot reach the glass either, and says so |
+| Problem 7, clean kitchen, `--slips can=3,bottle=1` | BT SUCCESS. Two new plans: without the can, and because of the bottle in the way |
+| Planted fault: no path to the glass | No grasp is tried. New plan for the can, BT SUCCESS |
+| Planted fault: a technical error during the grasp | BT FAILURE after 11 s. Tiago neither tries again nor gives up, because nobody knows where the arm is |
+| Problems 1 to 7 without the option | BT SUCCESS, one run each, 20 to 110 s |
+| Played through without the robot, with the real planner | Problem 2 with every combination of objects that cannot be picked up, Problem 7 with four combinations in both kitchens: every goal that is still possible is reached |
+| Saved plans | The same as before for all seven problems |
+| Unit tests, also in the course image | 62/62 passed |
+| Static validator and scene checks | 0 issues |
+
+One mistake found on the way: two log files of the same second had the same name. This error stopped a grasp, and the first version took it for a miss and gave the can up. Now only a real miss or a missing path counts, and the names have microseconds.
+
+Not yet tested: this change on the Windows laptop.

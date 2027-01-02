@@ -4,7 +4,8 @@
          success condition        already true? then nothing to do
          Sequence
            preconditions          measured state, checked before any motion
-           plan, then execute     planning may be retried, motion never is -->
+           plan, then execute     planning may be retried, motion never is. The one exception is
+                                  a grasp that missed, after the hand went back (GraspWithRetries) -->
 <root BTCPP_format="4">
 
   <!-- Planner recovery for arm motions. The benchmarks in docs/BENCHMARK_RESULTS.md
@@ -65,8 +66,33 @@
     </Fallback>
   </BehaviorTree>
 
-  <!-- PDDL pick_for_sorting and pick_blocking_object. CanReach asks Kautham whether the
-       open hand would touch another object. The facts of the plan may be wrong about that. -->
+  <!-- Grasp an object, and check whether it is really in the hand. If not, open the hand, go
+       back and try again, up to three times. Planning is outside the retry: if there is no way
+       to the object, another try would not find one either. -->
+  <BehaviorTree ID="GraspWithRetries">
+    <Sequence>
+      <SubTree ID="PlanArmMotion" motion="approach" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+      <RetryUntilSuccessful name="up_to_three_tries" num_attempts="3">
+        <Sequence>
+          <GraspObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+          <Fallback>
+            <IsHolding robot="{robot}" object_id="{object_id}"/>
+            <ForceFailure>
+              <StepBack robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+            </ForceFailure>
+          </Fallback>
+        </Sequence>
+      </RetryUntilSuccessful>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- PDDL pick_for_sorting and pick_blocking_object. Three things can go wrong, and each has
+       its own answer:
+         another object is in the way   CanReach fails. No try at all: correct the facts, plan again
+         the grasp misses               try again, up to three times
+         three misses, or no path       give the object up, and plan again for the others
+       GiveUpObject only says so. This SubTree still fails, and FoundSurprise in the main tree
+       starts the new plan. -->
   <BehaviorTree ID="PickForSortingTask">
     <Fallback>
       <IsHolding robot="{robot}" object_id="{object_id}"/>
@@ -75,8 +101,12 @@
         <HandEmpty robot="{robot}"/>
         <RobotAt robot="{robot}" location="{source}"/>
         <CanReach robot="{robot}" object_id="{object_id}" location="{source}"/>
-        <SubTree ID="PlanArmMotion" motion="approach" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
-        <GraspObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+        <Fallback>
+          <SubTree ID="GraspWithRetries" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+          <ForceFailure>
+            <GiveUpObject robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
+          </ForceFailure>
+        </Fallback>
         <IfThenElse>
           <ContainsLiquid object_id="{object_id}"/>
           <SubTree ID="PlanCarefulMotion" motion="retreat" robot="{robot}" object_id="{object_id}" source="{source}" destination="{destination}"/>
@@ -182,8 +212,7 @@
         <HandEmpty robot="{robot}"/>
         <RobotAt robot="{robot}" location="{source}"/>
         <CanReach robot="{robot}" object_id="{object_id}" location="{source}"/>
-        <SubTree ID="PlanArmMotion" motion="approach" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
-        <GraspObject robot="{robot}" object_id="{object_id}" source="{source}"/>
+        <SubTree ID="GraspWithRetries" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
         <SubTree ID="PlanArmMotion" motion="retreat" robot="{robot}" object_id="{object_id}" source="{source}" destination=""/>
         <RetreatWithObject robot="{robot}" object_id="{object_id}" source="{source}"/>
       </Sequence>

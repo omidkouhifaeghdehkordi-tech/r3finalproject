@@ -16,15 +16,15 @@ from types import SimpleNamespace
 from kautham_ros_interfaces.srv import ObsPos
 
 from build_tree import plan_and_build, robot_work
-from can_transfer_runtime import can_upright_error, pose_position, prepare, yaw
-from finding_out import Findings, Kitchen
+from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
+from finding_out import Findings, Kitchen, read_slips
 from ontology_contract import sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
                              SortingMotions, object_at)
 from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
-from validate_pddl_plan import read_expr, run_steps, sections, validate, with_new_state
+from validate_pddl_plan import read_expr, run_steps, sections, validate
 
 NEW_PLANS = Path(__file__).resolve().parents[1] / "build/new_plans"  # made while the robot works
 PLAN_ORDER = ("robot", "object_id", "source", "destination")
@@ -55,7 +55,7 @@ class StageSession:
     """One scene, with assignments and completions committed by successful ticks."""
 
     def __init__(self, problem, visualize=False, delay=0.0, playback="smooth",
-                 inject_plan_failure_once=False, kitchen=None):
+                 inject_plan_failure_once=False, kitchen=None, slips=""):
         config = load(problem)
         require(config.kitchen or not kitchen, "this problem has no hidden kitchen")
         # What is really there. Tiago gets an answer only when it looks at a thing.
@@ -88,6 +88,10 @@ class StageSession:
         self.seen = set()  # the glass and the places that Tiago has looked at
         self.findings = Findings()  # since the last plan
         self.new_plans = 0
+        self.slips = read_slips(slips, {spoken_name(obj).split()[-1]: obj for obj in OBJECTS})
+        self.tries = {}  # {object: grasps that missed}
+        self.no_way = set()  # objects to which the last search found no path for the arm
+        self.left = set()  # objects that Tiago cannot sort in this run
         self.remark = ""  # said during the current request
 
     def follow(self, config):
@@ -230,24 +234,30 @@ class StageSession:
     def plan_again(self):
         """Correct the facts, plan from the present state, and build the tree for the new plan.
 
-        Every new plan needs something new: a fact is only corrected once, and each thing is
-        only looked at once. So this comes to an end.
+        Every new plan needs something new: a fact is only corrected once, each thing is only
+        looked at once, and an object is only given up once. So this comes to an end.
         """
         require(self.findings.surprise, "nothing new was found, so a new plan would not help")
         # An object in the hand is no problem, but a started action must be finished first.
         require(self.phase in ("ready", "picked"), f"no new plan in phase {self.phase}")
         config, done = self.config, self.steps[:self.action_index]
         *_, facts, _ = run_steps(config.domain, config.problem, done)
-        facts, goals = self.findings.corrected(facts), self.findings.goals
         self.new_plans += 1
         folder = NEW_PLANS / str(self.new_plans)
         folder.mkdir(parents=True, exist_ok=True)
         problem = folder / "problem.pddl"
-        problem.write_text(with_new_state(config.problem, facts, goals))
+        gave_up = self.findings.given_up
+        lost = {goal[1] for goal in self.findings.write_problem(config.problem, facts, problem)
+                if goal[0] == "sorted_at"}
+        also = [f"the {spoken_name(obj)}" for obj in sorted(lost - self.left)]
+        self.left |= lost
         self.follow(load(plan_and_build(replace(config, tree_id=f"NewPlan{self.new_plans}"),
                                         problem, folder, open_scene=False)))
         self.findings = Findings()
-        self.say(f"I corrected my facts and made a new plan with {len(self.plan)} steps: {self.plan_in_words()}.")
+        self.say((f"Then I cannot sort {' and '.join(also)} either. " if also else "") +
+                 ("Nothing else is left to do." if not self.plan else
+                  f"{'I made' if gave_up else 'I corrected my facts and made'} a new plan"
+                  f"{' for the rest' if gave_up else ''} with {len(self.plan)} steps: {self.plan_in_words()}."))
 
     # --- plan bookkeeping ---------------------------------------------------
 
@@ -358,7 +368,39 @@ class StageSession:
         if motion == "place" and self.inject_plan_failure_once:
             self.inject_plan_failure_once = False
             raise RuntimeError("controlled pre-motion placement planning failure injected")
-        self.motions.plan(motion, obj, settings, (source, destination))
+        self.no_way.discard(obj)
+        try:
+            self.motions.plan(motion, obj, settings, (source, destination))
+        except PlannerUnsolved:
+            if motion == "approach":
+                self.no_way.add(obj)
+            raise
+
+    def grasp(self, obj):
+        """One try. The tree asks afterwards whether the object is in the hand."""
+        self.verify_source(obj)
+        tried = self.tries.get(obj, 0)
+        misses = tried < self.slips.get(obj, 0)
+        # Any other error leaves this phase, and then the tree can neither try again nor give up:
+        # nobody knows where the arm is.
+        self.phase = "grasping"
+        self.motions.grasp(obj, slips=misses)
+        self.phase = "missed" if misses else "grasped"
+        if misses:
+            self.tries[obj] = tried + 1
+            self.say(f"The {spoken_name(obj)} slipped out of my fingers. That was try {tried + 1}.")
+        elif tried:
+            self.say(f"Now I have the {spoken_name(obj)}, at try {tried + 1}.")
+
+    def give_up(self, obj):
+        """Leave an object for good. A new plan follows, if the main tree allows one."""
+        self.verify_source(obj)
+        tries, name = self.tries.get(obj, 0), spoken_name(obj)
+        require(tries or obj in self.no_way, f"there is no reason to give up the {name}")
+        self.findings.give_up(obj)
+        self.left.add(obj)
+        self.say((f"I found no way for my arm to the {name}." if obj in self.no_way else
+                  f"I tried {tries} times, but I cannot pick up the {name}.") + " I leave it where it is.")
 
     def execute(self, stage, robot, obj, source, destination, motion="", *settings):
         c = self.client
@@ -382,9 +424,14 @@ class StageSession:
             self.plan_motion(*action, motion, settings)
         elif stage == "GraspObject":
             self.enter("pick_for_sorting", "ready", *action)
-            self.verify_source(obj)
-            self.motions.grasp(obj)
-            self.phase = "grasped"
+            self.grasp(obj)
+        elif stage == "StepBack":
+            self.enter("pick_for_sorting", "missed", *action)
+            self.motions.step_back(obj)
+            self.phase = "ready"
+        elif stage == "GiveUpObject":
+            self.enter("pick_for_sorting", "ready", *action)
+            self.give_up(obj)
         elif stage == "RetreatWithObject":
             self.enter("pick_for_sorting", "grasped", *action)
             self.motions.retreat(obj)
@@ -454,20 +501,24 @@ class StageSession:
             self.pause_to_read()
         elif stage == "VerifyGoal":
             require(self.action_index == len(self.plan) and self.phase == "ready" and
-                    not c.attached and not self.assignments and
+                    not c.attached and self.assignments.keys() <= self.left and
                     self.goals.items() <= self.sorted.items(),
                     "sorting goals incomplete, active assignment or attached payload remains")
             require(self.goal_clean <= self.clean, f"still dirty: {sorted(self.goal_clean - self.clean)}")
             require(self.goal_seen <= self.seen, f"not looked at: {sorted(self.goal_seen - self.seen)}")
             if self.kitchen:  # compare with what is really there
                 left = self.kitchen.names("Place") - self.clean | self.kitchen.names("Glass") - self.empty
-                require(not left, f"still dirty or full: {sorted(left)}")
+                require(not left or self.left, f"still dirty or full: {sorted(left)}")
             require(self.goal_tools.items() <= self.tools.items() and all(map(self.object_at_target, self.tools)),
                     "a tool is not back at its place")
             require(self.final_station is None or self.robot_at(self.final_station),
                     f"robot does not end at {self.final_station}")
             self.verify_sorted("final goal")
             self.phase = "done"
+            if self.left:
+                things = " and ".join(f"the {spoken_name(obj)}" for obj in sorted(self.left))
+                self.say(f"I did what I could. Please help me with {things}.")
+                self.pause_to_read()
         else:
             raise ValueError("unknown BT stage " + stage)
         print(f"BT stage {stage}{' ' + motion if motion else ''}: PASS; "
@@ -507,13 +558,15 @@ def main():
     parser.add_argument("--problem", type=number_or_path, default=1,
                         help="number, or path of a settings file")
     parser.add_argument("--kitchen", help="what Tiago finds in Problem 7: a name in config/kitchens/, or a file")
+    parser.add_argument("--slips", default="", metavar="OBJECT=TIMES",
+                        help="how often the hand misses an object first, for example glass=1,can=3")
     args = parser.parse_args()
     if args.delay < 0:
         parser.error("--delay must be nonnegative")
     session = StageSession(problem=args.problem, visualize=args.visualize,
                            delay=args.delay, playback=args.playback,
                            inject_plan_failure_once=args.inject_place_plan_failure_once,
-                           kitchen=args.kitchen)
+                           kitchen=args.kitchen, slips=args.slips)
 
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):

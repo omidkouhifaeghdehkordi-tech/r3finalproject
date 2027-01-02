@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
-from finding_out import KITCHENS, Findings, Kitchen
+from finding_out import KITCHENS, Findings, Kitchen, read_slips
 from plan_tasks import SHORTEST, solve
 from validate_pddl_plan import read_expr, run_steps, sections, with_new_state
 
@@ -30,12 +30,14 @@ def write_kitchen(folder, full, glass_place, can_place):
     return path
 
 
-def surprise_at(step, facts, kitchen, findings):
+def surprise_at(step, facts, kitchen, findings, slippery=()):
     """The world of this test: what happens when Tiago tries this step."""
     action, _, *names = step[1:-1].split()
     if action.startswith("pick") and names[0] == "glass_1" and \
             ("object_at", "bottle_1", "bottle_pickup_area") in facts:
         findings.blocked("bottle_1", "glass_1")
+    elif action.startswith("pick") and names[0] in slippery:
+        findings.give_up(names[0])
     elif action == "look_into_glass":
         findings.glass(names[0], kitchen.is_full(names[0]), ("contains_liquid", names[0]) in facts)
     elif action == "look_at_place":
@@ -43,24 +45,27 @@ def surprise_at(step, facts, kitchen, findings):
     return findings.surprise
 
 
-def work(kitchen, folder):
-    """Follow the plans to the end. Return all steps that were done and the number of new plans."""
-    problem, steps = CONFIG.problem, solve(CONFIG.problem, SHORTEST)[1]
+def work(kitchen, folder, config=CONFIG, slippery=()):
+    """Follow the plans to the end. Return all steps that were done and the number of new plans.
+
+    `slippery`: objects that Tiago never gets hold of. The goals it loses are printed nowhere:
+    they are missing in the last problem.
+    """
+    problem, steps = config.problem, solve(config.problem, SHORTEST)[1]
     done, findings, new_plans = [], Findings(), 0
     while True:
         for index, step in enumerate(steps):
-            facts = run_steps(CONFIG.domain, problem, steps[:index])[2]
-            if surprise_at(step, facts, kitchen, findings):
+            facts = run_steps(config.domain, problem, steps[:index])[2]
+            if surprise_at(step, facts, kitchen, findings, slippery):
                 finished = steps[:index + step.startswith("(look")]  # a look is done, a pick is not
                 break
         else:
-            return done + steps, new_plans, run_steps(CONFIG.domain, problem, steps)
+            return done + steps, new_plans, run_steps(config.domain, problem, steps)
         done += finished
         new_plans += 1
-        facts = findings.corrected(run_steps(CONFIG.domain, problem, finished)[2])
-        text = with_new_state(problem, facts, findings.goals)
-        problem = Path(folder) / f"problem_{new_plans}.pddl"
-        problem.write_text(text)
+        new_problem = Path(folder) / f"problem_{new_plans}.pddl"
+        findings.write_problem(problem, run_steps(config.domain, problem, finished)[2], new_problem)
+        problem = new_problem
         steps, findings = solve(problem, SHORTEST)[1], Findings()
 
 
@@ -131,6 +136,47 @@ class FindingsTests(unittest.TestCase):
                 self.assertEqual(actions.count("take_sponge"), glass_place + can_place)
                 self.assertEqual(actions.count("look_at_place"), 2)
                 self.assertFalse({fact for fact in facts if fact[0] in ("dirty", "contains_liquid")})
+
+
+class GivingUpTests(unittest.TestCase):
+    """Objects that Tiago cannot pick up, after all tries of the tree."""
+
+    def test_slips_are_read_and_mistakes_reported(self):
+        names = {"can": "cokecan_1", "glass": "glass_1"}
+        self.assertEqual(read_slips("glass=1, can=3", names), {"glass_1": 1, "cokecan_1": 3})
+        self.assertEqual(read_slips("", names), {})
+        for text in ("glass", "cup=1", "glass=often", "glass=-1"):
+            with self.assertRaisesRegex(ValueError, "write, for example, glass=1,can=3; objects: can, glass"):
+                read_slips(text, names)
+
+    @unittest.skipUnless(PLANNER, "needs Fast Downward")
+    def test_the_others_are_still_sorted(self):
+        everything = {"cokecan_1": "recycling_area", "glass_1": "glass_storage"}
+        for lost in ((), ("glass_1",), ("cokecan_1",), ("cokecan_1", "glass_1")):
+            with self.subTest(lost=lost), TemporaryDirectory() as folder:
+                steps, new_plans, (_, _, facts, reached) = work(None, folder, tamp_config.load(2), lost)
+                self.assertTrue(reached)
+                self.assertEqual(new_plans, len(lost))
+                self.assertEqual({fact[1:] for fact in facts if fact[0] == "sorted_at"},
+                                 {item for item in everything.items() if item[0] not in lost})
+                self.assertFalse([step for step in steps if step.startswith("(pick") and step.split()[2] in lost])
+
+    @unittest.skipUnless(PLANNER, "needs Fast Downward")
+    def test_what_depends_on_a_lost_object_is_lost_too(self):
+        """Without the bottle the glass is out of reach, and the place under the can stays covered."""
+        cases = {("bottle_1",): {"cokecan_1"}, ("cokecan_1",): {"bottle_1", "glass_1"},
+                 ("glass_1",): {"cokecan_1", "bottle_1"}, ("bottle_1", "cokecan_1"): set()}
+        for lost, sorted_objects in cases.items():
+            for name in ("dirty", "clean"):
+                with self.subTest(lost=lost, kitchen=name), TemporaryDirectory() as folder:
+                    steps, _, (_, _, facts, reached) = work(Kitchen(name), folder, slippery=lost)
+                    self.assertTrue(reached)
+                    self.assertEqual({fact[1] for fact in facts if fact[0] == "sorted_at"}, sorted_objects)
+                    self.assertIn(("tool_at", "sponge_1", "sponge_area"), facts)
+                    looked = {step.split()[2][:-1] for step in steps if step.startswith("(look_at_place")}
+                    self.assertEqual(looked, {place for thing, place in (("cokecan_1", "pickup_area"),
+                                                                         ("glass_1", "glass_pickup_area"))
+                                              if thing in sorted_objects})
 
 
 if __name__ == "__main__":

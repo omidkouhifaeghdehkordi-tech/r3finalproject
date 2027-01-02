@@ -323,7 +323,7 @@ I look at the place of the drinking glass: it is clean. I do not have to clean i
 ### 1.12 Limits
 
 - **No camera.** See [1.8](#18-how-tiago-sees).
-- **Tiago reacts only to facts that turn out to be wrong.** It does not repeat a failed grasp. If every setting of a motion fails, the run stops.
+- **Tiago reacts only to facts that turn out to be wrong.** A failed grasp is repeated since part B1, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses). If every setting of another motion fails, the run stops.
 - **The whole way is not the shortest one.** Only each single plan is.
 - **Tiago looks only at what the plan tells it to:** one glass and two places. It does not notice other changes.
 - **The positions of all objects are known.**

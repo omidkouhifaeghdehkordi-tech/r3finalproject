@@ -3,20 +3,27 @@
   <include path="sorting_subtrees.xml"/>
   <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->
   <BehaviorTree ID="KitchenSortingProblem2">
-    <Sequence>
-      <InitializeScenario/>
-      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="glass_pickup_area" source="pickup_area"/>
-      <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
-      <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
-      <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
-      <SubTree ID="EmptyGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
-      <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
-      <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="glass_storage"/>
-      <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
-      <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
-      <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
-      <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
-      <VerifyGoal/>
-    </Sequence>
+    <Fallback name="plan_again_if_surprised">
+      <Sequence>
+        <InitializeScenario/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="glass_pickup_area" source="pickup_area"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+        <SubTree ID="PickForSortingTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+        <SubTree ID="TransportObjectTask" robot="tiago" object_id="glass_1" destination="glass_storage" source="glass_pickup_area"/>
+        <SubTree ID="EmptyGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
+        <SubTree ID="StoreGlassTask" robot="tiago" object_id="glass_1" destination="glass_storage"/>
+        <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="glass_storage"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
+        <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
+        <VerifyGoal/>
+      </Sequence>
+      <Sequence>
+        <FoundSurprise/>
+        <PlanAgain/>
+        <RunNewPlan/>
+      </Sequence>
+    </Fallback>
   </BehaviorTree>
 </root>
