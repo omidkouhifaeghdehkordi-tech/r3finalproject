@@ -1056,4 +1056,4 @@ Two faults were found and corrected on the way:
 - With finer steps the arm reached the open door in another pose, in which the hand could not leave the handle. Now steps of 2 cm decide the way, and closing is the same way backwards. This also changed how the dishwasher is closed, so Problem 8 ran three more times.
 - At arm home the held drink touched Tiago. It is carried in front of the robot now.
 
-In the second run in RViz the text above Tiago did not appear: RViz had not connected to this topic while five tests ran at the same time. In all other runs it did. The sentences are also in the terminal.
+In the second run in RViz the text above Tiago did not appear. Five tests ran at the same time, and probably RViz did not connect to this topic. It did appear when Problem 9 ran alone. The sentences are also in the terminal.
