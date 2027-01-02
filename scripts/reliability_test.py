@@ -156,10 +156,8 @@ def share(rows):
     return f"{good} of {len(rows)} | {100 * good / len(rows):.1f}% | {100 * low:.0f} to {100 * high:.0f}%"
 
 
-def summary(rows):
-    """Markdown tables. The last column is the 95% interval after Wilson."""
-    if not rows:
-        return "no runs yet"
+def grouped(rows):
+    """The runs of every line of the table. A run belongs to several lines."""
     groups = [("All runs", lambda row: True)]
     groups += [(f"Problem {number}", lambda row, number=number: row["problem"] == str(number)) for number in OBJECTS]
     groups += [("No trouble", lambda row: not row["slips"] and not row["box_appeared"]),
@@ -167,11 +165,16 @@ def summary(rows):
                ("An object that the hand always misses", lambda row: "=3" in row["slips"]),
                ("A box on the way", lambda row: row["box_appeared"]),
                ("At least one new plan", lambda row: row["new_plans"] != "0")]
+    chosen = [(label, [row for row in rows if belongs(row)]) for label, belongs in groups]
+    return [(label, some) for label, some in chosen if some]
+
+
+def summary(rows):
+    """Markdown tables. The last column is the 95% interval after Wilson."""
+    if not rows:
+        return "no runs yet"
     lines = ["| Runs | Ended as they should | Share | 95% interval |", "| --- | --- | --- | --- |"]
-    for label, belongs in groups:
-        chosen = [row for row in rows if belongs(row)]
-        if chosen:
-            lines.append(f"| {label} | {share(chosen)} |")
+    lines += [f"| {label} | {share(some)} |" for label, some in grouped(rows)]
     times = sorted(float(row["seconds"]) for row in rows)
     lines += ["", f"{sum(int(row['missed_grasps']) for row in rows)} missed grasps, "
                   f"{sum(bool(row['box_appeared']) for row in rows)} boxes, "
@@ -183,6 +186,38 @@ def summary(rows):
               f"{', box' if row['box'] else ''}{', ' + row['kitchen'] if row['kitchen'] else ''}: "
               f"{row['ended']}. {row['reason']}" for row in wrong]
     return "\n".join(lines)
+
+
+def figure(rows, path):
+    """One dot for every line of the table, with its 95% interval."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from analyze_glass_benchmark import GRID, INK, OUTCOMES, SOFT
+
+    groups = grouped(rows)
+    blue = OUTCOMES["usable"][1]
+    plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT})
+    drawing, ax = plt.subplots(figsize=(8, 1.5 + .34 * len(groups)))
+    for y, (label, some) in enumerate(groups):
+        good = sum(row["right"] == "yes" for row in some)
+        low, high = wilson(good, len(some))
+        ax.plot([100 * low, 100 * high], [y, y], color=blue, linewidth=2, alpha=.45, solid_capstyle="round")
+        ax.plot(100 * good / len(some), y, "o", markersize=8, color=blue, markeredgecolor="white")
+        ax.text(102, y, f"{good} of {len(some)}", va="center", color=INK)
+    ax.set_yticks(range(len(groups)), [label for label, _ in groups])
+    ax.tick_params(axis="y", length=0, labelcolor=INK)
+    ax.set_ylim(len(groups) - .5, -.5)
+    ax.set_xlim(min(50, *(100 * wilson(sum(r["right"] == "yes" for r in some), len(some))[0] for _, some in groups)) - 2, 101)
+    ax.xaxis.set_major_formatter("{x:g}%")
+    ax.grid(axis="x", color=GRID, linewidth=.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    drawing.suptitle("How many runs end as they should?", x=.02, ha="left", fontsize=13, fontweight="bold")
+    drawing.text(.02, 1 - .62 / drawing.get_figheight(), "Share of the runs; line: 95% interval", color=SOFT)
+    drawing.subplots_adjust(left=.4, right=.88, top=1 - .85 / drawing.get_figheight(), bottom=.09)
+    drawing.savefig(path, dpi=160, facecolor="white")
 
 
 def main():
@@ -197,9 +232,13 @@ def main():
                         help="do only N runs now; the same command later goes on with the rest")
     parser.add_argument("--list", action="store_true", help="only show the cases")
     parser.add_argument("--summary", nargs="+", metavar="CSV", help="only read results and print the tables")
+    parser.add_argument("--figure", type=Path, metavar="PNG", help="with --summary: draw the table, too")
     args = parser.parse_args()
     if args.summary:
-        print(summary(read_rows(args.summary)))
+        rows = read_rows(args.summary)
+        print(summary(rows))
+        if args.figure:
+            figure(rows, args.figure)
         return
     part, parts = map(int, args.part.split("/"))
     cases = [case(args.seed, run) for run in range(args.first, args.first + args.runs) if run % parts == part % parts]
