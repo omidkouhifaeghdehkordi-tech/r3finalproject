@@ -43,9 +43,10 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
   - **Part 1, `reliability`**: `scripts/run_reliability.sh`, results in `docs/RELIABILITY.md`. It found that Tiago could not give up the sponge; that is corrected there.
   - **Part 2, `dishwasher`**: Problem 8, `scripts/appliances.py`, `pddl/domain_dishwasher.pddl`, `docs/APPLIANCES.md`.
   - **Part 3, `cold-drink`**: Problem 9, fridge, `pddl/domain_serving.pddl`.
-  - **Part 4, `live-view`** (the newest version): `scripts/live_view.py`, `live_view.html`, `live_events.py`, `TreeRecorder` in `main.cpp`, `docs/LIVE_VIEW.md`.
+  - **Part 4, `live-view`**: `scripts/live_view.py`, `live_view.html`, `live_events.py`, `TreeRecorder` in `main.cpp`, `docs/LIVE_VIEW.md`.
   - All four ran on the laptop on 2 January, see the last entry of `docs/VALIDATION_LOG.md`. The live view made the run slower there. The user may work on it later; do not change it unasked.
-- Not done, only when the user says so: parts 5 (memory), 6 (requests in words) and 7 (camera), M2 presentation, M3 practice, M4 final check, merge and GitLab.
+- **Part 5, `memory`**: `run_bt_problem7.sh --memory`, `scripts/kitchen_memory.py` (`remembered_problem` uses the findings of earlier visits before the first plan), `pddl/domain_remembering.pddl`, `scripts/compare_memory.py`, `docs/MEMORY.md`. The memory is `build/memory/kitchen.jsonl`, not in git.
+- Not done, only when the user says so: part 7 (camera), M2 presentation, M3 practice, M4 final check, merge and GitLab.
 - Trap: in `gripper_link` the fingers point along -z and open along x. The grip point is (0, 0, -.195). The first reach tests for the fridge used the wrong axis.
 - Trap: inverse kinematics in steps of different size can end in different arm poses. `_way_of_handle` lets steps of 2 cm decide and fills in the rest.
 - Trap: `inferred_facts.json` belongs to the exact PDDL and OWL files. After a change of a distance run `plan_tasks.py N --save`, `build_tree.py` and `build_ontology.py`.

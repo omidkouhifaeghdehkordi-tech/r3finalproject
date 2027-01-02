@@ -68,6 +68,12 @@ Kautham has no friction and no camera. So the options `--slips` and `--box` deci
 
 ![Tiago stops in front of a box and drives round it](docs/evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
 
+## Memory
+
+With `--memory` Tiago writes down what it finds in Problem 7, and expects it the next time. On its second visit to the dirty kitchen it makes no new plan, where it made three before, and drives 11.57 m and not 13.44 m. It still looks, because its memory may be wrong. [More about it](docs/MEMORY.md).
+
+![New plans at each visit, for three ways to remember](benchmarking/memory_visits.png)
+
 ## Live view
 
 `python3 scripts/live_view.py` shows in the browser what Tiago thinks while it works: the plan, the Behavior Tree of the present step, what it believes, what it says, and a map from above. It can also play a saved run again. It needs only Python, and it only reads the event files that every run writes. [More about it](docs/LIVE_VIEW.md).
@@ -144,6 +150,7 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem6.sh --playback fast
 ./scripts/run_bt_problem7.sh --playback fast --kitchen dirty
 ./scripts/run_bt_problem7.sh --playback fast --kitchen clean
+./scripts/run_bt_problem7.sh --playback fast --kitchen dirty --memory  # Twice: the second time it remembers
 ./scripts/run_bt_problem8.sh --playback fast
 ./scripts/run_bt_problem9.sh --playback fast
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup

@@ -12,7 +12,7 @@ One Tiago robot sorts a can, a glass and sometimes a bottle in a kitchen, and ca
 | `kitchen_sorting_benchmarking.xml` | **Main benchmark**: the can approach with RRT and two RRTConnect settings, 10 runs each. The results are in [BENCHMARK_RESULTS.md](../../docs/BENCHMARK_RESULTS.md). |
 | `config/kitchens/` | What Tiago finds in Problem 7 when it looks. Tiago does not know these files. |
 | `config/` | One settings file per task problem. It names the scene, the ontology file, the PDDL files, the saved plan and the Behavior Tree. `scripts/tamp_config.py` reads it for the start scripts. |
-| `pddl/` | Six domains, nine problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
+| `pddl/` | Seven domains, nine problems and the plans found by Fast Downward (`scripts/plan_tasks.py`). `planner_comparison/` has two larger problems that only compare search methods; the robot does not execute them. |
 | `BTs/` | One main tree per problem, built from its plan by `scripts/build_tree.py`, and the shared subtrees, one for each PDDL action. |
 | `controls/` | Control modes: which joints each motion plans, and where the others stay. |
 | `rviz/`, `initial_robot_config/`, `robot_joint_limits/` | RViz layout and robot settings. |

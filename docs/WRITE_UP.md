@@ -9,6 +9,7 @@ Status on 2 January 2027. This is material for the final report, not the final r
 - [Part 5](#part-5-the-dishwasher-problem-8): the dishwasher.
 - [Part 6](#part-6-a-cold-drink-problem-9): the cold drink.
 - [Part 7](#part-7-the-live-view): the live view.
+- [Part 8](#part-8-tiago-remembers): the memory.
 - [Still open](#still-open).
 
 Only for our preparation, and not for the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, everything from Part 4 on, and the open points.
@@ -554,6 +555,26 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 - **Is this the same as Groot?** Groot shows the tree. This page also shows the plan, the facts and the reasons, and it needs no other program.
 - **Does it need the internet?** No. One file, no libraries, and it only answers this computer.
 - **What if something fails during the presentation?** A saved run is one HTML file that opens without Kautham, ROS or Docker. This also helps if the laptop is too slow for RViz and the page together.
+
+## Part 8: Tiago remembers
+
+**In short.** In Problem 7 Tiago finds out what the kitchen looks like. With `--memory` it writes this down, and the next time it plans with it from the start. In the dirty kitchen it then needs no new plan and not three, and drives 11.57 m and not 13.44 m. All details: [MEMORY.md](MEMORY.md).
+
+**To say it aloud:** "The first time, Tiago is surprised three times. The second time it says: I was here before, I expect a full glass and a dirty place. And it makes the right plan at once. But it still looks, because its memory can be wrong."
+
+**How it works**
+
+- Each time Tiago looks, the PDDL fact is added to a file, with the time.
+- The next time it expects what it found most often. After a draw, what it found last.
+- These facts correct the problem before the first plan. This is the same program that corrects the facts after a surprise.
+- Tiago still looks. If something is different, it says "not as I remembered" and plans again.
+
+**Questions that may come**
+
+- **Is this learning?** Yes, a simple kind. Tiago improves its model of the world from experience. It counts, and nothing is trained.
+- **What if the memory is wrong?** Then it is a surprise as in Problem 7. We calculated all 72 combinations of kitchen and memory with the real planner. Even a wrong memory saves driving, because the bottle is always in the way.
+- **Why a new domain file?** With a remembered dirty place a plan could wipe before looking. So `wipe_place` has one more condition there, `(place_seen ?at)`.
+- **Why most often, and not last?** One unusual day would change everything. In a kitchen with habits, most often needs 0.6 new plans per visit and last needs 0.9.
 
 ## Still open
 
