@@ -283,10 +283,14 @@ The Behavior Tree server reads the destinations from `inferred_facts.json`. Nobo
 
 HermiT runs when the files are built, not while the robot moves: the material of an object does not change during the task. What does change, such as positions, is checked in the Kautham scene.
 
+## Requests in words
+
+With `--request "put away everything fragile"` the words become a class expression, here `MovableObject and FragileItem`. HermiT finds its members before the plan is made. So the classes above, such as `FragileItem`, `BlockedItem` or `ColdDrink`, and the relations `made_of` and `located_at` are the vocabulary in which a person can talk to Tiago. See [REQUESTS.md](REQUESTS.md).
+
 ## Limits
 
 - **Open world:** a missing fact in OWL is unknown, not false. A can of unknown material gets no destination, but this does not prove that it must not be recycled. PDDL treats a missing fact as false.
 - The files describe initial states. They do not follow the task step by step.
 - Material, use and condition are stated by us. No camera recognises them. The masses are those of the model files, and the limit of 2 kg is the number of the course tutorial, not a measurement.
-- `located_at` describes the start. The robot program does not use it.
+- `located_at` describes the start. Only requests such as "everything on the island" use it.
 - The reasons cover the classes that decide a destination. `NeedsEmptying` and `SinkLocation` are inferred, but Tiago does not explain them.

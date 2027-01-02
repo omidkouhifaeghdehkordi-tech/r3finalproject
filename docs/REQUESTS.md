@@ -30,7 +30,7 @@ Tiago first says what it understood: "I understand. I take the drinking glass to
 
 | | Words |
 | --- | --- |
-| Actions | put away, sort, clear away, tidy; recycle, throw away; wash; bring me, give me, get me, serve; wipe, clean |
+| Actions | put away, take away, sort, clear away, tidy; recycle, throw away; wash; bring me, give me, get me, serve; wipe, clean |
 | Things | everything, can, bottle, glass, drink, dishes |
 | Of which kind | fragile, heavy, light, blocked, used, unused, cold, full, broken, intact, single-use, reusable, recyclable |
 | Made of | glass, plastic, metal, aluminium |
@@ -38,6 +38,8 @@ Tiago first says what it understood: "I understand. I take the drinking glass to
 | Places, for wiping | the counter, the place of the can |
 | Between them | and, then, except |
 | Whole sentences | tidy up, do the dishes, load the dishwasher, I am thirsty |
+
+"Put the glass away" and "Tiago, can you put away the glass please" are the same to Tiago.
 
 To try a request without the robot:
 

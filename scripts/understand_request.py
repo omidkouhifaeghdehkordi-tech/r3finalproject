@@ -32,11 +32,13 @@ SAME_AS = {
     "(tidy|clean)( up)?( the kitchen)?": "put away everything and wipe the counter",
     "do the dishes": "wash the dishes",
     "load the dishwasher": "wash the dishes",
-    "i am thirsty": "bring me a drink",
+    "i a?m thirsty": "bring me a drink",
 }
+SPLIT_ACTION = r"\b(put|throw|take|clear) (?!away\b)(.+?) away\b"  # "put the glass away"
 # {words: (action, where the object has to belong: a class of places in the ontology)}
 ACTIONS = {
     "put away": None, "tidy up": None, "tidy": None, "sort": None, "clear away": None,
+    "take away": None,
     "recycle": "RecyclingLocation", "throw away": "RecyclingLocation",
     "wash": "DishwasherLocation",
     "bring me": "ServingLocation", "give me": "ServingLocation", "get me": "ServingLocation",
@@ -46,7 +48,8 @@ ACTIONS = {
 FOR_THE_GUEST = "ServingLocation"  # these things are not put away
 # {words: class expression, as in the DL Query tab of Protégé}. The longest words are tried first.
 THINGS = {
-    "everything": "", "all things": "", "all objects": "", "things": "", "something": "", "anything": "",
+    "everything": "", "all things": "", "all objects": "", "objects": "", "things": "",
+    "something": "", "anything": "",
     "can": "Can", "cans": "Can", "bottle": "Bottle", "bottles": "Bottle", "drink": "Drink", "to drink": "Drink",
     "drinking glass": "DrinkingGlass", "glass": "DrinkingGlass", "glasses": "DrinkingGlass",
     "dishes": "ReusableItem",
@@ -56,10 +59,12 @@ THINGS = {
     "recyclable": "RecyclingCandidate",
     "made of glass": "made_of some GlassMaterial", "made of plastic": "made_of some Plastic",
     "made of metal": "made_of some Metal", "made of aluminium": "made_of value aluminium",
-    "on the island": "located_at value island", "in the fridge": "located_at value fridge",
+    "plastic": "made_of some Plastic", "metal": "made_of some Metal", "aluminium": "made_of value aluminium",
+    "on the island": "located_at value island", "from the island": "located_at value island",
+    "in the fridge": "located_at value fridge", "from the fridge": "located_at value fridge",
     "on the sink counter": "located_at value sink_counter",
 }
-FILLERS = {"the", "a", "an", "that", "is", "are"}
+FILLERS = {"the", "a", "an", "all", "that", "which", "is", "are"}
 # Places are only for wiping: "the place of the can", or all of them.
 PLACE_OF = r"(?:the )?(?:places?|spots?) (?:of|under) (.+)"
 ALL_PLACES = r"(?:the )?(?:counter|island|table|places|everything)"
@@ -129,6 +134,7 @@ def pieces_of(request):
     """The request without polite words, cut at every "and", "then" and comma."""
     text = re.sub(r"[^a-z\- ,]", " ", request.lower())
     text = " ".join(re.sub(POLITE, " ", text).split())
+    text = re.sub(SPLIT_ACTION, r"\1 away \2", text)
     for piece in re.split(r"(?:\s*(?:\band then\b|\bthen\b|\band\b|,))+\s*", text):
         meaning = next((meaning for words, meaning in SAME_AS.items() if re.fullmatch(words, piece)), piece)
         yield from filter(None, meaning.split(" and "))

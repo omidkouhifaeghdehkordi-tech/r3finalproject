@@ -10,6 +10,7 @@ Status on 2 January 2027. This is material for the final report, not the final r
 - [Part 6](#part-6-a-cold-drink-problem-9): the cold drink.
 - [Part 7](#part-7-the-live-view): the live view.
 - [Part 8](#part-8-tiago-remembers): the memory.
+- [Part 9](#part-9-requests-in-words): requests in words.
 - [Still open](#still-open).
 
 Only for our preparation, and not for the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, everything from Part 4 on, and the open points.
@@ -575,6 +576,28 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 - **What if the memory is wrong?** Then it is a surprise as in Problem 7. We calculated all 72 combinations of kitchen and memory with the real planner. Even a wrong memory saves driving, because the bottle is always in the way.
 - **Why a new domain file?** With a remembered dirty place a plan could wipe before looking. So `wipe_place` has one more condition there, `(place_seen ?at)`.
 - **Why most often, and not last?** One unusual day would change everything. In a kitchen with habits, most often needs 0.6 new plans per visit and last needs 0.9.
+
+## Part 9: Requests in words
+
+**In short.** With `--request "put away everything fragile"` somebody tells Tiago what to do. The words become a class of the ontology, HermiT finds the objects and where they belong, and that is the goal for the planner. There is no language model in it. All details: [REQUESTS.md](REQUESTS.md).
+
+**To say it aloud:** "Nobody wrote in a file that the glass is fragile, or where it goes. I ask for everything fragile. The ontology finds the glass, because glass is a fragile material, and it finds the dishwasher, because the glass is used. Then the planner makes the plan, and it knows by itself that the dishwasher has to be opened."
+
+**How it works**
+
+- Two tables: one for actions, one for descriptions. "Everything fragile" becomes `MovableObject and FragileItem`, which one can also type into Protégé.
+- HermiT finds the objects of that class. The place of each object was inferred already.
+- This gives goals such as `(sorted_at glass_1 dishwasher_rack)`. The facts of the kitchen stay the same.
+- The planner makes the plan and the tree is built from it, as with `--replan`.
+
+**This uses every part of the course in one sentence:** ontology, task planning, Behavior Trees and motion planning.
+
+**Questions that may come**
+
+- **Why no language model?** It can invent things and gives no reasons. Here each word leads to a class that one can look up, and the same request always gives the same goal. A language model could be put in front of it later.
+- **What if I ask for something wrong?** "Recycle the drink" is refused, with the reason from the ontology. "The purple can" is refused, because Tiago does not know the word, and it lists the words that it knows.
+- **Why does it also move the bottle?** Because the bottle stands in front of the glass. The planner adds that, and Tiago says so before it starts.
+- **How do I add a word?** One line in the table `THINGS`, with a class of the ontology.
 
 ## Still open
 

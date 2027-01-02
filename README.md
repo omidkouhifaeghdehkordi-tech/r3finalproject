@@ -74,6 +74,14 @@ With `--memory` Tiago writes down what it finds in Problem 7, and expects it the
 
 ![New plans at each visit, for three ways to remember](benchmarking/memory_visits.png)
 
+## Requests in words
+
+```bash
+./scripts/run_bt_problem9.sh --playback fast --request "put away everything fragile"
+```
+
+The words become a class of the ontology, HermiT finds the objects and where they belong, and this is the goal for the planner. Nobody tells Tiago that the glass is fragile, or that the dishwasher has to be opened. There is no language model in it. For a word that it does not know, Tiago says what it understands. [More about it](docs/REQUESTS.md).
+
 ## Live view
 
 `python3 scripts/live_view.py` shows in the browser what Tiago thinks while it works: the plan, the Behavior Tree of the present step, what it believes, what it says, and a map from above. It can also play a saved run again. It needs only Python, and it only reads the event files that every run writes. [More about it](docs/LIVE_VIEW.md).
@@ -151,6 +159,7 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem7.sh --playback fast --kitchen dirty
 ./scripts/run_bt_problem7.sh --playback fast --kitchen clean
 ./scripts/run_bt_problem7.sh --playback fast --kitchen dirty --memory  # Twice: the second time it remembers
+./scripts/run_bt_problem9.sh --playback fast --request "bring me something cold to drink"
 ./scripts/run_bt_problem8.sh --playback fast
 ./scripts/run_bt_problem9.sh --playback fast
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup

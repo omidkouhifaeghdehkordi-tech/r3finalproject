@@ -11,6 +11,7 @@ Start with the [project report](REPORT.md). It follows the parts of the course p
 | [PDDL_DESIGN.md](PDDL_DESIGN.md) | Domains, costs, plans and comparison of searches |
 | [APPLIANCES.md](APPLIANCES.md) | The dishwasher of Problem 8 and the fridge of Problem 9: scene, plan, motion with the handle, trees, ontology, results |
 | [MEMORY.md](MEMORY.md) | What Tiago remembers from earlier visits in Problem 7, and what that is worth |
+| [REQUESTS.md](REQUESTS.md) | Requests in words: what Tiago understands, and how words become a goal |
 | [LIVE_VIEW.md](LIVE_VIEW.md) | The page in the browser that shows what Tiago thinks |
 | [CONTROL_MODES.md](CONTROL_MODES.md) | Which joints move in which action |
 | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) | All benchmarks with method, results and limits |

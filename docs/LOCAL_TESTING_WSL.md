@@ -29,7 +29,7 @@ docker pull upcrobotics/jazzy-dev:roboticsIII
 Clone into your Linux home folder. Under `/mnt/c` it is much slower.
 
 ```bash
-git clone -b memory https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
+git clone -b requests https://github.com/omidkouhifaeghdehkordi-tech/r3finalproject.git ~/r3finalproject
 ```
 
 ## 3. Open two terminals in the container
@@ -447,6 +447,50 @@ What it remembers now:
 ```bash
 python3 scripts/kitchen_memory.py
 ```
+
+## 17. Requests in words
+
+Fresh server in terminal 1 and no old RViz window for each run.
+
+**A request with the ontology:**
+
+```bash
+./scripts/run_bt_problem9.sh --visualize --delay 0.02 --playback fast --request "put away everything fragile"
+```
+
+Terminal 2 first shows the class, the object, the goals and the plan with 10 steps. Check by eye: Tiago says "I understand. I take the drinking glass to the dishwasher rack.", opens the dishwasher, empties the glass at the sink, loads it and closes the dishwasher. The can and the fridge stay as they are. At the end `BT RESULT: SUCCESS`.
+
+**A request for which more has to be done:**
+
+```bash
+./scripts/run_bt_problem6.sh --visualize --delay 0.02 --playback fast --request "put away the glass"
+```
+
+Tiago says "For that I also have to take the bottle to the recycling area.", and does that first. The can stays, and nothing is wiped.
+
+**Your own request.** The number is the kitchen. This only shows what Tiago understands, and it needs no server:
+
+```bash
+python3 scripts/understand_request.py 9 "recycle everything made of aluminium"
+```
+
+Only the empty can is recycled. For the drink Tiago gives the reason why not.
+
+**A word that Tiago does not know:**
+
+```bash
+python3 scripts/understand_request.py 9 "recycle the purple can"
+```
+
+Tiago says "I do not know the word 'purple'." and lists the words that it knows. With a start script the run ends here, before the robot moves.
+
+**A request together with the memory:**
+
+```bash
+./scripts/run_bt_problem7.sh --playback fast --kitchen dirty --memory --request "clean the place of the glass"
+```
+
+If Tiago was in the dirty kitchen before (step 16), it takes the bottle and the glass away, looks at the place, and wipes it. The can stays.
 
 ## If something fails
 

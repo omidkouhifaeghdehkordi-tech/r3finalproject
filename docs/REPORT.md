@@ -4,7 +4,7 @@
 
 This report describes the whole project. It follows the parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
-**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. It can remember what it found, and plan with that the next time. If its hand misses an object, it tries again, and if something stands in its way, it drives round it. A glass that somebody used goes into the dishwasher, which Tiago opens and closes by its handle, and at the end Tiago serves a cold drink from the fridge. Nine problems run from start to end, in four scenes.
+**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. It can remember what it found, and plan with that the next time. It also takes requests in words, such as "bring me something cold to drink". If its hand misses an object, it tries again, and if something stands in its way, it drives round it. A glass that somebody used goes into the dishwasher, which Tiago opens and closes by its handle, and at the end Tiago serves a cold drink from the fridge. Nine problems run from start to end, in four scenes.
 
 | Part | Tool |
 | --- | --- |
@@ -67,6 +67,8 @@ Details: [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md) and [APPLIANCES.md](APPLIANCES
 | `--slips OBJECT=TIMES` | The hand misses this object so many times | `run_bt_problem2.sh --slips glass=3` |
 | `--box` | A box appears in front of Tiago during the first long drive | `run_bt_problem3.sh --box` |
 | `--kitchen NAME` | Only Problem 7: what Tiago finds when it looks | `run_bt_problem7.sh --kitchen dirty` |
+
+**Two more options** change the plan: with `--memory` Tiago plans with what it found in earlier visits (only Problem 7), and with `--request "WORDS"` somebody tells it what to do.
 
 Problems 1 to 3 need seven actions:
 
@@ -419,6 +421,8 @@ New plan 3 starts with the glass in the hand, and ends with the sponge:
 The drink comes last because this is the shortest drive, not because it is written down.
 
 **The planner chooses the order.** In Problem 2 the glass comes first, although the can is right in front of Tiago. This needs one step more than can first, but saves 33% of the driving: 3.67 m against 5.46 m.
+
+**Goals from words.** With `--request "put away everything fragile"` the goal is not in a file. Tiago turns the words into a class of the ontology, `MovableObject and FragileItem`. HermiT finds the objects of this class, and where each of them belongs. This gives the goal `(sorted_at glass_1 dishwasher_rack)`, and the planner finds everything else that is needed, such as opening the dishwasher. There is no language model in it, and a word that Tiago does not know is refused with a list of what it understands. See [REQUESTS.md](REQUESTS.md).
 
 **Comparison of searches.** Three A\* searches always found the shortest drive. Two greedy searches were faster on a problem with ten objects, but drove 49% further in Problem 2.
 
@@ -842,6 +846,7 @@ For the supplementary part, the project already has:
 - a new plan during the run, when the facts turn out to be wrong
 - a robot that looks, corrects its facts, sets itself new goals and plans again, up to four times in one run
 - a memory: Tiago plans with what it found in earlier visits, and still checks it
+- requests in words, which become a class of the ontology, then a goal, a plan and a tree
 - a new task with a tool, wiping the counter
 - a benchmark with a second robot, Tiago Dual
 - a reliability test of the whole system: 210 complete runs with random trouble, which can be repeated
@@ -877,6 +882,12 @@ Problem 7 with a memory. Run it twice:
 
 ```bash
 ./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --memory
+```
+
+A request in words. The number of the problem is the kitchen:
+
+```bash
+./scripts/run_bt_problem9.sh --visualize --delay 0.02 --playback fast --request "put away everything fragile"
 ```
 
 The dishwasher, and the same with a cold drink at the end:

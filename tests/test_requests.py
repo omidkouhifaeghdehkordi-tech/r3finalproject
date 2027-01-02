@@ -31,6 +31,10 @@ class WordTests(unittest.TestCase):
     def test_a_description_becomes_a_class(self):
         for words, text in (("everything", "MovableObject"), ("the can", "MovableObject and Can"),
                             ("everything fragile", "MovableObject and FragileItem"),
+                            ("the cold drink from the fridge",
+                             "MovableObject and (located_at value fridge) and Drink and ColdDrink"),
+                            ("the plastic bottle", "MovableObject and (made_of some Plastic) and Bottle"),
+                            ("everything made of plastic", "MovableObject and (made_of some Plastic)"),
                             ("everything made of glass", "MovableObject and (made_of some GlassMaterial)"),
                             ("the drinking glass", "MovableObject and DrinkingGlass"),
                             ("used things on the island",
@@ -47,6 +51,10 @@ class WordTests(unittest.TestCase):
             "put away everything except the glass and the bottle":
                 [("put away", ["everything"], [], ["the glass", "the bottle"])],
             "wipe the place of the can and the place of the glass": [("wipe", [], ["the can", "the glass"], [])],
+            "put the glass and the can away": [("put away", ["the glass", "the can"], [], [])],
+            "put away the glass and throw all cans away": [("put away", ["the glass"], [], []),
+                                                           ("throw away", ["all cans"], [], [])],
+            "I'm thirsty": [("bring me", ["a drink"], [], [])],
             "Tidy up the kitchen": [("put away", ["everything"], [], []), ("wipe", [], "all", [])],
         }.items():
             with self.subTest(request=request):
@@ -70,7 +78,7 @@ class WordTests(unittest.TestCase):
             self.assertIn(f"#{name}\"", text, name)
 
     def test_the_other_ways_to_say_it_are_understood(self):
-        for request in ("tidy", "clean up", "tidy the kitchen", *(words for words in SAME_AS if "(" not in words)):
+        for request in ("tidy", "clean up", "tidy the kitchen", *(words for words in SAME_AS if words.replace(" ", "").isalpha())):
             with self.subTest(request=request):
                 self.assertTrue(parse(request))
 

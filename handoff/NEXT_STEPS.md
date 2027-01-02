@@ -18,7 +18,7 @@
 | 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January | Done, 2 January, also ran on the laptop |
 | 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January | Done, 2 January, also ran on the laptop |
 | 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January | Done, 2 January. Not yet on the laptop |
-| 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January | Not started |
+| 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January | Done, 2 January. Not yet on the laptop |
 | 7 | Camera | `camera` | Tiago finds the objects in a picture, not in a file | Extra: observing | 8 January | Not started |
 
 Parts 5 and 6 are skipped first if time gets short, so that the camera can start on 6 January. Laptop tests: after part 3, after part 6 and after part 7. On 8 January the reliability test runs again on the final version, and the students choose what to submit. 9 January: no more changes. 10 and 11 January: practice. 12 January, 15:00: presentation.

@@ -46,6 +46,8 @@ This is a working note containing a frank critique. Delete the `handoff/` folder
   - **Part 4, `live-view`**: `scripts/live_view.py`, `live_view.html`, `live_events.py`, `TreeRecorder` in `main.cpp`, `docs/LIVE_VIEW.md`.
   - All four ran on the laptop on 2 January, see the last entry of `docs/VALIDATION_LOG.md`. The live view made the run slower there. The user may work on it later; do not change it unasked.
 - **Part 5, `memory`**: `run_bt_problem7.sh --memory`, `scripts/kitchen_memory.py` (`remembered_problem` uses the findings of earlier visits before the first plan), `pddl/domain_remembering.pddl`, `scripts/compare_memory.py`, `docs/MEMORY.md`. The memory is `build/memory/kitchen.jsonl`, not in git.
+- **Part 6, `requests`** (the newest version): `--request "WORDS"` for every start script, `scripts/understand_request.py` (tables `ACTIONS` and `THINGS`), `tests/test_requests.py`, `docs/REQUESTS.md`. Together with `--memory` the request is planned on top of `build/memory/plan/`.
+- Trap: a goal that is only `(place_seen …)` can end with the object in the hand. Every request also asks for `(hand_empty tiago)`.
 - Not done, only when the user says so: part 7 (camera), M2 presentation, M3 practice, M4 final check, merge and GitLab.
 - Trap: in `gripper_link` the fingers point along -z and open along x. The grip point is (0, 0, -.195). The first reach tests for the fridge used the wrong axis.
 - Trap: inverse kinematics in steps of different size can end in different arm poses. `_way_of_handle` lets steps of 2 cm decide and fills in the rest.

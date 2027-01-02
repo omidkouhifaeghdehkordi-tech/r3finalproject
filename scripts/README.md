@@ -22,6 +22,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | `test_can1_attachment.py` | The ROS client with the services of Kautham, used by all motions. Started alone, it tests the attachment of the can |
 | `tiago_gripper_fk.py` | Position of the gripper from the robot model, as an independent check |
 | `finding_out.py` | What Tiago finds out, and what follows for facts and goals |
+| `understand_request.py` | A request in words becomes a class of the ontology, goals and a plan |
 | `kitchen_memory.py` | What Tiago remembers from earlier visits, and the plan with it |
 | `live_view.py`, `live_view.html` | The live view in the browser: plan, tree, beliefs, reasons and a map, live or from a saved run |
 | `live_events.py` | Writes the events of the robot program for the live view |

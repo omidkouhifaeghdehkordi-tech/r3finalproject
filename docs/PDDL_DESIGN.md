@@ -210,6 +210,10 @@ Each new plan is the shortest one for what Tiago knows at that moment. The whole
 
 With `--memory` Tiago corrects the facts before the first plan, with what it found in earlier visits. `domain_remembering.pddl` is `domain_finding_out.pddl` with one more condition: `wipe_place` needs `(place_seen ?at)`. A memory may be wrong, so Tiago looks before it wipes. With the right memory it needs no new plan and drives the distance in the last column of the table. See [MEMORY.md](MEMORY.md).
 
+## Goals from a request
+
+With `--request "WORDS"` the goal of a problem is replaced, and the facts stay. Each object that was asked for gives `(sorted_at OBJECT PLACE)` with the place that the ontology inferred. A place to wipe gives `(clean PLACE)`, or `(place_seen PLACE)` if nobody knows yet whether it is dirty, and the sponge has to be back. Two goals are always added: what was closed is closed again, and the hand is empty. Without the last one, a plan to look at the place of the glass could end with the glass in the hand. See [REQUESTS.md](REQUESTS.md).
+
 ## A used glass: Problem 8
 
 `domain_dishwasher.pddl` is the basic domain with the type `appliance` and the actions `open_appliance`, `close_appliance` and `load_dishwasher`. The goal also says that the dishwasher is closed at the end. The plan has 15 steps and 4.02 m. The dishwasher is opened first, because opening needs an empty hand. All conditions and the plan are in [APPLIANCES.md](APPLIANCES.md#the-plan).

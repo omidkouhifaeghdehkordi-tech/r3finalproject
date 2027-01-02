@@ -89,6 +89,7 @@ Approved on 2 January, after the version until then was frozen as `frozen-2027-0
 | 3 | Problem 9: then it serves a cold drink from the fridge | `cold-drink` | Done, see [APPLIANCES.md](APPLIANCES.md#the-fridge-problem-9) |
 | 4 | A page that shows what Tiago thinks, live or later | `live-view` | Done, see [LIVE_VIEW.md](LIVE_VIEW.md) |
 | 5 | Tiago remembers what it found in Problem 7, and plans with it | `memory` | Done, see [MEMORY.md](MEMORY.md). Not yet on the laptop |
+| 6 | Requests in words, with the ontology and without a language model | `requests` | Done, see [REQUESTS.md](REQUESTS.md). Not yet on the laptop |
 
 The first four ran on the laptop on 2 January, see the [validation log](VALIDATION_LOG.md#the-new-abilities-on-the-target-laptop--2027-01-02). The steps are in [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#12-reliability-test).
 
