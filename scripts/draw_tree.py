@@ -23,6 +23,8 @@ REPORT = [  # file, tree, opened SubTrees, down
     ("sorting_subtrees.xml", "PickForSortingTask", [], False),
     ("sorting_subtrees.xml", "GraspWithRetries", [], False),
     ("sorting_subtrees.xml", "TransportObjectTask", [], True),
+    ("sorting_subtrees.xml", "OpenApplianceTask", ["MoveWithHandle"], False),
+    ("sorting_subtrees.xml", "TakeHandle", [], False),
 ]
 CONTROL = {"Sequence": "→", "Fallback": "?", "IfThenElse": "if, then, else",
            "RetryUntilSuccessful": "Retry", "ForceFailure": "Force failure"}

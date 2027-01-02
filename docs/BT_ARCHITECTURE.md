@@ -273,6 +273,14 @@ Kautham knows no dirt. A place is dirty because the PDDL facts say so, and clean
 
 The strokes use the careful planner settings. In a test with twelve plans per setting, RRTConnect with Range 0.02 kept the sponge low enough in 11, Range 0.05 only in 6. If a stroke is refused, the tree tries the next setting.
 
+## Opening and closing
+
+`OpenApplianceTask` and `CloseApplianceTask` are for any appliance with a handle. Each asks first whether the work is already done, takes the handle (`TakeHandle`, up to three tries), moves it (`MoveWithHandle`) and checks the result with Kautham. `PlanMotion` with `planner="inverse_kinematics"` computes the way of the hand with the handle, and `range` is its step in metres. The Fallback tries 5 mm and then 2 mm. Why this motion is computed and not searched: [APPLIANCES.md](APPLIANCES.md#opening-with-the-hand).
+
+The dishwasher is a drawer and the fridge a door. The SubTrees do not know the difference, which is in the description of the appliance in `scripts/appliances.py`.
+
+If the handle cannot be taken, `GiveUpObject` gives up the appliance. `PlanAgain` then finds no plan for a goal that needs it, and drops this goal.
+
 ## Paths that touch nothing
 
 Kautham can call a path solved although it touches something between two of its states, see [the benchmark](BENCHMARK_RESULTS.md#motions-next-to-the-objects-with-fixed-poses--2026-12-29). Three things deal with that:

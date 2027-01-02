@@ -930,392 +930,392 @@
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">59</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">145</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">137</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">146</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">191</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">281</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_front"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">59</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">175</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">184</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">171</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">54</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">251</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">297</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">91</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#dishwasher_rack"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">145</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">137</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">190</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">175</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">130</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">139</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">99</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_front_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_front"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">184</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">171</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">146</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">184</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">171</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">138</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">129</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">166</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">154</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">94</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_fridge_shelf_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#fridge_shelf"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">181</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">168</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">54</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">130</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">138</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">129</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">218</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_pickup_area_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#pickup_area"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">191</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">281</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">251</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">297</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">139</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">166</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">154</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">218</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">172</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">169</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_recycling_area_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#recycling_area"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">233</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">266</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">91</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">99</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">94</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">172</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">169</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_serving_area_to_used_glass_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#serving_area"/>
   <drive_to rdf:resource="#used_glass_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">86</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_dishwasher_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#dishwasher_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_dishwasher_rack">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#dishwasher_rack"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_fridge_front">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#fridge_front"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">184</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">171</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_fridge_shelf">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#fridge_shelf"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">181</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">168</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_pickup_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#pickup_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_recycling_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#recycling_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">233</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">266</distance>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#drive_used_glass_area_to_serving_area">
   <rdf:type rdf:resource="#Drive"/>
   <drive_from rdf:resource="#used_glass_area"/>
   <drive_to rdf:resource="#serving_area"/>
-  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</distance>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">86</distance>
 </owl:NamedIndividual>
 
 <swrl:Variable rdf:about="urn:swrl#o"/>

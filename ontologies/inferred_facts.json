@@ -251,7 +251,7 @@
       }
     },
     "problem_09_initial.owl": {
-      "sha256": "9a4b532b38c36cfd273e7ecec9bb854a3e2fc39f7fbe8b27769fca60b2bc7e8d",
+      "sha256": "ddc345d20e201eaef4853657b11aa4cef9602d2aed82d14c94d55b98254954f6",
       "facts": [
         "cold_drink drink_1",
         "counter_place glass_pickup_area",
