@@ -430,7 +430,7 @@ Tiago says "I do not know this kitchen yet. I will remember what I find." Then e
 **Second visit,** the same command again. Check by eye:
 
 1. Tiago says "I was here before. I expect that the bottle stands in front of the drinking glass, …" and its plan.
-2. It drives to the bottle first, and not to the glass.
+2. It says where the can belongs, because it stands in front of it, but then it takes the bottle first. In the first visit it took the can first, and then it went to the glass in vain.
 3. It looks into the glass and at the places, and says "as I remembered".
 4. Terminal 2 shows no `NEW TREE:`, and at the end `BT RESULT: SUCCESS`.
 
