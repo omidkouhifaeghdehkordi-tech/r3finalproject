@@ -53,3 +53,4 @@ robot program       ──► …events.jsonl  ─┘
 - The map is drawn from fixed measures of the kitchen, not from the model. Tiago is a circle.
 - The facts are those of the PDDL plan. They change when a step is completed, not during the motion.
 - The program draws nothing in RViz and cannot stop or control the robot.
+- RViz and the page share the same computer. On our Windows laptop the run was slower with the page open. Every run is recorded in any case, so the page can also be opened after the run to play it.

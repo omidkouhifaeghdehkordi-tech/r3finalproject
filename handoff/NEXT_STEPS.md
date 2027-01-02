@@ -13,10 +13,10 @@
 
 | | Part | Branch | Result | Helps with | Ready at the latest | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Reliability test | `reliability` | 200 complete runs of the frozen version with random kitchens, missed grasps and boxes: success rate and the reason of every failure | Trust in TAMP, live demo | 3 January | Done, 2 January |
-| 2 | Dishwasher | `dishwasher` | Problem 8: a used glass is emptied and goes into the dishwasher | PDDL, motion planning, BT, ontology | 4 January | Done, 2 January |
-| 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January | Done, 2 January |
-| 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January | Done, 2 January |
+| 1 | Reliability test | `reliability` | 200 complete runs of the frozen version with random kitchens, missed grasps and boxes: success rate and the reason of every failure | Trust in TAMP, live demo | 3 January | Done, 2 January, also ran on the laptop |
+| 2 | Dishwasher | `dishwasher` | Problem 8: a used glass is emptied and goes into the dishwasher | PDDL, motion planning, BT, ontology | 4 January | Done, 2 January, also ran on the laptop |
+| 3 | Cold drink | `cold-drink` | Problem 9: then Tiago takes a drink out of the fridge and serves it | The same, and the demo story | 5 January | Done, 2 January, also ran on the laptop |
+| 4 | Live view | `live-view` | A page beside RViz: tree, step, beliefs, what Tiago says. Also replays a saved run | Presentation | 5 January | Done, 2 January, also ran on the laptop |
 | 5 | Memory | `memory` | Tiago saves what it found, and plans with it the next time | Extra: learning is one of the deliberation functions of the course | 6 January | Not started |
 | 6 | Requests in words | `requests` | "Put away everything fragile": words, ontology, PDDL goal, run | Extra: all parts together | 6 January | Not started |
 | 7 | Camera | `camera` | Tiago finds the objects in a picture, not in a file | Extra: observing | 8 January | Not started |

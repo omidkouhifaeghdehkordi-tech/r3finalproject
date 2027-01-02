@@ -89,7 +89,7 @@ Approved on 2 January, after the version until then was frozen as `frozen-2027-0
 | 3 | Problem 9: then it serves a cold drink from the fridge | `cold-drink` | Done, see [APPLIANCES.md](APPLIANCES.md#the-fridge-problem-9) |
 | 4 | A page that shows what Tiago thinks, live or later | `live-view` | Done, see [LIVE_VIEW.md](LIVE_VIEW.md) |
 
-None of them ran on the laptop yet. The steps are in [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#12-reliability-test).
+All four ran on the laptop on 2 January, see the [validation log](VALIDATION_LOG.md#the-new-abilities-on-the-target-laptop--2027-01-02). The steps are in [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#12-reliability-test).
 
 ## Milestone history
 

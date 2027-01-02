@@ -219,6 +219,6 @@ python3 scripts/query_ontology.py
 
 ## Limits of the demonstration
 
-Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all nine problems have been executed in simulation in the course environment, and those of Problems 1 to 7 also on a Windows laptop.
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all nine problems have been executed in simulation in the course environment and on a Windows laptop.
 
 Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.

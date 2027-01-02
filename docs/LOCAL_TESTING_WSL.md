@@ -403,7 +403,7 @@ Check by eye:
 5. On the map Tiago moves as in RViz, and the object in its hand moves with it.
 6. After the run, move the slider or press **Play**: the run is shown again.
 
-If port 8765 is in use, add `--port 8770` and open that address. Ctrl+C ends the program.
+If the run gets slow, close the page and end the program with Ctrl+C. The run is recorded anyway, and the page can show it afterwards. If port 8765 is in use, add `--port 8770` and open that address.
 
 **One run as a file.** This makes a page that opens with a double click, also on another computer:
 

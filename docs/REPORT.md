@@ -628,7 +628,7 @@ The pour, seen closer:
 
 ![Problem 3 in RViz](evidence/behavior_trees/problem_03/rviz_alternative_start.png)
 
-**Results.** All nine problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens, and Problems 8 and 9 in 10 of 10 runs each. Problems 2 to 7 also ran in RViz on the Windows laptop: Problem 2 with the glass first, once with a clean glass and with one and three missed grasps, Problem 3 also with the box, and Problem 7 with the dirty and the clean kitchen. Problem 7 also ran there with three missed grasps, the box and the dirty kitchen in one run. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
+**Results.** All nine problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens, and Problems 8 and 9 in 10 of 10 runs each. Problems 2 to 9 also ran in RViz on the Windows laptop: Problem 2 with the glass first, once with a clean glass and with one and three missed grasps, Problem 3 also with the box, and Problem 7 with the dirty and the clean kitchen. Problem 7 also ran there with three missed grasps, the box and the dirty kitchen in one run. Problem 1 ran on the laptop without graphics, in the reliability test described below. All runs are in the [validation log](VALIDATION_LOG.md).
 
 **How often does it work?** 210 complete runs of Problems 1 to 7, with missed grasps, boxes and kitchens drawn at random. A run counts as right only if it ends as it should: with SUCCESS and nothing forgotten, or, where a tree cannot plan again, with FAILURE for the planned reason.
 

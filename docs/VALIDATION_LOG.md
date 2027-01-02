@@ -1007,7 +1007,7 @@ Found and corrected: after three misses at the sponge the run ended with FAILURE
 
 Three runs were disturbed when the computer had no memory left. The Kautham server grows by about 90 MB in every run. These runs were taken out and repeated, and the server is now started again after 12 runs.
 
-Not tested: this branch on the Windows laptop.
+Not tested at that time: the reliability test on the Windows laptop. Seven runs followed there on the same day, see the last entry.
 
 ## Problem 8, the dishwasher — 2027-01-02
 
@@ -1074,4 +1074,31 @@ Branch `live-view`, which contains all the others. Course environment, no laptop
 | Unit tests on the host, without HermiT | 85 tests OK, 10 of them skipped |
 | Static validator | 0 issues |
 
-Not tested: the page in the browser of Windows, while the program runs in WSL.
+Not tested at that time: the page in the browser of Windows, while the program runs in WSL. It ran there on the same day, see the next entry.
+
+## The new abilities on the target laptop — 2027-01-02
+
+Windows laptop with WSL2 and the course image, branch `live-view`. Run by hand after the steps and expected results of [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#12-reliability-test), Problems 8 and 9 with `--visualize --delay 0.02 --playback fast`.
+
+| Test | Result |
+| --- | --- |
+| Problem 8 | Works |
+| Live view in the browser of Windows, during Problem 8 | Works, but the run was slower with the page open. The other tests ran without it |
+| Problem 9 | BT SUCCESS (`KitchenSortingProblem9_20270102T190110Z_579`) |
+| `run_reliability.sh --runs 7`, one run of each of Problems 1 to 7, without graphics | 7 of 7 ended as they should |
+
+The seven runs, with the same cases and the same results as in the course environment:
+
+| Run | Problem and trouble | Result |
+| --- | --- | --- |
+| 1 | Problem 1, can misses once, box | SUCCESS in 21 s |
+| 2 | Problem 2, can misses once, box | SUCCESS in 46 s |
+| 3 | Problem 3, no trouble | SUCCESS in 34 s |
+| 4 | Problem 4, bottle misses three times, box | FAILURE in 13 s, as it should: this problem cannot plan again |
+| 5 | Problem 5, can misses once, box | SUCCESS in 74 s |
+| 6 | Problem 6, can misses once, sponge twice, box | SUCCESS in 127 s |
+| 7 | Problem 7, empty glass, both places dirty | SUCCESS in 105 s |
+
+Together 9 missed grasps, 4 boxes, 4 new plans, and 2 refused motion plans, which were planned again. Median time 46 s.
+
+Not tested on the laptop: Problem 8 with `--slips dishwasher=3`, Problem 9 with missed grasps or the box, and playing a saved run again in the live view.

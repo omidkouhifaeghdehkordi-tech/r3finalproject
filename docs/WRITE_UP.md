@@ -407,17 +407,17 @@ Another kitchen needs a copy of `dirty.xml` with other words, and its path after
 
 | Problem | Shows | First plan | Driving | Ran on the laptop |
 | --- | --- | ---: | ---: | --- |
-| 1 · Single can | The basic task | 4 steps | 2.29 m | Yes, without graphics, in an earlier version |
+| 1 · Single can | The basic task | 4 steps | 2.29 m | Yes, without graphics |
 | 2 · Mixed sorting | The planner chooses the order; emptying the glass | 11 steps | 3.67 m | Yes, in RViz, also with a clean glass and with missed grasps |
 | 3 · Alternative start | Another start and another goal | 6 steps | 6.87 m | Yes, in RViz, also with the box |
 | 4 · Messy kitchen | One object blocks another | 17 steps | 9.36 m | Yes, in RViz |
 | 5 · Wrong belief | A new plan during the run | 16 steps | 8.54 m | Yes, in RViz |
 | 6 · Wipe the counter | A tool, and a task that is not pick and place | 25 steps | 12.62 m | Yes, in RViz |
 | 7 · Tiago finds out | Looking, own goals, several new plans | 18 steps | 8.29 m | Yes, in RViz, both kitchens, also with missed grasps and the box together |
-| 8 · Dishwasher | Something that opens and closes; the planner finds out what has to be open before | 15 steps | 4.02 m | Not yet |
-| 9 · Cold drink | The same SubTrees for a drawer and a door; two cans that belong in different places | 24 steps | 7.54 m | Not yet |
+| 8 · Dishwasher | Something that opens and closes; the planner finds out what has to be open before | 15 steps | 4.02 m | Yes, in RViz |
+| 9 · Cold drink | The same SubTrees for a drawer and a door; two cans that belong in different places | 24 steps | 7.54 m | Yes, in RViz |
 
-Only in the course environment, not on the laptop: the full benchmarks (the quick versions ran there), the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
+Only in the course environment, not on the laptop: the full benchmarks (the quick versions ran there), the benchmarks of the messy kitchen and of Tiago Dual, the Kautham query with the bottle, all 210 runs of the reliability test (seven ran there), and Problems 8 and 9 with missed grasps or the box.
 
 ## Part 3: what changed after `finds-out`
 
@@ -546,14 +546,14 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 **How it works**
 
 - The program of the trees writes every change of a node into a file, and the program of the robot writes what it plans, believes, says and where it is. One line for each event.
-- `scripts/live_view.py` reads these files and gives them to a page in the browser. It sends nothing to the robot, so it cannot disturb a run.
+- `scripts/live_view.py` reads these files and gives them to a page in the browser. It sends nothing to the robot, so it cannot change what Tiago does. It does need some of the computer: on our laptop the run was slower with the page open.
 - Everything on the page is calculated from the events before one moment. So the page can show any moment of a run, and live is only the newest one.
 
 **Questions that may come**
 
 - **Is this the same as Groot?** Groot shows the tree. This page also shows the plan, the facts and the reasons, and it needs no other program.
 - **Does it need the internet?** No. One file, no libraries, and it only answers this computer.
-- **What if something fails during the presentation?** A saved run is one HTML file that opens without Kautham, ROS or Docker.
+- **What if something fails during the presentation?** A saved run is one HTML file that opens without Kautham, ROS or Docker. This also helps if the laptop is too slow for RViz and the page together.
 
 ## Still open
 
