@@ -870,4 +870,15 @@ Two mistakes found on the way:
 - Tiago said "The empty glass belongs in the glass storage" after it had found the glass full. The reasons now name only the kind of an object.
 - The first two runs failed, because two old test scripts were still waiting and used the same servers. Repeated alone, both kitchens worked.
 
-Not tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there later, see below.
+
+## Problem 7 on the target laptop — 2027-01-02
+
+Windows laptop with WSL2 and the course image, branch `finds-out`. Run by hand in RViz with `--visualize --delay 0.02 --playback fast`, after the steps and expected results of [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#10-messy-kitchen-new-plan-wiping-and-finding-out). The results are from the user's report, without logs or pictures.
+
+| Test | Result |
+| --- | --- |
+| Problem 7, `--kitchen dirty` | Works |
+| Problem 7, `--kitchen clean` | Works |
+
+On the same day the details of Problem 7 and a list of all sources for the final report were written down in [WRITE_UP.md](WRITE_UP.md). The program did not change.

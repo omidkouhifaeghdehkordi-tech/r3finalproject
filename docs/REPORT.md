@@ -1,6 +1,6 @@
 # Autonomous kitchen sorting: project report
 
-**Costin Boiciuc and Omid Kouhifaeghdehkordi** · Robotics III, UPC · Version of 31 December 2026
+**Costin Boiciuc and Omid Kouhifaeghdehkordi** · Robotics III, UPC · Version of 2 January 2027
 
 This report describes the whole project. It follows the parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
@@ -419,7 +419,7 @@ The pour, seen closer:
 
 ![Problem 3 in RViz](evidence/behavior_trees/problem_03/rviz_alternative_start.png)
 
-**Results.** All seven problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens. Problems 2 to 6 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
+**Results.** All seven problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens. Problems 2 to 7 also ran in RViz on the Windows laptop, Problem 2 with the glass first and once with a clean glass, Problem 7 with the dirty and the clean kitchen. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
 
 ## 6. Ontology
 

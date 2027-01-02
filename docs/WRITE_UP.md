@@ -1,0 +1,424 @@
+# Write-up for the final report
+
+Status on 2 January 2027, branch `finds-out`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
+
+- [Part 1](#part-1-problem-7-in-full): Problem 7, "Tiago finds out by itself", with every detail.
+- [Part 2](#part-2-where-everything-is): where the details, pictures and results of all other parts are.
+- [Part 3](#part-3-what-is-still-open): what is still open.
+
+Three things are only for our preparation and do not belong in the final report: the spoken text in 1.1, the questions in 1.14, and Part 3.
+
+## Part 1: Problem 7 in full
+
+### 1.1 In short
+
+Tiago tidies a kitchen that it does not fully know. It looks while it works, corrects its facts, sets itself new goals and plans again. The same start leads to different behaviour in different kitchens.
+
+**To say it aloud, about 40 seconds:** "In Problems 1 to 6 we tell the robot the facts and the goals. A real robot does not know everything. In Problem 7, Tiago assumes that the glass is empty and nothing is in the way. Then it looks. If the glass is full, it plans to empty it. If the bottle blocks the glass, it takes the bottle first. If a place is dirty, it gives itself the goal to clean it. We start it the same way in two different kitchens, and it behaves differently. Nobody programmed those two behaviours: they come from the facts and the planner."
+
+### 1.2 The aim
+
+The aim is decision making, not new motions. A classical planner needs all facts before it starts. Problem 7 joins planning and acting in a loop: plan, act, look, correct, plan again.
+
+| | Problems 1 to 4 and 6 | Problem 5 | Problem 7 |
+| --- | --- | --- | --- |
+| Facts | All given and right | One is wrong | One is wrong, one is only assumed, two are missing |
+| Goals | Given | Given | Given, and Tiago adds its own |
+| New plans in one run | None | One | One to four |
+
+### 1.3 What Tiago does not know
+
+| About | What the problem file says | What is possible |
+| --- | --- | --- |
+| The way to the glass | `(reachable glass_1)`. This is always wrong | The bottle stands in front of the glass |
+| The glass | `(is_empty glass_1)`. Only assumed | Full or empty |
+| The place of the glass | Nothing | Dirty or clean |
+| The place of the can | Nothing | Dirty or clean |
+
+So there are 2 × 2 × 2 = 8 possible kitchens. Two of them have a file in `scenarios/kitchen_sorting/config/kitchens/`:
+
+| File | Glass | Place of the glass | Place of the can |
+| --- | --- | --- | --- |
+| `dirty.xml` | Full | Dirty | Clean |
+| `clean.xml` | Empty | Clean | Clean |
+
+The given goals are: the can and the bottle are in the recycling tray, the glass is in the glass tray, and Tiago has looked at both places. Nothing in the goals asks for cleaning.
+
+### 1.4 PDDL
+
+`domain_finding_out.pddl` is `domain_cleaning.pddl` with two predicates and two actions more. It has 26 predicates and 4 types.
+
+```text
+(:action look_into_glass
+  :parameters (?r - robot ?o - movable_object ?at - location)
+  :precondition (and (robot_at ?r ?at) (object_at ?o ?at) (hand_empty ?r)
+                     (glass_storage_candidate ?o))
+  :effect (contents_seen ?o))
+
+(:action look_at_place
+  :parameters (?r - robot ?at - location)
+  :precondition (and (robot_at ?r ?at) (place_empty ?at))
+  :effect (place_seen ?at))
+```
+
+- `store_glass` also needs `(contents_seen ?o)`. So no plan can store a glass that Tiago has not looked into.
+- A place can only be seen when its object is gone.
+- Looking costs nothing, because only driving has a cost. The planner puts both looks where Tiago stands anyway.
+- The effect says only **that** Tiago has looked. **What** it sees cannot be in the plan, because a classical action has one fixed result.
+
+### 1.5 The plans
+
+All plans are from Fast Downward with `astar(lmcut())`, so each one has the shortest drive for the facts that Tiago has at that moment.
+
+**The first plan, the same in every kitchen.** 18 steps, 8.29 m:
+
+```text
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(look_at_place tiago pickup_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_item tiago cokecan_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(look_into_glass tiago glass_1 glass_pickup_area)
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(look_at_place tiago glass_pickup_area)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+```
+
+It is correct for the facts, and it never works as it is, because the bottle is in the way.
+
+**Dirty kitchen.** Tiago makes three new plans:
+
+| Plan | Why | Steps | Length | Done until the next surprise |
+| --- | --- | ---: | ---: | --- |
+| First | | 18 | 8.29 m | Steps 1 to 8, 4.84 m. The look into the glass is the surprise |
+| New plan 1 | The glass is full | 11 | 3.45 m | Step 1, no drive. Tiago cannot reach the glass |
+| New plan 2 | The bottle is in the way | 12 | 6.00 m | Steps 1 to 9, 5.72 m. The place of the glass is dirty |
+| New plan 3 | A new goal: clean this place | 9 | 2.88 m | All |
+| **Done** | | **27** | **13.44 m** | |
+
+New plan 1 now has `empty_glass`. Tiago still believes that it can reach the glass:
+
+```text
+(classify_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(look_at_place tiago glass_pickup_area)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+```
+
+New plan 2 takes the bottle first:
+
+```text
+(return_empty tiago glass_pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(look_at_place tiago glass_pickup_area)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+```
+
+New plan 3 starts with the glass in the hand, and ends with the sponge:
+
+```text
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(empty_glass tiago glass_1 glass_storage)
+(store_glass tiago glass_1 glass_storage)
+(return_empty tiago glass_storage sponge_area)
+(take_sponge tiago sponge_1 sponge_area)
+(carry_sponge tiago sponge_1 sponge_area glass_pickup_area)
+(wipe_place tiago sponge_1 glass_pickup_area)
+(carry_sponge tiago sponge_1 glass_pickup_area sponge_area)
+(put_back_sponge tiago sponge_1 sponge_area)
+```
+
+**Clean kitchen.** Tiago makes one new plan:
+
+| Plan | Why | Steps | Length | Done until the next surprise |
+| --- | --- | ---: | ---: | --- |
+| First | | 18 | 8.29 m | Steps 1 to 9, 4.84 m. Tiago cannot reach the glass |
+| New plan 1 | The bottle is in the way | 11 | 6.00 m | All |
+| **Done** | | **20** | **10.84 m** | |
+
+There is no `empty_glass` and no sponge:
+
+```text
+(return_empty tiago glass_pickup_area bottle_pickup_area)
+(classify_for_sorting tiago bottle_1 bottle_pickup_area recycling_area)
+(pick_blocking_object tiago bottle_1 glass_1 bottle_pickup_area recycling_area)
+(transport_object tiago bottle_1 bottle_pickup_area recycling_area)
+(recycle_item tiago bottle_1 recycling_area)
+(return_empty tiago recycling_area sponge_area)
+(return_empty tiago sponge_area glass_pickup_area)
+(pick_for_sorting tiago glass_1 glass_pickup_area glass_storage)
+(look_at_place tiago glass_pickup_area)
+(transport_object tiago glass_1 glass_pickup_area glass_storage)
+(store_glass tiago glass_1 glass_storage)
+```
+
+The lengths are sums of the driving costs in the PDDL problem. These costs are medians of paths that were planned in Kautham ([Driving costs](PDDL_DESIGN.md#driving-costs)). They are not the measured length of one run.
+
+### 1.6 From a finding to a new plan
+
+| Tiago finds | Fact removed | Fact added | New goal |
+| --- | --- | --- | --- |
+| The bottle blocks the glass | `(reachable glass_1)` | `(blocks bottle_1 glass_1)` | None |
+| The glass is full | `(is_empty glass_1)` | `(contains_liquid glass_1)` | None |
+| The glass is empty | None | None | None. No surprise |
+| A place is dirty | None | `(dirty place)` | `(clean place)` and `(tool_at sponge_1 sponge_area)` |
+| A place is clean | None | `(clean place)` | None. No surprise |
+
+The steps, with the code that does them:
+
+1. A look or a reach check finds something. `finding_out.py`, class `Findings`, keeps it and decides whether it is a surprise.
+2. The SubTree fails because of the surprise, and with it the sequence of the plan.
+3. The condition `FoundSurprise` is true, so the second branch of the main tree starts. After any other failure it is false, and the run ends.
+4. `PlanAgain` calls `plan_again` in `bt_stage_server.py`. It follows the PDDL facts along the finished steps and applies the corrections.
+5. It writes a new problem file with the facts of this moment and the goals, old and new.
+6. `build_tree.py` runs Fast Downward and builds a new main tree. `validate_pddl_plan.py` checks the plan independently.
+7. `RunNewPlan` in `bt_runtime/main.cpp` loads the new tree and ticks it inside the running one.
+
+Nothing that is done is done again. Kautham, the scene and the server stay open. The files of the last run are in `build/new_plans/`.
+
+**Steps 4 to 6 take about 0.2 s.** Over the 23 new plans of nine runs without graphics, the median was 0.20 s and the longest 1.0 s, measured in the course environment and not on the laptop. In RViz, Tiago waits four seconds more, so that one can read the reason.
+
+**It always ends.** Each new plan needs a new finding. A wrong fact is corrected once, and each thing is looked at once. The program refuses to correct the same fact twice.
+
+### 1.7 The Behavior Trees
+
+Each look is one SubTree in `sorting_subtrees.xml`:
+
+```text
+LookAtPlaceTask
+└── Sequence
+    ├── Fallback
+    │   ├── WasSeen               already looked? then nothing to do
+    │   └── Sequence
+    │       ├── conditions        Tiago stands there, and the place is empty
+    │       └── LookAtPlace       see, correct the own facts, say it
+    └── Inverter
+        └── FoundSurprise         the plan was wrong: this SubTree fails
+```
+
+The main tree has two branches. Every new tree has them too, so the trees sit inside each other:
+
+```text
+KitchenSortingProblem7      looks into the glass: full
+└── NewPlan1                cannot reach the glass: the bottle is in the way
+    └── NewPlan2            looks at the place of the glass: dirty
+        └── NewPlan3        stores the glass, cleans the place, goal reached
+```
+
+- `build_tree.py` writes all main trees from the plans. Nobody writes them by hand.
+- A new plan may start with an empty hand or with an object in the hand, but never in the middle of an action.
+- `VerifyGoal` at the end checks the given goals and the new ones. It also compares the result with the kitchen file: nothing may still be dirty, and the glass must be empty.
+- Problem 5 uses the same mechanism. Its condition was called `WayIsBlocked` and is now `FoundSurprise`.
+
+### 1.8 How Tiago sees
+
+| What | How |
+| --- | --- |
+| The bottle in the way | Kautham checks whether the open hand would touch something at the grasp pose. It names the object that is touched. The robot does not move for this |
+| Liquid in the glass, dirt on a place | A file in `config/kitchens/` says it. The server reads one line when Tiago looks at that thing |
+
+This is a simplification. The project has no camera, and Kautham knows neither liquid nor dirt. The course page accepts such simplifications if the report states and explains them. A real camera could take the place of the file. The class `Kitchen` in `finding_out.py` is the only one that reads it.
+
+In RViz the brown spots are visible from the start. They are for the person who watches. Tiago does not use them.
+
+### 1.9 Motion planning and ontology
+
+**Motion planning:** Problem 7 has no new motion. Picking, driving, emptying, storing and wiping are those of Problems 4 to 6, with the same planners and settings from the benchmarks.
+
+**Ontology:** `problem_07_initial.owl` describes what Tiago believes at the start: 46 facts are stated, 7 are inferred, and 30 distances match the PDDL. The classes `InspectedGlass` and `InspectedPlace` stand for the two new predicates. No file states them, because at the start Tiago has not looked at anything.
+
+Here PDDL and OWL differ: for a planner a missing fact is false, for OWL it is unknown. Nothing is stated about dirt, and unknown is what is meant.
+
+### 1.10 Results
+
+**All eight kitchens.** Each one ran on the simulated robot in Kautham, and a unit test plays all eight through with the real planner. Both agree on the number of new plans.
+
+| Glass | Its place | Place of the can | New plans | Steps done | Driving | If all were known |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Full | Dirty | Dirty | 4 | 32 | 14.34 m | 12.62 m |
+| **Full** | **Dirty** | **Clean** (`dirty`) | 3 | 27 | 13.44 m | 11.57 m |
+| Full | Clean | Dirty | 3 | 26 | 11.74 m | 11.44 m |
+| Full | Clean | Clean | 2 | 21 | 10.84 m | 9.11 m |
+| Empty | Dirty | Dirty | 3 | 31 | 14.34 m | 12.62 m |
+| Empty | Dirty | Clean | 2 | 26 | 13.44 m | 11.57 m |
+| Empty | Clean | Dirty | 2 | 25 | 11.74 m | 11.44 m |
+| **Empty** | **Clean** | **Clean** (`clean`) | 1 | 20 | 10.84 m | 9.11 m |
+
+**What the table shows:**
+
+- The number of new plans is one for the bottle, one for a full glass, and one for each dirty place.
+- Not knowing costs 0.30 to 1.87 m of driving. In the dirty kitchen it is 1.87 m, or 16%.
+- In the clean kitchen the bottle is the only surprise, and it alone costs 1.73 m: Tiago drives to the glass before it knows that the bottle is in the way.
+- With two dirty places Tiago fetches the sponge twice. After the first one it cannot know that the second one is dirty too.
+
+**Runs:**
+
+| Where | What | Result |
+| --- | --- | --- |
+| Course environment, without graphics, fast | All eight kitchens | BT SUCCESS in all eight, 50 to 112 s |
+| Course environment, RViz, fast | Dirty kitchen | BT SUCCESS in 256 s |
+| Fresh clone as a normal user | Problems 1 to 7 | BT SUCCESS in all seven |
+| **Windows laptop, RViz, fast** | **Dirty and clean kitchen** | **Both worked** |
+| Unit tests | 57, of which 7 are about finding out | All passed |
+| Wrong kitchen name, or a kitchen for another problem | | Refused before anything moves |
+
+![Glass full, bottle in the way, new plan; place dirty, emptying, wiping](evidence/behavior_trees/problem_07/rviz_finding_out.png)
+
+What Tiago said in the dirty kitchen:
+
+```text
+I look at the place of the can: it is clean. I do not have to clean it.
+I look into the drinking glass: it is full. I have to empty it before I store it.
+I corrected my facts and made a new plan with 11 steps: first the drinking glass, then the bottle.
+I cannot reach the drinking glass, because the bottle is in the way.
+I corrected my facts and made a new plan with 12 steps: first the bottle, then the drinking glass.
+I look at the place of the drinking glass: it is dirty. I set myself a new goal: to clean it.
+I corrected my facts and made a new plan with 9 steps: first the drinking glass, then I clean the place of the drinking glass.
+```
+
+And in the clean one:
+
+```text
+I look at the place of the can: it is clean. I do not have to clean it.
+I look into the drinking glass: it is empty, as I thought.
+I cannot reach the drinking glass, because the bottle is in the way.
+I corrected my facts and made a new plan with 11 steps: first the bottle, then the drinking glass.
+I look at the place of the drinking glass: it is clean. I do not have to clean it.
+```
+
+### 1.11 Design choices
+
+| Choice | Why | What else was possible |
+| --- | --- | --- |
+| Assume the best, then correct | Works with Fast Downward and the domains that we already had | A planner for unknown facts. It would need another planner and another kind of domain |
+| Look only where Tiago works anyway | Costs no extra drive | Look at everything first, then plan once. This needs extra drives, and the place under an object cannot be seen before the object is gone |
+| One mechanism for all surprises | Each finding only changes facts and goals. The planner does the rest | One recovery branch per surprise. The tree would grow with every new kind |
+| The new tree runs inside the old one | Kautham, the scene and the finished work stay | Start again from the beginning |
+| A dirty place is a goal, not a fixed reaction | The planner decides when to clean, and can combine it with the other work | Always clean at once. Tiago would need a free hand for it |
+
+### 1.12 Limits
+
+- **No camera.** See [1.8](#18-how-tiago-sees).
+- **Tiago reacts only to facts that turn out to be wrong.** It does not repeat a failed grasp. If every setting of a motion fails, the run stops.
+- **The whole way is not the shortest one.** Only each single plan is.
+- **Tiago looks only at what the plan tells it to:** one glass and two places. It does not notice other changes.
+- **The positions of all objects are known.**
+
+### 1.13 What it adds to the requirements
+
+Problems 1 to 6 already cover the expected parts. Problem 7 adds to the supplementary part:
+
+| Course page, supplementary | Problem 7 |
+| --- | --- |
+| Different domain files with variations | A fourth domain with two new actions and one more precondition |
+| Different initial states leading to different solutions | What Tiago finds changes the plan |
+| Complex Behavior Tree structures | Trees that are built during the run and run inside each other, up to four deep |
+| Reusable and modular SubTrees | It reuses the SubTrees for picking, driving, emptying, storing and wiping |
+| The same BT in different scenarios, showing the differences | One tree, two kitchens, two behaviours |
+| BTs with recoveries for failed actions | If the bottle blocks the glass, the pick SubTree fails, and the tree recovers with a new plan |
+
+**Oriol's feedback** on the earlier proposal was that Move, Pick and Place come from the course examples and have to be extended, for example with new actions and their own SubTrees, and that the sorting should be explicit. The main answers are `empty_glass` in Problem 2 and wiping in Problem 6, because these are new motions. `classify_for_sorting` and the ontology make the sorting explicit. Problem 7 adds two actions that are not pick and place, and Tiago decides when emptying and wiping are needed.
+
+### 1.14 Questions that may come
+
+| Question | Answer |
+| --- | --- |
+| Why does the plan not include all cases? | Our planner needs known facts, and an action has one result. So the plan assumes the best, and Tiago corrects it |
+| Is this not just Problem 5 again? | Problem 5 has one surprise and fixed goals. Problem 7 has up to four surprises, actions for looking, and goals that Tiago sets itself |
+| Did you program the two behaviours? | No. Both kitchens use the same tree and the same first plan. The differences come from the facts and the planner |
+| How does Tiago see the dirt? | It does not. A file says it, because there is no camera. Only the bottle is found by a check in Kautham |
+| Can it plan again forever? | No. Each new plan needs a new finding, and each thing is looked at once. In our kitchens four is the most |
+| What does not knowing cost? | In the dirty kitchen 13.44 m of driving instead of 11.57 m |
+| How long does a new plan take? | About 0.2 s, with Fast Downward, the check and the new tree |
+| What if something else goes wrong? | Planning of a motion is tried again with other settings. If all fail, the run stops with the reason |
+
+### 1.15 Files and commands
+
+| File | Content |
+| --- | --- |
+| `scenarios/kitchen_sorting/pddl/domain_finding_out.pddl` | The domain |
+| `scenarios/kitchen_sorting/pddl/problem_07_finding_out.pddl` | What Tiago believes at the start |
+| `scenarios/kitchen_sorting/pddl/solutions/problem_07_plan.txt` | The first plan |
+| `scenarios/kitchen_sorting/BTs/problem_07_finding_out.xml` | The main tree, built from the plan |
+| `scenarios/kitchen_sorting/BTs/sorting_subtrees.xml` | `LookIntoGlassTask`, `LookAtPlaceTask` and all other SubTrees |
+| `scenarios/kitchen_sorting/config/problem_07_tampconfig.xml` | The settings |
+| `scenarios/kitchen_sorting/config/kitchens/` | What is really there |
+| `scripts/finding_out.py` | What a finding does to facts and goals |
+| `scripts/bt_stage_server.py` | Looking, planning again, checking the goal |
+| `scripts/bt_runtime/main.cpp` | `RunNewPlan` and the conditions |
+| `ontologies/problem_07_initial.owl` | The same start in the ontology |
+| `tests/test_finding_out.py` | The tests, with all eight kitchens |
+| `docs/evidence/behavior_trees/problem_07/` | Picture and logs of both kitchens |
+
+With the Kautham server running in another terminal:
+
+```bash
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen dirty
+./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --kitchen clean
+```
+
+Another kitchen needs a copy of `dirty.xml` with other words, and its path after `--kitchen`. [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#10-messy-kitchen-new-plan-wiping-and-finding-out) explains the test step by step.
+
+## Part 2: where everything is
+
+### 2.1 What the course page asks for
+
+| Part of the report | In `REPORT.md` | All details | Evidence |
+| --- | --- | --- | --- |
+| Scenario | [Section 1](REPORT.md#1-scenario) | [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md) | [Messy kitchen in RViz](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png) |
+| Tasks, actions, goals | [Section 2](REPORT.md#2-tasks-actions-and-goals) | [PDDL_DESIGN.md](PDDL_DESIGN.md) | |
+| PDDL with the solutions | [Section 3](REPORT.md#3-task-planning) | [PDDL_DESIGN.md](PDDL_DESIGN.md) | `scenarios/kitchen_sorting/pddl/solutions/`, `benchmarking/planner_comparison.csv` |
+| Motion planning and benchmarks | [Section 4](REPORT.md#4-motion-planning) | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md), [CONTROL_MODES.md](CONTROL_MODES.md) | `benchmarking/`, `docs/evidence/kautham/` |
+| TAMP with Behavior Trees | [Section 5](REPORT.md#5-task-and-motion-planning-with-behavior-trees) | [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md), [PDDL_TO_BT_MAPPING.md](PDDL_TO_BT_MAPPING.md) | `docs/evidence/behavior_trees/` |
+| Ontology and reasoning | [Section 6](REPORT.md#6-ontology) | [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md), [ONTOLOGY_REASONING_TESTS.md](ONTOLOGY_REASONING_TESTS.md) | `docs/evidence/ontology/` |
+| Limits and simplifications | [Section 7](REPORT.md#7-limits) | The design documents above | |
+| Supplementary tasks | [Section 8](REPORT.md#8-beyond-the-minimum) | [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) | [VALIDATION_LOG.md](VALIDATION_LOG.md) |
+
+### 2.2 The seven problems
+
+| Problem | Shows | First plan | Driving | Ran on the laptop |
+| --- | --- | ---: | ---: | --- |
+| 1 · Single can | The basic task | 4 steps | 2.29 m | Yes, without graphics, in an earlier version |
+| 2 · Mixed sorting | The planner chooses the order; emptying the glass | 11 steps | 3.67 m | Yes, in RViz, also with a clean glass |
+| 3 · Alternative start | Another start and another goal | 6 steps | 6.87 m | Yes, in RViz |
+| 4 · Messy kitchen | One object blocks another | 17 steps | 9.36 m | Yes, in RViz |
+| 5 · Wrong belief | A new plan during the run | 16 steps | 8.54 m | Yes, in RViz |
+| 6 · Wipe the counter | A tool, and a task that is not pick and place | 25 steps | 12.62 m | Yes, in RViz |
+| 7 · Tiago finds out | Looking, own goals, several new plans | 18 steps | 8.29 m | Yes, in RViz, both kitchens |
+
+Only in the course environment, not on the laptop: the full benchmarks, the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
+
+## Part 3: what is still open
+
+Nothing of this is done yet.
+
+1. **Decide the version.** `finds-out` has parts A to F. `complete-a-to-e` is the safe version without Problem 7 and did not change. The project stops changing on 9 January.
+2. **Review by both,** so that both can explain every part.
+3. **Report.** `REPORT.md` and `report.pdf` already contain Problem 7 with its first plan. The course page asks for the solutions of every problem, so the new plans of [1.5](#15-the-plans) could be added, as for Problem 5.
+4. **Optional picture.** The class list in Protégé of 30 December does not show `InspectedGlass` and `InspectedPlace`.
+5. **Presentation** on 12 January, 15:00.
+6. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.

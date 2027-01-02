@@ -168,7 +168,7 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 | [ontologies/](ontologies/) | OWL schema, more objects, the initial state of every problem and the saved HermiT results. |
 | [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
 | [tests/](tests/) | Unit tests for the plans, trees, settings, ontology and file checks. |
-| [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md) and [evidence](docs/evidence/). |
+| [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md), [write-up for the final report](docs/WRITE_UP.md) and [evidence](docs/evidence/). |
 
 ## Limits of the demonstration
 

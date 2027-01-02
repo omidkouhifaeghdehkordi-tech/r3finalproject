@@ -1,6 +1,6 @@
 # Project plan
 
-Status on 31 December 2026.
+Status on 2 January 2027.
 
 | Milestone | Exit evidence | Status |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Step 7 waits until the extra parts are done.
 | C | Tiago notices during the task that the way is blocked, plans again and continues | Done, see `BT_ARCHITECTURE.md` |
 | D | Wipe the counter after sorting | Done, see `PDDL_DESIGN.md` and `BT_ARCHITECTURE.md` |
 | E | Update the report, and a second robot in the benchmark | Done, see `REPORT.md`. Not included: objects in any position |
-| F | Tiago finds out by itself what the kitchen looks like, sets itself goals and plans again | Done on the branch `finds-out`, see [below](#part-f-tiago-finds-out-by-itself). Not yet tested on the laptop |
+| F | Tiago finds out by itself what the kitchen looks like, sets itself goals and plans again | Done on the branch `finds-out`, see [below](#part-f-tiago-finds-out-by-itself). Tested on the laptop with both kitchens |
 
 ### Comparison with the assignment and the feedback, 30 December
 
@@ -61,6 +61,8 @@ Approved on 31 December, and made on the branch `finds-out`. The safe version do
 In Problem 7 Tiago does not know everything at the start. It looks at the glass and the places when it reaches them, corrects its facts, sets itself a new goal if a place is dirty, and plans again. The same start leads to different behaviour in different kitchens. All motions are those of Problems 4 to 6. See [PDDL_DESIGN.md](PDDL_DESIGN.md#tiago-finds-out-problem-7) and [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#tiago-finds-out).
 
 Not included: a camera (a file says what Tiago sees), and a new attempt after a failed grasp.
+
+[WRITE_UP.md](WRITE_UP.md) has every detail of Problem 7 for the final report, the sources of all other parts, and a list of what is still open.
 
 ## Milestone history
 
