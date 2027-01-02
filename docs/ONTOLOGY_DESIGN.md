@@ -67,6 +67,10 @@ HermiT finds `BlockedItem(glass_1)`: something stands in front of the glass. Not
 
 In `problem_04_initial.owl` the bottle is an object of the scene like the can and the glass, with a model file, a pickup place and drives.
 
+## Used or not
+
+`problem_08_initial.owl` has more classes than the other files, because there the use decides too: `UsedItem` and `UnusedItem`, `UsedGlass`, `DishwasherCandidate`, `DishwasherSafeMaterial`, `DishwasherLocation`, `Dishwasher`, `OpenAppliance` and `ClosedAppliance`. The definitions are in [APPLIANCES.md](APPLIANCES.md#the-ontology). In this file `RecyclingCandidate` also needs a `UsedItem`, and `GlassStorageCandidate` an `UnusedItem`. So the same glass gets another destination if somebody drank from it. The files of Problems 1 to 7 did not change.
+
 ## Where things are
 
 The PDDL says only at which place an object stands, for example `object_at(glass_1, glass_pickup_area)`. That this place is on the island, and the island in the kitchen, is clear to us but not to a planner. Three properties say it:
