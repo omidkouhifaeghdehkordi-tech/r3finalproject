@@ -4,7 +4,7 @@
 
 This report describes the whole project. It follows the parts that the [course page](https://teaching.ioc.upc.edu/muar/robotics-iii/tutorials/course-index/final_work/index.html) asks for. Each part links to the document with the details.
 
-**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. If its hand misses an object, it tries again, and if something stands in its way, it drives round it. Seven problems run from start to end, in two versions of the kitchen.
+**In short.** Tiago tidies a kitchen counter. It brings a can to the recycling tray, empties a glass over the sink, and puts it into the storage tray. If a bottle stands in the way, Tiago takes it away first, and at the end it can wipe the counter. An ontology finds where each object belongs, a PDDL planner decides the order, Kautham plans the motions, and Behavior Trees run everything and react when something goes wrong. If the kitchen is not as Tiago believed, it plans again, and if it finds a dirty place, it decides to clean it. If its hand misses an object, it tries again, and if something stands in its way, it drives round it. A glass that somebody used goes into the dishwasher, which Tiago opens and closes by its handle. Eight problems run from start to end, in three versions of the kitchen.
 
 | Part | Tool |
 | --- | --- |
@@ -40,7 +40,9 @@ Bottle, sponge and trays are simple shapes of our own, because the course has no
 
 ![The messy kitchen](evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 
-Details: [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md).
+**The kitchen with a dishwasher** is a third scene, `kitchen_sorting_serving_kautham_problem.xml`, for Problem 8. In the course model the whole kitchen is one mesh, so nothing in it can move. In our copy the front of the dishwasher is a drawer of its own, with a handle and a rack, which slides out by 28 cm.
+
+Details: [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md) and [APPLIANCES.md](APPLIANCES.md).
 
 ## 2. Tasks, actions and goals
 
@@ -53,6 +55,7 @@ Details: [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md).
 | 5 · Wrong belief | The same kitchen, but Tiago believes that the way to the glass is free | As Problem 4 |
 | 6 · Wipe the counter | As Problem 4. The places of the can and the glass are dirty | As Problem 4. Both places are clean, and the sponge is back |
 | 7 · Tiago finds out | As Problem 5. Tiago also does not know what is in the glass, or whether the places are dirty | All three objects are in their trays, and Tiago has looked at both places. It adds goals itself |
+| 8 · Dishwasher | As Problem 2, but somebody used the glass | The can is in the recycling tray, the empty glass in the dishwasher, and the dishwasher is closed |
 
 **Start options** make something go wrong on purpose, in any problem:
 
@@ -74,7 +77,7 @@ Problems 1 to 3 need seven actions:
 | `recycle_can` | Places the can in the orange tray |
 | `store_glass` | Places the empty glass upright in the blue tray |
 
-The messy kitchen adds one, wiping adds four, and finding out adds two. There `recycle_can` is called `recycle_item`, because it also places the bottle.
+The messy kitchen adds one, wiping adds four, finding out adds two, and the dishwasher adds three. There `recycle_can` is called `recycle_item`, because it also places the bottle.
 
 | Action | What Tiago does |
 | --- | --- |
@@ -85,21 +88,23 @@ The messy kitchen adds one, wiping adds four, and finding out adds two. There `r
 | `put_back_sponge` | Puts the sponge back |
 | `look_into_glass` | Finds out whether the glass is full. Needed before storing it |
 | `look_at_place` | Finds out whether the place of an object that is gone is dirty |
+| `open_appliance`, `close_appliance` | Takes the handle and pulls or pushes it |
+| `load_dishwasher` | Puts the empty glass into the rack of the open dishwasher |
 
-The task goes further than Move, Pick and Place. Sorting is a decision of its own and visible in the plan, a full glass needs an extra action, and the two placements have different conditions. One object can block another, and wiping uses a tool.
+The task goes further than Move, Pick and Place. Sorting is a decision of its own and visible in the plan, a full glass needs an extra action, and the two placements have different conditions. One object can block another, wiping uses a tool, and a dishwasher has to be opened before the hand is full.
 
 ## 3. Task planning
 
 Details: [PDDL_DESIGN.md](PDDL_DESIGN.md). Files: `scenarios/kitchen_sorting/pddl/`.
 
-**Domains.** There are four. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, `domain_cleaning.pddl` adds the sponge to that, and `domain_finding_out.pddl` adds looking. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
+**Domains.** There are five. `domain.pddl` is the basic one. `domain_messy.pddl` adds blocked objects, `domain_cleaning.pddl` adds the sponge to that, and `domain_finding_out.pddl` adds looking. `domain_dishwasher.pddl` adds things that open and close to the basic one. The basic one uses STRIPS, types, equality and action costs. The predicates fall into four groups:
 
 - where things are: `robot_at`, `object_at`, `holding`, `hand_empty`, `connected`
 - what things are: `recycling_candidate`, `glass_storage_candidate`, `valid_destination`, `recycling_station`, `glass_storage_station`, `sink_station`
 - how far the sorting is: `awaiting_classification`, `assigned_destination`, `sorted_at`
 - what is in the glass: `contains_liquid`, `is_empty`
 
-The messy kitchen needs two more, `blocks` and `reachable`. Wiping needs a new type `tool` and predicates for the sponge and for dirty, clean and empty places. Finding out needs `contents_seen` and `place_seen`.
+The messy kitchen needs two more, `blocks` and `reachable`. Wiping needs a new type `tool` and predicates for the sponge and for dirty, clean and empty places. Finding out needs `contents_seen` and `place_seen`. The dishwasher needs a type `appliance` with `open`, `closed`, `handle_at` and `inside`.
 
 **Costs.** Only driving costs something. Each distance is the median of up to 20 paths planned in Kautham, so the planner compares real detours and not straight lines.
 
@@ -362,6 +367,26 @@ New plan 3 starts with the glass in the hand, and ends with the sponge:
 (recycle_can tiago cokecan_1 recycling_area)
 ```
 
+**Problem 8**, 15 steps, 4.02 m. Nobody tells the planner to open the dishwasher first. It follows from two conditions: loading needs an open dishwasher, and opening needs an empty hand:
+
+```text
+(return_empty tiago pickup_area dishwasher_front)
+(open_appliance tiago dishwasher dishwasher_front)
+(return_empty tiago dishwasher_front used_glass_area)
+(classify_for_sorting tiago glass_1 used_glass_area dishwasher_rack)
+(pick_for_sorting tiago glass_1 used_glass_area dishwasher_rack)
+(transport_object tiago glass_1 used_glass_area dishwasher_rack)
+(empty_glass tiago glass_1 dishwasher_rack)
+(load_dishwasher tiago glass_1 dishwasher_rack dishwasher)
+(return_empty tiago dishwasher_rack dishwasher_front)
+(close_appliance tiago dishwasher dishwasher_front)
+(return_empty tiago dishwasher_front pickup_area)
+(classify_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(pick_for_sorting tiago cokecan_1 pickup_area recycling_area)
+(transport_object tiago cokecan_1 pickup_area recycling_area)
+(recycle_can tiago cokecan_1 recycling_area)
+```
+
 **The planner chooses the order.** In Problem 2 the glass comes first, although the can is right in front of Tiago. This needs one step more than can first, but saves 33% of the driving: 3.67 m against 5.46 m.
 
 **Comparison of searches.** Three A\* searches always found the shortest drive. Two greedy searches were faster on a problem with ten objects, but drove 49% further in Problem 2.
@@ -380,6 +405,10 @@ Details: [CONTROL_MODES.md](CONTROL_MODES.md) and [BENCHMARK_RESULTS.md](BENCHMA
 | Pour | Last three arm joints, 3 | Enough to tip the glass, and nothing else can swing |
 
 Base and arm never move at the same time. Near the objects the arm passes fixed poses, and each short leg is planned alone.
+
+### A hand that holds a handle
+
+To open the dishwasher, the hand has to stay on the handle. A planner that tries random arm poses never finds such a path, because nearly every random pose lets go of it. So this part is calculated, not searched: the handle goes along its line in steps of 5 mm, and inverse kinematics finds the arm pose for each step, starting from the pose before. Kautham checks every state for collisions, with the drawer where it is at that moment. Only the ways to the handle and back are planned with RRTConnect. Details: [APPLIANCES.md](APPLIANCES.md#opening-with-the-hand).
 
 ### Three queries in Kautham
 
@@ -467,7 +496,7 @@ EmptyGlassTask
 
 ![SubTree that picks an object](evidence/behavior_trees/trees/PickForSortingTask.png)
 
-**The same SubTrees in both kitchens.** Problem 4 needs a new main tree, which is built from its plan, and no new SubTree. Problem 6 adds three SubTrees for the sponge and uses all others. Problem 7 adds two for looking.
+**The same SubTrees in both kitchens.** Problem 4 needs a new main tree, which is built from its plan, and no new SubTree. Problem 6 adds three SubTrees for the sponge and uses all others. Problem 7 adds two for looking, and Problem 8 adds three for the dishwasher.
 
 **Reactions.** The results of the benchmarks are ports in the XML. If a path is not found or touches something, a Fallback tries the next setting. For the base:
 
@@ -518,6 +547,14 @@ Problem 2 with `--slips glass=3`:
 
 ![Three misses at the glass, then a new plan for the can](evidence/behavior_trees/problem_02/rviz_failed_grasp.png)
 
+**Opening and closing.** `OpenApplianceTask` takes the handle with up to three tries, moves it, lets go and asks whether the dishwasher is open. `CloseApplianceTask` is the same the other way round. The name of the appliance is a port, so the SubTrees work for anything with a handle:
+
+![SubTree that opens an appliance](evidence/behavior_trees/trees/OpenApplianceTask.png)
+
+If Tiago cannot get hold of the handle, there is no place for the glass. It drops both goals, recycles the can and asks for help with the dishwasher and the glass.
+
+![Tiago opens the dishwasher, loads the glass and closes it](evidence/behavior_trees/problem_08/rviz_dishwasher.png)
+
 **Something in the way of a drive.** Both driving SubTrees follow the same pattern: drive, ask whether Tiago has arrived, and if not plan on from the place where it stands. If a box appears on the way, Tiago stops with the object in its hand and drives round the box. The PDDL plan stays the same, because the task has not changed.
 
 ![SubTree that drives with an object](evidence/behavior_trees/trees/TransportObjectTask.png)
@@ -560,7 +597,7 @@ The pour, seen closer:
 
 ![Problem 3 in RViz](evidence/behavior_trees/problem_03/rviz_alternative_start.png)
 
-**Results.** All seven problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens. Problems 2 to 7 also ran in RViz on the Windows laptop: Problem 2 with the glass first, once with a clean glass and with one and three missed grasps, Problem 3 also with the box, and Problem 7 with the dirty and the clean kitchen. Problem 7 also ran there with three missed grasps, the box and the dirty kitchen in one run. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
+**Results.** All eight problems end with SUCCESS in the course environment, Problem 7 with all eight possible kitchens, and Problem 8 in 10 of 10 runs. Problems 2 to 7 also ran in RViz on the Windows laptop: Problem 2 with the glass first, once with a clean glass and with one and three missed grasps, Problem 3 also with the box, and Problem 7 with the dirty and the clean kitchen. Problem 7 also ran there with three missed grasps, the box and the dirty kitchen in one run. Problem 1 ran on the laptop in an earlier version. All runs are in the [validation log](VALIDATION_LOG.md).
 
 ## 6. Ontology
 
@@ -613,7 +650,7 @@ Most are functional: an object has one position, one material and one mass. The 
 | `island`, `sink_counter`, `sink`, `fridge`, `oven`, `hob`, `kitchen`, `recycling_tray`, `glass_storage_tray` | Fixtures of the kitchen |
 | 30 drives, such as `drive_pickup_area_to_recycling_area` | `Drive` |
 
-Each of the seven problems has a file of its own with its initial state, and `more_objects.owl` has objects that Tiago does not know.
+Each of the eight problems has a file of its own with its initial state, and `more_objects.owl` has objects that Tiago does not know.
 
 ### Reasoning
 
@@ -640,6 +677,15 @@ Material alone is not enough, because glass can be recycled too. The use decides
 **Tiago explains its decision.** The sentence is built from the definition and the facts of the object, not written by hand. It appears in the terminal and above Tiago in RViz:
 
 ![Tiago explains where the glass and the can belong](evidence/behavior_trees/problem_02/rviz_tiago_explains.png)
+
+**Used or not.** In the file of Problem 8 the use also counts. Nobody states where the used glass belongs. The file says that there is something in it, and the rest follows:
+
+```text
+UsedGlass           ≡ DrinkingGlass and ContainsLiquid, and is a UsedItem
+DishwasherCandidate ≡ ReusableItem and UsedItem and IntactItem and (made_of some DishwasherSafeMaterial)
+```
+
+A used can goes to the recycling tray, a used glass into the dishwasher, and the same glass, stated as unused, to the blue tray.
 
 **What stands in the way.** In the messy kitchen the file states only that the bottle blocks the glass. HermiT finds from the definition `BlockedItem ≡ MovableObject and (inverse(blocks) some MovableObject)` that the glass is blocked. A glass that is blocked and reachable is a contradiction.
 
@@ -686,7 +732,7 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 
 | Test | Result |
 | --- | --- |
-| Reasoning on all nine files | Consistent, with the expected destinations |
+| Reasoning on all ten files | Consistent, with the expected destinations |
 | Comparison with the PDDL | Stated and inferred facts together are exactly the initial facts of each problem |
 | Can of unknown material, or glass of unknown condition | No destination |
 | Glass that is intact and broken | Contradiction found |
@@ -694,6 +740,8 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 | Empty glass that holds liquid | Contradiction found |
 | Glass that is blocked and reachable, place that is dirty and clean | Contradiction found |
 | Can that is also a glass, empty hand that holds something | Contradiction found |
+| Glass that is used and unused, dishwasher that is open and closed | Contradiction found |
+| The glass of Problem 8, stated as unused | The blue tray instead of the dishwasher |
 | Tiago holds the pot, which is too heavy | Contradiction found |
 | The five questions, in Protégé and with our script | The same answers |
 
@@ -718,6 +766,7 @@ Why it is blocked. Protégé shows several explanations; this is the first one:
 - **Kautham checks geometry only.** There is no gravity, grip force or real liquid. An object is attached to the gripper, and emptying means the right angle at the right place.
 - **Tiago has no camera here.** The positions of the objects are known. In Problem 7 a file says what Tiago sees when it looks. An object in another place would need a new station and new arm poses.
 - **Tiago reacts only to what we prepared:** an object in the way, a full glass, a dirty place, an object that it cannot pick up, something on the way of a drive. If every setting of another motion fails, the run stops. A grasp misses, or a box appears, only if a start option says so, and every grasp of an object is the same.
+- **A handle has no weight.** The program moves the drawer together with the hand. In every state it measures that the handle is still between the fingers, but no force pulls it.
 - **Dirt is only a fact in the PDDL.** Kautham knows no dirt, and the sponge stays a few millimetres above the counter, because real contact would count as a collision.
 - **The base can also move sideways** in Kautham. A real Tiago with two driven wheels cannot.
 - **One robot carries one object at a time.**
@@ -728,7 +777,8 @@ For the supplementary part, the project already has:
 
 - benchmarks for all motions, for different control modes, and for base and arm
 - recoveries for failed actions: other planner settings, up to three tries for a grasp, a new way round an obstacle, and a new plan without an object that Tiago cannot pick up
-- SubTrees that are shared by seven main trees
+- SubTrees that are shared by eight main trees
+- a dishwasher that Tiago opens, loads and closes, with a drawer that moves
 - a second kitchen in which one object blocks another, with its own domain and a longer plan
 - the same Behavior Trees in both kitchens, and a benchmark of both
 - a new plan during the run, when the facts turn out to be wrong
@@ -760,6 +810,12 @@ Problem 7 with everything that can go wrong in one run:
 
 ```bash
 ./scripts/run_bt_problem7.sh --visualize --delay 0.02 --playback fast --box --slips glass=1,can=2
+```
+
+The dishwasher:
+
+```bash
+./scripts/run_bt_problem8.sh --visualize --delay 0.02 --playback fast
 ```
 
 The scene, the robot and the example files come from the course repository `kautham_demos`; see the [source inventory](SOURCE_INVENTORY.md).

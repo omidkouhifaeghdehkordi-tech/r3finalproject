@@ -38,6 +38,8 @@ Kautham plans only the joints that a control file (`.cntr`) leaves free. All oth
 
 The can is held with open fingers, as in the Tiago example of the course, so its motions never need the ninth joint.
 
+Problem 8 adds three control modes for the dishwasher: torso, arm and fingers from `dishwasher_front` and from `dishwasher_rack`, and the three wrist joints for the pour over the right basin. While the hand moves the handle, all eight joints of torso and arm follow it together, and the fingers stay closed.
+
 ## Why these joints
 
 **The base and the arm are never planned together.** Together they would be 11 joints. Each station is a place from which the arm reaches its object, so a task splits into a drive with 3 joints and an arm motion with 8. The price is that the stations are fixed: an object in another place needs a new station and new arm poses.

@@ -9,6 +9,7 @@ Start with the [project report](REPORT.md). It follows the parts of the course p
 | [REPORT.md](REPORT.md) | The project report. `report.pdf` in the main folder is made from it |
 | [SCENARIO_DESIGN.md](SCENARIO_DESIGN.md) | The two kitchens, objects and stations |
 | [PDDL_DESIGN.md](PDDL_DESIGN.md) | Domains, costs, plans and comparison of searches |
+| [APPLIANCES.md](APPLIANCES.md) | The dishwasher of Problem 8: scene, plan, motion with the handle, trees, ontology, results |
 | [CONTROL_MODES.md](CONTROL_MODES.md) | Which joints move in which action |
 | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) | All benchmarks with method, results and limits |
 | [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md) | The Behavior Trees and how they react |
