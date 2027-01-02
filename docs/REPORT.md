@@ -478,7 +478,32 @@ Material alone is not enough, because glass can be recycled too. The use decides
 
 **What stands in the way.** In the messy kitchen the file states only that the bottle blocks the glass. HermiT finds from the definition `BlockedItem ≡ MovableObject and (inverse(blocks) some MovableObject)` that the glass is blocked. A glass that is blocked and reachable is a contradiction.
 
-**More objects than the planner knows.** A file of its own also has a mug and a broken glass, which Tiago does not move, with two more definitions and rules. Two drinking glasses of the same material end in different places, because one is broken:
+**Where things are, what is fragile, what is too heavy.** The planner knows none of this. The file states that each place is on a counter, that a counter is part of the kitchen, what each object is made of and what it weighs. HermiT finds the rest:
+
+| Mechanism | Axiom | Result |
+| --- | --- | --- |
+| Property chains | `object_at o on_counter -> located_at`, `located_at o part_of -> located_at` | The glass is on the island and in the kitchen |
+| Transitive property | `part_of` | The sink is part of its counter, so it is part of the kitchen |
+| Definition over the class of the material | `FragileItem ≡ MovableObject and (made_of some BrittleMaterial)` | The glass is fragile, and everything for the glass or dish storage |
+| Definition with a limit for a number | `LiftableItem ≡ MovableObject and (mass some float[<= 2.0])` | One arm can lift the can, the glass and the bottle, but not an iron pot of 4 kg |
+
+The robot program uses this too. It does not start with an object that may be too heavy, and Tiago puts a fragile object down at half speed.
+
+![The glass is in the kitchen, and the explanation by Protégé](evidence/ontology/protege_glass_located_at_20270102.png)
+
+**Questions to the ontology.** Five questions in SPARQL ask for facts that the reasoner found. Without it, they have no answer:
+
+| Question | Answer |
+| --- | --- |
+| What is fragile and still stands on the island? | The glass |
+| What in the kitchen can Tiago lift with one arm, and how heavy is it? | Bottle 0.03 kg, can and glass 0.05 kg |
+| Where is each object, where does it belong, and how long is the drive? | Bottle 291 cm, can 229 cm, glass 28 cm |
+| What stands in front of something else, and where can Tiago put it? | The bottle, in front of the glass; recycling area |
+| What is too heavy for one arm? | The pot, 4 kg |
+
+![The five questions in Protégé](evidence/ontology/protege_queries_20270102.png)
+
+**More objects than the planner knows.** A file of its own also has a mug, a broken glass and a pot, which Tiago does not move, with two more definitions and rules. Two drinking glasses of the same material end in different places, because one is broken:
 
 | Object | Stated | Inferred destination |
 | --- | --- | --- |
@@ -504,6 +529,12 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 | Empty glass that holds liquid | Contradiction found |
 | Glass that is blocked and reachable, place that is dirty and clean | Contradiction found |
 | Can that is also a glass, empty hand that holds something | Contradiction found |
+| Tiago holds the pot, which is too heavy | Contradiction found |
+| The five questions, in Protégé and with our script | The same answers |
+
+The class list, on the left in two parts as written, on the right as HermiT sees it. Classes with three lines in the circle have a definition:
+
+![Class list in Protégé](evidence/ontology/protege_classes_20270102.png)
 
 The can in Protégé after reasoning. The lines on yellow were inferred:
 
@@ -546,7 +577,7 @@ For the supplementary part, the project already has:
 - trees built from the plan, also for a changed problem
 - driving costs measured in Kautham, and a comparison of five search methods
 - an extra action, `empty_glass`, with conditions of its own
-- ontology knowledge that the PDDL does not have, such as condition and material, with more objects and reasons in words
+- ontology knowledge that the PDDL does not have, such as condition, material, mass and the layout of the room, with more objects, reasons in words, and questions in SPARQL
 
 Ideas and next steps are in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 

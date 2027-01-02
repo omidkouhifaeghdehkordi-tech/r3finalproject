@@ -60,7 +60,9 @@ GLASS_CARRY = [0.91525, 0.239836, 0.969983, 0.473227,
 WRIST_POUR = [0.136703, 0.357541, 0.503061]
 WRIST = slice(5, 8)  # arm_5 to arm_7 in ARM_NAMES
 WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
+REPLAY_STEP = .012  # of a joint's range, between two states of the arm in RViz
 POUR_STEP = .004  # a third of the usual playback step, to tip the glass slowly
+GENTLE_STEP = .006  # half of it, to put down something fragile
 
 # Arm poses on the way between arm home and an object. The way past the counter and the
 # last centimetres next to the object are narrow: a single search took up to 46 s, or
@@ -246,6 +248,7 @@ class SortingMotions:
         self.released = None
         self.missed = None  # the approach path of a grasp that missed
         self.liquid = set()  # objects that must stay upright until emptied
+        self.fragile = set()  # objects to put down slowly
         self.planner = "omplRRTConnect"  # set by the opened Kautham problem
         root = ET.parse(can.SCENE_FILE).getroot()
         self.limits = {e.get("name"): (float(e.get("min")), float(e.get("max")))
@@ -521,7 +524,7 @@ class SortingMotions:
         return check_gripper_transform(c, state, pose, label)
 
     def _replay_arm(self, path, start, goal, label, o, station, loaded=False, verify=None,
-                    checked=True, step=.012):
+                    checked=True, step=REPLAY_STEP):
         if loaded and verify is None:
             verify = self._verify_upright if o.name in self.liquid else check_gripper_transform
         replay_arm_path(self.c, path, start, goal, label,
@@ -643,7 +646,8 @@ class SortingMotions:
         """Follow the placement path, check the pose, detach and open the fingers."""
         c, o = self.c, OBJECTS[obj]
         self._replay_arm(self.take_path("place"), o.carry, o.place, f"{obj} loaded placement",
-                         o, o.place_station, loaded=True)
+                         o, o.place_station, loaded=True,
+                         step=GENTLE_STEP if obj in self.fragile else REPLAY_STEP)
         state = c.move(o.place, "confirm placement", quiet=True)
         check_gripper_transform(c, state, c.obstacle_pose(), f"{obj} placement goal")
         before = c.pose("before detach")

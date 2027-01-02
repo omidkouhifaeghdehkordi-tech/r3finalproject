@@ -73,7 +73,7 @@ Approved on 2 January, after a review of the course pages, the slides and the fe
 | Part | Content | Branch | Status |
 | --- | --- | --- | --- |
 | B1 | A grasp that misses is repeated up to three times. Then Tiago leaves the object and plans again for the others | `failed-grasp` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses). Not yet tested on the laptop |
-| B2 | Ontology: property chain, fragile objects, weight limit, queries | `ontology-queries` | Planned |
+| B2 | Ontology: property chain, fragile objects, weight limit, queries | `ontology-queries` | Done, see [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md#where-things-are). Not yet tested on the laptop |
 | B3 | RRT* for the drives, compared with RRTConnect | `rrt-star` | Planned |
 | B4 | Something stands in the way of a drive | `obstacle` | Planned |
 

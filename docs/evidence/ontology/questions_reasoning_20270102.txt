@@ -1,0 +1,61 @@
+STATIC PASS problem_01_initial.owl: PDDL initial facts match, 18 stated and 3 inferred by HermiT; 12 distances match
+STATIC PASS problem_02_initial.owl: PDDL initial facts match, 21 stated and 5 inferred by HermiT; 12 distances match
+STATIC PASS problem_03_initial.owl: PDDL initial facts match, 21 stated and 5 inferred by HermiT; 12 distances match
+STATIC PASS problem_04_initial.owl: PDDL initial facts match, 34 stated and 7 inferred by HermiT; 20 distances match
+STATIC PASS problem_05_initial.owl: PDDL initial facts match, 34 stated and 7 inferred by HermiT; 20 distances match
+STATIC PASS problem_06_initial.owl: PDDL initial facts match, 48 stated and 7 inferred by HermiT; 30 distances match
+STATIC PASS problem_07_initial.owl: PDDL initial facts match, 46 stated and 7 inferred by HermiT; 30 distances match
+STATIC PASS destination used by the robot: bottle_1 -> recycling_area
+STATIC PASS destination used by the robot: cokecan_1 -> recycling_area
+STATIC PASS destination used by the robot: glass_1 -> glass_storage
+STATIC PASS schema, definitions, rules, scene models, mappings and snapshot separation
+REASONER HermiT 1.3.8.1099, called through Owlready2 0.46
+HERMIT PASS kitchen_sorting.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable cokecan_1, liftable glass_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS more_objects.owl: consistent; newly inferred dish_storage_candidate mug_1, fragile broken_glass_1, fragile glass_1, fragile mug_1, glass_storage_candidate glass_1, liftable bottle_1, liftable broken_glass_1, liftable cokecan_1, liftable glass_1, liftable mug_1, recycling_candidate bottle_1, recycling_candidate cokecan_1, sink_station glass_storage, too_heavy pot_1, valid_destination bottle_1 recycling_area, valid_destination broken_glass_1 waste_bin, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage, valid_destination mug_1 cupboard, waste_candidate broken_glass_1
+HERMIT PASS problem_01_initial.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable cokecan_1, liftable glass_1, located_at cokecan_1 island, located_at cokecan_1 kitchen, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_02_initial.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable cokecan_1, liftable glass_1, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 island, located_at glass_1 kitchen, needs_emptying glass_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_03_initial.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable cokecan_1, liftable glass_1, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 kitchen, located_at glass_1 sink_counter, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_04_initial.owl: consistent; newly inferred blocked glass_1, fragile glass_1, glass_storage_candidate glass_1, liftable bottle_1, liftable cokecan_1, liftable glass_1, located_at bottle_1 island, located_at bottle_1 kitchen, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 island, located_at glass_1 kitchen, needs_emptying glass_1, recycling_candidate bottle_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination bottle_1 recycling_area, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_05_initial.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable bottle_1, liftable cokecan_1, liftable glass_1, located_at bottle_1 island, located_at bottle_1 kitchen, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 island, located_at glass_1 kitchen, needs_emptying glass_1, recycling_candidate bottle_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination bottle_1 recycling_area, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_06_initial.owl: consistent; newly inferred blocked glass_1, fragile glass_1, glass_storage_candidate glass_1, liftable bottle_1, liftable cokecan_1, liftable glass_1, located_at bottle_1 island, located_at bottle_1 kitchen, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 island, located_at glass_1 kitchen, needs_emptying glass_1, recycling_candidate bottle_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination bottle_1 recycling_area, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+HERMIT PASS problem_07_initial.owl: consistent; newly inferred fragile glass_1, glass_storage_candidate glass_1, liftable bottle_1, liftable cokecan_1, liftable glass_1, located_at bottle_1 island, located_at bottle_1 kitchen, located_at cokecan_1 island, located_at cokecan_1 kitchen, located_at glass_1 island, located_at glass_1 kitchen, recycling_candidate bottle_1, recycling_candidate cokecan_1, sink_station glass_storage, valid_destination bottle_1 recycling_area, valid_destination cokecan_1 recycling_area, valid_destination glass_1 glass_storage
+REASON bottle_1: The bottle belongs in the recycling area, because it is a single-use item, and it is made of pet plastic, which is a recyclable material.
+REASON broken_glass_1: The drinking glass belongs in the waste bin, because it is a reusable item, and it is a broken item.
+REASON cokecan_1: The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.
+REASON glass_1: The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material.
+REASON mug_1: The mug belongs in the cupboard, because it is a reusable item, it is an intact item, and it is made of stoneware, which is a ceramic material.
+HERMIT PASS can of unknown material: no destination; the glass keeps its own
+HERMIT PASS glass that may be broken: no destination
+HERMIT PASS temporary contradiction: Can + DrinkingGlass detected inconsistent
+HERMIT PASS temporary contradiction: single-use + reusable glass detected inconsistent
+HERMIT PASS temporary contradiction: intact + broken glass detected inconsistent
+HERMIT PASS temporary contradiction: blocked + reachable glass detected inconsistent
+HERMIT PASS temporary contradiction: dirty + clean place detected inconsistent
+HERMIT PASS temporary contradiction: hand_empty + holding a tool detected inconsistent
+HERMIT PASS temporary contradiction: hand_empty + holding detected inconsistent
+HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent
+HERMIT PASS temporary contradiction: holding something too heavy detected inconsistent
+1. What is fragile and still stands on the island?  [problem_06_initial.owl]
+  object   material
+  glass_1  ordinary_glass
+
+2. What in the kitchen can Tiago lift with one arm, and how heavy is it in kg?  [problem_06_initial.owl]
+  object     mass
+  bottle_1   0.03
+  cokecan_1  0.05
+  glass_1    0.05
+
+3. Where is each object, where does it belong, and how long is the drive in cm?  [problem_06_initial.owl]
+  object     now                 place           cm
+  bottle_1   bottle_pickup_area  recycling_area  291
+  cokecan_1  pickup_area         recycling_area  229
+  glass_1    glass_pickup_area   glass_storage   28
+
+4. What stands in front of something else, and where can Tiago put it?  [problem_06_initial.owl]
+  blocker   blocked  place
+  bottle_1  glass_1  recycling_area
+
+5. What is too heavy for one arm, and how heavy is it in kg?  [more_objects.owl]
+  object  mass
+  pot_1   4
+

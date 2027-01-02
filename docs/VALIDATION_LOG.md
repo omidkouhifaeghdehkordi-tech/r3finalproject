@@ -905,3 +905,22 @@ Branch `failed-grasp`, course environment, no laptop. After every grasp the tree
 One mistake found on the way: two log files of the same second had the same name. This error stopped a grasp, and the first version took it for a miss and gave the can up. Now only a real miss or a missing path counts, and the names have microseconds.
 
 Not yet tested: this change on the Windows laptop.
+
+## Ontology: where things are, fragile, too heavy, and questions — 2027-01-02
+
+Branch `ontology-queries`, course environment, no laptop.
+
+| Test | Result |
+| --- | --- |
+| HermiT on all nine OWL files, with Owlready2 0.46 in the course image and 0.51 | Consistent, same results ([output](evidence/ontology/questions_reasoning_20270102.txt)) |
+| PDDL against OWL | Stated and inferred facts together are still the initial facts of all seven problems |
+| Nine contradictions, two unknown facts | Found as expected. New: Tiago holds the pot of 4 kg |
+| Five questions, `scripts/query_ontology.py` and Protégé with Snap SPARQL 6.0.0 | The same answers ([picture](evidence/ontology/protege_queries_20270102.png)). Without the reasoner no answers |
+| Changed chain, missing transitivity, other limit, other mass, stated position, in test copies | Each refused by the checks |
+| Problems 1 to 7, `--playback fast` | BT SUCCESS, one run each, 21 to 87 s. Tiago says "I put the drinking glass down slowly, because it is fragile." |
+| Unit tests | 68/68 passed in the course image |
+| Static validator and scene checks | 0 issues |
+
+Found on the way: the plugin Snap SPARQL does not accept a query that starts with a comment line. So the questions stand as headings in `ontologies/QUERIES.md`, and only the query is copied.
+
+Not yet tested: this change on the Windows laptop, and installing the plugin through the menu of Protégé. Here the plugin file was put into the Protégé folder, because this environment does not reach the address that the menu uses.

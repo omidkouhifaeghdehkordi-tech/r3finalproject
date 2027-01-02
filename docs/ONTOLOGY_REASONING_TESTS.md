@@ -1,5 +1,52 @@
 # Ontology reasoning tests and Protégé evidence
 
+## Questions and answers — 2027-01-02
+
+New are the property chain `located_at`, the transitive `part_of`, the classes `FragileItem`, `LiftableItem` and `TooHeavyItem`, and five questions. See [the design](ONTOLOGY_DESIGN.md#where-things-are). The pictures are from Protégé 5 with HermiT 1.4.3.456, from the course image.
+
+**The chain.** The file states where the glass stands. HermiT adds the two lines `located_at`. Below is the explanation by Protégé why the glass is in the kitchen: two chains and three stated facts.
+
+![The glass is in the kitchen, and why](evidence/ontology/protege_glass_located_at_20270102.png)
+
+The property with its two chains, and the list of all object properties:
+
+![The property located_at with two chains](evidence/ontology/protege_located_at_chain_20270102.png)
+
+**The five questions** of [QUERIES.md](../ontologies/QUERIES.md) in the view Snap SPARQL Query, with HermiT running:
+
+![Five queries and their answers in Protégé](evidence/ontology/protege_queries_20270102.png)
+
+**The class list.** On the left in two parts as written, on the right as HermiT sees it. There `GlassStorageCandidate` and `DishStorageCandidate` are also under `FragileItem`, which nobody wrote:
+
+![Class list, asserted and inferred](evidence/ontology/protege_classes_20270102.png)
+
+| Test | Result |
+| --- | --- |
+| Reasoning on all nine files | Consistent. The destinations did not change |
+| Comparison with the PDDL | As before for all seven problems |
+| Position of every object, compared with the PDDL | Each one is on the right counter and in the kitchen |
+| Fragile objects in `more_objects.owl` | The glass, the broken glass and the mug |
+| Too heavy | Only the pot |
+| Tiago holds the pot | Contradiction found |
+| The two cases with an unknown fact and the eight earlier contradictions | As before |
+| The five questions with `scripts/query_ontology.py` and in Protégé | The same answers |
+| The five questions without the reasoner | No answer to any of them |
+
+Output: [questions_reasoning_20270102.txt](evidence/ontology/questions_reasoning_20270102.txt), from the course image with Owlready2 0.46. Version 0.51 gives the same results.
+
+To ask the questions in the course container:
+
+```bash
+python3 scripts/query_ontology.py
+```
+
+To ask them in Protégé, the plugin Snap SPARQL Query is needed, as in the course tutorial. The image does not have it:
+
+1. **File > Check for plugins…**, select **Snap SPARQL Query**, install it, and start Protégé again. A new container needs this again.
+2. Open `ontologies/problem_06_initial.owl` and start HermiT with **Ctrl+R**.
+3. **Window > Create new tab…**, then **Window > Views > Query views > Snap SPARQL Query**, and click into the empty tab.
+4. Paste a query and press **Execute**. Question 5 needs `ontologies/more_objects.owl`.
+
 ## What Tiago does not know yet — 2026-12-31
 
 New are `problem_07_initial.owl` and the classes `InspectedGlass` and `InspectedPlace`. See [the design](ONTOLOGY_DESIGN.md#the-sponge). HermiT 1.3.8.1099 with Owlready2 0.46 in the course image:

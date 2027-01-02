@@ -64,7 +64,14 @@ DOMAINS = {  # {name of the domain: its predicates}
 # The distances become individuals of the class Drive: OWL properties join two things,
 # but a distance belongs to a start, an end and a number.
 EXPECTED_FUNCTIONS = {"distance": ["location", "location"], "total-cost": []}
-KITCHEN_PARTS = {"fridge": "Fridge", "oven": "Oven", "hob": "Hob", "sink": "Sink"}
+# Visible in the kitchen mesh: {name: (class, what it is part of)}. That the sink is part of the
+# kitchen is not written, because HermiT finds it: part_of is transitive.
+KITCHEN_PARTS = {"fridge": ("Fridge", "kitchen"), "oven": ("Oven", "kitchen"), "hob": ("Hob", "kitchen"),
+                 "island": ("Counter", "kitchen"), "sink_counter": ("Counter", "kitchen"),
+                 "sink": ("Sink", "sink_counter")}
+# The counter on which the objects of each location stand.
+ON_COUNTER = {"pickup_area": "island", "glass_pickup_area": "island", "bottle_pickup_area": "island",
+              "sponge_area": "island", "recycling_area": "island", "glass_storage": "sink_counter"}
 # {individual: classes that a file states for it, the kind first}
 KINDS = {
     "tiago": ("Robot",),
@@ -81,20 +88,25 @@ KINDS = {
     "ordinary_glass": ("GlassMaterial",),
     "pet_plastic": ("Plastic",),
     "stoneware": ("CeramicMaterial",),
+    "cast_iron": ("Metal",),
     "cupboard": ("DishStorageLocation",),
     "waste_bin": ("WasteLocation",),
     "bottle_1": ("Bottle",),
     "mug_1": ("Mug", "IntactItem"),
     "broken_glass_1": ("DrinkingGlass", "BrokenItem"),
+    "pot_1": ("CookingPot", "IntactItem"),
     "bottle_pickup_area": ("PickupLocation",),
     "sponge_1": ("Sponge",),
     "sponge_area": ("Location",),
-    # Visible in the kitchen mesh. Only the sink matters for the task.
-    **{name: (kind,) for name, kind in KITCHEN_PARTS.items()},
+    **{name: (kind,) for name, (kind, _) in KITCHEN_PARTS.items()},
 }
 # Scene knowledge that the PDDL does not have.
 MADE_OF = {"cokecan_1": "aluminium", "glass_1": "ordinary_glass", "bottle_1": "pet_plastic",
-           "mug_1": "stoneware", "broken_glass_1": "ordinary_glass"}
+           "mug_1": "stoneware", "broken_glass_1": "ordinary_glass", "pot_1": "cast_iron"}
+# In kg. Objects of the scene have the mass of their model file, see mass_of. The mug is as heavy
+# as the ceramic cup of the course tutorial, and the pot is an assumption.
+ASSUMED_MASS = {"mug_1": .35, "broken_glass_1": .05, "pot_1": 4.}
+PAYLOAD = 2.  # kg that one arm lifts, the number of the course tutorial on ontologies
 SCENE_IDS = {"tiago", "kitchen", "glass_1", "cokecan_1", "recycling_tray", "glass_storage_tray"}
 LOCATIONS = {"pickup_area", "glass_pickup_area", "recycling_area", "glass_storage"}
 RULES = (
@@ -106,7 +118,7 @@ RULES = (
 # The main scene and more kinds of objects, with places for them. Tiago moves only the
 # bottle, in the messy kitchen.
 MORE_OBJECTS_FILE = "more_objects.owl"
-MORE_OBJECTS = ("bottle_1", "mug_1", "broken_glass_1", "cupboard", "waste_bin")
+MORE_OBJECTS = ("bottle_1", "mug_1", "broken_glass_1", "pot_1", "cupboard", "waste_bin")
 UNARY_CLASSES = {
     "hand_empty": "HandEmptyRobot",
     "recycling_station": "RecyclingLocation",
@@ -139,6 +151,9 @@ ONTOLOGY_ONLY = {
     "dish_storage_candidate": "DishStorageCandidate",
     "waste_candidate": "WasteCandidate",
     "blocked": "BlockedItem",
+    "fragile": "FragileItem",
+    "liftable": "LiftableItem",
+    "too_heavy": "TooHeavyItem",
 }
 
 
@@ -164,6 +179,15 @@ def scene_models(scene):
     if not set(models) <= set(KINDS) or not SCENE_IDS <= set(models):
         raise ValueError(f"scene IDs changed: {set(models)}")
     return models
+
+
+def mass_of(obj):
+    """Mass in kg: the one in the model file, or an assumed one for an object without a model."""
+    if obj in ASSUMED_MASS:
+        return ASSUMED_MASS[obj]
+    scenes = {MAIN_SCENE, *(config.scene for config in PROBLEMS.values())}
+    model = next(models[obj] for models in map(scene_models, sorted(scenes)) if obj in models)
+    return round(sum(float(node.get("value")) for node in ET.parse(ROOT / model).iter("mass")), 6)
 
 
 def individuals_of(filename):

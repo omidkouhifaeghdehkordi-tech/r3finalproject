@@ -8,7 +8,8 @@ The ontology states what the things in the kitchen **are**: their material, use,
 | --- | --- |
 | `kitchen_sorting.owl` | Classes, properties, rules and scene, without any task state |
 | `problem_0N_initial.owl` | The same, plus the initial state of PDDL Problem N. Each file is complete and can be opened alone in Protégé |
-| `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug and a broken glass, which are not in the main scene |
+| `more_objects.owl` | The same as `kitchen_sorting.owl`, plus a bottle, a mug, a broken glass and a pot, which are not in the main scene |
+| `QUERIES.md` | Five questions in SPARQL |
 | `inferred_facts.json` | What HermiT inferred from each file, and the reasons in words |
 
 `scripts/build_ontology.py` writes all files from the PDDL problems and the Kautham scenes. The settings file of a problem says which scene belongs to it. The IRI prefix is `https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/`.
@@ -66,6 +67,51 @@ HermiT finds `BlockedItem(glass_1)`: something stands in front of the glass. Not
 
 In `problem_04_initial.owl` the bottle is an object of the scene like the can and the glass, with a model file, a pickup place and drives.
 
+## Where things are
+
+The PDDL says only at which place an object stands, for example `object_at(glass_1, glass_pickup_area)`. That this place is on the island, and the island in the kitchen, is clear to us but not to a planner. Three properties say it:
+
+```text
+on_counter: Location -> Counter               stated:  glass_pickup_area is on the island
+part_of:    transitive                        stated:  the island is part of the kitchen
+located_at: object_at o on_counter            -> located_at
+            located_at o part_of              -> located_at
+```
+
+`located_at` is a **property chain** and never stated. HermiT follows the chain and finds `located_at(glass_1, island)` and `located_at(glass_1, kitchen)`. Because `part_of` is **transitive**, the sink is part of the kitchen, although the file says only that it is part of its counter.
+
+## Fragile and heavy
+
+```text
+FragileItem  ≡ MovableObject and (made_of some BrittleMaterial)
+LiftableItem ≡ MovableObject and (mass some float[<= 2.0])
+TooHeavyItem ≡ MovableObject and (mass some float[> 2.0])
+TooHeavyItem ⊑ not (inverse(holding) some Robot)
+```
+
+- **Fragile:** glass and ceramic are brittle materials. No object is stated to be fragile. HermiT also finds that every `GlassStorageCandidate` and every `DishStorageCandidate` is fragile, because their definitions ask for glass or ceramic.
+- **Mass:** the number comes from the model file of each object. The bottle weighs 0.03 kg, the can and the glass 0.05 kg. Only the mug (0.35 kg, as the cup in the course tutorial), the broken glass and the pot (4 kg) have no model, so their mass is an assumption.
+- **Limit:** one arm lifts 2 kg, the value of the course tutorial. Tiago cannot hold something too heavy, so `holding(tiago, pot_1)` is a contradiction.
+- **Why no rule:** the tutorial compares mass and limit with a SWRL rule and `lessThanOrEqual`, which needs the reasoner Pellet. HermiT does not compute such built-ins. With the limit inside the definition, one reasoner does everything.
+- An object of unknown mass is neither liftable nor too heavy.
+
+**What the robot does with it.** The Behavior Trees are unchanged, but the server reads both results:
+
+- It refuses to start if an object of the task is not known to be light enough.
+- Tiago puts fragile objects down at half speed and says so: "I put the drinking glass down slowly, because it is fragile."
+
+## Questions
+
+[QUERIES.md](../ontologies/QUERIES.md) has five questions in SPARQL. `scripts/query_ontology.py` runs HermiT and answers them, and they give the same answers in Protégé. Each needs inferred facts, so without the reasoner all five find nothing:
+
+| Question | Answer | Uses |
+| --- | --- | --- |
+| What is fragile and still stands on the island? | The glass | definition, chain |
+| What in the kitchen can Tiago lift with one arm, and how heavy is it? | Bottle 0.03 kg, can 0.05 kg, glass 0.05 kg | both chains, limit |
+| Where is each object, where does it belong, and how long is the drive? | Bottle 291 cm, can 229 cm, glass 28 cm | rules, distances |
+| What stands in front of something else, and where can Tiago put it? | The bottle stands in front of the glass and goes to the recycling area | inverse property, rules |
+| What is too heavy for one arm? | The pot, 4 kg | limit |
+
 ## The sponge
 
 `CleaningTool` is a class beside `MovableObject`, so the sponge gets no destination and needs no reason. `HandEmptyRobot` now also means that no tool is held. `DirtyPlace` and `CleanPlace` are disjoint. These classes only repeat the PDDL facts of Problem 6. Nothing is inferred from them.
@@ -76,13 +122,14 @@ In `problem_04_initial.owl` the bottle is an object of the scene like the can an
 
 ## More objects
 
-`more_objects.owl` has three objects that are not in the main scene. Only their facts are written; HermiT finds the place:
+`more_objects.owl` has four objects that are not in the main scene. Only their facts are written; HermiT finds the place:
 
 | Object | Stated | Inferred class | Inferred destination |
 | --- | --- | --- | --- |
 | `bottle_1` | `Bottle` (single-use), `made_of pet_plastic` | `RecyclingCandidate` | `recycling_area` |
 | `mug_1` | `Mug` (reusable), `IntactItem`, `made_of stoneware` | `DishStorageCandidate` | `cupboard` |
 | `broken_glass_1` | `DrinkingGlass` (reusable), `BrokenItem`, `made_of ordinary_glass` | `WasteCandidate` | `waste_bin` |
+| `pot_1` | `CookingPot` (reusable), `IntactItem`, `made_of cast_iron`, 4 kg | `TooHeavyItem` | none: no definition fits a metal pot |
 
 `glass_1` and `broken_glass_1` have the same kind and the same material. Only the condition differs, and it leads to another place.
 
@@ -108,7 +155,7 @@ python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
 python3 scripts/ask_ontology.py reusable glass
 ```
 
-The second one answers "I do not know", because it was not told whether the glass is broken.
+The second one answers "I do not know", because it was not told whether the glass is broken. For a fragile object the answer ends with a warning and its reason.
 
 ## Classes, properties and individuals
 
@@ -123,7 +170,8 @@ owl:Thing
 │   ├── ReusableItem
 │   │   ├── DrinkingGlass
 │   │   │   └── EmptyGlass
-│   │   └── Mug
+│   │   ├── Mug
+│   │   └── CookingPot
 │   ├── IntactItem
 │   ├── BrokenItem
 │   ├── AwaitingClassification
@@ -132,22 +180,33 @@ owl:Thing
 │   ├── GlassStorageCandidate *
 │   ├── DishStorageCandidate *
 │   ├── WasteCandidate *
-│   └── NeedsEmptying *
+│   ├── NeedsEmptying *
+│   ├── ReachableItem
+│   ├── BlockedItem *
+│   ├── FragileItem *
+│   ├── LiftableItem *
+│   └── TooHeavyItem *
 ├── Material
 │   ├── RecyclableMaterial
 │   │   ├── Metal
 │   │   ├── Plastic
 │   │   └── GlassMaterial
-│   └── CeramicMaterial
+│   └── BrittleMaterial
+│       ├── GlassMaterial
+│       └── CeramicMaterial
 ├── Location
 │   ├── PickupLocation
 │   ├── RecyclingLocation
 │   ├── GlassStorageLocation
 │   ├── DishStorageLocation
 │   ├── WasteLocation
+│   ├── ToolPlace, ClearedPlace, DirtyPlace, CleanPlace, InspectedPlace
 │   └── SinkLocation *
+├── CleaningTool
+│   └── Sponge
 ├── Drive
 └── KitchenFixture
+    ├── Counter
     ├── Appliance
     │   ├── Fridge
     │   ├── Oven
@@ -167,13 +226,14 @@ Disjoint: `SingleUseItem` and `ReusableItem`, `IntactItem` and `BrokenItem`, `Ca
 | `drive_pickup_area_to_recycling_area` and 11 more, only in the problem files | `Drive` | yes, as costs |
 | `aluminium`, `ordinary_glass` | `Metal`, `GlassMaterial` | no, only through the inferred destinations |
 | `sink` | `Sink` | no, only through the inferred `sink_station` |
+| `island`, `sink_counter` | `Counter` | no |
 | `fridge`, `oven`, `hob` | `Fridge`, `Oven`, `Hob` | no |
 | `kitchen`, `recycling_tray`, `glass_storage_tray` | `KitchenFixture` | no |
 | `bottle_1` and `bottle_pickup_area`, in the files of the messy kitchen | `Bottle`, `PickupLocation` | yes, in Problems 4 to 7 |
 | `sponge_1`, in the files of the messy kitchen, and `sponge_area`, in the files of Problems 6 and 7 | `Sponge`, `ToolPlace` | yes, in Problems 6 and 7 |
-| `mug_1`, `broken_glass_1`, `stoneware`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
+| `mug_1`, `broken_glass_1`, `pot_1`, `stoneware`, `cast_iron`, `cupboard`, `waste_bin`, only in `more_objects.owl` | see [More objects](#more-objects) | no |
 
-The fridge, oven, hob and sink are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen. The kitchen, trays, objects and robot have a `modelPath` to their model file.
+The fridge, oven, hob, sink and counters are visible in the kitchen model but are not separate Kautham obstacles. The ontology states them as `part_of` the kitchen, and the sink as part of its counter. The kitchen, trays, objects and robot have a `modelPath` to their model file.
 
 `AllDifferent` states that different names mean different things, because OWL does not assume it.
 
@@ -196,7 +256,7 @@ The fridge, oven, hob and sink are visible in the kitchen model but are not sepa
 | `tool_place`, `place_empty`, `dirty`, `clean`, only in Problems 6 and 7 | `ToolPlace`, `ClearedPlace`, `DirtyPlace`, `CleanPlace` | stated |
 | `contents_seen`, `place_seen`, only in Problem 7 | `InspectedGlass`, `InspectedPlace` | true only after Tiago has looked, so in no file |
 
-`marksLocation` (tray to location), `made_of`, `part_of`, `in_front_of`, `IntactItem` and `BrokenItem` have no PDDL counterpart.
+`marksLocation` (tray to location), `made_of`, `mass`, `part_of`, `on_counter`, `located_at`, `in_front_of`, `IntactItem` and `BrokenItem` have no PDDL counterpart.
 
 `scripts/validate_ontology.py` checks that stated and inferred facts together are exactly the initial state of each PDDL problem:
 
@@ -220,5 +280,6 @@ HermiT runs when the files are built, not while the robot moves: the material of
 
 - **Open world:** a missing fact in OWL is unknown, not false. A can of unknown material gets no destination, but this does not prove that it must not be recycled. PDDL treats a missing fact as false.
 - The files describe initial states. They do not follow the task step by step.
-- Material, use and condition are stated by us. No camera recognises them.
+- Material, use and condition are stated by us. No camera recognises them. The masses are those of the model files, and the limit of 2 kg is the number of the course tutorial, not a measurement.
+- `located_at` describes the start. The robot program does not use it.
 - The reasons cover the classes that decide a destination. `NeedsEmptying` and `SinkLocation` are inferred, but Tiago does not explain them.

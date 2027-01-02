@@ -18,7 +18,7 @@ from kautham_ros_interfaces.srv import ObsPos
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
 from finding_out import Findings, Kitchen, read_slips
-from ontology_contract import sorting_reasons, sorting_routes, spoken_name
+from ontology_contract import inferred_facts, sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, SpeechBubble
 from sorting_motions import (ARM_HOME, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
                              SortingMotions, object_at)
@@ -64,6 +64,9 @@ class StageSession:
         # Found by HermiT from material, use and condition, and the same results in words.
         self.routes = sorting_routes(config.ontology.name)
         self.reasons = sorting_reasons(config.ontology.name)
+        known = inferred_facts(config.ontology.name)
+        for obj in {fact[1] for fact in self.permissions if fact[0] == "object_at"}:
+            require(("liftable", obj) in known, f"the {spoken_name(obj)} may be too heavy for Tiago")
         self.start_station = next(fact[2] for fact in self.permissions if fact[0] == "robot_at")
         self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
         # Kautham knows no dirt. Which places are dirty comes from the PDDL facts.
@@ -76,6 +79,7 @@ class StageSession:
                                     rviz=config.rviz)
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
+        self.motions.fragile.update(fact[1] for fact in known if fact[0] == "fragile")
         self.bubble = SpeechBubble(self.client.node) if visualize else None
         self.spots = DirtySpots(self.client.node) if visualize else None
         # Kautham has no liquid: this state starts from the PDDL facts, not a sensor.
@@ -464,6 +468,8 @@ class StageSession:
             self.enter("placement", "moved", *action)
             require(stage == PLACEMENTS[obj][0], f"{stage} cannot place {obj}")
             require(obj not in self.liquid, f"{obj} still holds liquid")
+            if obj in self.motions.fragile:
+                self.say(f"I put the {spoken_name(obj)} down slowly, because it is fragile.")
             self.motions.place(obj)
             self.phase = "released"
         elif stage == "ClearPlacement":

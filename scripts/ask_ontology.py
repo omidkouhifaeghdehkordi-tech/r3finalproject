@@ -28,7 +28,7 @@ def answer(words, name="object"):
     for fact, found in given.items():
         if len(found) > 1:
             raise ValueError(f"choose one {fact}: {' or '.join(found)}")
-    from ontology_reasoning import explain, reasoned
+    from ontology_reasoning import explain, reasoned, reasons
 
     def describe(onto):
         thing = onto.MovableObject("asked_object")
@@ -42,6 +42,9 @@ def answer(words, name="object"):
     onto = reasoned(OUT / MORE_OBJECTS_FILE, describe)
     sentence = explain(onto, onto.asked_object, name)
     if sentence:
+        if onto.FragileItem in onto.asked_object.INDIRECT_is_a:
+            *_, brittle = reasons(onto.asked_object, onto.FragileItem)
+            sentence += f" Be careful with it, because {brittle}."
         return sentence
     missing = [f"{fact} ({' or '.join(FACTS[fact])})" for fact, found in given.items() if not found]
     return (f"I do not know where the {name} belongs: no definition fits what I was told." +

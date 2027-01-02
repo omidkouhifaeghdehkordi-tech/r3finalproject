@@ -9,13 +9,13 @@ Requires owlready2 0.51 and Java, only when regenerating the committed files.
 Each file is complete and has no external imports, so Protégé can open it alone.
 """
 
-from owlready2 import (AllDifferent, AllDisjoint, DataProperty, FunctionalProperty,
-                       Imp, Inverse, ObjectProperty, Thing, Not, World)
+from owlready2 import (AllDifferent, AllDisjoint, ConstrainedDatatype, DataProperty, FunctionalProperty,
+                       Imp, Inverse, ObjectProperty, PropertyChain, Thing, TransitiveProperty, Not, World)
 
 from ontology_contract import (BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_PREDICATES, KITCHEN_PARTS,
-                               MADE_OF, MORE_OBJECTS_FILE, OUT, PROBLEMS, RULES, SCHEMA_FILE,
-                               UNARY_CLASSES, drive_name, expected_types, individuals_of,
-                               scene_models, scene_of)
+                               MADE_OF, MORE_OBJECTS_FILE, ON_COUNTER, OUT, PAYLOAD, PROBLEMS, RULES,
+                               SCHEMA_FILE, UNARY_CLASSES, drive_name, expected_types, individuals_of,
+                               mass_of, scene_models, scene_of)
 from ontology_reasoning import save_inferences
 from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
                                 typed)
@@ -47,14 +47,16 @@ def create_ontology(filename):
         class Bottle(SingleUseItem): pass
         class DrinkingGlass(ReusableItem): pass
         class Mug(ReusableItem): pass
+        class CookingPot(ReusableItem): pass
         class IntactItem(MovableObject): pass
         class BrokenItem(MovableObject): pass
         class Material(Thing): pass
         class RecyclableMaterial(Material): pass
+        class BrittleMaterial(Material): pass
         class Metal(RecyclableMaterial): pass
-        class GlassMaterial(RecyclableMaterial): pass
+        class GlassMaterial(RecyclableMaterial, BrittleMaterial): pass
         class Plastic(RecyclableMaterial): pass
-        class CeramicMaterial(Material): pass
+        class CeramicMaterial(BrittleMaterial): pass
         class Location(Thing): pass
         class PickupLocation(Location): pass
         class RecyclingLocation(Location): pass
@@ -70,6 +72,7 @@ def create_ontology(filename):
         class Sponge(CleaningTool): pass
         class Drive(Thing): pass
         class KitchenFixture(Thing): pass
+        class Counter(KitchenFixture): pass
         class Appliance(KitchenFixture): pass
         class Fridge(Appliance): pass
         class Oven(Appliance): pass
@@ -141,9 +144,26 @@ def create_ontology(filename):
             domain = [MovableObject]
             range = [Material]
 
-        class part_of(ObjectProperty):
+        class mass(DataProperty, FunctionalProperty):
+            domain = [MovableObject]
+            range = [float]
+            comment = ["In kilograms, from the model file of the object"]
+
+        class part_of(ObjectProperty, TransitiveProperty):
             domain = [KitchenFixture]
             range = [KitchenFixture]
+
+        class on_counter(ObjectProperty, FunctionalProperty):
+            domain = [Location]
+            range = [Counter]
+
+        # An object is where its place is, and also in everything of which that is a part.
+        class located_at(ObjectProperty):
+            domain = [MovableObject]
+            range = [KitchenFixture]
+
+        located_at.property_chain.append(PropertyChain([object_at, on_counter]))
+        located_at.property_chain.append(PropertyChain([located_at, part_of]))
 
         class in_front_of(ObjectProperty):
             domain = [Location]
@@ -191,6 +211,16 @@ def create_ontology(filename):
         class BlockedItem(MovableObject):
             equivalent_to = [MovableObject & Inverse(blocks).some(MovableObject)]
 
+        class FragileItem(MovableObject):
+            equivalent_to = [MovableObject & made_of.some(BrittleMaterial)]
+
+        class LiftableItem(MovableObject):
+            equivalent_to = [MovableObject & mass.some(ConstrainedDatatype(float, max_inclusive=PAYLOAD))]
+
+        class TooHeavyItem(MovableObject):
+            equivalent_to = [MovableObject & mass.some(ConstrainedDatatype(float, min_exclusive=PAYLOAD))]
+            is_a = [Not(Inverse(holding).some(Robot))]
+
         for rule in RULES:
             Imp().set_as_rule(rule)
         AllDisjoint([SingleUseItem, ReusableItem])
@@ -204,8 +234,10 @@ def create_ontology(filename):
         for name, (kind, *others) in individuals_of(filename).items():
             individuals[name] = onto[kind](name)
             individuals[name].is_a.extend(onto[other] for other in others)
-        for name in KITCHEN_PARTS:
-            individuals[name].part_of.append(individuals["kitchen"])
+        for name, (_, whole) in KITCHEN_PARTS.items():
+            individuals[name].part_of.append(individuals[whole])
+        for name in individuals.keys() & ON_COUNTER.keys():
+            individuals[name].on_counter = individuals[ON_COUNTER[name]]
         facts, values = initial_state_of(PROBLEMS[filename]) if filename in PROBLEMS else ((), {})
         drives = []
         for (function, *stations), number in sorted(values.items()):
@@ -216,6 +248,7 @@ def create_ontology(filename):
         AllDifferent([*individuals.values(), *drives])
         for name in individuals.keys() & MADE_OF.keys():
             individuals[name].made_of = individuals[MADE_OF[name]]
+            individuals[name].mass = mass_of(name)
         individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
         for name, path in scene_models(scene_of(filename)).items():
             individuals[name].modelPath = path

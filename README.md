@@ -144,6 +144,8 @@ The ontology states what things are, and the reasoner HermiT finds where they be
 
 The robot takes its sorting table from these results and says why each object goes to its place, in the terminal and above its head in RViz. Reasoning runs when the ontology is built, not during the task, and the server refuses results that are out of date. Stated and inferred facts together match the initial state of each PDDL problem.
 
+It also finds what is fragile, what is too heavy for one arm, and on which counter and in which room each object is. Tiago puts fragile objects down slowly. Five [questions in SPARQL](ontologies/QUERIES.md) ask for these facts.
+
 ![The can in Protégé after reasoning](docs/evidence/ontology/protege_can_after_reasoning_20261229.png)
 
 ```bash
@@ -156,6 +158,12 @@ The same reasoning works for objects that the robot does not know. This prints t
 
 ```bash
 python3 scripts/ask_ontology.py single-use plastic --name "plastic cup"
+```
+
+And this answers the five questions:
+
+```bash
+python3 scripts/query_ontology.py
 ```
 
 ## Repository guide

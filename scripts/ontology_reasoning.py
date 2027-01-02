@@ -32,10 +32,10 @@ def reasoner_name():
 
 
 def known_facts(onto):
-    """Destinations and inferred classes that currently hold, in PDDL notation."""
+    """Destinations, positions and inferred classes that currently hold, in PDDL notation."""
     classes = {**INFERRED_CLASSES, **ONTOLOGY_ONLY}
-    facts = {("valid_destination", obj.name, place.name)
-             for obj in onto.MovableObject.instances() for place in obj.valid_destination}
+    facts = {(relation, obj.name, place.name) for relation in ("valid_destination", "located_at")
+             for obj in onto.MovableObject.instances() for place in getattr(obj, relation)}
     return facts | {(fact, thing.name) for fact, name in classes.items()
                     for thing in onto[name].instances()}
 

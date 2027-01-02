@@ -114,7 +114,7 @@ This does not need the server. First the reasoning tests, about ten seconds:
 python3 scripts/validate_ontology.py --reason --negative-test
 ```
 
-The last line should read `HERMIT PASS temporary contradiction: EmptyGlass + ContainsLiquid detected inconsistent`.
+The last line should read `HERMIT PASS temporary contradiction: holding something too heavy detected inconsistent`.
 
 Then ask about an object that no file contains. The first answer is the recycling area, the second "I do not know", because the glass may be broken:
 
@@ -288,6 +288,24 @@ Then three times:
 ```
 
 Check by eye: after the third miss Tiago says that it leaves the glass, and makes a new plan. It sorts the can. At the end the glass is still on the counter, and Tiago asks for help with it. Terminal 2 shows `NEW TREE: NewPlan1` and `BT RESULT: SUCCESS`.
+
+**Questions to the ontology.** This needs no server and takes a few seconds:
+
+```bash
+python3 scripts/query_ontology.py
+```
+
+Five questions appear, each with a small table. The last answer is `pot_1  4`. In Protégé:
+
+```bash
+/opt/protege/run.sh /work/ontologies/problem_06_initial.owl
+```
+
+1. Start HermiT with **Ctrl+R**, open **Entities > Individuals** and click `:glass_1`.
+2. Two yellow lines say `located_at :island` and `located_at :kitchen`. Click the **?** beside the second one: the explanation has five lines, two of them with a chain.
+3. Optional: the five questions in Protégé, as described in the [reasoning tests](ONTOLOGY_REASONING_TESTS.md#questions-and-answers--2027-01-02). This needs a plugin from the internet.
+
+In every run with the glass Tiago now also says "I put the drinking glass down slowly, because it is fragile."
 
 ## If something fails
 
