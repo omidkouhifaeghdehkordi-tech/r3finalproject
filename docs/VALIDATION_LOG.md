@@ -1123,3 +1123,42 @@ Course environment, branch `memory`, `--playback fast`, up to five runs at the s
 Corrected on the way: the sentence about the plan always named the cleaning last, although Tiago may wipe before it takes the can. It now follows the order of the plan.
 
 Not tested yet: on the laptop.
+
+## Requests in words — 2027-01-02
+
+Course environment, branch `requests`, `--playback fast`, up to five runs at the same time, so the times are only a rough guide.
+
+| Problem | Request | Result |
+| --- | --- | --- |
+| 9 | "Bring me something cold to drink" | BT SUCCESS in 85 s. Only the fridge is opened |
+| 9 | "Put away everything fragile" | BT SUCCESS in 64 s. The glass is in the dishwasher, the can stays |
+| 9 | "Recycle everything made of aluminium" | BT SUCCESS in 44 s. The empty can is recycled. The drink is refused with the reason |
+| 9 | "Do the dishes and bring me a cold drink please" | BT SUCCESS in 157 s |
+| 6 | "Put away the glass" | BT SUCCESS in 74 s. The bottle first, because it is in the way |
+| 6 | "Wipe the place of the can" | BT SUCCESS in 66 s. Takes the can away first |
+| 6 | "Throw away the bottle and the can, then wipe the counter" | BT SUCCESS in 163 s |
+| 2 | "Put away everything on the island" | BT SUCCESS in 78 s |
+| 7, dirty | "Put away everything fragile" | BT SUCCESS in 88 s, two new plans: the glass is full, and the bottle is in the way |
+| 7, dirty | "Clean the place of the glass" | BT FAILURE in 51 s at first, see below. After the correction BT SUCCESS in 115 s without memory, and in 89 s with it and without a new plan |
+| 7, dirty, with memory | "Tidy up" | Three visits, BT SUCCESS in 122, 121 and 75 s |
+| 4 | "Recycle everything made of plastic", with a box in the way | BT SUCCESS in 42 s |
+| 5 | "Put away the glass" | BT SUCCESS in 81 s, one new plan: the bottle is in the way |
+| 9 | "Bring me a drink", and it slips out of the hand three times | BT SUCCESS in 52 s. Tiago gives up, closes the fridge and asks for help, as intended |
+| 9 | "Recycle the purple can" | Refused before the robot moves, as intended: "I do not know the word 'purple'" |
+| 9 | "Bring me a can" | Refused before the robot moves, as intended: the can belongs in the recycling area |
+
+| Other tests | Result |
+| --- | --- |
+| "Put away everything fragile" in RViz | BT SUCCESS in 161 s ([picture](evidence/behavior_trees/problem_09/rviz_request.png)) |
+| The live view with a saved run that had a memory and a request | Shows plan, tree and sentences, no errors. Its code did not change |
+| Problems 1 to 9 without a request | BT SUCCESS, one run each in 33 to 141 s, Problem 7 with the dirty kitchen |
+| Fresh clone from GitHub, as a normal user, with nothing else running | "Put away everything fragile" in Problem 9: BT SUCCESS in 27 s. "Recycle the purple can": refused. Problem 1: BT SUCCESS in 13 s. Problem 7 twice with `--memory`: see the entry above. `run_reliability.sh --runs 7`: 7 of 7 |
+| Unit tests on the host, with planner and HermiT | 110 tests OK |
+| Static validator | 0 issues |
+
+Corrected on the way:
+
+- "Clean the place of the glass" in Problem 7 ended with BT FAILURE at first. Its goal was only to look at the place, so the plan could end with the glass in the hand, and then there was no way to put it down. Now every request also asks for an empty hand. A new test plays such requests through in all eight kitchens.
+- A place that Tiago only remembered as clean was not looked at. Now it is.
+
+Not tested yet: on the laptop.
