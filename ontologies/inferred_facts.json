@@ -227,7 +227,7 @@
       }
     },
     "problem_08_initial.owl": {
-      "sha256": "9395dbdf857f73488fe6a214084dc9782a1a3cd795dac4faad55b238339097cd",
+      "sha256": "9d8598741c5e51ad46acb5faff313e4f7fb4f38fff410f7feee4a4851840eebb",
       "facts": [
         "dishwasher_candidate glass_1",
         "fragile glass_1",

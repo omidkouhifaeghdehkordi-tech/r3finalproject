@@ -6,7 +6,6 @@
     <Fallback name="plan_again_if_surprised">
       <Sequence>
         <InitializeScenario/>
-        <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
         <SubTree ID="ReturnEmptyTask" robot="tiago" destination="dishwasher_front" source="pickup_area"/>
         <SubTree ID="OpenApplianceTask" robot="tiago" object_id="dishwasher" destination="dishwasher_front"/>
         <SubTree ID="ReturnEmptyTask" robot="tiago" destination="used_glass_area" source="dishwasher_front"/>
@@ -18,6 +17,7 @@
         <SubTree ID="ReturnEmptyTask" robot="tiago" destination="dishwasher_front" source="dishwasher_rack"/>
         <SubTree ID="CloseApplianceTask" robot="tiago" object_id="dishwasher" destination="dishwasher_front"/>
         <SubTree ID="ReturnEmptyTask" robot="tiago" destination="pickup_area" source="dishwasher_front"/>
+        <SubTree ID="ClassifyTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
         <SubTree ID="PickForSortingTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
         <SubTree ID="TransportObjectTask" robot="tiago" object_id="cokecan_1" destination="recycling_area" source="pickup_area"/>
         <SubTree ID="RecycleCanTask" robot="tiago" object_id="cokecan_1" destination="recycling_area"/>
