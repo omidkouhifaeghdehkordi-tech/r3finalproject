@@ -573,7 +573,7 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 **Questions that may come**
 
 - **Is this learning?** Yes, a simple kind. Tiago improves its model of the world from experience. It counts, and nothing is trained.
-- **What if the memory is wrong?** Then it is a surprise as in Problem 7. We calculated all 72 combinations of kitchen and memory with the real planner. Even a wrong memory saves driving, because the bottle is always in the way.
+- **What if the memory is wrong?** Then it is a surprise as in Problem 7. We calculated all 64 combinations of kitchen and memory with the real planner, and the 8 kitchens without one. Even a wrong memory saves driving, because the bottle is always in the way.
 - **Why a new domain file?** With a remembered dirty place a plan could wipe before looking. So `wipe_place` has one more condition there, `(place_seen ?at)`.
 - **Why most often, and not last?** One unusual day would change everything. In a kitchen with habits, most often needs 0.6 new plans per visit and last needs 0.9.
 
