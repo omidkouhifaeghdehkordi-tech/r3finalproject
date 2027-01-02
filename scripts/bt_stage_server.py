@@ -670,10 +670,14 @@ class StageSession:
         return self.phase
 
     def tell_progress(self, stage, trouble):
-        """For the live view: how far the plan is, and where the objects are now."""
-        if self.events.out and self.phase != "new":
+        """For the live view: how far the plan is, and where the objects are now. Never stops a run."""
+        if not self.events.out or self.phase == "new":
+            return
+        try:
             places = {obj: [round(x, 3) for x in pose_position(self.object_pose(obj))] for obj in sorted(self.things)}
             self.events.write("end", stage=stage, trouble=trouble, step=self.action_index, phase=self.phase, things=places)
+        except Exception as exc:
+            print(f"live view: no event for {stage}: {exc}", flush=True)
 
     def handle(self, line):
         """Answer one tab-separated BT request."""
