@@ -1,0 +1,10 @@
+seed,run,problem,slips,box,kitchen,should_end,ended,right,seconds,new_plans,missed_grasps,box_appeared,refused_plans,left_behind,reason
+2027,27,6,sponge=3,,,FAILURE,FAILURE,yes,187,0,3,,0,,
+2027,28,7,sponge=3,,"empty glass, 1 dirty",SUCCESS,SUCCESS,yes,174,3,3,,0,the sponge and the dirty place of the can,
+2027,126,7,,yes,"full glass, 1 dirty",SUCCESS,SUCCESS,yes,171,3,0,yes,1,,
+2027,126,7,,yes,"full glass, 1 dirty",SUCCESS,SUCCESS,yes,282,3,0,yes,0,,
+2027,126,7,,yes,"full glass, 1 dirty",SUCCESS,SUCCESS,yes,268,3,0,yes,1,,
+2027,126,7,,yes,"full glass, 1 dirty",SUCCESS,SUCCESS,yes,244,3,0,yes,1,,
+2027,126,7,,yes,"full glass, 1 dirty",SUCCESS,SUCCESS,yes,200,3,0,yes,1,,
+2027,133,7,"glass=2,bottle=1,sponge=3",yes,"empty glass, 1 dirty",SUCCESS,SUCCESS,yes,171,3,6,yes,0,the sponge and the dirty place of the can,
+2027,160,6,"can=1,glass=1,sponge=3",yes,,FAILURE,FAILURE,yes,199,0,5,yes,1,,

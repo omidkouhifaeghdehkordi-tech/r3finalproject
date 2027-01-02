@@ -54,6 +54,7 @@ Start everything from the main folder of the project. The main [README](../READM
 | --- | --- |
 | `run_all_benchmarks.sh`, `prepare_benchmark_configs.py`, `analyze_benchmarks.py` | The benchmark in Kautham itself, 60 trials |
 | `run_glass_benchmark.sh`, `benchmark_glass_motions.py`, `analyze_glass_benchmark.py` | The motions of the task through ROS: glass, can, bottle and drives, with `--star` also RRT* |
+| `run_reliability.sh`, `reliability_test.py` | Many complete runs with random trouble: how often does the whole system end as it should? |
 | `compare_robots.py` | Empty drives of Tiago and Tiago Dual |
 
 ## Checks and report

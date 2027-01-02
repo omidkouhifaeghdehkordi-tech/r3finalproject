@@ -13,6 +13,7 @@ Start with the [project report](REPORT.md). It follows the parts of the course p
 | [LIVE_VIEW.md](LIVE_VIEW.md) | The page in the browser that shows what Tiago thinks |
 | [CONTROL_MODES.md](CONTROL_MODES.md) | Which joints move in which action |
 | [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) | All benchmarks with method, results and limits |
+| [RELIABILITY.md](RELIABILITY.md) | 210 complete runs with random trouble: how often it works, and what went wrong |
 | [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md) | The Behavior Trees and how they react |
 | [PDDL_TO_BT_MAPPING.md](PDDL_TO_BT_MAPPING.md) | Which SubTree carries out which PDDL action |
 | [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md) | Classes, properties, rules and use by the robot |

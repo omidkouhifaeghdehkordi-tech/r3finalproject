@@ -125,7 +125,7 @@ The files of Problems 1 to 7 do not have these classes. There a glass goes to th
 
 ## Results
 
-In the course environment, `--playback fast`:
+In the course environment, `--playback fast` ([log of one run in RViz](evidence/behavior_trees/problem_08/KitchenSortingProblem8_20270102T172403Z_16396.server.txt)):
 
 | Test | Result |
 | --- | --- |
@@ -216,7 +216,15 @@ With Problem 9 the table of the dishwasher is complete: used and single-use goes
 
 In the course environment, `--playback fast`, with other tests running at the same time:
 
-@RESULTS9@
+| Test | Result |
+| --- | --- |
+| Problem 9 | SUCCESS in 10 of 10 runs, 146 to 282 s ([log of a run](evidence/behavior_trees/problem_09/KitchenSortingProblem9_20270102T180508Z_11183.server.txt)) |
+| `--slips drink=3` | SUCCESS in 212 and 106 s: gives up the drink, closes the fridge, asks for help with the drink |
+| `--slips fridge=3` | SUCCESS in 116 s: gives up the fridge and the drink, asks for help with both. The dishwasher and the can were done before |
+| `--slips fridge=1,drink=1` | SUCCESS in 187 s, each at the second try |
+| `--box` | SUCCESS in 172 s |
+
+In the 13 runs without the box the hand moved a handle 50 times, always with the first setting, steps of 5 mm. Measured in every state, the handle stayed in the middle of the fingers (0.0 mm).
 
 ## Limits
 
