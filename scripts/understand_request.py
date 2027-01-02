@@ -212,8 +212,8 @@ def understand(config, request, find=find_things):
             obj for words in descriptions for obj in objects[words][1]})
     if not world.goals:
         raise NotUnderstood(" ".join(world.remarks))
-    # Whatever Tiago opens on the way, it closes again.
-    world.goals |= {("closed", fact[1]) for fact in facts if fact[0] == "closed"}
+    # Whatever Tiago opens on the way, it closes again, and it does not stop with something in its hand.
+    world.goals |= {fact for fact in facts if fact[0] in ("closed", "hand_empty")}
     work = listed([pattern.format(listed(things)) for pattern, things in world.work.items()])
     return Understood(world.goals, objects, " ".join([f"I understand. I {work}.", *world.remarks]))
 

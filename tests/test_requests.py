@@ -12,7 +12,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
-from kitchen_memory import remembered_problem
+from compare_memory import KITCHENS, facts_of, work, write_kitchen
+from finding_out import Kitchen
+from kitchen_memory import DOMAIN, remembered_problem
 from understand_request import ACTIONS, SAME_AS, THINGS, NotUnderstood, expression, parse, plan, understand
 
 PLANNER = os.environ.get("FAST_DOWNWARD") or shutil.which("fast-downward") or shutil.which("fast-downward.py")
@@ -82,11 +84,14 @@ def found(_, expressions):
     return {text: CLASSES[text] for text in expressions}
 
 
+HAND_EMPTY = ("hand_empty", "tiago")  # always asked for
+
+
 class MeaningTests(unittest.TestCase):
     """The kitchens of the problems, with a fixed answer in place of the reasoner."""
 
     def goals(self, problem, request):
-        return understand(tamp_config.load(problem), request, found).goals
+        return understand(tamp_config.load(problem), request, found).goals - {HAND_EMPTY}
 
     def test_goals(self):
         doors = {("closed", "dishwasher"), ("closed", "fridge")}
@@ -125,7 +130,7 @@ class MeaningTests(unittest.TestCase):
             problem = Path(folder) / "problem.pddl"
             remembered_problem(config.problem, {("clean", "pickup_area"): (1, 1),
                                                 ("dirty", "glass_pickup_area"): (1, 1)}, problem)
-            goals = understand(replace(config, problem=problem), "wipe the counter", found).goals
+            goals = understand(replace(config, problem=problem), "wipe the counter", found).goals - {HAND_EMPTY}
         self.assertEqual(goals, {("place_seen", "pickup_area"), ("clean", "glass_pickup_area"),
                                  ("tool_at", "sponge_1", "sponge_area")})
 
@@ -138,6 +143,39 @@ class MeaningTests(unittest.TestCase):
             steps = tamp_config.load(understood.settings).plan.read_text()
             self.assertLess(steps.index("pick_blocking_object tiago bottle_1"), steps.index("pick_for_sorting tiago glass_1"))
             self.assertNotIn("cokecan_1", steps)
+
+
+@unittest.skipUnless(PLANNER, "needs Fast Downward")
+class HiddenKitchenTests(unittest.TestCase):
+    """Requests in Problem 7, played through in all kitchens that Tiago may find."""
+
+    def play(self, request, memory=None):
+        with TemporaryDirectory() as folder:
+            config = tamp_config.load(7)
+            if memory:
+                problem = Path(folder) / "remembered.pddl"
+                remembered_problem(config.problem, {fact: (1, 1) for fact in facts_of(memory)}, problem)
+                config = replace(config, domain=DOMAIN, problem=problem)
+            config = tamp_config.load(plan(config, understand(config, request, found), Path(folder) / "plan").settings)
+            for answers in KITCHENS:
+                kitchen = Path(folder) / "_".join(map(str, answers))
+                kitchen.mkdir()
+                _, _, (_, _, state, reached) = work(Kitchen(write_kitchen(kitchen, *answers)), kitchen, config)
+                with self.subTest(request=request, kitchen=answers, memory=memory):
+                    self.assertTrue(reached)
+                    self.assertFalse([fact for fact in state if fact[0] == "holding"])
+                    if "place" in request and answers[1]:  # it was dirty
+                        self.assertIn(("clean", "glass_pickup_area"), state)
+
+    def test_clean_the_place_of_the_glass(self):
+        """A plan must not end with the glass in the hand."""
+        self.play("clean the place of the glass")
+
+    def test_with_a_wrong_memory(self):
+        self.play("clean the place of the glass", memory=(True, False, True))
+
+    def test_put_away_everything_fragile(self):
+        self.play("put away everything fragile")
 
 
 @unittest.skipUnless(REASONER, "needs owlready2 and Java")
