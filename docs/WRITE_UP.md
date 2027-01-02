@@ -5,9 +5,10 @@ Status on 2 January 2027, branch `final-report`. This is material for the final 
 - [Part 1](#part-1-problem-7-in-full): Problem 7, "Tiago finds out by itself", with every detail.
 - [Part 2](#part-2-where-everything-is): where the details, pictures and results of all other parts are.
 - [Part 3](#part-3-what-changed-after-finds-out): the four improvements after branch `finds-out`.
-- [Part 4](#part-4-what-is-still-open): what is still open.
+- [Part 4](#part-4-how-often-does-it-work): 210 complete runs with random trouble.
+- [Still open](#still-open).
 
-Three things are only for our preparation and do not belong in the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, and Part 4.
+Only for our preparation, and not for the final report: the spoken text in 1.1, the questions in 1.14 and 3.6, everything from Part 4 on, and the open points.
 
 ## Part 1: Problem 7 in full
 
@@ -462,9 +463,30 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 - **Why not RRT\*, if its ways are shorter?** 30 s of planning save 0.3 m, which is less than a second of driving at an assumed 0.5 m/s.
 - **What does the property chain add?** Nobody writes that the glass is in the kitchen. It follows from two facts about places, for every object.
 
-## Part 4: what is still open
+## Part 4: how often does it work?
 
-1. **Decide the version.** `final-report` has everything: the program of `obstacle` and the newest documents. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
+**In short.** 210 complete runs of Problems 1 to 7, with missed grasps, boxes and kitchens drawn at random. 205 ended as they should, 97.6%, with a 95% interval from 95 to 99%. All details: [RELIABILITY.md](RELIABILITY.md).
+
+**To say it in one sentence:** "We did not only show that it works once. We ran it 210 times with random trouble, found a bug that way, and repaired it."
+
+**How it works**
+
+- `scripts/reliability_test.py` draws a case from a start number and the number of the run. The same numbers always give the same case, so a failure can be looked at again.
+- It starts the same script as we do by hand, with options such as `--slips glass=2 --box`, and reads the result from the log.
+- SUCCESS alone is not enough. If something was left behind without a reason, or a run failed for another reason than the planned one, it counts as wrong.
+
+**What it found.** If the sponge slipped three times, the run ended with FAILURE instead of a new plan: the SubTree of the sponge had no `GiveUpObject`. Now Tiago gives the sponge up, sorts the rest and asks for help with the dirty place.
+
+**Questions that may come**
+
+- **Why not 100%?** Five runs were wrong. In four the sponge slipped three times, and that was a fault in our tree. It is corrected, and the four cases end right now. In one a box stood beside the sponge, and the planner found no free path in three tries. Tiago stopped without touching anything.
+- **What does the interval mean?** With so many runs the true rate is, with 95% confidence, inside it. 30 of 30 good runs of one problem still allow a true rate of 89%, so single problems have wide intervals.
+- **Is this a benchmark?** Not of the planner. The benchmarks in `BENCHMARK_RESULTS.md` measure single motions. This one measures the whole system, from the plan to the last check.
+- **Why are so many things going wrong in the test?** On purpose. Without trouble every run ended with SUCCESS, which says little about the reactions.
+
+## Still open
+
+1. **Decide the version.** `frozen-2027-01-02` is the version before the new parts from Part 4 on. Each new part has a branch of its own that contains the ones before. `final-report` is the same as the frozen one: the program of `obstacle` and its documents. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
 2. **Review by both,** so that both can explain every part.
 3. **Presentation** on 12 January, 15:00.
 4. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.

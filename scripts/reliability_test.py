@@ -102,7 +102,7 @@ def read_result(made, output, server):
     row = {"seed": made.seed, "run": made.run, "problem": made.problem, "slips": made.slips_text(),
            "box": "yes" if made.box else "", "kitchen": made.kitchen_text(), "should_end": made.should_end(),
            "ended": ended[-1] if ended else "NO RESULT",
-           "new_plans": len(re.findall(r"a new plan(?: for the rest)? with \d+ steps", server)),
+           "new_plans": len(re.findall(r"a new plan(?: for the rest)? with \d+ steps?", server)),
            "missed_grasps": len(re.findall(r"^MISSED ", server, re.M)),
            "box_appeared": "yes" if re.search(r"^BOX: ", server, re.M) else "",
            "refused_plans": server.count("PlannerUnsolved"),

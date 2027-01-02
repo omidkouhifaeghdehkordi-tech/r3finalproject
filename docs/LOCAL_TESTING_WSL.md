@@ -325,6 +325,18 @@ In every run with the glass Tiago now also says "I put the drinking glass down s
 
 The last lines give the planning times: RRTConnect below a second, RRT\* always its whole 3 or 10 s. In `benchmarking/raw/` a picture ending in `_lengths.png` shows the lengths. With only two runs the order can differ from the big benchmark.
 
+## 12. Reliability test
+
+Fresh server in terminal 1. No RViz. In terminal 2, seven complete runs, one of each problem, with random trouble:
+
+```bash
+./scripts/run_reliability.sh --runs 7
+```
+
+It takes about 8 minutes. Each run prints one line, for example `run   2, Problem 2, can=1, box: SUCCESS in 50 s`. Run 4 ends with FAILURE, and that is right: there the bottle slips three times, and Problem 4 cannot plan again. At the end there is a table. Expected: `All runs | 7 of 7`, and no line with the word `WRONG`.
+
+The command can be stopped with Ctrl+C. The same command goes on with the runs that are missing. For other cases add `--seed 5`. The results are in `build/reliability/`, which is not part of the project.
+
 ## If something fails
 
 | Problem | Try |

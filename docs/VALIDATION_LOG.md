@@ -990,3 +990,21 @@ Corrected: the first text about RRT* said that it never improves its first path 
 | Problem 3, `--box --playback fast`, course environment | BT SUCCESS in 53 s |
 | Static validator, links in all Markdown files | 0 issues; 357 links, 0 broken |
 | `report.pdf` | 28 pages, built from `docs/REPORT.md` and looked through page by page |
+
+## Reliability test — 2027-01-02
+
+Branch `reliability`, which contains `final-report`. Course environment, no laptop. Method, table and figure: [RELIABILITY.md](RELIABILITY.md).
+
+| Test | Result |
+| --- | --- |
+| 210 complete runs of Problems 1 to 7 with the program of `frozen-2027-01-02`, `--seed 2027` | 205 ended as they should, 97.6%, 95% interval 95 to 99% (`benchmarking/reliability.csv`) |
+| Cases 27, 28, 133 and 160 with the correction for the sponge | All four end as they should (`benchmarking/reliability_repeat.csv`) |
+| Case 126 with the same version, five times | SUCCESS each time, 171 to 282 s (the same file) |
+| Unit tests on the host | 74 tests OK, 10 of them skipped because HermiT is not there |
+| Static validator | 0 issues |
+
+Found and corrected: after three misses at the sponge the run ended with FAILURE, because `TakeSpongeTask` had no `GiveUpObject`. Now Tiago gives the sponge up, sorts the rest and asks for help with the dirty place.
+
+Three runs were disturbed when the computer had no memory left. The Kautham server grows by about 90 MB in every run. These runs were taken out and repeated, and the server is now started again after 12 runs.
+
+Not tested: this branch on the Windows laptop.

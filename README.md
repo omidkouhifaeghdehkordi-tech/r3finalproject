@@ -57,6 +57,8 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | The hand misses an object | Opens the hand, goes back and tries again, up to three times. Then it makes a new plan without this object (Problems 2, 5 and 7) | `--slips glass=1`, `--slips glass=3` |
 | Something stands in the way of a drive | Stops, plans on from there and drives round it, with the object in its hand | `--box` |
 
+**How often does it work?** In 210 complete runs with random missed grasps, boxes and kitchens, 205 ended as they should (97.6%). The [reliability test](docs/RELIABILITY.md) explains what counts as right, and what went wrong in the others.
+
 Kautham has no friction and no camera. So the options `--slips` and `--box` decide that a grasp misses or that a box appears, and a file says what Tiago finds in Problem 7. Tiago is not told in advance, and its reaction is real. The [report](docs/REPORT.md#5-task-and-motion-planning-with-behavior-trees) explains for each case what is simulated.
 
 ![Tiago stops in front of a box and drives round it](docs/evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
@@ -137,6 +139,9 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem2.sh --playback fast --slips glass=3
 ./scripts/run_bt_problem3.sh --playback fast --box
 ./scripts/run_bt_problem7.sh --playback fast --kitchen dirty --box --slips glass=1,can=2
+
+# Many runs with random trouble, two of each problem, about 15 minutes
+./scripts/run_reliability.sh --runs 14
 
 # Plan now, build the tree from the new plan and run it
 ./scripts/run_bt_problem2.sh --replan --playback fast
