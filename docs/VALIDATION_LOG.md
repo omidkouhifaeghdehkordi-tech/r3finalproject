@@ -1057,3 +1057,21 @@ Two faults were found and corrected on the way:
 - At arm home the held drink touched Tiago. It is carried in front of the robot now.
 
 In the second run in RViz the text above Tiago did not appear. Five tests ran at the same time, and probably RViz did not connect to this topic. It did appear when Problem 9 ran alone. The sentences are also in the terminal.
+
+## Live view — 2027-01-02
+
+Branch `live-view`, which contains all the others. Course environment, no laptop. The page was tested with Chromium.
+
+| Test | Result |
+| --- | --- |
+| Problem 9 in RViz with the final version, nothing else running | BT SUCCESS in 307 s, every sentence above Tiago, and the page followed the run ([saved page](evidence/live_view/problem_09.html)) |
+| Problem 7 with `--slips can=1`, and the page open during the run | BT SUCCESS in 226 s. The page showed the new plans and the changed facts ([picture](evidence/live_view/problem_07_new_plan.png)) |
+| Errors in the page, or parts wider than the window, at 760 and 1280 pixels, light and dark | None |
+| An unknown run or another path | Answered with 404 |
+| A saved page opened as a file, without the program | Works |
+| Problems 1 to 9 with the final version, `--playback fast` | BT SUCCESS, one run each, 19 to 100 s, Problem 7 with the dirty kitchen |
+| Fresh clone from GitHub, as a normal user | Problem 9, Problem 8 with `--slips dishwasher=3`, and Problem 1: BT SUCCESS in 94, 23 and 16 s. `run_reliability.sh --runs 7`: 7 of 7. The live view lists and saves these runs |
+| Unit tests on the host, without HermiT | 85 tests OK, 10 of them skipped |
+| Static validator | 0 issues |
+
+Not tested: the page in the browser of Windows, while the program runs in WSL.
