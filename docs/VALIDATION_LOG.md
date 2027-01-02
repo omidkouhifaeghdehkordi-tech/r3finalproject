@@ -950,6 +950,9 @@ Branch `obstacle`, course environment, no laptop. With `--box` a cardboard box a
 | Problems 1, 2, 3, 4, 6 and 7, `--box --playback fast` | BT SUCCESS, 20 to 135 s, Problem 3 three times and the others at least once. In each one Tiago stopped once, planned on from there, and all later drives went round the box ([log of Problem 3](evidence/behavior_trees/problem_03/KitchenSortingProblem3_20270102T122556Z_17834.server.txt)) |
 | Problem 6, `--box --replan` | BT SUCCESS in 114 s, with a tree that was built from a new plan |
 | Problem 7, dirty kitchen, `--box --slips glass=1,can=2` | BT SUCCESS twice, in 150 and 92 s: three missed grasps, the box, the full glass, the bottle in the way and the dirty place in one run, with three new plans ([log](evidence/behavior_trees/problem_07/KitchenSortingProblem7_20270102T122558Z_17921.server.txt)) |
+| Fresh clone from GitHub, normal user: Problems 1, 3, 4, 5, 6 and 7, Problem 2 with `--slips glass=1` and `glass=3`, Problem 3 with `--box` | BT SUCCESS, one run each, 13 to 66 s. `query_ontology.py` and `run_glass_benchmark.sh --drives --star --quick` also work there, the second in 48 s |
+| Problem 5, `--slips glass=3` | BT SUCCESS with two new plans. Tiago sorts the bottle and the can and asks for help with the glass |
+| Problem 1, `--slips can=3` | BT FAILURE, as intended: this problem has no other object and no planning again |
 | Planted fault: a technical error during a drive | BT FAILURE after 10 s. Tiago does not plan or drive again, because nobody knows where it is |
 | Planted fault: a box of 1.3 m that closes every way | BT FAILURE after 8 s. All planner settings fail, and nothing is driven |
 | Problems 1 to 7 without the option | BT SUCCESS, one run each, 22 to 90 s. Also Problem 7 with the clean kitchen, Problem 2 with `--slips glass=3`, and Problem 1 with the older option for one failed plan |
