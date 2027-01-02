@@ -69,8 +69,8 @@ In the course environment, `--playback fast`:
 
 | Visits | Result |
 | --- | --- |
-| Dirty kitchen with an empty memory | 2 of 2 BT SUCCESS, three new plans each |
-| Dirty kitchen again, ten visits | 10 of 10 BT SUCCESS, no new plan |
+| Dirty kitchen with an empty memory | 3 of 3 BT SUCCESS, three new plans each |
+| Dirty kitchen again, eleven visits | 11 of 11 BT SUCCESS, no new plan |
 | Clean kitchen, but Tiago remembers a dirty one, two visits | 2 of 2 BT SUCCESS, two new plans each. After the first one Tiago still expects a dirty kitchen, because it found that more often |
 | A different kitchen at every visit, nine visits | 9 of 9 BT SUCCESS, with up to four new plans. In four of them something also went wrong: the glass, the sponge or the bottle could not be picked up, or a box stood in the way |
 

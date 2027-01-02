@@ -1102,3 +1102,24 @@ The seven runs, with the same cases and the same results as in the course enviro
 Together 9 missed grasps, 4 boxes, 4 new plans, and 2 refused motion plans, which were planned again. Median time 46 s.
 
 Not tested on the laptop: Problem 8 with `--slips dishwasher=3`, Problem 9 with missed grasps or the box, and playing a saved run again in the live view.
+
+## Tiago remembers — 2027-01-02
+
+Course environment, branch `memory`, `--playback fast`, up to five runs at the same time, so the times are only a rough guide. Each series of visits starts with an empty memory.
+
+| Test | Result |
+| --- | --- |
+| Dirty kitchen, first visit, three series | BT SUCCESS in 58, 112 and 113 s, three new plans, four facts remembered |
+| Dirty kitchen, eleven more visits (one, five and five) | 11 of 11 BT SUCCESS in 67 to 152 s, no new plan, each time both places and the glass "as I remembered" |
+| Clean kitchen after two visits to the dirty one, two visits | BT SUCCESS in 77 and 73 s. Glass and place "not as I remembered", two new plans each time. After the first clean visit Tiago still expects a dirty kitchen, because it found that more often |
+| Nine visits to kitchens that change every time, with missed grasps and a box | 9 of 9 BT SUCCESS in 41 to 218 s, up to four new plans. Glass, sponge and bottle each could not be picked up once (`--slips OBJECT=3`), and once a box stood in the way. Tiago then asks for help with what is left |
+| Problem 7 with a memory in RViz | BT SUCCESS in 298 s. Tiago drives to the bottle first and says "as I remembered" at both places and the glass |
+| Problems 1 to 9 without memory | BT SUCCESS, one run each in 48 to 171 s, Problem 7 with the dirty kitchen |
+| Fresh clone from GitHub, as a normal user, with nothing else running | On branch `requests`, which contains this one: dirty kitchen twice with `--memory`, BT SUCCESS in 56 and 48 s, the second time without a new plan |
+| All eight kitchens with no, right and wrong memories, planner only | 72 of 72 reach the goal. `benchmarking/memory.csv` |
+| Unit tests on the host, with planner and HermiT | 95 tests OK |
+| Static validator | 0 issues |
+
+Corrected on the way: the sentence about the plan always named the cleaning last, although Tiago may wipe before it takes the can. It now follows the order of the plan.
+
+Not tested yet: on the laptop.
