@@ -19,9 +19,10 @@ BTS = ROOT / "scenarios/kitchen_sorting/BTs"
 CONTROL = {"Sequence", "Fallback", "IfThenElse", "Inverter", "SubTree", "RetryUntilSuccessful", "ForceFailure"}
 CONDITIONS = {"IsHolding", "HandEmpty", "RobotAt", "IsAssigned", "IsSorted",
               "ContainsLiquid", "IsEmpty", "CanReach", "FoundSurprise", "IsClean",
-              "PlaceIsEmpty", "ToolAt", "WasSeen"}
+              "PlaceIsEmpty", "ToolAt", "WasSeen", "IsOpen", "IsClosed", "HoldsHandle"}
 MOTION_STAGES = {"GraspObject", "RetreatWithObject", "TransportObject", "EmptyGlass", "RecycleCan",
-                 "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge", "StepBack"}
+                 "StoreGlass", "ClearPlacement", "ReturnEmpty", "WipePlace", "PutBackSponge", "StepBack",
+                 "GraspHandle", "MoveHandle", "LeaveHandle", "LoadDishwasher"}
 
 
 def trees(name):
@@ -73,6 +74,7 @@ class BehaviorTreeStructureTest(unittest.TestCase):
 
     # SubTree: (its planning, the motion, the question afterwards, what makes another try possible)
     REPEATED = {"GraspWithRetries": (("PlanArmMotion", "approach"), "GraspObject", "IsHolding", "StepBack"),
+                "TakeHandle": (("PlanArmMotion", "reach_handle"), "GraspHandle", "HoldsHandle", "StepBack"),
                 "TransportObjectTask": (("PlanBaseMotion", "transport"), "TransportObject", "RobotAt", "SubTree"),
                 "ReturnEmptyTask": (("PlanBaseMotion", "return"), "ReturnEmpty", "RobotAt", "SubTree")}
 
@@ -108,6 +110,8 @@ class BehaviorTreeStructureTest(unittest.TestCase):
                 words = words.split()
                 if action == "pick_blocking_object":
                     del words[2]  # the object behind it: the planner needs it, the arm does not
+                if action == "load_dishwasher":
+                    del words[3]  # the appliance has a port of its own
                 expected.append((SUBTREE_OF_ACTION[action], tuple(words)))
             actual = []
             chain = next(trees(config.tree_file.name)[config.tree_id].iter("Sequence"))
@@ -155,6 +159,16 @@ class BehaviorTreeStructureTest(unittest.TestCase):
             looks = "(look_" in config.plan.read_text()
             self.assertEqual(looks, config.kitchen is not None)
             self.assertLessEqual(looks, config.plan_again)
+
+    def test_the_hand_holds_the_handle_while_the_drawer_moves(self):
+        """Take the handle, follow it, leave it, and then ask whether it really is open or closed."""
+        for name, question in (("OpenApplianceTask", "IsOpen"), ("CloseApplianceTask", "IsClosed")):
+            first, work = self.shared[name].find("Fallback")
+            self.assertEqual((first.tag, work[-1].tag), (question, question))
+            self.assertEqual([node.get("ID") for node in work.findall("SubTree")], ["TakeHandle", "MoveWithHandle"])
+        tags = [node.tag for node in self.shared["MoveWithHandle"].iter() if node.tag in MOTION_STAGES]
+        self.assertEqual(tags, ["MoveHandle", "LeaveHandle"])
+        self.assertEqual(self.shared["LoadDishwasherTask"].find(".//IsOpen").get("object_id"), "{appliance}")
 
     def test_a_tree_that_takes_over_does_not_open_the_scene_again(self):
         config = tamp_config.load(5)

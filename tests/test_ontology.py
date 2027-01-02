@@ -114,6 +114,13 @@ class OntologyRegressionTests(unittest.TestCase):
             ("cokecan_1", "recycling_area"), ("bottle_1", "recycling_area"),
             ("glass_1", "glass_storage"), ("mug_1", "cupboard"), ("broken_glass_1", "waste_bin")})
 
+    def test_a_used_glass_belongs_in_the_dishwasher(self):
+        """The same glass as in Problem 2, but this kitchen has a dishwasher."""
+        name = "problem_08_initial.owl"
+        self.assertEqual({thing: route[0] for thing, route in sorting_routes(name).items()},
+                         {"cokecan_1": "recycling_area", "glass_1": "dishwasher_rack"})
+        self.assertIn("used", sorting_reasons(name)["glass_1"])
+
     def test_a_changed_definition_is_rejected(self):
         def without_condition(root):
             candidate = next(e for e in root.findall("{" + OWL + "}Class")

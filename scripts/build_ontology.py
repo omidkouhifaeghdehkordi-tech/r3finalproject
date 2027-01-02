@@ -12,10 +12,10 @@ Each file is complete and has no external imports, so Protégé can open it alon
 from owlready2 import (AllDifferent, AllDisjoint, ConstrainedDatatype, DataProperty, FunctionalProperty,
                        Imp, Inverse, ObjectProperty, PropertyChain, Thing, TransitiveProperty, Not, World)
 
-from ontology_contract import (BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_PREDICATES, KITCHEN_PARTS,
-                               MADE_OF, MORE_OBJECTS_FILE, ON_COUNTER, OUT, PAYLOAD, PROBLEMS, RULES,
-                               SCHEMA_FILE, UNARY_CLASSES, drive_name, expected_types, individuals_of,
-                               mass_of, scene_models, scene_of)
+from ontology_contract import (BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_PREDICATES,
+                               MADE_OF, MORE_OBJECTS_FILE, ON_COUNTER, OUT, PAYLOAD, PROBLEMS,
+                               SCHEMA_FILE, UNARY_CLASSES, drive_name, expected_types, has_appliances,
+                               individuals_of, mass_of, parts_of, rules_of, scene_models, scene_of)
 from ontology_reasoning import save_inferences
 from validate_pddl_plan import (domain_data, function_data, initial_state, read_expr, sections,
                                 typed)
@@ -33,6 +33,48 @@ def initial_state_of(config):
     if data[":domain"] != [name]:
         raise ValueError(f"wrong domain in {config.problem.name}")
     return initial_state(data, typed(data[":objects"]), signatures, EXPECTED_FUNCTIONS)
+
+
+def add_appliances(onto):
+    """What a file with a dishwasher needs in addition. The other files stay as they were.
+
+    Use decides now where an object belongs: used and single-use goes to recycling, used and
+    reusable into the dishwasher, unused and reusable into the storage.
+    """
+    class UsedItem(onto.MovableObject): pass
+    class UnusedItem(onto.MovableObject): pass
+    class DishwasherSafeMaterial(onto.Material): pass
+    class DishwasherLocation(onto.Location): pass
+    class Dishwasher(onto.Appliance): pass
+    class OpenAppliance(onto.Appliance): pass
+    class ClosedAppliance(onto.Appliance): pass
+
+    class UsedGlass(UsedItem):
+        equivalent_to = [onto.DrinkingGlass & onto.ContainsLiquid]
+        comment = ["Nobody has to say that it was used: there is something in it"]
+
+    class DishwasherCandidate(onto.MovableObject):
+        equivalent_to = [onto.ReusableItem & UsedItem & onto.IntactItem &
+                         onto.made_of.some(DishwasherSafeMaterial)]
+
+    class handle_at(ObjectProperty):
+        domain = [onto.Appliance]
+        range = [onto.Location]
+        comment = ["From this place the hand reaches the handle"]
+
+    class inside(ObjectProperty, FunctionalProperty):
+        domain = [onto.Location]
+        range = [onto.Appliance]
+
+    onto.located_at.property_chain.append(PropertyChain([onto.object_at, inside]))
+    for material in (onto.GlassMaterial, onto.CeramicMaterial):
+        material.is_a.append(DishwasherSafeMaterial)
+    AllDisjoint([UsedItem, UnusedItem])
+    AllDisjoint([OpenAppliance, ClosedAppliance])
+    onto.RecyclingCandidate.equivalent_to = [onto.SingleUseItem & UsedItem & onto.made_of.some(onto.RecyclableMaterial)]
+    onto.GlassStorageCandidate.equivalent_to = [onto.ReusableItem & UnusedItem & onto.IntactItem &
+                                                onto.made_of.some(onto.GlassMaterial)]
+    onto.NeedsEmptying.equivalent_to = [DishwasherCandidate & onto.ContainsLiquid]
 
 
 def create_ontology(filename):
@@ -221,7 +263,9 @@ def create_ontology(filename):
             equivalent_to = [MovableObject & mass.some(ConstrainedDatatype(float, min_exclusive=PAYLOAD))]
             is_a = [Not(Inverse(holding).some(Robot))]
 
-        for rule in RULES:
+        if has_appliances(filename):
+            add_appliances(onto)
+        for rule in rules_of(filename):
             Imp().set_as_rule(rule)
         AllDisjoint([SingleUseItem, ReusableItem])
         AllDisjoint([IntactItem, BrokenItem])
@@ -234,7 +278,7 @@ def create_ontology(filename):
         for name, (kind, *others) in individuals_of(filename).items():
             individuals[name] = onto[kind](name)
             individuals[name].is_a.extend(onto[other] for other in others)
-        for name, (_, whole) in KITCHEN_PARTS.items():
+        for name, whole in parts_of(filename).items():
             individuals[name].part_of.append(individuals[whole])
         for name in individuals.keys() & ON_COUNTER.keys():
             individuals[name].on_counter = individuals[ON_COUNTER[name]]
@@ -250,6 +294,8 @@ def create_ontology(filename):
             individuals[name].made_of = individuals[MADE_OF[name]]
             individuals[name].mass = mass_of(name)
         individuals["glass_storage"].in_front_of.append(individuals["sink"])  # right basin
+        if "dishwasher_rack" in individuals:
+            individuals["dishwasher_rack"].in_front_of.append(individuals["sink"])  # left basin
         for name, path in scene_models(scene_of(filename)).items():
             individuals[name].modelPath = path
         individuals["recycling_tray"].marksLocation.append(individuals["recycling_area"])
@@ -261,7 +307,7 @@ def create_ontology(filename):
                 kind = onto[UNARY_CLASSES[predicate]]
                 if kind not in individuals[args[0]].is_a:
                     individuals[args[0]].is_a.append(kind)
-            elif predicate in ("connected", "blocks"):
+            elif predicate in ("connected", "blocks", "handle_at"):
                 getattr(individuals[args[0]], predicate).append(individuals[args[1]])
             else:
                 setattr(individuals[args[0]], predicate, individuals[args[1]])

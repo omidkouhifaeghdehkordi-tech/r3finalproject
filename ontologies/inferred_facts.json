@@ -225,6 +225,30 @@
         "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, and it is made of aluminium, which is a recyclable material.",
         "glass_1": "The drinking glass belongs in the glass storage, because it is a reusable item, it is an intact item, and it is made of ordinary glass, which is a glass material."
       }
+    },
+    "problem_08_initial.owl": {
+      "sha256": "9395dbdf857f73488fe6a214084dc9782a1a3cd795dac4faad55b238339097cd",
+      "facts": [
+        "dishwasher_candidate glass_1",
+        "fragile glass_1",
+        "liftable cokecan_1",
+        "liftable glass_1",
+        "located_at cokecan_1 island",
+        "located_at cokecan_1 kitchen",
+        "located_at glass_1 island",
+        "located_at glass_1 kitchen",
+        "needs_emptying glass_1",
+        "recycling_candidate cokecan_1",
+        "sink_station dishwasher_rack",
+        "sink_station glass_storage",
+        "used_glass glass_1",
+        "valid_destination cokecan_1 recycling_area",
+        "valid_destination glass_1 dishwasher_rack"
+      ],
+      "reasons": {
+        "cokecan_1": "The can belongs in the recycling area, because it is a single-use item, it is a used item, and it is made of aluminium, which is a recyclable material.",
+        "glass_1": "The drinking glass belongs in the dishwasher rack, because it is a reusable item, it is a used item, it is an intact item, and it is made of ordinary glass, which is a dishwasher safe material."
+      }
     }
   }
 }

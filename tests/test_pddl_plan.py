@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from measure_drives import distances
+from measure_drives import APPLIANCE_DRIVES, DRIVES, distances
 from plan_tasks import domain_of
 from validate_pddl_plan import (read_expr, replay, run_steps, sections, typed, validate,
                                 with_new_state)
@@ -53,7 +53,8 @@ class PddlPlanTests(unittest.TestCase):
                 stations = {name for name, kind in typed(data[":objects"]).items() if kind == "location"}
                 written = {tuple(fact[1][1:]): int(fact[2]) for fact in facts
                            if fact[0] == "=" and fact[1][0] == "distance"}
-                self.assertEqual(written, {drive: length for drive, length in distances().items()
+                measured = distances(APPLIANCE_DRIVES if "appliance" in typed(data[":objects"]).values() else DRIVES)
+                self.assertEqual(written, {drive: length for drive, length in measured.items()
                                            if stations.issuperset(drive)})
                 self.assertEqual({tuple(fact[1:]) for fact in facts if fact[0] == "connected"},
                                  set(written))
@@ -211,6 +212,21 @@ class PddlPlanTests(unittest.TestCase):
     def test_glass_state_must_be_known(self):
         with self.assertRaisesRegex(ValueError, "either full or empty"):
             self.replay_variant(lambda text: text.replace("(contains_liquid glass_1)", ""))
+
+    def test_a_drawer_is_opened_before_the_hand_is_full(self):
+        """The planner has to find this out: a hand with a glass in it cannot open anything."""
+        problem = self.pddl / "problem_08_dishwasher.pddl"
+        domain, steps = domain_of(problem), replay(domain_of(problem), problem,
+                                                   self.pddl / "solutions/problem_08_plan.txt")[0]
+        names = [step[1:].split()[0] for step in steps]
+        taken = next(i for i, step in enumerate(steps) if step.startswith("(pick_for_sorting tiago glass_1"))
+        self.assertLess(names.index("open_appliance"), taken)
+        self.assertLess(names.index("empty_glass"), names.index("load_dishwasher"))
+        self.assertLess(names.index("load_dishwasher"), names.index("close_appliance"))
+        without = [step for step in steps if "open_appliance" not in step]
+        with self.assertRaisesRegex(ValueError, "precondition false at step .*load_dishwasher"):
+            run_steps(domain, problem, without)
+        self.assertFalse(run_steps(domain, problem, steps[:names.index("close_appliance")])[3])
 
     def test_rejects_empty_return_while_holding(self):
         with TemporaryDirectory() as tmp:

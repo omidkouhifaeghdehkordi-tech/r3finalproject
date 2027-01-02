@@ -176,6 +176,9 @@ def invariants(state, objects):
             raise ValueError(f"a place cannot be dirty and clean: {place}")
         if ("place_empty", place) in state and any(fact[0] == "object_at" and fact[2] == place for fact in state):
             raise ValueError(f"a place with an object is not empty: {place}")
+    for name in (name for name, kind in objects.items() if kind == "appliance"):
+        if (("open", name) in state) == (("closed", name) in state):
+            raise ValueError(f"an appliance is either open or closed: {name}")
     for obj in movable:
         count = sum((fact[0] == "object_at" and fact[1] == obj) or
                     (fact[0] == "holding" and fact[2] == obj) for fact in state)
@@ -183,7 +186,7 @@ def invariants(state, objects):
             raise ValueError(f"object must be at one location or held once: {obj}")
 
         full, empty = ("contains_liquid", obj) in state, ("is_empty", obj) in state
-        is_glass = ("glass_storage_candidate", obj) in state
+        is_glass = not {("glass_storage_candidate", obj), ("dishwasher_candidate", obj)}.isdisjoint(state)
         if full + empty != is_glass:
             raise ValueError(f"a glass is either full or empty, other objects are neither: {obj}")
         if full and any(fact[:2] == ("sorted_at", obj) for fact in state):
@@ -205,7 +208,8 @@ def invariants(state, objects):
             valid_role = any((candidate, obj) in state and (station, loc) in state
                              for candidate, station in (
                                  ("recycling_candidate", "recycling_station"),
-                                 ("glass_storage_candidate", "glass_storage_station")))
+                                 ("glass_storage_candidate", "glass_storage_station"),
+                                 ("dishwasher_candidate", "dishwasher_station")))
             if ("valid_destination", obj, loc) not in state or not valid_role:
                 raise ValueError(f"invalid sorting destination for {obj}: {loc}")
         if completed and ("object_at", obj, completed[0]) not in state:

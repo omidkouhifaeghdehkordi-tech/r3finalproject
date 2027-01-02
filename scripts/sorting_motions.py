@@ -44,6 +44,11 @@ STATIONS = {
     # 20 cm behind the glass station, so that the bottle is where the arm expects the glass.
     "bottle_pickup_area": (.3, .37, 0.),
     "sponge_area": (.3, -.38, 0.),
+    # Where the used glass of Problem 8 stands: the place of the bottle in the other problems.
+    "used_glass_area": (.3, .37, 0.),
+    "dishwasher_front": (.45, 0., math.pi / 2),  # to open and close it
+    # Beside it, turned 15 degrees to the right: over the right basin, and into the rack.
+    "dishwasher_rack": (.1, .42, math.radians(75)),
 }
 # The same stations as normalized base controls, for planning.
 STATION_BASES = {
@@ -53,6 +58,9 @@ STATION_BASES = {
     "glass_storage": glass.BASE_GOAL,
     "bottle_pickup_area": [.55, (.37 + 3) / 6, 0.],
     "sponge_area": [.55, (-.38 + 3) / 6, 0.],
+    "used_glass_area": [.55, (.37 + 3) / 6, 0.],
+    "dishwasher_front": [.575, .5, .25],
+    "dishwasher_rack": [3.1 / 6, 3.42 / 6, 75 / 360],
 }
 
 # The glass is carried upright. The same arm pose is collision-free at the pickup
@@ -61,7 +69,8 @@ GLASS_CARRY = [0.91525, 0.239836, 0.969983, 0.473227,
                0.743805, 0.699198, 0.268784, 0.61722, .2]
 WRIST_POUR = [0.136703, 0.357541, 0.503061]
 WRIST = slice(5, 8)  # arm_5 to arm_7 in ARM_NAMES
-WRIST_CONTROLS = "controls/tiago_wrist_glass_sink.cntr"
+WRIST_CONTROLS = {"glass_storage": "controls/tiago_wrist_glass_sink.cntr",
+                  "dishwasher_rack": "controls/tiago_wrist_glass_dishwasher_rack.cntr"}
 REPLAY_STEP = .012  # of a joint's range, between two states of the arm in RViz
 POUR_STEP = .004  # a third of the usual playback step, to tip the glass slowly
 GENTLE_STEP = .006  # half of it, to put down something fragile
@@ -102,6 +111,15 @@ WIPING = [[.9096, .3529, .9900, .5659, .6968, .8090, .1526, .5335],
           [.9493, .3993, .8924, .5750, .5594, .7860, .1078, .5317]]
 COUNTER_HEIGHT = .9023
 WIPING_GAP = .010  # the sponge must stay this close to the counter
+# The used glass on the rack of the open dishwasher, 30 cm above it, and the open hand 15 cm away.
+# On its way from the basin it must first go over the edge of the counter.
+OVER_COUNTER_EDGE = [.9108, .1803, .9566, .5899, .6597, .7163, .2726, .6859]
+RACK_PLACE = [0.37412, 0.33101, 0.88123, 0.73287, 0.73207, 0.72258, 0.43094, 0.78525]
+ABOVE_RACK = [0.99, 0.30216, 0.9513, 0.70551, 0.72683, 0.73803, 0.35847, 0.75096]
+BESIDE_GLASS_IN_RACK = [0.65212, 0.40948, 0.94899, 0.77383, 0.84379, 0.72559, 0.46975, 0.79852]
+# From there the arm folds between the open drawer and the edge of the counter.
+FOLD_AT_RACK = [[.5588, .459, .98, .8545, .7075, .7738, .4679, .7673],
+                [.4848, .0933, .98, .8322, .6655, .496, .7145, .8796]]
 FOLD_AT_SINK = [GLASS_CARRY[:8],
                 [.98, .98, .3114, .1082, .5765, .4839, .4062, .6886],
                 [0.836, 0.956, 0.377, 0.221, 0.436, 0.348, 0.59, 0.715],
@@ -234,10 +252,31 @@ OBJECTS["sponge_1"] = replace(
     base_start=None, base_goal=None,  # a tool is carried between any two stations
     place=can.PICKUP, place_open=can.PICKUP, evidence=ROOT / "docs/evidence/kautham/sponge")
 TOOLS = {"sponge_1"}
+# The way of an object depends on where it belongs, and HermiT finds that. OBJECTS has the ways of
+# Problems 1 to 7. A used glass stands 20 cm nearer to the edge, and goes into the open dishwasher:
+# the hand comes from the left, puts the foot on the upper rack and leaves backwards.
+OTHER_WAYS = {(glass.GLASS, "dishwasher_rack"): replace(
+    OBJECTS[glass.GLASS], source=(1.1, .4, .9), target=(.771, .828, .562),
+    pickup_station="used_glass_area", place_station="dishwasher_rack",
+    pickup_controls="controls/tiago_torso_arm_gripper_bottle_pickup.cntr",
+    open_pickup_controls="controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr",
+    place_controls="controls/tiago_torso_arm_gripper_dishwasher_rack.cntr",
+    open_place_controls="controls/tiago_torso_arm_open_gripper_dishwasher_rack.cntr",
+    base_start=STATION_BASES["used_glass_area"], base_goal=STATION_BASES["dishwasher_rack"],
+    place=RACK_PLACE + [.2], place_open=RACK_PLACE + [1.],
+    place_via=(OVER_COUNTER_EDGE, ABOVE_RACK), clear_via=(BESIDE_GLASS_IN_RACK, *FOLD_AT_RACK),
+    evidence=ROOT / "docs/evidence/kautham/dishwasher")}
 # motion: (start, poses on the way, goal). The arm comes from home and returns there.
 WIPING_MOTIONS = {"reach_counter": (ARM_HOME, [UNFOLD_AT_COUNTER, ABOVE_CAN], WIPING[0]),
                   "wipe": (WIPING[0], WIPING[1:-1], WIPING[-1]),
                   "leave_counter": (WIPING[-1], [ABOVE_CAN, UNFOLD_AT_COUNTER], ARM_HOME)}
+
+
+def choose_way(obj, destination):
+    """Take the way of an object to its destination."""
+    if OBJECTS[obj].place_station != destination:
+        require((obj, destination) in OTHER_WAYS, f"no arm poses are known to bring {obj} to {destination}")
+        OBJECTS[obj] = OTHER_WAYS[obj, destination]
 
 
 def object_at(station):
@@ -427,7 +466,7 @@ class SortingMotions:
     def _plan_tip(self, o, settings):
         """Plan the pour with the wrist joints only, starting from the carry pose."""
         c = self.c
-        c.switch(WRIST_CONTROLS)
+        c.switch(WRIST_CONTROLS[o.place_station])
         try:
             path = self._plan_arm(o.carry[WRIST], WRIST_POUR, f"{o.name} tip over sink",
                                   settings, names=ARM_NAMES[WRIST])

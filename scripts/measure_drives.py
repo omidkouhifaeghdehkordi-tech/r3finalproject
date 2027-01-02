@@ -9,7 +9,8 @@ in centimetres, over both directions.
 Needs a running Kautham server (scripts/run_kautham_ros_server.sh) and a terminal with
 the ROS setup files sourced:
   python3 scripts/measure_drives.py --output new_file.csv
-Without a server, --show summarizes the saved measurement.
+Without a server, --show summarizes the saved measurement. With --problem 8 the scene and the
+stations of that problem are used, and its appliances stand open, because then the way is longest.
 """
 
 import argparse
@@ -22,9 +23,13 @@ from pathlib import Path
 import statistics
 import time
 
+from validate_pddl_plan import read_expr, sections, typed
+
 BENCHMARKING = Path(__file__).resolve().parents[1] / "benchmarking"
 # The four stations of the main scene, then the drives from and to the bottle and the sponge.
 DRIVES = tuple(BENCHMARKING / f"drive_lengths{name}.csv" for name in ("", "_bottle", "_sponge"))
+# The kitchen with the dishwasher, which stood open.
+APPLIANCE_DRIVES = (BENCHMARKING / "drive_lengths_dishwasher.csv",)
 FIELDS = ["from", "to", "run", "outcome", "length_m", "time_s", "note"]
 
 
@@ -44,8 +49,10 @@ def distances(paths=DRIVES):
             for stations, values in lengths.items() for pair in permutations(sorted(stations))}
 
 
-def measure(output, runs, starts, only=None):
+def measure(output, runs, starts, only=None, problem=None):
     from types import SimpleNamespace
+
+    import tamp_config
 
     from analyze_glass_benchmark import CAN, bt_settings
     from can_transfer_runtime import PlannerUnsolved, prepare
@@ -54,8 +61,10 @@ def measure(output, runs, starts, only=None):
 
     settings = bt_settings("return", CAN)[0]
     client = Client()
-    motions = SortingMotions(client, SimpleNamespace(visualize=False, delay=0., playback="fast",
-                                                     record=None, trace_rviz=False))
+    args = SimpleNamespace(visualize=False, delay=0., playback="fast", record=None, trace_rviz=False)
+    if problem:
+        args.scene = tamp_config.load(problem, tree_exists=False).scene
+    motions = SortingMotions(client, args)
     log = io.StringIO()
     try:
         with output.open("x", newline="") as handle, redirect_stdout(log):
@@ -63,8 +72,12 @@ def measure(output, runs, starts, only=None):
             writer.writeheader()
             prepare(client, motions.args)
             client.move(ARM_HOME, "arm home")
-            for start, goal in permutations(STATION_BASES, 2):
-                if start not in starts or (only and only not in (start, goal)):
+            if problem:
+                from appliances import APPLIANCES, ApplianceMotions
+                for name in appliances_of(problem):
+                    ApplianceMotions(motions).set(name, APPLIANCES[name].opening)
+            for start, goal in permutations(starts, 2):
+                if (only and only not in (start, goal)):
                     continue
                 client.switch(EMPTY_BASE_CONTROLS)
                 motions._restore(STATION_BASES[start], f"stand at {start}")
@@ -90,6 +103,18 @@ def measure(output, runs, starts, only=None):
         client.close()
 
 
+def objects_of(problem, kind):
+    """The names of one type in the PDDL problem."""
+    import tamp_config
+
+    objects = typed(sections(read_expr(tamp_config.load(problem, tree_exists=False).problem))[":objects"])
+    return [name for name, its_kind in objects.items() if its_kind == kind]
+
+
+def appliances_of(problem):
+    return objects_of(problem, "appliance")
+
+
 def show(paths):
     rows = list(rows_of(paths))
     for (start, goal), length in sorted(distances(paths).items()):
@@ -105,16 +130,18 @@ def main():
     parser.add_argument("--output", type=Path, help="new CSV file")
     parser.add_argument("--show", action="store_true", help="summarize the saved measurement only")
     parser.add_argument("--runs", type=int, default=10, help="per drive and direction")
-    parser.add_argument("--start", nargs="+", default=["pickup_area", "glass_pickup_area", "recycling_area",
-                                                       "glass_storage", "bottle_pickup_area", "sponge_area"],
-                        help="only drives that start here")
+    parser.add_argument("--stations", nargs="+", default=["pickup_area", "glass_pickup_area", "recycling_area",
+                                                          "glass_storage", "bottle_pickup_area", "sponge_area"],
+                        help="only drives between these")
+    parser.add_argument("--problem", type=int, help="the scene and the stations of this problem, from 8 on")
     parser.add_argument("--station", help="only drives from or to this station")
     args = parser.parse_args()
     if not args.show:
         if args.output is None:
             parser.error("--output is needed for a new measurement")
-        measure(args.output, args.runs, args.start, args.station)
-    show(DRIVES if args.show else [args.output])
+        measure(args.output, args.runs, objects_of(args.problem, "location") if args.problem else args.stations,
+                args.station, args.problem)
+    show([args.output] if not args.show else APPLIANCE_DRIVES if args.problem else DRIVES)
 
 
 if __name__ == "__main__":

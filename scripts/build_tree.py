@@ -33,12 +33,14 @@ SUBTREE_OF_ACTION = {
     "take_sponge": "TakeSpongeTask", "carry_sponge": "TransportObjectTask",
     "wipe_place": "WipePlaceTask", "put_back_sponge": "PutBackSpongeTask",
     "look_into_glass": "LookIntoGlassTask", "look_at_place": "LookAtPlaceTask",
+    "open_appliance": "OpenApplianceTask", "close_appliance": "CloseApplianceTask",
+    "load_dishwasher": "LoadDishwasherTask",
 }
 # Actions that mean more in the PDDL, but are the same work for the robot.
 SAME_WORK = {"pick_blocking_object": "pick_for_sorting", "recycle_item": "recycle_can"}
 # PDDL parameter -> port of the SubTree, in the order in which the ports are written.
-PORTS = {"?r": "robot", "?o": "object_id", "?t": "object_id", "?to": "destination", "?at": "destination",
-         "?from": "source"}
+PORTS = {"?r": "robot", "?o": "object_id", "?t": "object_id", "?a": "object_id", "?to": "destination",
+         "?at": "destination", "?from": "source", "?in": "appliance"}
 NOTE = "  <!-- Built from the plan by scripts/build_tree.py. Do not edit by hand. -->\n"
 
 

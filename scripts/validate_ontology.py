@@ -11,11 +11,12 @@ from pathlib import Path
 import sys
 from xml.etree import ElementTree as ET
 
-from ontology_contract import (ALL_SIGNATURES, BASE, DOMAINS, EXPECTED_FUNCTIONS, INFERRED_CLASSES,
-                               INFERRED_PREDICATES, KITCHEN_PARTS, MADE_OF, MORE_OBJECTS_FILE,
-                               ON_COUNTER, ONTOLOGY_ONLY, OUT, PAYLOAD, PROBLEMS, ROOT, RULES, SCHEMA_FILE,
-                               UNARY_CLASSES, drive_name, expected_types, individuals_of, inferred_facts,
-                               mass_of, saved_results, scene_models, scene_of, sorting_reasons, sorting_routes)
+from ontology_contract import (ALL_SIGNATURES, APPLIANCE_SIGNATURES, BASE, DOMAINS, EXPECTED_FUNCTIONS,
+                               INFERRED_CLASSES, INFERRED_PREDICATES, MADE_OF, MORE_OBJECTS_FILE,
+                               ON_COUNTER, ONTOLOGY_ONLY, OUT, PAYLOAD, PROBLEMS, ROOT, SCHEMA_FILE,
+                               UNARY_CLASSES, drive_name, expected_types, has_appliances, individuals_of,
+                               inferred_facts, mass_of, parts_of, rules_of, saved_results, scene_models,
+                               scene_of, sorting_reasons, sorting_routes)
 from validate_pddl_plan import (domain_data, function_data, initial_state, invariants, read_expr,
                                 sections, typed)
 
@@ -47,6 +48,13 @@ SUBCLASS = {"SingleUseItem": "MovableObject", "ReusableItem": "MovableObject",
 CLASSES = SUBCLASS.keys() | {"Robot", "MovableObject", "Location", "KitchenFixture", "Material",
                              "Drive", "CleaningTool"}
 PROPERTIES = set(ALL_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
+# Only in the files with appliances that Tiago can open.
+MORE_SUBCLASS = {"UsedItem": "MovableObject", "UnusedItem": "MovableObject", "UsedGlass": "UsedItem",
+                 "DishwasherCandidate": "MovableObject", "DishwasherSafeMaterial": "Material",
+                 "DishwasherLocation": "Location", "Dishwasher": "Appliance",
+                 "OpenAppliance": "Appliance", "ClosedAppliance": "Appliance",
+                 "GlassMaterial": "DishwasherSafeMaterial", "CeramicMaterial": "DishwasherSafeMaterial"}
+MORE_PROPERTIES = set(APPLIANCE_SIGNATURES) - UNARY_CLASSES.keys() - INFERRED_CLASSES.keys()
 OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "object_at": ("MovableObject", "Location"),
                   "holding": ("Robot", "MovableObject"),
@@ -62,21 +70,24 @@ OWL_SIGNATURES = {"robot_at": ("Robot", "Location"),
                   "made_of": ("MovableObject", "Material"),
                   "part_of": ("KitchenFixture", "KitchenFixture"),
                   "on_counter": ("Location", "Counter"),
+                  "handle_at": ("Appliance", "Location"),
+                  "inside": ("Location", "Appliance"),
                   "located_at": ("MovableObject", "KitchenFixture"),
                   "in_front_of": ("Location", "KitchenFixture"),
                   "marksLocation": ("KitchenFixture", "Location")}
 FUNCTIONAL = {"robot_at", "object_at", "holding", "assigned_destination", "sorted_at", "made_of",
-              "drive_from", "drive_to", "tool_at", "holding_tool", "on_counter"}
-# located_at is never stated. It follows from these two chains.
+              "drive_from", "drive_to", "tool_at", "holding_tool", "on_counter", "inside"}
+# located_at is never stated. It follows from these two chains, and from a third with appliances.
 CHAINS = {("object_at", "on_counter"), ("located_at", "part_of")}
+CHAIN_INSIDE = {("object_at", "inside")}
 DRIVE_PROPERTIES = {"drive_from", "drive_to"}
-# Scene knowledge without a PDDL counterpart, the same in every file. With it come the materials.
-SCENE_FACTS = ({("part_of", part, whole) for part, (_, whole) in KITCHEN_PARTS.items()} |
-               {("in_front_of", "glass_storage", "sink"),
-                ("marksLocation", "recycling_tray", "recycling_area"),
-                ("marksLocation", "glass_storage_tray", "glass_storage")})
-SCENE_PROPERTIES = {"made_of", "on_counter", *(fact[0] for fact in SCENE_FACTS)}
-CONDITIONS = {"IntactItem", "BrokenItem"}
+# Scene knowledge without a PDDL counterpart, the same in every file. With it come the materials,
+# and what is part of what.
+SCENE_FACTS = {("in_front_of", "glass_storage", "sink"),
+               ("marksLocation", "recycling_tray", "recycling_area"),
+               ("marksLocation", "glass_storage_tray", "glass_storage")}
+SCENE_PROPERTIES = {"made_of", "on_counter", "part_of", *(fact[0] for fact in SCENE_FACTS)}
+CONDITIONS = {"IntactItem", "BrokenItem", "UsedItem", "UnusedItem"}
 # class: (classes, property, kind of value or limit) in its definition
 DEFINITIONS = {
     "FragileItem": ({"MovableObject"}, {"made_of"}, {"BrittleMaterial"}),
@@ -89,6 +100,12 @@ DEFINITIONS = {
     "NeedsEmptying": ({"GlassStorageCandidate", "ContainsLiquid"}, set(), set()),
     "BlockedItem": ({"MovableObject"}, {"inverse of blocks"}, {"MovableObject"}),
     "SinkLocation": ({"Location"}, {"in_front_of"}, {"Sink"})}
+MORE_DEFINITIONS = {
+    "UsedGlass": ({"DrinkingGlass", "ContainsLiquid"}, set(), set()),
+    "DishwasherCandidate": ({"ReusableItem", "UsedItem", "IntactItem"}, {"made_of"}, {"DishwasherSafeMaterial"}),
+    "RecyclingCandidate": ({"SingleUseItem", "UsedItem"}, {"made_of"}, {"RecyclableMaterial"}),
+    "GlassStorageCandidate": ({"ReusableItem", "UnusedItem", "IntactItem"}, {"made_of"}, {"GlassMaterial"}),
+    "NeedsEmptying": ({"DishwasherCandidate", "ContainsLiquid"}, set(), set())}
 # Never stated in the files; HermiT has to find them.
 INFERRED = {*INFERRED_CLASSES.values(), *ONTOLOGY_ONLY.values()}
 
@@ -124,7 +141,7 @@ def check_rules(root, filename):
         name, first, second = (local_ref(result.find("{" + SWRL + "}" + part), "resource")
                                for part in ("propertyPredicate", "argument1", "argument2"))
         found.add(f"{', '.join(atoms)} -> {name}(?{first}, ?{second})")
-    if found != set(RULES):
+    if found != set(rules_of(filename)):
         raise ValueError(f"{filename}: rules differ from the contract: {sorted(found)}")
     variables = {local_ref(e, "about") for e in root.iter("{" + SWRL + "}Variable")}
     if variables != {"o", "l"}:  # undeclared ones are read as individuals, and no rule fires
@@ -158,10 +175,13 @@ def parse_owl(path):
     classes = {local_ref(e, "about"): e for e in root.findall("{" + OWL + "}Class")}
     obj_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}ObjectProperty")}
     data_props = {local_ref(e, "about") for e in root.findall("{" + OWL + "}DatatypeProperty")}
-    if (set(classes) != CLASSES or obj_props != PROPERTIES | SCENE_PROPERTIES | DRIVE_PROPERTIES | {"located_at"}
+    more = has_appliances(path.name)
+    properties = PROPERTIES | MORE_PROPERTIES if more else PROPERTIES
+    if (set(classes) != (CLASSES | MORE_SUBCLASS.keys() if more else CLASSES) or
+            obj_props != properties | SCENE_PROPERTIES | DRIVE_PROPERTIES | {"located_at"}
             or data_props != {"modelPath", "distance", "mass"}):
         raise ValueError(f"{path.name}: missing or unexpected classes/properties")
-    for name, parent in SUBCLASS.items():
+    for name, parent in (*SUBCLASS.items(), *(MORE_SUBCLASS.items() if more else ())):
         parents = {local_ref(e, "resource") for e in classes[name].findall("{" + RDFS + "}subClassOf")}
         if parent not in parents:
             raise ValueError(f"{path.name}: {name} lacks {parent} superclass")
@@ -178,7 +198,7 @@ def parse_owl(path):
             raise ValueError(f"{path.name}: only part_of is transitive, not {name}")
         chains = {tuple(local_ref(link, "resource") for link in chain.iter("{" + RDF + "}first"))
                   for chain in property_node.findall("{" + OWL + "}propertyChainAxiom")}
-        if chains != (CHAINS if name == "located_at" else set()):
+        if chains != (set() if name != "located_at" else CHAINS | CHAIN_INSIDE if more else CHAINS):
             raise ValueError(f"{path.name}: the property chains of {name} changed: {sorted(chains)}")
         if name == "connected" and "SymmetricProperty" in property_types:
             # Both ways are open now, but the PDDL still states each way as its own fact.
@@ -190,7 +210,7 @@ def parse_owl(path):
             or {local_ref(e, "resource") for e in empty_axiom.iter("{" + OWL + "}someValuesFrom")} != {"MovableObject", "CleaningTool"}
             or len(empty_axiom.findall(".//{" + OWL + "}complementOf")) != 2):
         raise ValueError(f"{path.name}: hand_empty class no longer means no held object")
-    for name, expected in DEFINITIONS.items():
+    for name, expected in (DEFINITIONS | MORE_DEFINITIONS if more else DEFINITIONS).items():
         definition = classes[name].find("{" + OWL + "}equivalentClass")
         found = () if definition is None else (
             {local_ref(e, "about") for e in definition.iter("{" + RDF + "}Description")} - {""},
@@ -226,7 +246,7 @@ def parse_owl(path):
             predicate = child.tag.rsplit("}", 1)[-1]
             if predicate in ("valid_destination", "located_at"):
                 raise ValueError(f"{path.name}: the {predicate} of {name} is stated, not inferred")
-            if predicate in PROPERTIES:
+            if predicate in properties:
                 target = local_ref(child, "resource")
                 if not target:
                     raise ValueError(f"{path.name}: empty {predicate} target")
@@ -243,7 +263,8 @@ def parse_owl(path):
                     raise ValueError(f"{path.name}: invalid local model path {model}")
     if set(individuals) != set(kinds):
         raise ValueError(f"{path.name}: scene/PDDL individual coverage differs")
-    expected_facts = (SCENE_FACTS | {("made_of", obj, MADE_OF[obj]) for obj in kinds.keys() & MADE_OF.keys()} |
+    expected_facts = (SCENE_FACTS | {("part_of", part, whole) for part, whole in parts_of(path.name).items()} |
+                      {("in_front_of", place, "sink") for place in kinds.keys() & {"dishwasher_rack"}} | {("made_of", obj, MADE_OF[obj]) for obj in kinds.keys() & MADE_OF.keys()} |
                       {("on_counter", place, ON_COUNTER[place]) for place in kinds.keys() & ON_COUNTER.keys()})
     if weighed != kinds.keys() & MADE_OF.keys():
         raise ValueError(f"{path.name}: objects without a mass: {sorted(kinds.keys() & MADE_OF.keys() - weighed)}")
@@ -284,6 +305,7 @@ def static_check():
                              f"{sorted(distances.items() ^ values.items())}")
         # The scene can hold more objects than the problem, so compare what the problem uses.
         found = {fact for fact in inferred if fact[0] in INFERRED_PREDICATES and fact[1] in objects}
+        stated = {fact for fact in stated if fact[0] in signatures}  # the blue tray is in every scene
         actual = stated | found
         if actual != expected:
             raise ValueError(f"{filename}: PDDL initial facts differ; missing={expected-actual}, extra={actual-expected}")
@@ -352,9 +374,20 @@ def reasoning_check(negative_test=False):
         "EmptyGlass + ContainsLiquid": lambda onto: onto.glass_1.is_a.append(onto.EmptyGlass),
         "holding something too heavy": holding_the_pot,
     }
+    with_dishwasher = OUT / "problem_08_initial.owl"
+    unused = infer(with_dishwasher, lambda onto: (onto.glass_1.is_a.remove(onto.ContainsLiquid),
+                                                  onto.glass_1.is_a.append(onto.UnusedItem)))
+    if {fact[1:] for fact in unused if fact[0] == "valid_destination"} != {
+            ("cokecan_1", "recycling_area"), ("glass_1", "glass_storage")}:
+        raise ValueError(f"an unused glass should go to the storage: {sorted(unused)}")
+    print("HERMIT PASS the same glass, unused: storage instead of dishwasher")
+    files = {holding_the_pot: OUT / MORE_OBJECTS_FILE}
+    for label, change in (("used + unused glass", lambda onto: onto.glass_1.is_a.append(onto.UnusedItem)),
+                          ("open + closed dishwasher", lambda onto: onto.dishwasher.is_a.append(onto.OpenAppliance))):
+        contradictions[label], files[change] = change, with_dishwasher
     for label, change in contradictions.items():
         try:
-            infer(OUT / MORE_OBJECTS_FILE if change is holding_the_pot else problem, change)
+            infer(files.get(change, problem), change)
         except OwlReadyInconsistentOntologyError:
             print(f"HERMIT PASS temporary contradiction: {label} detected inconsistent")
         else:

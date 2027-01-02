@@ -89,8 +89,10 @@ class Findings:
             raise ValueError(f"this was already known: {sorted(self.false - facts)}")
         # No new plan may use an object that was given up. Where the facts say what can be
         # reached, it no longer can. In the simple kitchen it is enough to drop its goal.
-        # A tool is as good as gone: then the planner finds that nothing can be cleaned.
-        useless = {fact for fact in facts if fact[0] in ("reachable", "tool_at") and fact[1] in self.given_up}
+        # A tool is as good as gone: then the planner finds that nothing can be cleaned. An
+        # appliance stays as it is, because Tiago cannot get hold of its handle.
+        useless = {fact for fact in facts
+                   if fact[0] in ("reachable", "tool_at", "handle_at") and fact[1] in self.given_up}
         return facts - self.false - useless | self.true
 
     def write_problem(self, problem, facts, path):

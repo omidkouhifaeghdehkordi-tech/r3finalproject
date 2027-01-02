@@ -298,6 +298,88 @@
     </Sequence>
   </BehaviorTree>
 
+  <!-- Hold the handle of an appliance, with the same answer to a miss as GraspWithRetries: open the
+       hand, go back, try again up to three times, and after that give up. -->
+  <BehaviorTree ID="TakeHandle">
+    <Fallback>
+      <Sequence>
+        <SubTree ID="PlanArmMotion" motion="reach_handle" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+        <RetryUntilSuccessful name="up_to_three_tries" num_attempts="3">
+          <Sequence>
+            <GraspHandle robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+            <Fallback>
+              <HoldsHandle robot="{robot}" object_id="{object_id}"/>
+              <ForceFailure>
+                <StepBack robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+              </ForceFailure>
+            </Fallback>
+          </Sequence>
+        </RetryUntilSuccessful>
+      </Sequence>
+      <ForceFailure>
+        <GiveUpObject robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </ForceFailure>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- Pull or push the handle, and leave it. While the hand holds it, no planner can sample arm
+       poses: the path follows the handle, and range is its step in metres. If an arm pose on the
+       way touches something, smaller steps lead to slightly other arm poses. -->
+  <BehaviorTree ID="MoveWithHandle">
+    <Sequence>
+      <Fallback name="handle_recovery">
+        <PlanMotion name="half_centimetre_steps" motion="move_handle" planner="inverse_kinematics" range="0.005" max_time="30"
+                    robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <PlanMotion name="smaller_steps" motion="move_handle" planner="inverse_kinematics" range="0.002" max_time="60"
+                    robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </Fallback>
+      <MoveHandle robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      <SubTree ID="PlanArmMotion" motion="leave_handle" robot="{robot}" object_id="{object_id}" source="" destination="{destination}"/>
+      <LeaveHandle robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- PDDL open_appliance and close_appliance. The object is the appliance. -->
+  <BehaviorTree ID="OpenApplianceTask">
+    <Fallback>
+      <IsOpen object_id="{object_id}"/>
+      <Sequence>
+        <HandEmpty robot="{robot}"/>
+        <RobotAt robot="{robot}" location="{destination}"/>
+        <SubTree ID="TakeHandle" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <SubTree ID="MoveWithHandle" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <IsOpen object_id="{object_id}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="CloseApplianceTask">
+    <Fallback>
+      <IsClosed object_id="{object_id}"/>
+      <Sequence>
+        <HandEmpty robot="{robot}"/>
+        <RobotAt robot="{robot}" location="{destination}"/>
+        <SubTree ID="TakeHandle" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <SubTree ID="MoveWithHandle" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <IsClosed object_id="{object_id}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <!-- PDDL load_dishwasher: like StoreGlassTask, but the place must be open. -->
+  <BehaviorTree ID="LoadDishwasherTask">
+    <Fallback>
+      <IsSorted object_id="{object_id}" location="{destination}"/>
+      <Sequence>
+        <IsEmpty object_id="{object_id}"/>
+        <IsOpen object_id="{appliance}"/>
+        <SubTree ID="PrepareSortingPlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <LoadDishwasher robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+        <SubTree ID="LeavePlacement" robot="{robot}" object_id="{object_id}" destination="{destination}"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
   <!-- PDDL put_back_sponge -->
   <BehaviorTree ID="PutBackSpongeTask">
     <Fallback>

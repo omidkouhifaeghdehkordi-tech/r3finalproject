@@ -1,0 +1,1182 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/problem_08_initial.owl"
+         xmlns="https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/problem_08_initial.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="https://github.com/omidkouhifaeghdehkordi-tech/Robotics-3-final-work-/ontologies/problem_08_initial.owl"/>
+
+<owl:ObjectProperty rdf:about="#robot_at">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Robot"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#object_at">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#holding">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Robot"/>
+  <rdfs:range rdf:resource="#MovableObject"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#tool_at">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#CleaningTool"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#holding_tool">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Robot"/>
+  <rdfs:range rdf:resource="#CleaningTool"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#blocks">
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#MovableObject"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stands in the way: the arm cannot reach the other object</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#connected">
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#drive_from">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Drive"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#drive_to">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Drive"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#valid_destination">
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#assigned_destination">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#sorted_at">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#made_of">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#Material"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#part_of">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#KitchenFixture"/>
+  <rdfs:range rdf:resource="#KitchenFixture"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#on_counter">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#Counter"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#located_at">
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="#KitchenFixture"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#object_at"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#on_counter"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#located_at"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#part_of"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#object_at"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#inside"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#in_front_of">
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#KitchenFixture"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#marksLocation">
+  <rdfs:domain rdf:resource="#KitchenFixture"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#handle_at">
+  <rdfs:domain rdf:resource="#Appliance"/>
+  <rdfs:range rdf:resource="#Location"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">From this place the hand reaches the handle</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inside">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#Appliance"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#distance">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Drive"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Driving distance in centimetres, measured in Kautham</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#modelPath">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mass">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#MovableObject"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">In kilograms, from the model file of the object</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Robot">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MovableObject">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SingleUseItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:disjointWith rdf:resource="#ReusableItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ReusableItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Can">
+  <rdfs:subClassOf rdf:resource="#SingleUseItem"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#DrinkingGlass"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Bottle">
+  <rdfs:subClassOf rdf:resource="#SingleUseItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DrinkingGlass">
+  <rdfs:subClassOf rdf:resource="#ReusableItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Mug">
+  <rdfs:subClassOf rdf:resource="#ReusableItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CookingPot">
+  <rdfs:subClassOf rdf:resource="#ReusableItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IntactItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:disjointWith rdf:resource="#BrokenItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BrokenItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Material">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RecyclableMaterial">
+  <rdfs:subClassOf rdf:resource="#Material"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BrittleMaterial">
+  <rdfs:subClassOf rdf:resource="#Material"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Metal">
+  <rdfs:subClassOf rdf:resource="#RecyclableMaterial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GlassMaterial">
+  <rdfs:subClassOf rdf:resource="#RecyclableMaterial"/>
+  <rdfs:subClassOf rdf:resource="#BrittleMaterial"/>
+  <rdfs:subClassOf rdf:resource="#DishwasherSafeMaterial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Plastic">
+  <rdfs:subClassOf rdf:resource="#RecyclableMaterial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CeramicMaterial">
+  <rdfs:subClassOf rdf:resource="#BrittleMaterial"/>
+  <rdfs:subClassOf rdf:resource="#DishwasherSafeMaterial"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Location">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PickupLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RecyclingLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GlassStorageLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DishStorageLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WasteLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ToolPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClearedPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DirtyPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <owl:disjointWith rdf:resource="#CleanPlace"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CleanPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#InspectedPlace">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CleaningTool">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sponge">
+  <rdfs:subClassOf rdf:resource="#CleaningTool"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Drive">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#KitchenFixture">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Counter">
+  <rdfs:subClassOf rdf:resource="#KitchenFixture"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Appliance">
+  <rdfs:subClassOf rdf:resource="#KitchenFixture"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fridge">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Oven">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hob">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sink">
+  <rdfs:subClassOf rdf:resource="#KitchenFixture"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AwaitingClassification">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HandEmptyRobot">
+  <rdfs:subClassOf rdf:resource="#Robot"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Robot"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#holding"/>
+              <owl:someValuesFrom rdf:resource="#MovableObject"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#holding_tool"/>
+              <owl:someValuesFrom rdf:resource="#CleaningTool"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#RecyclingCandidate">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#SingleUseItem"/>
+        <rdf:Description rdf:about="#UsedItem"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#made_of"/>
+          <owl:someValuesFrom rdf:resource="#RecyclableMaterial"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#GlassStorageCandidate">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ReusableItem"/>
+        <rdf:Description rdf:about="#UnusedItem"/>
+        <rdf:Description rdf:about="#IntactItem"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#made_of"/>
+          <owl:someValuesFrom rdf:resource="#GlassMaterial"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#DishStorageCandidate">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ReusableItem"/>
+        <rdf:Description rdf:about="#IntactItem"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#made_of"/>
+          <owl:someValuesFrom rdf:resource="#CeramicMaterial"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#WasteCandidate">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ReusableItem"/>
+        <rdf:Description rdf:about="#BrokenItem"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SinkLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Location"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#in_front_of"/>
+          <owl:someValuesFrom rdf:resource="#Sink"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ContainsLiquid">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EmptyGlass">
+  <rdfs:subClassOf rdf:resource="#DrinkingGlass"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf rdf:resource="#ContainsLiquid"/>
+    </owl:Class>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#InspectedGlass">
+  <rdfs:subClassOf rdf:resource="#DrinkingGlass"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tiago has looked into it</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#NeedsEmptying">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#DishwasherCandidate"/>
+        <rdf:Description rdf:about="#ContainsLiquid"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#ReachableItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BlockedItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#MovableObject"/>
+        <owl:Restriction>
+          <owl:onProperty>
+            <rdf:Description>
+              <owl:inverseOf rdf:resource="#blocks"/>
+            </rdf:Description>
+          </owl:onProperty>
+          <owl:someValuesFrom rdf:resource="#MovableObject"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <owl:disjointWith rdf:resource="#ReachableItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FragileItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#MovableObject"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#made_of"/>
+          <owl:someValuesFrom rdf:resource="#BrittleMaterial"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LiftableItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#MovableObject"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#mass"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#TooHeavyItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf>
+        <owl:Restriction>
+          <owl:onProperty>
+            <rdf:Description>
+              <owl:inverseOf rdf:resource="#holding"/>
+            </rdf:Description>
+          </owl:onProperty>
+          <owl:someValuesFrom rdf:resource="#Robot"/>
+        </owl:Restriction>
+      </owl:complementOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#MovableObject"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#mass"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</xsd:minExclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#UsedItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:disjointWith rdf:resource="#UnusedItem"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UnusedItem">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DishwasherSafeMaterial">
+  <rdfs:subClassOf rdf:resource="#Material"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DishwasherLocation">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Dishwasher">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OpenAppliance">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+  <owl:disjointWith rdf:resource="#ClosedAppliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClosedAppliance">
+  <rdfs:subClassOf rdf:resource="#Appliance"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UsedGlass">
+  <rdfs:subClassOf rdf:resource="#UsedItem"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#DrinkingGlass"/>
+        <rdf:Description rdf:about="#ContainsLiquid"/>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nobody has to say that it was used: there is something in it</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DishwasherCandidate">
+  <rdfs:subClassOf rdf:resource="#MovableObject"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ReusableItem"/>
+        <rdf:Description rdf:about="#UsedItem"/>
+        <rdf:Description rdf:about="#IntactItem"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#made_of"/>
+          <owl:someValuesFrom rdf:resource="#DishwasherSafeMaterial"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#tiago">
+  <rdf:type rdf:resource="#Robot"/>
+  <rdf:type rdf:resource="#HandEmptyRobot"/>
+  <robot_at rdf:resource="#pickup_area"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/robots/robot_instances/tiago_robot/tiago.urdf.xacro</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#cokecan_1">
+  <rdf:type rdf:resource="#Can"/>
+  <rdf:type rdf:resource="#UsedItem"/>
+  <made_of rdf:resource="#aluminium"/>
+  <rdf:type rdf:resource="#AwaitingClassification"/>
+  <object_at rdf:resource="#pickup_area"/>
+  <mass rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</mass>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/cokecan/cokecan.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glass_1">
+  <rdf:type rdf:resource="#DrinkingGlass"/>
+  <rdf:type rdf:resource="#IntactItem"/>
+  <made_of rdf:resource="#ordinary_glass"/>
+  <rdf:type rdf:resource="#AwaitingClassification"/>
+  <rdf:type rdf:resource="#ContainsLiquid"/>
+  <object_at rdf:resource="#used_glass_area"/>
+  <mass rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</mass>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/glass/glass.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#kitchen">
+  <rdf:type rdf:resource="#KitchenFixture"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/3D-environments/kitchen_without_doors/kitchen_without_doors.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#recycling_tray">
+  <rdf:type rdf:resource="#KitchenFixture"/>
+  <marksLocation rdf:resource="#recycling_area"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/sorting_containers/recycling_tray_long.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glass_storage_tray">
+  <rdf:type rdf:resource="#KitchenFixture"/>
+  <marksLocation rdf:resource="#glass_storage"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/sorting_containers/glass_storage_tray.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pickup_area">
+  <rdf:type rdf:resource="#PickupLocation"/>
+  <on_counter rdf:resource="#island"/>
+  <connected rdf:resource="#dishwasher_front"/>
+  <connected rdf:resource="#dishwasher_rack"/>
+  <connected rdf:resource="#recycling_area"/>
+  <connected rdf:resource="#used_glass_area"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glass_pickup_area">
+  <rdf:type rdf:resource="#PickupLocation"/>
+  <on_counter rdf:resource="#island"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#recycling_area">
+  <rdf:type rdf:resource="#RecyclingLocation"/>
+  <on_counter rdf:resource="#island"/>
+  <connected rdf:resource="#dishwasher_front"/>
+  <connected rdf:resource="#dishwasher_rack"/>
+  <connected rdf:resource="#pickup_area"/>
+  <connected rdf:resource="#used_glass_area"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#glass_storage">
+  <rdf:type rdf:resource="#GlassStorageLocation"/>
+  <on_counter rdf:resource="#sink_counter"/>
+  <in_front_of rdf:resource="#sink"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#aluminium">
+  <rdf:type rdf:resource="#Metal"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ordinary_glass">
+  <rdf:type rdf:resource="#GlassMaterial"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#used_glass_area">
+  <rdf:type rdf:resource="#PickupLocation"/>
+  <on_counter rdf:resource="#island"/>
+  <connected rdf:resource="#dishwasher_front"/>
+  <connected rdf:resource="#dishwasher_rack"/>
+  <connected rdf:resource="#pickup_area"/>
+  <connected rdf:resource="#recycling_area"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dishwasher">
+  <rdf:type rdf:resource="#Dishwasher"/>
+  <part_of rdf:resource="#kitchen"/>
+  <rdf:type rdf:resource="#ClosedAppliance"/>
+  <handle_at rdf:resource="#dishwasher_front"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/appliances/dishwasher_drawer.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dishwasher_front">
+  <rdf:type rdf:resource="#Location"/>
+  <connected rdf:resource="#dishwasher_rack"/>
+  <connected rdf:resource="#pickup_area"/>
+  <connected rdf:resource="#recycling_area"/>
+  <connected rdf:resource="#used_glass_area"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#dishwasher_rack">
+  <rdf:type rdf:resource="#DishwasherLocation"/>
+  <in_front_of rdf:resource="#sink"/>
+  <connected rdf:resource="#dishwasher_front"/>
+  <connected rdf:resource="#pickup_area"/>
+  <connected rdf:resource="#recycling_area"/>
+  <connected rdf:resource="#used_glass_area"/>
+  <inside rdf:resource="#dishwasher"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fridge_door">
+  <rdf:type rdf:resource="#KitchenFixture"/>
+  <part_of rdf:resource="#fridge"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/appliances/fridge_door.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#fridge">
+  <rdf:type rdf:resource="#Fridge"/>
+  <part_of rdf:resource="#kitchen"/>
+  <modelPath rdf:datatype="http://www.w3.org/2001/XMLSchema#string">models/obstacles/kitchen_stuff/appliances/fridge.urdf</modelPath>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#oven">
+  <rdf:type rdf:resource="#Oven"/>
+  <part_of rdf:resource="#kitchen"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hob">
+  <rdf:type rdf:resource="#Hob"/>
+  <part_of rdf:resource="#kitchen"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#island">
+  <rdf:type rdf:resource="#Counter"/>
+  <part_of rdf:resource="#kitchen"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sink_counter">
+  <rdf:type rdf:resource="#Counter"/>
+  <part_of rdf:resource="#kitchen"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sink">
+  <rdf:type rdf:resource="#Sink"/>
+  <part_of rdf:resource="#sink_counter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_dishwasher_rack">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_front"/>
+  <drive_to rdf:resource="#dishwasher_rack"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_pickup_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_front"/>
+  <drive_to rdf:resource="#pickup_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_recycling_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_front"/>
+  <drive_to rdf:resource="#recycling_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">191</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_front_to_used_glass_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_front"/>
+  <drive_to rdf:resource="#used_glass_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_dishwasher_front">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_rack"/>
+  <drive_to rdf:resource="#dishwasher_front"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_pickup_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_rack"/>
+  <drive_to rdf:resource="#pickup_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_recycling_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_rack"/>
+  <drive_to rdf:resource="#recycling_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">265</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_dishwasher_rack_to_used_glass_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#dishwasher_rack"/>
+  <drive_to rdf:resource="#used_glass_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_pickup_area_to_dishwasher_front">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#pickup_area"/>
+  <drive_to rdf:resource="#dishwasher_front"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_pickup_area_to_dishwasher_rack">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#pickup_area"/>
+  <drive_to rdf:resource="#dishwasher_rack"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_pickup_area_to_recycling_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#pickup_area"/>
+  <drive_to rdf:resource="#recycling_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_pickup_area_to_used_glass_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#pickup_area"/>
+  <drive_to rdf:resource="#used_glass_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_recycling_area_to_dishwasher_front">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#recycling_area"/>
+  <drive_to rdf:resource="#dishwasher_front"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">191</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_recycling_area_to_dishwasher_rack">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#recycling_area"/>
+  <drive_to rdf:resource="#dishwasher_rack"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">265</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_recycling_area_to_pickup_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#recycling_area"/>
+  <drive_to rdf:resource="#pickup_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">199</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_recycling_area_to_used_glass_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#recycling_area"/>
+  <drive_to rdf:resource="#used_glass_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">233</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_used_glass_area_to_dishwasher_front">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#used_glass_area"/>
+  <drive_to rdf:resource="#dishwasher_front"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_used_glass_area_to_dishwasher_rack">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#used_glass_area"/>
+  <drive_to rdf:resource="#dishwasher_rack"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_used_glass_area_to_pickup_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#used_glass_area"/>
+  <drive_to rdf:resource="#pickup_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</distance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drive_used_glass_area_to_recycling_area">
+  <rdf:type rdf:resource="#Drive"/>
+  <drive_from rdf:resource="#used_glass_area"/>
+  <drive_to rdf:resource="#recycling_area"/>
+  <distance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">233</distance>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#o"/>
+
+<swrl:Variable rdf:about="urn:swrl#l"/>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#tiago"/>
+    <rdf:Description rdf:about="#cokecan_1"/>
+    <rdf:Description rdf:about="#glass_1"/>
+    <rdf:Description rdf:about="#kitchen"/>
+    <rdf:Description rdf:about="#recycling_tray"/>
+    <rdf:Description rdf:about="#glass_storage_tray"/>
+    <rdf:Description rdf:about="#pickup_area"/>
+    <rdf:Description rdf:about="#glass_pickup_area"/>
+    <rdf:Description rdf:about="#recycling_area"/>
+    <rdf:Description rdf:about="#glass_storage"/>
+    <rdf:Description rdf:about="#aluminium"/>
+    <rdf:Description rdf:about="#ordinary_glass"/>
+    <rdf:Description rdf:about="#used_glass_area"/>
+    <rdf:Description rdf:about="#dishwasher"/>
+    <rdf:Description rdf:about="#dishwasher_front"/>
+    <rdf:Description rdf:about="#dishwasher_rack"/>
+    <rdf:Description rdf:about="#fridge_door"/>
+    <rdf:Description rdf:about="#fridge"/>
+    <rdf:Description rdf:about="#oven"/>
+    <rdf:Description rdf:about="#hob"/>
+    <rdf:Description rdf:about="#island"/>
+    <rdf:Description rdf:about="#sink_counter"/>
+    <rdf:Description rdf:about="#sink"/>
+    <rdf:Description rdf:about="#drive_dishwasher_front_to_dishwasher_rack"/>
+    <rdf:Description rdf:about="#drive_dishwasher_front_to_pickup_area"/>
+    <rdf:Description rdf:about="#drive_dishwasher_front_to_recycling_area"/>
+    <rdf:Description rdf:about="#drive_dishwasher_front_to_used_glass_area"/>
+    <rdf:Description rdf:about="#drive_dishwasher_rack_to_dishwasher_front"/>
+    <rdf:Description rdf:about="#drive_dishwasher_rack_to_pickup_area"/>
+    <rdf:Description rdf:about="#drive_dishwasher_rack_to_recycling_area"/>
+    <rdf:Description rdf:about="#drive_dishwasher_rack_to_used_glass_area"/>
+    <rdf:Description rdf:about="#drive_pickup_area_to_dishwasher_front"/>
+    <rdf:Description rdf:about="#drive_pickup_area_to_dishwasher_rack"/>
+    <rdf:Description rdf:about="#drive_pickup_area_to_recycling_area"/>
+    <rdf:Description rdf:about="#drive_pickup_area_to_used_glass_area"/>
+    <rdf:Description rdf:about="#drive_recycling_area_to_dishwasher_front"/>
+    <rdf:Description rdf:about="#drive_recycling_area_to_dishwasher_rack"/>
+    <rdf:Description rdf:about="#drive_recycling_area_to_pickup_area"/>
+    <rdf:Description rdf:about="#drive_recycling_area_to_used_glass_area"/>
+    <rdf:Description rdf:about="#drive_used_glass_area_to_dishwasher_front"/>
+    <rdf:Description rdf:about="#drive_used_glass_area_to_dishwasher_rack"/>
+    <rdf:Description rdf:about="#drive_used_glass_area_to_pickup_area"/>
+    <rdf:Description rdf:about="#drive_used_glass_area_to_recycling_area"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#DishwasherCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#DishwasherLocation"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#valid_destination"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+          <swrl:argument2 rdf:resource="urn:swrl#l"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#WasteCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#WasteLocation"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#valid_destination"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+          <swrl:argument2 rdf:resource="urn:swrl#l"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#DishStorageCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#DishStorageLocation"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#valid_destination"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+          <swrl:argument2 rdf:resource="urn:swrl#l"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#GlassStorageCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#GlassStorageLocation"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#valid_destination"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+          <swrl:argument2 rdf:resource="urn:swrl#l"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#RecyclingCandidate"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#RecyclingLocation"/>
+              <swrl:argument1 rdf:resource="urn:swrl#l"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#valid_destination"/>
+          <swrl:argument1 rdf:resource="urn:swrl#o"/>
+          <swrl:argument2 rdf:resource="urn:swrl#l"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>

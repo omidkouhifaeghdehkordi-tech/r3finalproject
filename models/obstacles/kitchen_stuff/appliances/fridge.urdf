@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hollow fridge with two shelves, and a closed freezer below. Own model with the outer size of the fridge
+     in the course kitchen. The origin is on the floor, at the front corner where the door turns. -->
+<robot name="fridge">
+  <material name="fridge_white">
+    <color rgba="0.93 0.94 0.95 1" />
+  </material>
+  <material name="fridge_inside">
+    <color rgba="0.80 0.88 0.94 1" />
+  </material>
+  <material name="fridge_steel">
+    <color rgba="0.72 0.74 0.76 1" />
+  </material>
+  <material name="fridge_dark">
+    <color rgba="0.35 0.37 0.40 1" />
+  </material>
+  <link name="base">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1" />
+    </inertial>
+    <!-- side at the hinge -->
+    <visual>
+      <origin xyz="-0.28 0.015 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.03 1.96" />
+      </geometry>
+      <material name="fridge_white" />
+    </visual>
+    <collision>
+      <origin xyz="-0.28 0.015 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.03 1.96" />
+      </geometry>
+    </collision>
+    <!-- side at the handle -->
+    <visual>
+      <origin xyz="-0.28 0.618 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.03 1.96" />
+      </geometry>
+      <material name="fridge_white" />
+    </visual>
+    <collision>
+      <origin xyz="-0.28 0.618 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.56 0.03 1.96" />
+      </geometry>
+    </collision>
+    <!-- back -->
+    <visual>
+      <origin xyz="-0.545 0.3165 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.573 1.96" />
+      </geometry>
+      <material name="fridge_white" />
+    </visual>
+    <collision>
+      <origin xyz="-0.545 0.3165 0.98" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.573 1.96" />
+      </geometry>
+    </collision>
+    <!-- top -->
+    <visual>
+      <origin xyz="-0.265 0.3165 1.89" rpy="0 0 0" />
+      <geometry>
+        <box size="0.53 0.573 0.14" />
+      </geometry>
+      <material name="fridge_white" />
+    </visual>
+    <collision>
+      <origin xyz="-0.265 0.3165 1.89" rpy="0 0 0" />
+      <geometry>
+        <box size="0.53 0.573 0.14" />
+      </geometry>
+    </collision>
+    <!-- floor of the fridge -->
+    <visual>
+      <origin xyz="-0.265 0.3165 0.585" rpy="0 0 0" />
+      <geometry>
+        <box size="0.53 0.573 0.03" />
+      </geometry>
+      <material name="fridge_inside" />
+    </visual>
+    <collision>
+      <origin xyz="-0.265 0.3165 0.585" rpy="0 0 0" />
+      <geometry>
+        <box size="0.53 0.573 0.03" />
+      </geometry>
+    </collision>
+    <!-- lower shelf -->
+    <visual>
+      <origin xyz="-0.275 0.3165 0.919" rpy="0 0 0" />
+      <geometry>
+        <box size="0.51 0.573 0.012" />
+      </geometry>
+      <material name="fridge_inside" />
+    </visual>
+    <collision>
+      <origin xyz="-0.275 0.3165 0.919" rpy="0 0 0" />
+      <geometry>
+        <box size="0.51 0.573 0.012" />
+      </geometry>
+    </collision>
+    <!-- upper shelf -->
+    <visual>
+      <origin xyz="-0.275 0.3165 1.406" rpy="0 0 0" />
+      <geometry>
+        <box size="0.51 0.573 0.012" />
+      </geometry>
+      <material name="fridge_inside" />
+    </visual>
+    <collision>
+      <origin xyz="-0.275 0.3165 1.406" rpy="0 0 0" />
+      <geometry>
+        <box size="0.51 0.573 0.012" />
+      </geometry>
+    </collision>
+    <!-- front of the freezer -->
+    <visual>
+      <origin xyz="0.0125 0.3165 0.3235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.633 0.553" />
+      </geometry>
+      <material name="fridge_steel" />
+    </visual>
+    <collision>
+      <origin xyz="0.0125 0.3165 0.3235" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.633 0.553" />
+      </geometry>
+    </collision>
+    <!-- front above the door -->
+    <visual>
+      <origin xyz="0.0125 0.3165 1.882" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.633 0.12" />
+      </geometry>
+      <material name="fridge_steel" />
+    </visual>
+    <collision>
+      <origin xyz="0.0125 0.3165 1.882" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.633 0.12" />
+      </geometry>
+    </collision>
+    <!-- handle of the freezer -->
+    <visual>
+      <origin xyz="0.055 0.3165 0.535" rpy="1.571 0 0" />
+      <geometry>
+        <cylinder radius="0.008" length="0.44" />
+      </geometry>
+      <material name="fridge_dark" />
+    </visual>
+    <collision>
+      <origin xyz="0.055 0.3165 0.535" rpy="1.571 0 0" />
+      <geometry>
+        <cylinder radius="0.008" length="0.44" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

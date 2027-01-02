@@ -15,13 +15,14 @@ from types import SimpleNamespace
 
 from kautham_ros_interfaces.srv import ObsPos
 
+from appliances import APPLIANCES, ApplianceMotions
 from build_tree import plan_and_build, robot_work
 from can_transfer_runtime import PlannerUnsolved, can_upright_error, pose_position, prepare, yaw
 from finding_out import Findings, Kitchen, read_slips
 from ontology_contract import inferred_facts, sorting_reasons, sorting_routes, spoken_name
 from robot_speech import DirtySpots, FloorBox, SpeechBubble
 from sorting_motions import (ARM_HOME, BOX, EMPTY_BASE_CONTROLS, OBJECTS, STATION_BASES, STATIONS, TOOLS,
-                             SortingMotions, Stopped, object_at)
+                             SortingMotions, Stopped, choose_way, object_at)
 from tamp_config import load, number_or_path
 from test_can1_attachment import Client, distance, require
 from validate_pddl_plan import read_expr, run_steps, sections, validate
@@ -42,10 +43,13 @@ MOTIONS = {
     "wipe": ("moved", "wipe_place"),
     "leave_counter": ("moved", "wipe_place"),
 }
-PLACEMENTS = {"cokecan_1": ("RecycleCan", "recycle_can"),
-              "bottle_1": ("RecycleCan", "recycle_can"),
-              "glass_1": ("StoreGlass", "store_glass"),
-              "sponge_1": ("PutBackSponge", "put_back_sponge")}
+# The same for the handle of an appliance. The PDDL action is to open or to close it.
+HANDLE_MOTIONS = {"reach_handle": "ready", "move_handle": "handle", "leave_handle": "handle_moved"}
+# Where an object is put down: (stage of the tree, PDDL action)
+PLACEMENTS = {"recycling_area": ("RecycleCan", "recycle_can"),
+              "glass_storage": ("StoreGlass", "store_glass"),
+              "dishwasher_rack": ("LoadDishwasher", "load_dishwasher"),
+              "sponge_area": ("PutBackSponge", "put_back_sponge")}
 # A tool has its own PDDL actions for the same work, and no destination to be assigned.
 TOOL_ACTIONS = {"pick_for_sorting": "take_sponge", "transport_object": "carry_sponge",
                 "placement": "put_back_sponge", "wipe_place": "wipe_place"}
@@ -61,12 +65,16 @@ class StageSession:
         # What is really there. Tiago gets an answer only when it looks at a thing.
         self.kitchen = Kitchen(kitchen or config.kitchen) if config.kitchen else None
         self.follow(config)
+        # The appliances of this problem, and whether each is open at the start.
+        self.opened = {fact[1]: fact[0] == "open" for fact in self.permissions if fact[0] in ("open", "closed")}
         # Found by HermiT from material, use and condition, and the same results in words.
         self.routes = sorting_routes(config.ontology.name)
         self.reasons = sorting_reasons(config.ontology.name)
         known = inferred_facts(config.ontology.name)
         for obj in {fact[1] for fact in self.permissions if fact[0] == "object_at"}:
             require(("liftable", obj) in known, f"the {spoken_name(obj)} may be too heavy for Tiago")
+            if obj in self.routes:
+                choose_way(obj, self.routes[obj][0])
         self.start_station = next(fact[2] for fact in self.permissions if fact[0] == "robot_at")
         self.sorted = {fact[1]: fact[2] for fact in self.permissions if fact[0] == "sorted_at"}
         # Kautham knows no dirt. Which places are dirty comes from the PDDL facts.
@@ -79,6 +87,7 @@ class StageSession:
                                     rviz=config.rviz)
         self.client = Client()
         self.motions = SortingMotions(self.client, self.args)
+        self.appliances = ApplianceMotions(self.motions)
         self.motions.fragile.update(fact[1] for fact in known if fact[0] == "fragile")
         if box:
             self.motions.box_apart_from = {name for fact in self.permissions for name in fact} & STATIONS.keys()
@@ -96,7 +105,7 @@ class StageSession:
         self.seen = set()  # the glass and the places that Tiago has looked at
         self.findings = Findings()  # since the last plan
         self.new_plans = 0
-        self.slips = read_slips(slips, {spoken_name(obj).split()[-1]: obj for obj in OBJECTS})
+        self.slips = read_slips(slips, {spoken_name(obj).split()[-1]: obj for obj in (*OBJECTS, *APPLIANCES)})
         self.tries = {}  # {object: grasps that missed}
         self.no_way = set()  # objects to which the last search found no path for the arm
         self.left = set()  # objects that Tiago cannot sort in this run
@@ -113,11 +122,13 @@ class StageSession:
         self.action_index = 0
         goal = sections(read_expr(config.problem))[":goal"][0]
         goal_atoms = goal[1:] if goal[0] == "and" else [goal]
-        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at", "place_seen") for fact in goal_atoms),
-                "the robot can only check goals about sorted objects, places, tools and its own place")
+        require(all(fact[0] in ("sorted_at", "robot_at", "clean", "tool_at", "place_seen", "closed")
+                    for fact in goal_atoms),
+                "the robot can only check goals about sorted objects, places, tools, appliances and its own place")
         self.goals = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "sorted_at"}
         self.goal_clean = {fact[1] for fact in goal_atoms if fact[0] == "clean"}
         self.goal_seen = {fact[1] for fact in goal_atoms if fact[0] == "place_seen"}
+        self.goal_closed = {fact[1] for fact in goal_atoms if fact[0] == "closed"}
         self.goal_tools = {fact[1]: fact[2] for fact in goal_atoms if fact[0] == "tool_at"}
         self.final_station = next((fact[2] for fact in goal_atoms if fact[0] == "robot_at"), None)
 
@@ -128,6 +139,9 @@ class StageSession:
             expected = OBJECTS[obj].place_station if obj in self.sorted else OBJECTS[obj].pickup_station
             require(place == expected, f"{obj} cannot start at {place}, only at its pickup station "
                                        f"{OBJECTS[obj].pickup_station} or already sorted in its tray")
+        for name in self.opened:
+            require(name in APPLIANCES and ("handle_at", name, APPLIANCES[name].station) in self.permissions,
+                    f"the handle of {name} is not where Tiago knows it")
         for tool, place in self.tools.items():
             require(tool in TOOLS and place == OBJECTS[tool].pickup_station, f"{tool} cannot start at {place}")
         for place in self.dirty | (self.kitchen.names("Place") if self.kitchen else set()):
@@ -151,8 +165,9 @@ class StageSession:
         return result.get_pose
 
     def object_at_target(self, obj):
-        pose = self.object_pose(obj)
-        return (distance(pose_position(pose), OBJECTS[obj].target) < .003 and
+        pose, moved = self.object_pose(obj), self.appliances.shift(obj)
+        target = [x + y for x, y in zip(OBJECTS[obj].target, moved)]
+        return (distance(pose_position(pose), target) < .003 and
                 can_upright_error(pose) < .02)
 
     def verify_sorted(self, label):
@@ -191,6 +206,12 @@ class StageSession:
         if name == "PlaceIsEmpty":
             source = object_at(location)
             return distance(pose_position(self.object_pose(source.name)), source.source) > .1
+        if name == "IsOpen":
+            return self.appliances.is_open(obj)
+        if name == "IsClosed":
+            return self.appliances.is_closed(obj)
+        if name == "HoldsHandle":
+            return self.appliances.holds(obj)
         if name == "ToolAt":
             return self.tools.get(obj) == location and self.object_at_target(obj)
         raise ValueError("unknown BT condition " + name)
@@ -237,7 +258,8 @@ class StageSession:
 
     def plan_in_words(self):
         """The order of the work, for example: first the bottle, then the can."""
-        order = [f"the {spoken_name(step[2])}" for step in self.plan if step[0] in ("recycle_can", "store_glass")]
+        order = [f"the {spoken_name(step[2])}" for step in self.plan
+                 if step[0] in ("recycle_can", "store_glass", "load_dishwasher")]
         order += [f"I clean {self.place_name(step[-1])}" for step in self.plan if step[0] == "wipe_place"]
         return ("first " if len(order) > 1 else "") + ", then ".join(order)
 
@@ -291,7 +313,7 @@ class StageSession:
             self.require_plan(TOOL_ACTIONS[action], robot, obj, *(p for p in (source, destination) if p))
             return
         if action == "placement":
-            self.require_plan(PLACEMENTS[obj][1], robot, obj, destination)
+            self.require_plan(PLACEMENTS[OBJECTS[obj].place_station][1], robot, obj, destination)
         elif action == "empty_glass":
             self.require_plan(action, robot, obj, destination)
             require(("sink_station", destination) in self.permissions, f"no sink at {destination}")
@@ -300,6 +322,27 @@ class StageSession:
             self.require_plan(action, robot, obj, source, destination)
         require(self.assignments.get(obj) == destination,
                 f"no matching active sorting assignment: {obj} -> {destination}")
+
+    def enter_handle(self, phase, robot, name, station):
+        """The same checks for a step with the handle of an appliance."""
+        require(name in self.opened, f"there is no {name} to open in this problem")
+        # Until the hand has left the handle, the appliance counts as it was before.
+        self.require_plan("close_appliance" if self.opened[name] else "open_appliance", robot, name, station)
+        require(self.robot_at(station) and not self.client.attached, f"Tiago cannot reach the handle of the {name}")
+        require(self.phase == phase, f"this step needs phase {phase}, not {self.phase}")
+
+    def take_handle(self, name):
+        """One try, like grasp()."""
+        tried = self.tries.get(name, 0)
+        misses = tried < self.slips.get(name, 0)
+        self.phase = "grasping"
+        self.appliances.grasp(name, slips=misses)
+        self.phase = "missed" if misses else "handle"
+        if misses:
+            self.tries[name] = tried + 1
+            self.say(f"The handle of the {name} slipped out of my fingers. That was try {tried + 1}.")
+        elif tried:
+            self.say(f"Now I have the handle of the {name}, at try {tried + 1}.")
 
     def enter(self, action, phase, robot, obj, source, destination):
         self.require_action(action, robot, obj, source, destination)
@@ -331,6 +374,11 @@ class StageSession:
         print(f"SORT ASSIGNED: {obj} -> {destination} ({candidate})", flush=True)
         self.say(self.reasons[obj])
 
+    def put_inside(self, obj, place):
+        """From now on an object in a drawer moves with it."""
+        for name in (fact[2] for fact in self.permissions if fact[:2] == ("inside", place)):
+            self.appliances.inside[obj] = name, self.appliances.opening[name]
+
     def say(self, sentence):
         self.remark = f"TIAGO SAYS: {sentence}"
         print(self.remark, flush=True)
@@ -344,6 +392,8 @@ class StageSession:
     def arrange_start(self):
         """Bring the opened scene into the initial state of the PDDL problem."""
         c = self.client
+        for name, is_open in self.opened.items():
+            self.appliances.set(name, APPLIANCES[name].opening if is_open else 0.)
         for obj in self.sorted:
             request = ObsPos.Request(obsname=obj, set_pose=self.object_pose(obj))
             (request.set_pose.position.x, request.set_pose.position.y,
@@ -375,6 +425,16 @@ class StageSession:
     # --- BT actions ---------------------------------------------------------
 
     def plan_motion(self, robot, obj, source, destination, motion, settings):
+        if motion in HANDLE_MOTIONS:
+            self.enter_handle(HANDLE_MOTIONS[motion], robot, obj, destination)
+            self.no_way.discard(obj)
+            try:
+                self.appliances.plan(motion, obj, settings)
+            except PlannerUnsolved:
+                if motion == "reach_handle":
+                    self.no_way.add(obj)
+                raise
+            return
         require(motion in MOTIONS, f"unknown motion {motion}")
         phase, action = MOTIONS[motion]
         self.enter(action, phase, robot, obj, source, destination)
@@ -420,13 +480,16 @@ class StageSession:
 
     def give_up(self, obj):
         """Leave an object for good. A new plan follows, if the main tree allows one."""
-        self.verify_source(obj)
-        tries, name = self.tries.get(obj, 0), spoken_name(obj)
+        tries, name, hold, stays = self.tries.get(obj, 0), spoken_name(obj), "pick up", "where"
+        if obj in APPLIANCES:
+            name, hold, stays = f"handle of the {name}", "get hold of", "as"
+        else:
+            self.verify_source(obj)
         require(tries or obj in self.no_way, f"there is no reason to give up the {name}")
         self.findings.give_up(obj)
         self.left.add(obj)
         self.say((f"I found no way for my arm to the {name}." if obj in self.no_way else
-                  f"I tried {tries} times, but I cannot pick up the {name}.") + " I leave it where it is.")
+                  f"I tried {tries} times, but I cannot {hold} the {name}.") + f" I leave it {stays} it is.")
 
     def execute(self, stage, robot, obj, source, destination, motion="", *settings):
         c = self.client
@@ -451,10 +514,35 @@ class StageSession:
         elif stage == "GraspObject":
             self.enter("pick_for_sorting", "ready", *action)
             self.grasp(obj)
+        elif stage == "StepBack" and obj in APPLIANCES:
+            self.enter_handle("missed", robot, obj, destination)
+            self.appliances.step_back(obj)
+            self.phase = "ready"
         elif stage == "StepBack":
             self.enter("pick_for_sorting", "missed", *action)
             self.motions.step_back(obj)
             self.phase = "ready"
+        elif stage == "GiveUpObject" and obj in APPLIANCES:
+            self.enter_handle("ready", robot, obj, destination)
+            self.give_up(obj)
+        elif stage == "GraspHandle":
+            self.enter_handle("ready", robot, obj, destination)
+            if not self.tries.get(obj):
+                self.say(f"I {'close' if self.opened[obj] else 'open'} the {spoken_name(obj)}.")
+            self.take_handle(obj)
+        elif stage == "MoveHandle":
+            self.enter_handle("handle", robot, obj, destination)
+            self.appliances.move(obj)
+            self.verify_sorted(f"after moving the {obj}")
+            self.phase = "handle_moved"
+        elif stage == "LeaveHandle":
+            self.enter_handle("handle_moved", robot, obj, destination)
+            self.appliances.leave(obj)
+            self.opened[obj] = self.appliances.is_open(obj)
+            self.verify_sorted(f"after leaving the {obj}")
+            self.tries.pop(obj, None)
+            self.complete("ready")
+            print(f"{'OPEN' if self.opened[obj] else 'CLOSED'}: {obj}", flush=True)
         elif stage == "GiveUpObject":
             self.enter("pick_for_sorting", "ready", *action)
             self.give_up(obj)
@@ -487,9 +575,9 @@ class StageSession:
             self.empty.add(obj)
             self.verify_sorted("after emptying")
             self.complete("moved")
-        elif stage in ("RecycleCan", "StoreGlass", "PutBackSponge"):
+        elif stage in ("RecycleCan", "StoreGlass", "PutBackSponge", "LoadDishwasher"):
             self.enter("placement", "moved", *action)
-            require(stage == PLACEMENTS[obj][0], f"{stage} cannot place {obj}")
+            require(stage == PLACEMENTS[OBJECTS[obj].place_station][0], f"{stage} cannot place {obj}")
             require(obj not in self.liquid, f"{obj} still holds liquid")
             if obj in self.motions.fragile:
                 self.say(f"I put the {spoken_name(obj)} down slowly, because it is fragile.")
@@ -499,6 +587,7 @@ class StageSession:
             self.enter("placement", "released", *action)
             self.motions.clear(obj)
             require(self.object_at_target(obj), f"{obj} moved after release")
+            self.put_inside(obj, destination)
             if obj in TOOLS:
                 self.tools[obj] = destination
             else:
@@ -535,6 +624,7 @@ class StageSession:
                     self.goals.items() <= self.sorted.items(),
                     "sorting goals incomplete, active assignment or attached payload remains")
             require(self.goal_clean <= self.clean, f"still dirty: {sorted(self.goal_clean - self.clean)}")
+            require(all(map(self.appliances.is_closed, self.goal_closed)), f"not closed: {sorted(self.goal_closed)}")
             require(self.goal_seen <= self.seen, f"not looked at: {sorted(self.goal_seen - self.seen)}")
             if self.kitchen:  # compare with what is really there
                 left = self.kitchen.names("Place") - self.clean | self.kitchen.names("Glass") - self.empty

@@ -1,5 +1,6 @@
 """Shared source paths and explicit PDDL-to-OWL signature contract."""
 
+from functools import lru_cache
 import hashlib
 import json
 import re
@@ -55,11 +56,23 @@ FINDING_OUT_SIGNATURES = {
     "place_seen": ["location"],
 }
 ALL_SIGNATURES = {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES, **FINDING_OUT_SIGNATURES}
+# The domain with the dishwasher: a used glass does not go into the storage tray.
+APPLIANCE_SIGNATURES = {
+    "dishwasher_candidate": ["movable_object"],
+    "dishwasher_station": ["location"],
+    "open": ["appliance"],
+    "closed": ["appliance"],
+    "handle_at": ["appliance", "location"],
+    "inside": ["location", "appliance"],
+}
+DISHWASHER_SIGNATURES = {**{name: kinds for name, kinds in EXPECTED_SIGNATURES.items()
+                            if not name.startswith("glass_storage")}, **APPLIANCE_SIGNATURES}
 DOMAINS = {  # {name of the domain: its predicates}
     "kitchen_sorting": EXPECTED_SIGNATURES,
     "kitchen_sorting_messy": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES},
     "kitchen_sorting_cleaning": {**EXPECTED_SIGNATURES, **MESSY_SIGNATURES, **CLEANING_SIGNATURES},
     "kitchen_sorting_finding_out": ALL_SIGNATURES,
+    "kitchen_sorting_dishwasher": DISHWASHER_SIGNATURES,
 }
 # The distances become individuals of the class Drive: OWL properties join two things,
 # but a distance belongs to a start, an end and a number.
@@ -71,7 +84,13 @@ KITCHEN_PARTS = {"fridge": ("Fridge", "kitchen"), "oven": ("Oven", "kitchen"), "
                  "sink": ("Sink", "sink_counter")}
 # The counter on which the objects of each location stand.
 ON_COUNTER = {"pickup_area": "island", "glass_pickup_area": "island", "bottle_pickup_area": "island",
-              "sponge_area": "island", "recycling_area": "island", "glass_storage": "sink_counter"}
+              "sponge_area": "island", "recycling_area": "island", "glass_storage": "sink_counter",
+              "used_glass_area": "island"}
+# Only in the files with appliances that Tiago can open. Their dishwasher is not in the kitchen
+# mesh, and every object there is used or unused. Nobody states it for a glass: a glass with
+# something in it was used.
+MORE_PARTS = {"dishwasher": "kitchen", "fridge_door": "fridge"}
+USE = {"cokecan_1": "UsedItem"}
 # {individual: classes that a file states for it, the kind first}
 KINDS = {
     "tiago": ("Robot",),
@@ -98,6 +117,11 @@ KINDS = {
     "bottle_pickup_area": ("PickupLocation",),
     "sponge_1": ("Sponge",),
     "sponge_area": ("Location",),
+    "used_glass_area": ("PickupLocation",),
+    "dishwasher": ("Dishwasher",),
+    "dishwasher_front": ("Location",),
+    "dishwasher_rack": ("DishwasherLocation",),
+    "fridge_door": ("KitchenFixture",),
     **{name: (kind,) for name, (kind, _) in KITCHEN_PARTS.items()},
 }
 # Scene knowledge that the PDDL does not have.
@@ -115,6 +139,7 @@ RULES = (
     "DishStorageCandidate(?o), DishStorageLocation(?l) -> valid_destination(?o, ?l)",
     "WasteCandidate(?o), WasteLocation(?l) -> valid_destination(?o, ?l)",
 )
+APPLIANCE_RULES = (*RULES, "DishwasherCandidate(?o), DishwasherLocation(?l) -> valid_destination(?o, ?l)")
 # The main scene and more kinds of objects, with places for them. Tiago moves only the
 # bottle, in the messy kitchen.
 MORE_OBJECTS_FILE = "more_objects.owl"
@@ -133,16 +158,21 @@ UNARY_CLASSES = {
     "tool_place": "ToolPlace",
     "contents_seen": "InspectedGlass",
     "place_seen": "InspectedPlace",
+    "dishwasher_station": "DishwasherLocation",
+    "open": "OpenAppliance",
+    "closed": "ClosedAppliance",
 }
 CANDIDATE_STATIONS = {
     "recycling_candidate": "recycling_station",
     "glass_storage_candidate": "glass_storage_station",
+    "dishwasher_candidate": "dishwasher_station",
 }
 # PDDL facts that the OWL files leave out, because HermiT has to infer them.
 INFERRED_CLASSES = {
     "recycling_candidate": "RecyclingCandidate",
     "glass_storage_candidate": "GlassStorageCandidate",
     "sink_station": "SinkLocation",
+    "dishwasher_candidate": "DishwasherCandidate",
 }
 INFERRED_PREDICATES = {"valid_destination", *INFERRED_CLASSES}
 # Inferred as well, but without a PDDL fact of the same meaning.
@@ -154,7 +184,23 @@ ONTOLOGY_ONLY = {
     "fragile": "FragileItem",
     "liftable": "LiftableItem",
     "too_heavy": "TooHeavyItem",
+    "used_glass": "UsedGlass",
 }
+
+
+@lru_cache
+def has_appliances(filename):
+    """Does this file describe a problem in which Tiago opens and closes an appliance?"""
+    return filename in PROBLEMS and "appliance" in expected_types(read_expr(PROBLEMS[filename].domain)[1][1])
+
+
+def rules_of(filename):
+    return APPLIANCE_RULES if has_appliances(filename) else RULES
+
+
+def parts_of(filename):
+    """{part: what it is a part of}"""
+    return {name: whole for name, (_, whole) in KITCHEN_PARTS.items()} | (MORE_PARTS if has_appliances(filename) else {})
 
 
 def expected_types(domain):
@@ -201,7 +247,8 @@ def individuals_of(filename):
             raise ValueError(f"{filename}: no class for {sorted(set(objects) - set(KINDS))}")
         names.update(objects)
     names.update(MADE_OF[name] for name in names & set(MADE_OF))
-    return {name: kinds for name, kinds in KINDS.items() if name in names}
+    use = USE if has_appliances(filename) else {}
+    return {name: (*kinds, *([use[name]] if name in use else [])) for name, kinds in KINDS.items() if name in names}
 
 
 def plain_words(name):

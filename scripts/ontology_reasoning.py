@@ -36,7 +36,7 @@ def known_facts(onto):
     classes = {**INFERRED_CLASSES, **ONTOLOGY_ONLY}
     facts = {(relation, obj.name, place.name) for relation in ("valid_destination", "located_at")
              for obj in onto.MovableObject.instances() for place in getattr(obj, relation)}
-    return facts | {(fact, thing.name) for fact, name in classes.items()
+    return facts | {(fact, thing.name) for fact, name in classes.items() if onto[name]
                     for thing in onto[name].instances()}
 
 
@@ -65,7 +65,7 @@ def words(entity):
 
 
 def an(text):
-    return f"{'an' if text[0] in 'aeiou' else 'a'} {text}"
+    return f"{'an' if text[0] in 'aeiou' and not text.startswith('use') else 'a'} {text}"
 
 
 def kind_of(thing):
