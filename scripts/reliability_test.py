@@ -7,6 +7,9 @@ random samples every time, so the paths still differ.
 
 The Kautham server must be running. Results go to a CSV file, one line for each run, and a
 stopped test goes on where it was. No ROS is needed to read the results again (--summary).
+
+The Kautham server needs about 90 MB more memory after every run. For a long test, start it again
+from time to time: --stop-after 12 ends the test after twelve runs, and the same command goes on.
 """
 
 import argparse
@@ -132,6 +135,9 @@ def run_case(made, folder, limit):
     if not server:
         raise SystemExit(f"Problem {made.problem} did not start. Is the Kautham server running?\n"
                          + "\n".join(output.strip().splitlines()[-5:]))
+    if re.search(r"service unavailable|context is (?:invalid|not valid)", server):
+        raise SystemExit(f"The Kautham server stopped during run {made.run}, so this run does not count. "
+                         "Start it again, then repeat the same command: the test goes on from here.")
     return {**read_result(made, output, server), "seconds": f"{time.monotonic() - started:.0f}"}
 
 
@@ -187,6 +193,8 @@ def main():
     parser.add_argument("--part", default="1/1", help="for several servers at once: 2/3 takes every third case")
     parser.add_argument("--results", type=Path, help="CSV file, default build/reliability/seed_SEED.csv")
     parser.add_argument("--limit", type=int, default=480, help="seconds after which a run is stopped")
+    parser.add_argument("--stop-after", type=int, metavar="N",
+                        help="do only N runs now; the same command later goes on with the rest")
     parser.add_argument("--list", action="store_true", help="only show the cases")
     parser.add_argument("--summary", nargs="+", metavar="CSV", help="only read results and print the tables")
     args = parser.parse_args()
@@ -205,9 +213,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     results.parent.mkdir(parents=True, exist_ok=True)
     known = {(row["seed"], row["run"]) for row in read_rows([results])}
-    for made in cases:
-        if (str(made.seed), str(made.run)) in known:
-            continue
+    todo = [made for made in cases if (str(made.seed), str(made.run)) not in known]
+    for made in todo[:args.stop_after]:
         row = run_case(made, folder, args.limit)
         new = not results.is_file()
         with open(results, "a", newline="") as file:
@@ -220,6 +227,8 @@ def main():
               f"{row['ended']} in {row['seconds']} s{'' if row['right'] == 'yes' else ', WRONG: ' + row['reason']}",
               flush=True)
     print("\n" + summary([row for row in read_rows([results]) if row["seed"] == str(args.seed)]))
+    if args.stop_after and len(todo) > args.stop_after:
+        print(f"{len(todo) - args.stop_after} runs are left")
 
 
 if __name__ == "__main__":
