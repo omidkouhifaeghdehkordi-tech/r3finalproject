@@ -1,6 +1,6 @@
 # Write-up for the final report
 
-Status on 2 January 2027, branch `obstacle`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
+Status on 2 January 2027, branch `final-report`. This is material for the final report, not the final report itself. [REPORT.md](REPORT.md) describes the whole project in short. This page adds what is not there:
 
 - [Part 1](#part-1-problem-7-in-full): Problem 7, "Tiago finds out by itself", with every detail.
 - [Part 2](#part-2-where-everything-is): where the details, pictures and results of all other parts are.
@@ -404,14 +404,14 @@ Another kitchen needs a copy of `dirty.xml` with other words, and its path after
 | Problem | Shows | First plan | Driving | Ran on the laptop |
 | --- | --- | ---: | ---: | --- |
 | 1 · Single can | The basic task | 4 steps | 2.29 m | Yes, without graphics, in an earlier version |
-| 2 · Mixed sorting | The planner chooses the order; emptying the glass | 11 steps | 3.67 m | Yes, in RViz, also with a clean glass |
-| 3 · Alternative start | Another start and another goal | 6 steps | 6.87 m | Yes, in RViz |
+| 2 · Mixed sorting | The planner chooses the order; emptying the glass | 11 steps | 3.67 m | Yes, in RViz, also with a clean glass and with missed grasps |
+| 3 · Alternative start | Another start and another goal | 6 steps | 6.87 m | Yes, in RViz, also with the box |
 | 4 · Messy kitchen | One object blocks another | 17 steps | 9.36 m | Yes, in RViz |
 | 5 · Wrong belief | A new plan during the run | 16 steps | 8.54 m | Yes, in RViz |
 | 6 · Wipe the counter | A tool, and a task that is not pick and place | 25 steps | 12.62 m | Yes, in RViz |
-| 7 · Tiago finds out | Looking, own goals, several new plans | 18 steps | 8.29 m | Yes, in RViz, both kitchens |
+| 7 · Tiago finds out | Looking, own goals, several new plans | 18 steps | 8.29 m | Yes, in RViz, both kitchens, also with missed grasps and the box together |
 
-Only in the course environment, not on the laptop: the full benchmarks, the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
+Only in the course environment, not on the laptop: the full benchmarks (the quick versions ran there), the benchmarks of the messy kitchen and of Tiago Dual, and the Kautham query with the bottle.
 
 ## Part 3: what changed after `finds-out`
 
@@ -424,7 +424,7 @@ Only in the course environment, not on the laptop: the full benchmarks, the benc
 | RRT* | Not measured | 500 trials against RRTConnect | `rrt-star` |
 | Something appears on the way | The run ends with FAILURE | Tiago stops, plans on from there and drives round it | `obstacle` |
 
-Each branch contains the one before. The PDDL files, the saved plans, the two kitchens and the settings of the planners are the same as before. Without the new options the seven problems run as before, with one difference: fragile objects are put down at half speed, and Tiago says so.
+Each branch contains the one before. All four ran on the laptop on 2 January, see the [validation log](VALIDATION_LOG.md#the-four-improvements-on-the-target-laptop--2027-01-02). The PDDL files, the saved plans, the two kitchens and the settings of the planners are the same as before. Without the new options the seven problems run as before, with one difference: fragile objects are put down at half speed, and Tiago says so.
 
 ### 3.2 A grasp that misses
 
@@ -444,7 +444,7 @@ Each branch contains the one before. The PDDL files, the saved plans, the two ki
 
 ### 3.4 RRT*
 
-On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s instead of 0.1 s. So no tree was changed. With the usual Range of 0.10 RRT* never improves its first path, with 2 it does. Details: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02).
+On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s instead of 0.1 s. So no tree was changed. With the usual Range of 0.10 RRT* hardly improves its first path, by 0.7% at most. With 2 it does. Details: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02).
 
 ### 3.5 A box in the way
 
@@ -455,18 +455,16 @@ On the long drives RRT* finds a way of 1.9 m instead of 2.2 m, but it needs 30 s
 
 ### 3.6 Questions that may come
 
-- **Is the miss real?** No. Kautham has no friction, so an option decides which grasp misses. The check and the reaction are real: the tree knows only that the hand is empty.
-- **How does Tiago see the box?** It has no sensor here. The program checks the rest of the way once, when the box appears, as a laser scanner would.
+- **Is the miss real? Where does it come from?** Not from the tree, and not from physics. Kautham has no friction, so a grasp there always works. The option `--slips glass=1` tells the server of the robot how often this object is missed. The hand does the same motion and the fingers close, but the program leaves out the one call that attaches the object to the gripper. So the glass stays on the counter. The tree does not know the option. It asks `IsHolding`, gets the answer no, and reacts.
+- **Does Tiago know that the box will come?** No. The drive is planned in a scene without the box. The program waits until Tiago is 85 cm from a point on this path, adds the box there with Kautham's service `AddObstacle`, and checks the rest of the way. Kautham finds the collision, and Tiago stops. Afterwards the box is a part of the scene, so the planner goes round it. That is why all later drives avoid it without a further message.
+- **What is simplified about the box?** Two things. The program chooses the place, always on the planned path and at least 65 cm from the stations. And it looks exactly at the moment when the box appears. A real robot would look all the time, with a laser scanner.
 - **Why does the tree not ask the PDDL planner after the box?** The task has not changed, only the way. After a grasp that failed three times the task has changed, so there it does.
 - **Why not RRT\*, if its ways are shorter?** 30 s of planning save 0.3 m, which is less than a second of driving at an assumed 0.5 m/s.
 - **What does the property chain add?** Nobody writes that the glass is in the kitchen. It follows from two facts about places, for every object.
 
 ## Part 4: what is still open
 
-Nothing of this is done yet.
-
-1. **Decide the version.** `obstacle` has everything. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
+1. **Decide the version.** `final-report` has everything: the program of `obstacle` and the newest documents. `finds-out` has parts A to F without the four improvements. `complete-a-to-e` is the version without Problem 7. The last two did not change. The project stops changing on 9 January.
 2. **Review by both,** so that both can explain every part.
-3. **Report.** `REPORT.md` and `report.pdf` already contain Problem 7 with its first plan. The course page asks for the solutions of every problem, so the new plans of [1.5](#15-the-plans) could be added, as for Problem 5.
-4. **Presentation** on 12 January, 15:00.
-5. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.
+3. **Presentation** on 12 January, 15:00.
+4. **Final check:** merge into `main`, delete `handoff/`, and create the GitLab project **Final Work**.

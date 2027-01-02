@@ -473,7 +473,7 @@ Usable runs, median length, median turning, median planning time.
 
 **RRT* finds the shortest way.** On the three short drives it returns the straight line in every run with Range 2. On the two long drives around the corner of the counter it gets shorter with time: 1.9 m after 30 s, against 2.2 m with RRTConnect, and it turns only the 90 degrees that are needed.
 
-**With the usual Range RRT* is useless.** Range is the largest step of the tree, but in RRT* it also limits which states are joined to shorten the path. In 3 s the tree gets about 1,500 states for the whole kitchen, so hardly any two are closer than 0.10. The log of OMPL shows it: on the empty long drive not one of 10 first paths was improved with Range 0.10, but all 10 with Range 2 and 10 s. The paths with Range 0.10 are even longer than those of RRTConnect.
+**With the usual Range RRT* is useless.** Range is the largest step of the tree, but in RRT* it also limits which states are joined to shorten the path. In 3 s the tree gets about 1,500 states for the whole kitchen, so hardly any two are closer than 0.10. The log of OMPL shows it. OMPL counts metres and turning together as the cost of a path. With Range 0.10 no first path got more than 0.7% cheaper in its 3 s, in 90 runs on all five drives. With Range 2 and 30 s the two long drives got 31% cheaper, the median of 40 runs. On the short drives the first path of Range 2 was already the straight line. The paths with Range 0.10 are even longer than those of RRTConnect.
 
 **A short path is a close one.** The shortest way leads along the corner of the counter. RRT* with Range 2 touched it in 4 of 120 long drives, RRTConnect with Range 0.10 in 8 of 40. The check after planning refuses all of them.
 

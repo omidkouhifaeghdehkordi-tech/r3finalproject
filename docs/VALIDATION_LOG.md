@@ -904,7 +904,7 @@ Branch `failed-grasp`, course environment, no laptop. After every grasp the tree
 
 One mistake found on the way: two log files of the same second had the same name. This error stopped a grasp, and the first version took it for a miss and gave the can up. Now only a real miss or a missing path counts, and the names have microseconds.
 
-Not yet tested: this change on the Windows laptop.
+Not tested at that time: this change on the Windows laptop. It ran there on the same day, see the last entry.
 
 ## Ontology: where things are, fragile, too heavy, and questions — 2027-01-02
 
@@ -923,7 +923,7 @@ Branch `ontology-queries`, course environment, no laptop.
 
 Found on the way: the plugin Snap SPARQL does not accept a query that starts with a comment line. So the questions stand as headings in `ontologies/QUERIES.md`, and only the query is copied.
 
-Not yet tested: this change on the Windows laptop, and installing the plugin through the menu of Protégé. Here the plugin file was put into the Protégé folder, because this environment does not reach the address that the menu uses.
+Not tested at that time: this change on the Windows laptop. The questions and the picture in Protégé were checked there on the same day, see the last entry. Still not tested: installing the plugin through the menu of Protégé. Here the plugin file was put into the Protégé folder, because this environment does not reach the address that the menu uses.
 
 ## RRT* against RRTConnect — 2027-01-02
 
@@ -938,7 +938,7 @@ Branch `rrt-star`, course environment, no laptop. No Behavior Tree and no motion
 | Static validator and scene checks | 0 issues |
 | Links in all Markdown files | 292 links, 0 broken |
 
-Not yet tested: the quick version on the Windows laptop.
+Not tested at that time: the quick version on the Windows laptop. It ran there on the same day, see the last entry.
 
 ## A box in the way of a drive — 2027-01-02
 
@@ -960,4 +960,33 @@ Branch `obstacle`, course environment, no laptop. With `--box` a cardboard box a
 | Static validator and scene checks | 0 issues |
 | Links in all Markdown files | 299 links, 0 broken |
 
-Not yet tested: this change on the Windows laptop. Not handled: when every way is closed, Tiago does not wait for the box to go away.
+Not tested at that time: this change on the Windows laptop. It ran there on the same day, see the last entry. Not handled: when every way is closed, Tiago does not wait for the box to go away.
+
+## The four improvements on the target laptop — 2027-01-02
+
+Windows laptop with WSL2 and the course image, branch `obstacle`. Run by hand after the steps and expected results of [LOCAL_TESTING_WSL.md](LOCAL_TESTING_WSL.md#11-last-improvements), the robot runs in RViz with `--visualize --delay 0.02 --playback fast`. The results are from the user's report. The output of the questions and of the benchmark was sent as text.
+
+| Test | Result |
+| --- | --- |
+| Problem 2, `--slips glass=1` | Works |
+| Problem 2, `--slips glass=3` | Works |
+| Problem 3, `--box` | Works |
+| `query_ontology.py` | The same five answers as in the course environment, line by line |
+| Protégé, `located_at` of the glass and its explanation | As expected |
+| `run_glass_benchmark.sh --drives --star --quick` | Completed, all 8 paths usable. Median planning time: RRTConnect 0.07 s, RRT* with a limit of 3 s 3.02 s and 3.37 s, with a limit of 10 s 10.44 s |
+| Problem 7, `--box --slips glass=1,can=2` | Works: three missed grasps, the box and the dirty kitchen in one run |
+
+## Report and README files — 2027-01-02
+
+Branch `final-report`, which contains `obstacle`. Only documents, pictures of trees and `scripts/draw_tree.py`, which draws them. Nothing that the robot uses was changed.
+
+Corrected: the first text about RRT* said that it never improves its first path with Range 0.10. That was read from 10 runs. In all runs with a complete log, 90 of 100, the first path got up to 0.7% cheaper, so it is hardly ever improved, but not never.
+
+| Check | Result |
+| --- | --- |
+| Robot programs, scenes, PDDL, trees and ontology compared with `obstacle` | No difference |
+| `python3 -m unittest discover -s tests` in the course image | 69 tests OK. New: every node of a tree is in its picture |
+| Classes, properties and individuals in the report, compared with `problem_06_initial.owl` | The same 55 classes, 21 properties and 53 individuals |
+| Problem 3, `--box --playback fast`, course environment | BT SUCCESS in 53 s |
+| Static validator, links in all Markdown files | 0 issues; 357 links, 0 broken |
+| `report.pdf` | 28 pages, built from `docs/REPORT.md` and looked through page by page |

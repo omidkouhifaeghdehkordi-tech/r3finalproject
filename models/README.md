@@ -4,3 +4,12 @@ Copied from `kautham_demos` commit `186b38c6ceef0144c0a5c9e103357377c7d45f27`. T
 
 `obstacles/kitchen_stuff/sorting_containers/recycling_tray.urdf` and `glass_storage_tray.urdf` are original project models from Milestone 8A, built entirely from colored URDF box primitives. Their visual and collision geometry, dimensions and tested scope are documented in `docs/SCENE_ENHANCEMENTS.md`.
 
+Later additions:
+
+| Path | Origin | Used for |
+| --- | --- | --- |
+| `obstacles/kitchen_stuff/sorting_containers/recycling_tray_long.urdf` | Our own, simple boxes | Orange tray of the messy kitchen, with room for the can and the bottle |
+| `obstacles/kitchen_stuff/bottle/bottle.urdf` | Our own, two cylinders | Plastic bottle in front of the glass, Problems 4 to 7 |
+| `obstacles/kitchen_stuff/sponge/sponge.urdf` | Our own, one box | Tool for wiping the counter, Problems 6 and 7 |
+| `obstacles/kitchen_stuff/box/box.urdf` | Our own, one box of 35 cm | Appears in the way of a drive with the option `--box`. It is in no scene file: the program adds it while the scene runs |
+| `robots/robot_instances/tiago_dual_robot/`, `robots/robot_descriptions/tiago_dual_description/` | Unchanged, from the Kautham demos of the course image | Tiago with two arms, only to compare the drives |

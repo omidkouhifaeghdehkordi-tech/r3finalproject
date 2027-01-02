@@ -15,8 +15,9 @@ function Link(link)
   return out
 end
 
--- The charts are tall, so they may use most of a page.
+-- The charts are tall, so they may use most of a page. Trees get one size of text.
 function Image(image)
-  if image.src:match("benchmark") then image.classes:insert("chart") end
+  if image.src:match("benchmark") or image.src:match("protege_queries") then image.classes:insert("chart") end
+  if image.src:match("/trees/") then image.classes:insert("tree") end
   return image
 end

@@ -169,7 +169,8 @@ owl:Thing
 │   │   └── Bottle
 │   ├── ReusableItem
 │   │   ├── DrinkingGlass
-│   │   │   └── EmptyGlass
+│   │   │   ├── EmptyGlass
+│   │   │   └── InspectedGlass
 │   │   ├── Mug
 │   │   └── CookingPot
 │   ├── IntactItem

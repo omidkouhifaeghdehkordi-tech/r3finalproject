@@ -72,10 +72,11 @@ Approved on 2 January, after a review of the course pages, the slides and the fe
 
 | Part | Content | Branch | Status |
 | --- | --- | --- | --- |
-| B1 | A grasp that misses is repeated up to three times. Then Tiago leaves the object and plans again for the others | `failed-grasp` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses). Not yet tested on the laptop |
-| B2 | Ontology: property chain, fragile objects, weight limit, queries | `ontology-queries` | Done, see [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md#where-things-are). Not yet tested on the laptop |
-| B3 | RRT* for the drives, compared with RRTConnect | `rrt-star` | Done, see [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02). The trees keep RRTConnect. The quick benchmark is not yet tested on the laptop |
-| B4 | Something stands in the way of a drive | `obstacle` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#something-in-the-way-of-a-drive). Not yet tested on the laptop |
+| B1 | A grasp that misses is repeated up to three times. Then Tiago leaves the object and plans again for the others | `failed-grasp` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#a-grasp-that-misses). Ran on the laptop on 2 January |
+| B2 | Ontology: property chain, fragile objects, weight limit, queries | `ontology-queries` | Done, see [ONTOLOGY_DESIGN.md](ONTOLOGY_DESIGN.md#where-things-are). Ran on the laptop on 2 January |
+| B3 | RRT* for the drives, compared with RRTConnect | `rrt-star` | Done, see [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md#rrt-for-the-drives--2027-01-02). The trees keep RRTConnect. The quick benchmark ran on the laptop on 2 January |
+| B4 | Something stands in the way of a drive | `obstacle` | Done, see [BT_ARCHITECTURE.md](BT_ARCHITECTURE.md#something-in-the-way-of-a-drive). Ran on the laptop on 2 January |
+| Report | New plans of Problem 7, pictures of trees, tables of the ontology, README files | `final-report` | Done. Only documents and `scripts/draw_tree.py`, the robot program is that of `obstacle` |
 
 ## Milestone history
 

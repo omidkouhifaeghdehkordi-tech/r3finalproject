@@ -5,7 +5,7 @@ Robotics III · UPC Master in Automatic Control and Robotics
 
 Tiago clears a kitchen counter and sorts a can into the **orange recycling tray** and a drinking glass into the **blue sink-side storage tray**. The multi-object demonstration runs in one Kautham scene. The planner starts with the glass: Tiago picks it up, empties it over the sink and stores it. Then it drives back empty from its actual robot configuration, picks up the can and recycles it. The goal check verifies the sorting records and independently queries both object poses.
 
-A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago takes the bottle away first (Problem 4), notices the bottle itself and plans again if its facts were wrong (Problem 5), and wipes the counter at the end (Problem 6). In Problem 7 Tiago does not know the kitchen: it looks into the glass and at the places, sets itself new goals and changes its plan.
+A second, **messy kitchen** has a plastic bottle in front of the glass. Tiago takes the bottle away first (Problem 4), notices the bottle itself and plans again if its facts were wrong (Problem 5), and wipes the counter at the end (Problem 6). In Problem 7 Tiago does not know the kitchen: it looks into the glass and at the places, sets itself new goals and changes its plan. In every problem Tiago tries again if its hand misses an object, and drives round a box that appears in its way.
 
 ![The messy kitchen](docs/evidence/behavior_trees/problem_04/rviz_messy_kitchen.png)
 
@@ -46,6 +46,20 @@ The assignment constrains pickup, transport and placement. Verified placement co
 | 5 · Wrong belief | 16 actions, glass first | The glass turns out to be blocked after 3 actions. New plan of 15 actions, live BT SUCCESS |
 | 6 · Wipe the counter | 25 actions, wiping at the end | Independent PDDL replay and live BT SUCCESS |
 | 7 · Tiago finds out | 18 actions, can first | Never works as it is. Dirty kitchen: three new plans, 27 actions done. Clean kitchen: one new plan, 20 actions done. Live BT SUCCESS in all eight possible kitchens |
+
+### When something goes wrong
+
+| What happens | What Tiago does | How to see it |
+| --- | --- | --- |
+| No path, or a path that touches something | Plans again with other planner settings | In every run |
+| Another object is in the way | Corrects its facts and makes a new plan that moves this object first | Problems 5 and 7 |
+| The glass is full, or a place is dirty | New plan, for a dirty place with a new goal | Problem 7, `--kitchen dirty` |
+| The hand misses an object | Opens the hand, goes back and tries again, up to three times. Then it makes a new plan without this object (Problems 2, 5 and 7) | `--slips glass=1`, `--slips glass=3` |
+| Something stands in the way of a drive | Stops, plans on from there and drives round it, with the object in its hand | `--box` |
+
+Kautham has no friction and no camera. So the options `--slips` and `--box` decide that a grasp misses or that a box appears, and a file says what Tiago finds in Problem 7. Tiago is not told in advance, and its reaction is real. The [report](docs/REPORT.md#5-task-and-motion-planning-with-behavior-trees) explains for each case what is simulated.
+
+![Tiago stops in front of a box and drives round it](docs/evidence/behavior_trees/problem_03/rviz_box_in_the_way.png)
 
 ## Motion planning and evidence
 
@@ -119,6 +133,11 @@ In a second terminal, run one client at a time:
 ./scripts/run_bt_problem7.sh --playback fast --kitchen clean
 ./scripts/run_bt_problem1.sh --tree TestInvalidAssignment  # Expected BT FAILURE before pickup
 
+# Something goes wrong: a grasp misses, a box appears, or everything at once
+./scripts/run_bt_problem2.sh --playback fast --slips glass=3
+./scripts/run_bt_problem3.sh --playback fast --box
+./scripts/run_bt_problem7.sh --playback fast --kitchen dirty --box --slips glass=1,can=2
+
 # Plan now, build the tree from the new plan and run it
 ./scripts/run_bt_problem2.sh --replan --playback fast
 
@@ -174,14 +193,14 @@ python3 scripts/query_ontology.py
 | --- | --- |
 | [scenarios/kitchen_sorting/](scenarios/kitchen_sorting/) | Scene, benchmark problems, motion controls, settings per problem, RViz layout, PDDL plans and BT XML. Its [README](scenarios/kitchen_sorting/README.md) explains each file. |
 | [models/](models/) | Robot and obstacles, with [source attribution](docs/SOURCE_INVENTORY.md). |
-| [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. |
+| [scripts/](scripts/) | ROS launchers, C++ BT adapter, motion replay, planners and validators. Its [README](scripts/README.md) says what each file does. |
 | [ontologies/](ontologies/) | OWL schema, more objects, the initial state of every problem and the saved HermiT results. |
 | [benchmarking/](benchmarking/) | Raw OMPL logs, converted databases and figures. Configurations live under the scenario directory. |
 | [tests/](tests/) | Unit tests for the plans, trees, settings, ontology and file checks. |
-| [docs/](docs/) | Milestone records, design decisions, [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md), [write-up for the final report](docs/WRITE_UP.md) and [evidence](docs/evidence/). |
+| [docs/](docs/) | Design decisions, test records and history, sorted in its [README](docs/README.md). Among them the [requirements](docs/REQUIREMENTS_MATRIX.md), [validation log](docs/VALIDATION_LOG.md), [write-up for the final report](docs/WRITE_UP.md) and [evidence](docs/evidence/). |
 
 ## Limits of the demonstration
 
-Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all seven problems have been executed in simulation.
+Kautham verifies geometric attachment, collision checks and pose stability. The demonstration does not simulate grip force, gravity-supported placement, or velocity and acceleration control. Motion planning is stochastic and bounded retries can fail. The trees of all seven problems have been executed in simulation, in the course environment and on a Windows laptop.
 
 Two optional upstream sensor variants refer to textures absent from the source snapshot (`xtion_pro_live.png` and `ydlidar.png`). The default Tiago configuration uses neither variant.

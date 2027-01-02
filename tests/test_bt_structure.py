@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import tamp_config
+import draw_tree
 from build_tree import SAME_WORK, SUBTREE_OF_ACTION, main_tree, with_main_tree
 from validate_pddl_plan import domain_data, read_expr
 
@@ -179,6 +180,15 @@ class BehaviorTreeStructureTest(unittest.TestCase):
         ET.fromstring(tree.encode())
         self.assertEqual(tree.count("<SubTree"), 10)
         self.assertNotIn("EmptyGlassTask", tree)
+
+    def test_pictures_of_trees_show_every_node(self):
+        self.assertEqual(draw_tree.condition_names(), CONDITIONS)
+        for file, name, opened, down in draw_tree.REPORT:
+            loaded = draw_tree.load(BTS / file)
+            lines = draw_tree.dot(loaded, name, opened, down).splitlines()
+            nodes = [node for tree in [name, *opened] for node in loaded[tree].iter() if node.tag != "BehaviorTree"]
+            self.assertEqual(sum("[label=" in line for line in lines), len(nodes) + 1, name)
+            self.assertTrue((draw_tree.PICTURES / f"{name}.png").is_file(), "run scripts/draw_tree.py")
 
 
 if __name__ == "__main__":

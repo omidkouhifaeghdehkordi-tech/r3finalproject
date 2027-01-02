@@ -6,6 +6,8 @@ Problems 1 to 3 run in the main scene, `kitchen_sorting_kautham_problem.xml`, an
 
 **The same SubTrees work in both kitchens.** The main tree of Problem 4 is new, but it was built from its plan. The bottle needed a station and arm poses in `sorting_motions.py`, and no new node or SubTree.
 
+Pictures of four trees, drawn from the XML files by `scripts/draw_tree.py`: [Problem 2](evidence/behavior_trees/trees/KitchenSortingProblem2.png), [picking an object](evidence/behavior_trees/trees/PickForSortingTask.png), [repeating a grasp](evidence/behavior_trees/trees/GraspWithRetries.png) and [driving with an object](evidence/behavior_trees/trees/TransportObjectTask.png). → is a Sequence and ? a Fallback. Conditions are yellow, actions blue and SubTrees green.
+
 ## From the plan to the tree
 
 ```text
