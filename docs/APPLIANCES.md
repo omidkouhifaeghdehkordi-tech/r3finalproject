@@ -114,7 +114,7 @@ The files of Problems 1 to 7 do not have these classes. There a glass goes to th
 
 ## Results
 
-In the course environment, `--playback fast`:
+In the course environment, `--playback fast` ([log of one run in RViz](evidence/behavior_trees/problem_08/KitchenSortingProblem8_20270102T172403Z_16396.server.txt)):
 
 | Test | Result |
 | --- | --- |

@@ -1,0 +1,625 @@
+[WARN] [1798910644.011901379] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798910644.011923501] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[37;1m2027-01-02 17:24:04.020 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7003: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+BT stage server ready: /tmp/rob3_bt_Ayfuzo/stage.sock
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+RViz scene loaded through Kautham service
+initial arm home: collisionfree=True; Collision free
+initial arm home: endpoint set
+control mode: controls/tiago_only_mobile.cntr
+start at pickup_area: collisionfree=True; Collision free
+start at pickup_area: endpoint set
+BT stage InitializeScenario: PASS; action=0/15; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago dishwasher_front: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from pickup_area to dishwasher_front start: collisionfree=True; Collision free
+empty drive from pickup_area to dishwasher_front goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from pickup_area to dishwasher_front: solved
+empty drive from pickup_area to dishwasher_front: 56 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.44999998807907104, 0.0, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+empty drive from pickup_area to dishwasher_front: touches nothing in 280 states
+PLAN PASS return: 56 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=0/15; phase=ready
+PASS EMPTY RETURN: 56 states
+BT stage ReturnEmpty: PASS; action=1/15; phase=ready
+BT condition RobotAt tiago dishwasher_front: True
+BT condition IsOpen tiago dishwasher: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago dishwasher_front: True
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher last 12 cm to the handle: touches nothing in 42 states
+dishwasher fingers on the handle: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_dishwasher_front.cntr
+dishwasher way to the handle start: collisionfree=True; Collision free
+dishwasher way to the handle goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+dishwasher way to the handle: solved; 444 actual path states
+dishwasher way to the handle: touches nothing in 444 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+PLAN PASS reach_handle: 485 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion reach_handle: PASS; action=1/15; phase=ready
+TIAGO SAYS: I open the dishwasher.
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher way to the handle state 0/98: collisionfree=True; Collision free
+PASS dishwasher way to the handle: 98 states
+fingers on the handle: endpoint set
+PASS HANDLE dishwasher: 0.0 mm from the middle of the fingers
+BT stage GraspHandle: PASS; action=1/15; phase=handle
+BT condition HoldsHandle tiago dishwasher: True
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher: the hand follows the handle 0.28 m in 58 states, and touches nothing else
+PLAN PASS move_handle: 58 states; planner=inverse_kinematics range=0.005 max_time=30s
+BT stage PlanMotion move_handle: PASS; action=1/15; phase=handle
+PASS OPEN dishwasher: 28 cm in 58 states; the handle stayed within 0.0 mm of the middle of the fingers; evidence /work/d8/docs/evidence/kautham/dishwasher/dishwasher_open_20270102T172425.636541Z_16794.csv
+BT stage MoveHandle: PASS; action=1/15; phase=handle_moved
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher first 12 cm from the handle: touches nothing in 34 states
+control mode: controls/tiago_torso_arm_open_gripper_dishwasher_front.cntr
+dishwasher way home start: collisionfree=True; Collision free
+dishwasher way home goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+dishwasher way home: solved; 51 actual path states
+dishwasher way home: touches nothing in 197 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+PLAN PASS leave_handle: 132 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion leave_handle: PASS; action=1/15; phase=handle_moved
+open the fingers: endpoint set
+dishwasher way home from the handle state 0/28: collisionfree=True; Collision free
+PASS dishwasher way home from the handle: 28 states
+OPEN: dishwasher
+BT stage LeaveHandle: PASS; action=2/15; phase=ready
+BT condition IsOpen tiago dishwasher: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago used_glass_area: False
+BT condition RobotAt tiago dishwasher_front: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from dishwasher_front to used_glass_area start: collisionfree=True; Collision free
+empty drive from dishwasher_front to used_glass_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from dishwasher_front to used_glass_area: solved
+empty drive from dishwasher_front to used_glass_area: 812 path states, first base=[0.44999998807907104, 0.0, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from dishwasher_front to used_glass_area: touches nothing in 812 states
+PLAN PASS return: 812 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=2/15; phase=ready
+PASS EMPTY RETURN: 812 states
+BT stage ReturnEmpty: PASS; action=3/15; phase=ready
+BT condition RobotAt tiago used_glass_area: True
+BT condition IsAssigned tiago glass_1 dishwasher_rack: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago used_glass_area: True
+SORT ASSIGNED: glass_1 -> dishwasher_rack (dishwasher_candidate)
+TIAGO SAYS: The drinking glass belongs in the dishwasher rack, because it is a reusable item, it is a used item, it is an intact item, and it is made of ordinary glass, which is a dishwasher safe material.
+BT stage ClassifyForSorting: PASS; action=4/15; phase=ready
+BT condition IsHolding tiago glass_1: False
+BT condition IsAssigned tiago glass_1 dishwasher_rack: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago used_glass_area: True
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+reach check glass_1: collisionfree=True; Collision free
+BT condition CanReach tiago glass_1 used_glass_area: True
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+glass_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_bottle_pickup.cntr
+glass_1 approach leg 1/3 start: collisionfree=True; Collision free
+glass_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 1/3: solved; 401 actual path states
+glass_1 approach leg 1/3: touches nothing in 401 states
+glass_1 approach leg 2/3 start: collisionfree=True; Collision free
+glass_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 2/3: solved; 51 actual path states
+glass_1 approach leg 2/3: touches nothing in 103 states
+glass_1 approach leg 3/3 start: collisionfree=True; Collision free
+glass_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 approach leg 3/3: solved; 150 actual path states
+glass_1 approach leg 3/3: touches nothing in 150 states
+control mode: controls/tiago_torso_arm_gripper_bottle_pickup.cntr
+PLAN PASS approach: 600 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=4/15; phase=ready
+before approach: glass_1 position=(1.100000023841858, 0.4000000059604645, 0.8999999761581421)
+MOTION PLANNER glass_1 approach: 600 arm states; normalized joint step median=0.001496 max=0.014482 sum=1.149003
+MOTION REPLAY glass_1 approach: 112 states; normalized joint step median=0.011082 max=0.011986 sum=1.112362
+glass_1 approach: replay 1/112; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 101/112; local error 0.000000 m / 0.000000 rad
+glass_1 approach: replay 112/112; local error 0.000000 m / 0.000000 rad
+PASS glass_1 approach: 112 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_approach_20270102T172504.125457Z_16794.csv
+MOTION TIMING glass_1 approach: elapsed=3.744s move interval median=0.0318s max=0.0668s
+after approach: glass_1 position=(1.100000023841858, 0.4000000059604645, 0.8999999761581421)
+partial finger closure: endpoint set
+after attach: glass_1 position=(1.100000023841858, 0.4000000059604645, 0.8999999761581421)
+glass_1-to-gripper 6D reference captured at attachment
+glass_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 lift: solved; 18 actual path states
+glass_1 stays upright: largest tilt in lift plan 0.3 deg
+MOTION PLANNER glass_1 lift: 18 arm states; normalized joint step median=0.001663 max=0.001723 sum=0.016459
+MOTION REPLAY glass_1 lift: 18 states; normalized joint step median=0.001663 max=0.001723 sum=0.016459
+glass_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+glass_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS glass_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_lift_20270102T172507.996611Z_16794.csv
+MOTION TIMING glass_1 lift: elapsed=0.554s move interval median=0.0320s max=0.0384s
+after lift: glass_1 position=(1.1000001430511475, 0.3999999165534973, 0.9049997329711914)
+PASS GRASP glass_1
+BT stage GraspObject: PASS; action=4/15; phase=grasped
+BT condition IsHolding tiago glass_1: True
+BT condition ContainsLiquid tiago glass_1: True
+glass_1 loaded retreat start: collisionfree=True; Collision free
+glass_1 loaded retreat goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 loaded retreat: solved; 29 actual path states
+glass_1 loaded retreat: touches nothing in 55 states
+glass_1 stays upright: largest tilt in loaded retreat plan 1.0 deg
+PLAN PASS retreat: 29 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion retreat: PASS; action=4/15; phase=grasped
+before loaded retreat: glass_1 position=(1.1000001430511475, 0.3999999165534973, 0.9049997329711914)
+MOTION PLANNER glass_1 loaded retreat: 29 arm states; normalized joint step median=0.005551 max=0.005551 sum=0.149538
+MOTION REPLAY glass_1 loaded retreat: 15 states; normalized joint step median=0.011101 max=0.011101 sum=0.147369
+glass_1 loaded retreat: replay 1/15; local error 0.000000 m / 0.000000 rad
+glass_1 loaded retreat: replay 15/15; local error 0.000000 m / 0.000000 rad
+PASS glass_1 loaded retreat: 15 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_loaded_retreat_20270102T172508.926133Z_16794.csv
+MOTION TIMING glass_1 loaded retreat: elapsed=0.439s move interval median=0.0293s max=0.0395s
+after loaded retreat: glass_1 position=(1.0679789781570435, 0.25880032777786255, 0.9449999928474426)
+PASS RETREAT glass_1
+BT stage RetreatWithObject: PASS; action=5/15; phase=picked
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago dishwasher_rack: False
+BT condition RobotAt tiago used_glass_area: True
+control mode: controls/tiago_only_mobile_glass_upright.cntr
+glass_1 loaded route start: collisionfree=True; Collision free
+glass_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded route: solved
+glass_1 loaded route: 673 path states, first base=[0.30000001192092896, 0.3700000047683716, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[0.10000000149011612, 0.41999998688697815, 0.005499999970197678, 0.0, 0.0, 0.6087614397000725, 0.7933533320874723]
+glass_1 loaded route: touches nothing in 673 states
+PLAN PASS transport: 673 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=5/15; phase=picked
+loaded replay 1/673; glass_1 error 0.00000 m
+loaded replay 101/673; glass_1 error 0.00000 m
+loaded replay 201/673; glass_1 error 0.00000 m
+loaded replay 301/673; glass_1 error 0.00000 m
+loaded replay 401/673; glass_1 error 0.00000 m
+loaded replay 501/673; glass_1 error 0.00000 m
+loaded replay 601/673; glass_1 error 0.00000 m
+loaded replay 673/673; glass_1 error 0.00000 m
+PASS MOVE replay: 673 real planner states; max object/base error 0.000001 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/loaded_path_20270102T172514Z_16794.csv
+PASS TRANSPORT glass_1
+BT stage TransportObject: PASS; action=6/15; phase=moved
+BT condition RobotAt tiago dishwasher_rack: True
+BT condition IsEmpty tiago glass_1: False
+BT condition IsHolding tiago glass_1: True
+BT condition RobotAt tiago dishwasher_rack: True
+control mode: controls/tiago_wrist_glass_dishwasher_rack.cntr
+glass_1 tip over sink start: collisionfree=True; Collision free
+glass_1 tip over sink goal: collisionfree=True; Collision free
+planner parameter: Range=0.02
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+glass_1 tip over sink: solved; 972 actual path states
+glass_1 tip over sink: touches nothing in 972 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_rack.cntr
+PLAN PASS tip: 972 states; planner=omplRRTConnect range=0.02 max_time=10s
+BT stage PlanMotion tip: PASS; action=6/15; phase=moved
+MOTION PLANNER glass_1 tip over sink: 972 arm states; normalized joint step median=0.000581 max=0.000581 sum=0.562495
+MOTION REPLAY glass_1 tip over sink: 163 states; normalized joint step median=0.003485 max=0.003923 sum=0.562495
+glass_1 tip over sink: replay 1/163; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 101/163; local error 0.000000 m / 0.000000 rad
+glass_1 tip over sink: replay 163/163; local error 0.000001 m / 0.000001 rad
+PASS glass_1 tip over sink: 163 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_tip_over_sink_20270102T172547.146028Z_16794.csv
+MOTION TIMING glass_1 tip over sink: elapsed=5.645s move interval median=0.0330s max=0.0700s
+POURED glass_1: tilt 125.0 deg, rim at (0.335, 1.117, 1.067) m over the basin
+MOTION PLANNER glass_1 turn back upright: 972 arm states; normalized joint step median=0.000581 max=0.000581 sum=0.562495
+MOTION REPLAY glass_1 turn back upright: 163 states; normalized joint step median=0.003485 max=0.003983 sum=0.562495
+glass_1 turn back upright: replay 1/163; local error 0.000001 m / 0.000001 rad
+glass_1 turn back upright: replay 101/163; local error 0.000000 m / 0.000000 rad
+glass_1 turn back upright: replay 163/163; local error 0.000000 m / 0.000000 rad
+PASS glass_1 turn back upright: 163 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_turn_back_upright_20270102T172554.337475Z_16794.csv
+MOTION TIMING glass_1 turn back upright: elapsed=5.692s move interval median=0.0344s max=0.0536s
+PASS EMPTY glass_1
+BT stage EmptyGlass: PASS; action=7/15; phase=moved
+BT condition IsSorted tiago glass_1 dishwasher_rack: False
+BT condition IsEmpty tiago glass_1: True
+BT condition IsOpen tiago dishwasher: True
+BT condition IsHolding tiago glass_1: True
+BT condition IsAssigned tiago glass_1 dishwasher_rack: True
+BT condition RobotAt tiago dishwasher_rack: True
+control mode: controls/tiago_torso_arm_gripper_dishwasher_rack.cntr
+glass_1 loaded placement leg 1/3 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 1/3: solved; 17 actual path states
+glass_1 loaded placement leg 1/3: touches nothing in 34 states
+glass_1 loaded placement leg 2/3 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 2/3: solved; 138 actual path states
+glass_1 loaded placement leg 2/3: touches nothing in 138 states
+glass_1 loaded placement leg 3/3 start: collisionfree=True; Collision free
+glass_1 loaded placement leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 loaded placement leg 3/3: solved; 11 actual path states
+glass_1 loaded placement leg 3/3: touches nothing in 177 states
+PLAN PASS place: 164 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=7/15; phase=moved
+TIAGO SAYS: I put the drinking glass down slowly, because it is fragile.
+MOTION PLANNER glass_1 loaded placement: 164 arm states; normalized joint step median=0.000928 max=0.073460 sum=0.885330
+MOTION REPLAY glass_1 loaded placement: 52 states; normalized joint step median=0.005568 max=0.073460 sum=0.881703
+glass_1 loaded placement: replay 1/52; local error 0.000000 m / 0.000000 rad
+glass_1 loaded placement: replay 52/52; local error 0.000000 m / 0.000001 rad
+PASS glass_1 loaded placement: 52 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_loaded_placement_20270102T172603.609024Z_16794.csv
+MOTION TIMING glass_1 loaded placement: elapsed=1.724s move interval median=0.0320s max=0.0506s
+before detach: glass_1 position=(0.7707739472389221, 0.8282685875892639, 0.5620037317276001)
+after detach: glass_1 position=(0.7707739472389221, 0.8282685875892639, 0.5620037317276001)
+open fingers after release: collisionfree=True; Collision free
+open fingers after release: endpoint set
+PASS RELEASE glass_1
+BT stage LoadDishwasher: PASS; action=7/15; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_dishwasher_rack.cntr
+glass_1 postrelease retreat leg 1/4 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 1/4 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 1/4: solved; 85 actual path states
+glass_1 postrelease retreat leg 1/4: touches nothing in 85 states
+glass_1 postrelease retreat leg 2/4 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 2/4 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 2/4: solved; 15 actual path states
+glass_1 postrelease retreat leg 2/4: touches nothing in 35 states
+glass_1 postrelease retreat leg 3/4 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 3/4 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 3/4: solved; 293 actual path states
+glass_1 postrelease retreat leg 3/4: touches nothing in 293 states
+glass_1 postrelease retreat leg 4/4 start: collisionfree=True; Collision free
+glass_1 postrelease retreat leg 4/4 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+glass_1 postrelease retreat leg 4/4: solved; 55 actual path states
+glass_1 postrelease retreat leg 4/4: touches nothing in 109 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_rack.cntr
+PLAN PASS clear: 445 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=7/15; phase=released
+MOTION PLANNER glass_1 postrelease retreat: 445 arm states; normalized joint step median=0.001265 max=0.011289 sum=1.175616
+MOTION REPLAY glass_1 postrelease retreat: 125 states; normalized joint step median=0.010104 max=0.011759 sum=1.153786
+glass_1 postrelease retreat: replay 1/125; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 101/125; local error 0.000000 m / 0.000000 rad
+glass_1 postrelease retreat: replay 125/125; local error 0.000000 m / 0.000000 rad
+PASS glass_1 postrelease retreat: 125 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/d8/docs/evidence/kautham/dishwasher/glass_1_postrelease_retreat_20270102T172609.181308Z_16794.csv
+MOTION TIMING glass_1 postrelease retreat: elapsed=3.876s move interval median=0.0302s max=0.0468s
+PASS CLEAR glass_1
+SORT COMPLETE: glass_1 -> dishwasher_rack; pose=(0.7707739472389221, 0.8282685875892639, 0.5620037317276001); upright and detached
+BT stage ClearPlacement: PASS; action=8/15; phase=ready
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago dishwasher_front: False
+BT condition RobotAt tiago dishwasher_rack: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from dishwasher_rack to dishwasher_front start: collisionfree=True; Collision free
+empty drive from dishwasher_rack to dishwasher_front goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from dishwasher_rack to dishwasher_front: solved
+empty drive from dishwasher_rack to dishwasher_front: 149 path states, first base=[0.10000000149011612, 0.41999998688697815, 0.005499999970197678, 0.0, 0.0, 0.6087614397000725, 0.7933533320874723], last base=[0.44999998807907104, 0.0, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+empty drive from dishwasher_rack to dishwasher_front: touches nothing in 149 states
+PLAN PASS return: 149 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=8/15; phase=ready
+PASS EMPTY RETURN: 149 states
+BT stage ReturnEmpty: PASS; action=9/15; phase=ready
+BT condition RobotAt tiago dishwasher_front: True
+BT condition IsClosed tiago dishwasher: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago dishwasher_front: True
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher last 12 cm to the handle: touches nothing in 25 states
+dishwasher fingers on the handle: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_dishwasher_front.cntr
+dishwasher way to the handle start: collisionfree=True; Collision free
+dishwasher way to the handle goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+dishwasher way to the handle: solved; 384 actual path states
+dishwasher way to the handle: touches nothing in 384 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+PLAN PASS reach_handle: 408 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion reach_handle: PASS; action=9/15; phase=ready
+TIAGO SAYS: I close the dishwasher.
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher way to the handle state 0/83: collisionfree=True; Collision free
+PASS dishwasher way to the handle: 83 states
+fingers on the handle: endpoint set
+PASS HANDLE dishwasher: 0.0 mm from the middle of the fingers
+BT stage GraspHandle: PASS; action=9/15; phase=handle
+BT condition HoldsHandle tiago dishwasher: True
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher: the hand follows the handle 0.28 m in 58 states, and touches nothing else
+PLAN PASS move_handle: 58 states; planner=inverse_kinematics range=0.005 max_time=30s
+BT stage PlanMotion move_handle: PASS; action=9/15; phase=handle
+PASS CLOSE dishwasher: 28 cm in 58 states; the handle stayed within 0.0 mm of the middle of the fingers; evidence /work/d8/docs/evidence/kautham/dishwasher/dishwasher_close_20270102T172628.928988Z_16794.csv
+BT stage MoveHandle: PASS; action=9/15; phase=handle_moved
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+dishwasher first 12 cm from the handle: touches nothing in 40 states
+control mode: controls/tiago_torso_arm_open_gripper_dishwasher_front.cntr
+dishwasher way home start: collisionfree=True; Collision free
+dishwasher way home goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+dishwasher way home: solved; 60 actual path states
+dishwasher way home: touches nothing in 119 states
+control mode: controls/tiago_torso_arm_gripper_dishwasher_front.cntr
+PLAN PASS leave_handle: 99 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion leave_handle: PASS; action=9/15; phase=handle_moved
+open the fingers: endpoint set
+dishwasher way home from the handle state 0/21: collisionfree=True; Collision free
+PASS dishwasher way home from the handle: 21 states
+CLOSED: dishwasher
+BT stage LeaveHandle: PASS; action=10/15; phase=ready
+BT condition IsClosed tiago dishwasher: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: False
+BT condition RobotAt tiago dishwasher_front: True
+control mode: controls/tiago_only_mobile.cntr
+empty drive from dishwasher_front to pickup_area start: collisionfree=True; Collision free
+empty drive from dishwasher_front to pickup_area goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+empty drive from dishwasher_front to pickup_area: solved
+empty drive from dishwasher_front to pickup_area: 770 path states, first base=[0.44999998807907104, 0.0, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475], last base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0]
+empty drive from dishwasher_front to pickup_area: touches nothing in 770 states
+PLAN PASS return: 770 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion return: PASS; action=10/15; phase=ready
+PASS EMPTY RETURN: 770 states
+BT stage ReturnEmpty: PASS; action=11/15; phase=ready
+BT condition RobotAt tiago pickup_area: True
+BT condition IsAssigned tiago cokecan_1 recycling_area: False
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+SORT ASSIGNED: cokecan_1 -> recycling_area (recycling_candidate)
+TIAGO SAYS: The can belongs in the recycling area, because it is a single-use item, it is a used item, and it is made of aluminium, which is a recyclable material.
+BT stage ClassifyForSorting: PASS; action=12/15; phase=ready
+BT condition IsHolding tiago cokecan_1: False
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition HandEmpty tiago: True
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+reach check cokecan_1: collisionfree=True; Collision free
+BT condition CanReach tiago cokecan_1 pickup_area: True
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+cokecan_1 approach finger closure: collisionfree=True; Collision free
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 approach leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 1/3: solved; 472 actual path states
+cokecan_1 approach leg 1/3: touches nothing in 472 states
+cokecan_1 approach leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 2/3: solved; 42 actual path states
+cokecan_1 approach leg 2/3: touches nothing in 82 states
+cokecan_1 approach leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 approach leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 approach leg 3/3: solved; 110 actual path states
+cokecan_1 approach leg 3/3: touches nothing in 110 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS approach: 622 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion approach: PASS; action=12/15; phase=ready
+before approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+MOTION PLANNER cokecan_1 approach: 622 arm states; normalized joint step median=0.001030 max=0.007994 sum=0.873722
+MOTION REPLAY cokecan_1 approach: 94 states; normalized joint step median=0.010850 max=0.011862 sum=0.859936
+cokecan_1 approach: replay 1/94; local error 0.000000 m / 0.000000 rad
+cokecan_1 approach: replay 94/94; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 approach: 94 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/cokecan_1_approach_20270102T172706.379776Z_16794.csv
+MOTION TIMING cokecan_1 approach: elapsed=3.009s move interval median=0.0309s max=0.0621s
+after approach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+partial finger closure: endpoint set
+after attach: cokecan_1 position=(1.100000023841858, 0.0, 0.9049999713897705)
+cokecan_1-to-gripper 6D reference captured at attachment
+cokecan_1 lift goal: collisionfree=True; Collision free
+planner parameter: Range=0.01
+planner parameter: _Max Planning Time=10
+planner parameter: _Simplify Solution=0
+cokecan_1 lift: solved; 18 actual path states
+MOTION PLANNER cokecan_1 lift: 18 arm states; normalized joint step median=0.000625 max=0.001268 sum=0.014286
+MOTION REPLAY cokecan_1 lift: 18 states; normalized joint step median=0.000625 max=0.001268 sum=0.014286
+cokecan_1 lift: replay 1/18; local error 0.000000 m / 0.000000 rad
+cokecan_1 lift: replay 18/18; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 lift: 18 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/cokecan_1_lift_20270102T172709.544597Z_16794.csv
+MOTION TIMING cokecan_1 lift: elapsed=0.523s move interval median=0.0288s max=0.0411s
+after lift: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+PASS GRASP cokecan_1
+BT stage GraspObject: PASS; action=12/15; phase=grasped
+BT condition IsHolding tiago cokecan_1: True
+BT condition ContainsLiquid tiago cokecan_1: False
+control mode: controls/tiago_torso_arm_open_gripper_can1_west_source.cntr
+cokecan_1 loaded retreat leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 1/3: solved; 15 actual path states
+cokecan_1 loaded retreat leg 1/3: touches nothing in 29 states
+cokecan_1 loaded retreat leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 2/3: solved; 319 actual path states
+cokecan_1 loaded retreat leg 2/3: touches nothing in 319 states
+cokecan_1 loaded retreat leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 loaded retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded retreat leg 3/3: solved; 62 actual path states
+cokecan_1 loaded retreat leg 3/3: touches nothing in 122 states
+control mode: controls/tiago_torso_arm_gripper_can1_west_source.cntr
+PLAN PASS retreat: 394 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion retreat: PASS; action=12/15; phase=grasped
+before loaded retreat: cokecan_1 position=(1.0999999046325684, -1.755543053150177e-07, 0.9099997282028198)
+MOTION PLANNER cokecan_1 loaded retreat: 394 arm states; normalized joint step median=0.000780 max=0.009861 sum=0.892363
+MOTION REPLAY cokecan_1 loaded retreat: 94 states; normalized joint step median=0.008386 max=0.011937 sum=0.867931
+cokecan_1 loaded retreat: replay 1/94; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded retreat: replay 94/94; local error 0.000001 m / 0.000001 rad
+PASS cokecan_1 loaded retreat: 94 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/cokecan_1_loaded_retreat_20270102T172713.988673Z_16794.csv
+MOTION TIMING cokecan_1 loaded retreat: elapsed=2.940s move interval median=0.0292s max=0.0733s
+after loaded retreat: cokecan_1 position=(0.46225979924201965, -0.138301819562912, 0.39740726351737976)
+PASS RETREAT cokecan_1
+BT stage RetreatWithObject: PASS; action=13/15; phase=picked
+BT condition IsHolding tiago cokecan_1: True
+BT condition RobotAt tiago recycling_area: False
+BT condition RobotAt tiago pickup_area: True
+control mode: controls/tiago_only_mobile.cntr
+cokecan_1 loaded route start: collisionfree=True; Collision free
+cokecan_1 loaded route goal: collisionfree=True; Collision free
+planner parameter: Range=0.10
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded route: solved
+cokecan_1 loaded route: 1429 path states, first base=[0.30000001192092896, -0.029999999329447746, 0.005499999970197678, 0.0, 0.0, 0.0, 1.0], last base=[1.5, -1.3799999952316284, 0.005499999970197678, 0.0, 0.0, 0.7071067811865476, 0.7071067811865475]
+cokecan_1 loaded route: touches nothing in 1429 states
+PLAN PASS transport: 1429 states; planner=omplRRTConnect range=0.10 max_time=30s
+BT stage PlanMotion transport: PASS; action=13/15; phase=picked
+loaded replay 1/1429; cokecan_1 error 0.00000 m
+loaded replay 101/1429; cokecan_1 error 0.00000 m
+loaded replay 201/1429; cokecan_1 error 0.00000 m
+loaded replay 301/1429; cokecan_1 error 0.00000 m
+loaded replay 401/1429; cokecan_1 error 0.00000 m
+loaded replay 501/1429; cokecan_1 error 0.00000 m
+loaded replay 601/1429; cokecan_1 error 0.00000 m
+loaded replay 701/1429; cokecan_1 error 0.00000 m
+loaded replay 801/1429; cokecan_1 error 0.00000 m
+loaded replay 901/1429; cokecan_1 error 0.00000 m
+loaded replay 1001/1429; cokecan_1 error 0.00000 m
+loaded replay 1101/1429; cokecan_1 error 0.00000 m
+loaded replay 1201/1429; cokecan_1 error 0.00000 m
+loaded replay 1301/1429; cokecan_1 error 0.00000 m
+loaded replay 1401/1429; cokecan_1 error 0.00000 m
+loaded replay 1429/1429; cokecan_1 error 0.00000 m
+PASS MOVE replay: 1429 real planner states; max object/base error 0.000000 m / 0.000001 rad; max object/gripper error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/loaded_path_20270102T172727Z_16794.csv
+after loaded replay: cokecan_1 position=(1.6083018779754639, -1.2177402973175049, 0.3974074721336365)
+PASS TRANSPORT cokecan_1
+BT stage TransportObject: PASS; action=14/15; phase=moved
+BT condition RobotAt tiago recycling_area: True
+BT condition IsSorted tiago cokecan_1 recycling_area: False
+BT condition IsHolding tiago cokecan_1: True
+BT condition IsAssigned tiago cokecan_1 recycling_area: True
+BT condition RobotAt tiago recycling_area: True
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 loaded placement leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 1/3: solved; 406 actual path states
+cokecan_1 loaded placement leg 1/3: touches nothing in 406 states
+cokecan_1 loaded placement leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 2/3: solved; 46 actual path states
+cokecan_1 loaded placement leg 2/3: touches nothing in 90 states
+cokecan_1 loaded placement leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 loaded placement leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 loaded placement leg 3/3: solved; 107 actual path states
+cokecan_1 loaded placement leg 3/3: touches nothing in 107 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS place: 557 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion place: PASS; action=14/15; phase=moved
+MOTION PLANNER cokecan_1 loaded placement: 557 arm states; normalized joint step median=0.001457 max=0.009295 sum=1.137481
+MOTION REPLAY cokecan_1 loaded placement: 106 states; normalized joint step median=0.011107 max=0.011932 sum=1.115577
+cokecan_1 loaded placement: replay 1/106; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 101/106; local error 0.000000 m / 0.000000 rad
+cokecan_1 loaded placement: replay 106/106; local error 0.000000 m / 0.000001 rad
+PASS cokecan_1 loaded placement: 106 validated replay states; max local error 0.000001 m / 0.000001 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/cokecan_1_loaded_placement_20270102T172818.818076Z_16794.csv
+MOTION TIMING cokecan_1 loaded placement: elapsed=3.440s move interval median=0.0313s max=0.0653s
+before detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+after detach: cokecan_1 position=(1.4700002670288086, -0.5799999237060547, 0.909999668598175)
+PASS RELEASE cokecan_1
+BT stage RecycleCan: PASS; action=14/15; phase=released
+control mode: controls/tiago_torso_arm_open_gripper_recycling.cntr
+cokecan_1 postrelease retreat leg 1/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 1/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 1/3: solved; 16 actual path states
+cokecan_1 postrelease retreat leg 1/3: touches nothing in 31 states
+cokecan_1 postrelease retreat leg 2/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 2/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 2/3: solved; 362 actual path states
+cokecan_1 postrelease retreat leg 2/3: touches nothing in 362 states
+cokecan_1 postrelease retreat leg 3/3 start: collisionfree=True; Collision free
+cokecan_1 postrelease retreat leg 3/3 goal: collisionfree=True; Collision free
+planner parameter: Range=0.05
+planner parameter: _Max Planning Time=30
+planner parameter: _Simplify Solution=0
+cokecan_1 postrelease retreat leg 3/3: solved; 52 actual path states
+cokecan_1 postrelease retreat leg 3/3: touches nothing in 151 states
+control mode: controls/tiago_torso_arm_gripper_recycling.cntr
+PLAN PASS clear: 428 states; planner=omplRRTConnect range=0.05 max_time=30s
+BT stage PlanMotion clear: PASS; action=14/15; phase=released
+MOTION PLANNER cokecan_1 postrelease retreat: 428 arm states; normalized joint step median=0.001178 max=0.012000 sum=1.163897
+MOTION REPLAY cokecan_1 postrelease retreat: 101 states; normalized joint step median=0.011784 max=0.012000 sum=1.152938
+cokecan_1 postrelease retreat: replay 1/101; local error 0.000000 m / 0.000000 rad
+cokecan_1 postrelease retreat: replay 101/101; local error 0.000000 m / 0.000000 rad
+PASS cokecan_1 postrelease retreat: 101 validated replay states; max local error 0.000000 m / 0.000000 rad; evidence /work/d8/docs/evidence/kautham/milestone6b/cokecan_1_postrelease_retreat_20270102T172827.341661Z_16794.csv
+MOTION TIMING cokecan_1 postrelease retreat: elapsed=3.235s move interval median=0.0305s max=0.0737s
+PASS CLEAR cokecan_1
+SORT COMPLETE: cokecan_1 -> recycling_area; pose=(1.4700002670288086, -0.5799999237060547, 0.909999668598175); upright and detached
+BT stage ClearPlacement: PASS; action=15/15; phase=ready
+BT stage VerifyGoal: PASS; action=15/15; phase=done
+problem closed
